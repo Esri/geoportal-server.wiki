@@ -1,0 +1,10 @@
+The following topics provide information you can use for troubleshooting, logging defects, or getting further assistance:
+
+* [[Logging]]
+* [[Common problems and solutions]]
+* [http://sourceforge.net/projects/geoportal/forums/forum/1096643 Forum]
+* [http://geoportal.sourceforge.net/contribution.html Submit a bug or a feature request]
+* [[Get Assistance with an Implementation|Getting Assistance]]
+
+----
+Back to [[Main Page]]
