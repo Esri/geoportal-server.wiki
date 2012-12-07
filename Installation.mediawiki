@@ -1,0 +1,20 @@
+For installation instructions, first select the topic that corresponds to your version of the Geoportal Server. Then follow instructions as specified in that topic. '''Note:''' Installation topics will include pre-installation/system requirement information:
+
+* [[Installation Version 1.2.2]]
+* [[Installation Version 1.2]]
+* [[Installation Version 1.1|Installation Version 1.1.x]]
+* [[Installation Version 1.0]]
+
+==='''Upgrade Information'''===
+* [[Upgrading - Read This Overview]]
+* [[Upgrading - file system approach]]
+* [[Upgrading - SVN approach]]
+* [[Two geoportals on the same server|How to install two geoportals on the same server]]
+* [[Upgrade 1.x to 1.2 database|Upgrade a 1.x database to 1.2 when you move the web app to 1.2]]
+
+==='''Installation Tutorials for test instances'''===
+* [http://www.esri.com/news/arcuser/0611/how-to-set-up-an-esri-geoportal-server.html How to Set Up an Esri Geoportal Server on Windows]
+* [[How to Set Up an Esri Geoportal Server on Linux]]
+
+==='''Working from the Code'''===
+Please see [[IDE Topics]]
