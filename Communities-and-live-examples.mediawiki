@@ -1,0 +1,17 @@
+Many communities are actively using the Geoportal Server to manage their spatial data infrastructures.  This page provides links to some of the communities and their work.
+
+===Examples===
+[http://www.esri.com/software/arcgis/geoportal/live-user-sites.html Geoportal Server Live User Sites list]: Visit live geoportals that our clients have implemented using Esri Geoportal Server.
+
+===NOAA Implementations===
+[https://geo-ide.noaa.gov/wiki/index.php?title=ESRI_Geoportal NOAA Geoportal Page]: NOAA Geoportal implementations, customization notes, and RESTful service documentation.
+
+===User Group Meeting Notes===
+The Geoportal/SDI special interest group typically meets at Esri Federal and International User Conferences. Meeting notes from past gatherings are accessible below.
+* [[2012 - Esri Federal UC]]
+** See [http://t.co/qGkirTwu photo] - it was a full house!
+*[[2011 - Esri Federal UC]]
+*[[2010 - Esri International UC]]
+*[[2010 - Esri Federal UC]]
+*[[2009 - Esri International UC]]
+*[[2009 - Esri Federal UC]]  
