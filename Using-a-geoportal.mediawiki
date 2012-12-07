@@ -1,0 +1,11 @@
+See the following topics on how to use a geoportal:
+
+* [[User Functions and Roles|User Profiles, Functions, &amp; Roles]]
+* [[Discovering Resources]]
+* [[How to Use Search Page Results|Using Resources]]
+* [[How to Publish Resources|Publishing Resources]]
+* [[How to Manage and Edit Resources|Managing Resources]]
+* [[Feedback|Providing Feedback]]
+
+-----
+Back to [[Main Page]]
