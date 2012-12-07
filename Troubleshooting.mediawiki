@@ -7,4 +7,4 @@ The following topics provide information you can use for troubleshooting, loggin
 * [[Get Assistance with an Implementation|Getting Assistance]]
 
 ----
-Back to [[/]]
+Back to [[..]]
