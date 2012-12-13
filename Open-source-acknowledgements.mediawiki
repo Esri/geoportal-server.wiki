@@ -1,0 +1,116 @@
+This topic includes acknowledgments for the third‐parties whose software has been used in permissible forms with the Geoportal Server.  The table below lists the third party software, the license that applies for that software, and then the component of the Geoportal Server that leverages the software.  The licenses that apply to these third-party resources are provided beneath the table in text, or have URLs referenced in the table. Please be aware that when using components of the Geoportal Server, these third-party resources are under the protection of their respective license.
+
+{|style=&quot;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000&quot;
+|- valign=&quot;top&quot;
+
+!style=&quot;border-style: solid; border-width: 1px&quot;| Third Party Software Name
+!style=&quot;border-style: solid; border-width: 1px&quot;| Applicable License
+!style=&quot;border-style: solid; border-width: 1px&quot;| Geoportal Component
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| activation.jar (dependency of mail.jar) 
+mail.jar
+|style=&quot;border-style: solid; border-width: 1px&quot;| Sun End User Object Code License
+|style=&quot;border-style: solid; border-width: 1px&quot;| geoportal web application
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| arcgis_agsws_stubs.jar
+
+arcgis_ws_runtime.jar
+
+commons-beanutils.jar
+
+commons-chain-1.1.jar (geoportal version 0.9)
+
+commons-chain-1.2.jar (geoportal version 1.0)
+
+commons-codec-1.3.jar
+
+commons-collections.jar
+
+commons-digester-1.8.jar
+
+commons-discovery-0.2.jar
+
+commons-fileupload-1.2.jar
+
+commons-httpclient-3.1.jar
+
+commons-io-1.3.2.jar
+
+commons-logging-1.1.1.jar
+
+struts-core-1.3.8.jar (geoportal version 0.9)
+
+struts-core-1.3.10.jar (geoportal version 1.0)
+
+struts-tiles-1.3.8.jar (geoportal version 0.9)
+
+struts-tiles-1.3.10.jar (geoportal version 1.0)
+
+jsf-api.jar
+
+jsf-impl.jar
+
+jstl.jar
+
+batik.jar
+
+batik-codec.jar
+
+batik-util.jar
+
+lucene-core-3.0.1.jar 
+
+standard.jar
+
+wsdl4j-1.5.1.jar
+
+axis.jar
+
+saaj.jar
+
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://www.apache.org/licenses/LICENSE-2.0.html Apache Software License 2.0]
+|style=&quot;border-style: solid; border-width: 1px&quot;| geoportal web application
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| jaxb-api.jar
+jaxb-impl.jar
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://www.sun.com/cddl/cddl.html Common Development and Distribution License]
+|style=&quot;border-style: solid; border-width: 1px&quot;| geoportal web application
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| org-json.jar
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://www.json.org/license.html JSON license]
+|style=&quot;border-style: solid; border-width: 1px&quot;| geoportal web application
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| JQuery
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://jquery.org/license JQuery license]
+|style=&quot;border-style: solid; border-width: 1px&quot;| geoportal web application
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| jena.jar
+iri.jar
+arq.jar
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://jena.sourceforge.net/license.html Jena License]
+|style=&quot;border-style: solid; border-width: 1px&quot;| Ontology Service
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| lucene-core-2.4.0.jar 
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://www.apache.org/licenses/LICENSE-2.0.html Apache Software License 2.0]
+|style=&quot;border-style: solid; border-width: 1px&quot;| Ontology Service
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| icu4j_3_4.jar
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://source.icu‐project.org/repos/icu/icu/trunk/license.html ICU License]
+|style=&quot;border-style: solid; border-width: 1px&quot;| Ontology Service
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| EU GEMET Thesaurus
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://www.eionet.europa.eu/gemet/about?langcode=en#preface Eionet GEMET Thesaurus]
+|style=&quot;border-style: solid; border-width: 1px&quot;| Ontology Service
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| xercesImpl.jar
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://www.apache.org/licenses/LICENSE-2.0.html Apache Software License 2.0]
+|style=&quot;border-style: solid; border-width: 1px&quot;| Ontology Service
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| jopenid-1.07.jar
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://www.apache.org/licenses/LICENSE-2.0.html Apache Software License 2.0]
+|style=&quot;border-style: solid; border-width: 1px&quot;| associated with authentication
+|- valign=&quot;top&quot;
+|style=&quot;border-style: solid; border-width: 1px&quot;| twitter4j-core-2.1.0.jar
+|style=&quot;border-style: solid; border-width: 1px&quot;| [http://twitter4j.org/en/index.html#license BSD license]
+|style=&quot;border-style: solid; border-width: 1px&quot;| associated with authentication
+|}
