@@ -1,0 +1,8 @@
+There are a number of ways for users to connect to a geoportal, search, visualize results, and publish resources. Besides the geoportal web application itself, a number of other search and publish clients are available, as described in the following topics. Note that for the Geoportal Clients that are used with ArcGIS Desktop, .NET Support must be enabled during installation of ArcGIS Desktop on any machine that will be using the Geoportal Clients. 
+
+*[[Geoportal CSW Clients]] (use with ArcGIS Desktop and ArcGIS Explorer)
+*[[Geoportal Publish Client]] (use with ArcGIS Desktop)
+*[[WMC Client]] (use with ArcGIS Desktop)
+*[[Search Widget for HTML]] (use with web browsers)
+*[[Search Widget for Flex]] (use with Flex-based map viewer)
+*[[Search Widget for Silverlight]] (use with Silverlight-based map viewer)

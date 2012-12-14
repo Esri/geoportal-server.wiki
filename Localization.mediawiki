@@ -1,0 +1,300 @@
+The Geoportal Server is fully localizable. Localization consists of several activities, each described in this topic.
+
+=Localize the geoportal web interface=
+The geoportal web interface can be displayed in any language, including multi-byte and right-to-left languages. The language chosen for display is selected from the settings in a user's Internet browser and does not depend on any server-side variables. This means that a single instance of the geoportal can be viewed by multiple users in multiple languages concurrently. The steps below describe how to localize the web interface.
+*Identify the correct language code for your localization customization. When offering localized interfaces, the localization will be identified by a specific language code. Once you have identified which languages your geoportal will support, look up the standard 2-letter internet language code for your chosen language(s). For example, French is referenced by 'fr', German by 'de' and Spanish by 'es'. If you would like to localize for a particular flavor of a language, for example Canadian French, or Chilean Spanish, the internet language code will consist of 4 letters. The first two designate the language, and the latter two, the country. These two codes are then separated by a hyphen. For example Canadian French is 'fr-ca' and Chilean Spanish is 'es-cl'.
+*Set up your browser for multiple languages. Internet browsers have a setting that allows users to choose the languages - in a specified order - in which they prefer to view web page content. The geoportal will always attempt to display its interface in the top-listed language. If the top-listed language is not available because the geoportal has not been localized to support that language, the geoportal will default to English. Be sure to enable your selected languages in your internet browser when testing this localization customization.
+*Enable additional languages in the geoportal. In order for a language to be recognized by the geoportal, you must include a reference to the added language in the <tt>gpt-faces-config.xml</tt> file. Steps to include the reference are below:
+**Decide which languages to offer and look up the necessary codes as described in the steps above.
+**Navigate to the \\geoportal\WEB-INF directory, and open the <tt>gpt-faces-config.xml</tt> file.
+**Scroll down to the bottom of the file and locate the <application>\<locale-config> tags.
+**For each language that will be supported in the geoportal interface, an additional <supported-locale> tag should be added. The value of the tag will be the internet code of the language added. Example: <supported-locale>es</supported-locale> for Spanish support.
+**Save the file.
+*Localize the interface text. By default, strings displayed in the interface are referenced from the <tt>gpt.properties</tt> file found in \\geoportal\WEB-INF\classes\gpt\resources. To permanently localize the file to another language, translate the strings in the <tt>gpt.properties</tt> file directly and save the file, overwriting the original. The default file will now render the interface in the new language. To offer the geoportal interface in multiple languages, do the following:
+**Decide which languages to offer and look up the necessary codes as described in the steps above.
+**Copy the <tt>gpt.properties</tt> file to a new file, saving it with a filename that has an underscore and the language code appended after gpt. For example, for a French file the filename would be <tt>gpt_fr.properties</tt>. For a Chilean Spanish file, the filename would be <tt>gpt_es-cl.properties</tt>.
+**Open the newly created properties file in a text editor and translate into its respective language.
+**Save the translated file and exit.
+**If the language being translated uses non-Latin1 characters, the [http://download.oracle.com/javase/1.4.2/docs/tooldocs/windows/native2ascii.html native2ascii]  utility can be used to properly encode your newly created file. 
+*Restart the geoportal web application for changes to take effect.
+
+With the newly translated files available, if a user sets the primary language in their browser to a language that matches one of the files available in your geoportal deployment, the geoportal will display the resource strings from the matching language file, and thereby display a localized interface.
+
+=Localize the geoportal webhelp=
+
+The geoportal offers a context-sensitive help system that links to the webhelp deployed with the geoportal. If a user needs help while using the geoportal, he/she can click the '''Help''' link at the top of any page, and will be directed to that page's help information in the webhelp. Steps for localizing the webhelp are below:
+
+*Navigate to the geoportal webhelp directory at \\geoportal\webhelp .
+*Similar to how you renamed the <tt>gpt.properties</tt> file to reference a language code, you will need to create a directory within the \\geoportal\webhelp folder with your two or four letter language code. Do this by copying the 'en' folder from \\geoportal\webhelp and pasting it in the same \\geoportal\webhelp directory. Then rename your copied folder according to your two or four letter language code.
+*Within your newly named folder, navigate to the \\geoportal_10\00t0 directory.
+**Within that '''00t0''' directory, there are several .htm files and graphics files. Translate these files according to your locale.
+**Navigate one folder up to the \\geoportal_10 folder, and open the <tt>index.html</tt> file in a text editor. Translate the text in the '''<title>''' parameter.
+*After the files have been translated, all files should be saved and the geoportal web application restarted. With the newly translated files available, if a user sets the primary language in their browser to a language to which you've enabled through these localization steps, the geoportal will display the localized help system.
+
+=Localize Mail Messages=
+
+Publisher users can request to be notified when the network resource they have registered is synchronized. The notification messages are controlled by the <tt>notifMessage.xslt</tt> file in the \\geoportal\WEB-INF\classes\gpt\harvest folder. Because emails are sent when synchronizing is instigated and not at the end user's request, there is not a way for the geoportal to determine in what language the end user prefers to receive email. Therefore, if your organization will be notifying publisher users that speak a variety of languages, it will be important to edit the message in the <tt>notifMessage.xslt</tt> file to read in multiple languages. Steps below describe how to localize the <tt>notifMessage.xslt</tt>:
+
+*Navigate to the \\geoportal\WEB-INF\classes\gpt\harvest and open the <tt>notifMessage.xslt</tt> file in a text editor.
+*Edit the text within the <body> tags to read in one or more languages of your choice. Remember not to alter the following placeholders:
+**'''<xsl:value-of select="repositoryName"/>''' name of registered network resource
+**'''<xsl:value-of select="eventData"/>''' date of synchronization
+**'''<a href="{reportLink}"><xsl:value-of select="reportLink"/>''' link to the synchronization report
+**Save the <tt>notifMessage.xslt</tt> file.
+
+=Localize the geoportal's lucene search engine=
+
+The Geoportal Server comes with the Apache Lucene search engine configured for English by default. To enhance performance of the lucene index if your geoportal is using another language, you can use an analyzer that was created for that language. Visit the [http://lucene.apache.org/java/3_0_1/api/contrib-analyzers/index.html lucene contrib-analyzers API] for Javadoc for optional analyzers. To change the default language of the lucene engine used in your geoportal deployment, do the following:
+
+*Download the lucene-3.0.1.zip file, which can be found at the Apache lucene archiving location (http://archive.apache.org/dist/lucene/java). This file is the lucene archive that corresponds to the lucene version implemented by the Geoportal Server.
+*Unzip the <tt>lucene-3.0.1.zip</tt> file and navigate to the \\lucene-3.0.1\contrib\analyzers\common directory.
+*In that directory, copy the lucene-analyzers-3.0.1.jar and paste it into the \\geoportal\WEB-INF\lib directory.
+*Navigate to the \\geoportal\WEB-INF\classes\gpt\config directory, and open the <tt>gpt.xml</tt> file in a text editor.
+*Find the '''<lucene>''' element.
+*Change the attribute for '''analyzerClassName''' to reference the analyzer class that corresponds to the analyzer you want to use. Javadoc for pre-configured analyzer classes are described at http://lucene.apache.org/java/3_0_1/api/contrib-analyzers/index.html. In the example below, a French analyzer is referenced:
+
+ <code>analyzerClassName="org.apache.lucene.analysis.fr.FrenchAnalyzer</code>
+
+*Save the <tt>gpt.xml</tt> file and restart your geoportal web application for changes to take effect.
+
+'''Tip:''' It is also possible to create your own analyzer class to include your specific filters. Once you have created and compiled your own analyzer, you can paste it in the \\geoportal\WEB-INF\lib directory. Then, update the <tt>gpt.xml</tt> file's '''<lucene>''' element to reference the analyzer class that you compiled.
+
+=Localize Geoportal Clients for ArcGIS=
+
+This section outlines steps for localizing the Geoportal Clients for ArcGIS. In general, these steps follow the guidelines found in the ArcGIS Desktop Developer Help for '''Localizing Add-Ins'''.
+
+'''Caution:''' The instructions in this guide are shown for a Spanish customization. When following instructions in this section, update the filenames to reflect the language of localization. In this Spanish example, filenames have the Spanish language code "es".
+
+==Prerequisites for localizing the Geoportal Clients==
+
+'''For ArcMap and ArcCatalog Geoportal Clients:'''
+*ArcGIS Desktop 10.0 is installed
+*ArcGIS Desktop Developer SDK for .NET applications is installed
+*Microsoft Visual Studio 2010 is installed
+'''For ArcGIS Explorer Geoportal Clients:'''
+*ArcGIS Explorer 1200 is installed
+*ArcGIS Explorer 1200 Developer SDK is installed
+*Microsoft Visual Studio 2008 is installed
+
+'''Also:'''
+*You will need to have the source code for Geoportal Clients which you will be localizing
+*Verify that you can launch the ArcGIS Desktop and ArcGIS Explorer applications in the language to which you want to localize
+
+There are several steps for Localizing Geoportal Clients. It is important to do all steps in the order described.
+
+==Opening the project==
+Open Microsoft Visual Studio, and go to the '''File''' menu. Select '''Open''' and then '''Project/Solution'''. Then browse to the solution file for the client you want to localize, as per chart below.
+
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+!style="border-style: solid; border-width: 1px"| Client name
+!style="border-style: solid; border-width: 1px"| Solution Filename
+|-
+|style="border-style: solid; border-width: 1px"| Publish Client
+|style="border-style: solid; border-width: 1px"| PublishClient.sln
+|-
+|style="border-style: solid; border-width: 1px"| CSW Clients for ArcGIS Desktop
+|style="border-style: solid; border-width: 1px"| CSWSearch.sln
+|-
+|style="border-style: solid; border-width: 1px"| CSW Clients for ArcGIS Explorer
+|style="border-style: solid; border-width: 1px"| CSWSearchDockWindow.sln
+|-
+|style="border-style: solid; border-width: 1px"| WMC Client
+|style="border-style: solid; border-width: 1px"| WMCOpener.sln
+|}
+
+
+==Files that will be localized==
+
+In the charts below, the files that should be localized for each tool and a brief description of the file's localizable interface are shown. Use the guidelines in the '''Localization''' section below to localize the files listed for each tool. When you are done localizing according to the guidelines, build the entire solution and run the project in Debug mode to test.
+
+
+===Publish Client Files===
+
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+!style="border-style: solid; border-width: 1px"| Filename
+!style="border-style: solid; border-width: 1px"| Localizable Interface
+|-
+|style="border-style: solid; border-width: 1px"| Config.esriaddinx
+|style="border-style: solid; border-width: 1px"| UI container file
+|-
+|style="border-style: solid; border-width: 1px"| FormMessageBox.resx
+|style="border-style: solid; border-width: 1px"| UI file: Popup message user interface
+|-
+|style="border-style: solid; border-width: 1px"| PublishForm.resx
+|style="border-style: solid; border-width: 1px"| UI file: Publish Client input user interface
+|-
+|style="border-style: solid; border-width: 1px"| StringMessages.resx
+|style="border-style: solid; border-width: 1px"| String messages referenced in resx files
+|}
+
+
+===CswClient for ArcMap Files===
+
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+!style="border-style: solid; border-width: 1px"| Filename
+!style="border-style: solid; border-width: 1px"| Localizable Interface
+|-
+|style="border-style: solid; border-width: 1px"| Config.esriaddinx
+|style="border-style: solid; border-width: 1px"| UI container file
+|-
+|style="border-style: solid; border-width: 1px"| CswClientDockableWindow.resx
+|style="border-style: solid; border-width: 1px"| UI file: CSW Client input user interface
+|-
+|style="border-style: solid; border-width: 1px"| FormMessageBox.resx
+|style="border-style: solid; border-width: 1px"| UI file: Popup message user interface
+|-
+|style="border-style: solid; border-width: 1px"| FormViewMetadata.resx
+|style="border-style: solid; border-width: 1px"| UI file: Window for View Metadata user interface
+|-
+|style="border-style: solid; border-width: 1px"| PromptCredentials.resx
+|style="border-style: solid; border-width: 1px"| UI file: interface for entering credentials to connect to a secure service. '''Note:''' this file is found in the CSWClient project, not the UI folder in the CSWSearch.sln.
+|-
+|style="border-style: solid; border-width: 1px"| StringResources.resx and Resources.resx
+|style="border-style: solid; border-width: 1px"| String messages referenced in resx files
+|}
+
+
+===CswClient for ArcGIS Explorer Files===
+
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+!style="border-style: solid; border-width: 1px"| Filename
+!style="border-style: solid; border-width: 1px"| Localizable Interface
+|-
+|style="border-style: solid; border-width: 1px"| AddIns.xml
+|style="border-style: solid; border-width: 1px"| UI container file
+|-
+|style="border-style: solid; border-width: 1px"| CswClientDockableWindow.resx
+|style="border-style: solid; border-width: 1px"| UI file: CSW Client input user interface
+|-
+|style="border-style: solid; border-width: 1px"| FormMessageBox.resx
+|style="border-style: solid; border-width: 1px"| UI file: Popup message user interface
+|-
+|style="border-style: solid; border-width: 1px"| FormViewMetadata.resx
+|style="border-style: solid; border-width: 1px"| UI file: Window for View Metadata user interface
+|-
+|style="border-style: solid; border-width: 1px"| PromptCredentials.resx
+|style="border-style: solid; border-width: 1px"| UI file: interface for entering credentials to connect to a secure service. '''Note:''' this file is found in the CSWClient project, not the UI folder in the CswSearchDockWindow.sln.
+|-
+|style="border-style: solid; border-width: 1px"| CSWResources.resx and Resources.resx
+|style="border-style: solid; border-width: 1px"| String messages referenced in resx files
+|}
+
+
+===WMC Client Files===
+
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+!style="border-style: solid; border-width: 1px"| Filename
+!style="border-style: solid; border-width: 1px"| Localizable Interface
+|-
+|style="border-style: solid; border-width: 1px"| Config.esriaddinx
+|style="border-style: solid; border-width: 1px"| UI container file
+|-
+|style="border-style: solid; border-width: 1px"| OpenWMC.resx
+|style="border-style: solid; border-width: 1px"| UI file: Open WMC user interface
+|-
+|style="border-style: solid; border-width: 1px"| StringResources.resx
+|style="border-style: solid; border-width: 1px"| String messages referenced in resx files
+|-
+|style="border-style: solid; border-width: 1px"| StringMessages.resx
+|style="border-style: solid; border-width: 1px"| String messages referenced in resx files
+|}
+
+==Localization instructions==
+Three types of files will be localized: UI container files, UI files, and String files. Each file and its localization steps are described below. Before beginning localization, consult the chart in the Files that will be localized section for the client you are customizing to identify which files should be localized.
+
+===UI container file localization===
+UI container files are found at the root of the project solution. These files define the container - the window housing the client - for the user interface. They will be named either <tt>Config.esriaddinx</tt> for ArcGIS Desktop clients, or <tt>AddIns.xml</tt> for ArcGIS Explorer clients. Steps for localizing UI container files are below:
+*Browse to the <tt>Config.esriaddinx</tt> or <tt>AddIns.xml</tt> file from the project tree in Visual Studio.
+*Copy the <tt>Config.esriaddinx</tt> or <tt>AddIns.xml</tt> file, and paste it into the solution root.
+*You will change the name of the file. The name of the file will include the language code for which you are localizing. The form of the name will be Config.xx.xml, where 'xx' is your language code. For our Spanish example, 'Copy of Config.esriaddinx' should be changed to 'Config.es.xml'.
+*Open the newly named file and verify that the new <tt>Config.es.xml</tt> file has the same information as the old <tt>Config.esriaddinx</tt> file. If not, then copy the text from the old <tt>Config.esriaddinx</tt> file into the new <tt>Config.es.xml</tt> one so they match.
+*Localize the following XML attributes in the new file according to the locale:
+**For <tt>Config.es.xml</tt> for the PublishClient.sln project:
+***Update the caption and tip attributes in the Add-In>ArcMap>Commands>Button> element.
+***Update the caption and tip attributes in the Add-In>ArcCatalog>Commands>Button>element.
+**For <tt>Config.es.xml</tt> for the CSWSearch.sln project:
+***Update the caption and tip attributes in the Add-In>ArcMap>Commands>Button> element.
+***Update the caption attribute in the Add-In>ArcMap>DockableWindows>DockableWindow> element.
+**For <tt>AddIns.es.xml</tt> for the CSWSearchDockWindow.sln project:
+***Update the description and groupCaption attributes in the ExplorerAddIns> element.
+***Update the caption and tooltip attributes in the ExplorerAddIns>dockWindow> element.
+***'''Caution:''' After you have made these changes to the <tt>AddIns.es.xml</tt> file, copy the entire contents back into the original <tt>AddIns.xml</tt> file, save it, and delete the AddIns.es.xml file. 
+**For <tt>Config.es.xml</tt> for the WMCOpener.sln project:
+***Update the caption and tip attributes in the Add-In>ArcMap>Commands>Button>element.
+*In the '''Properties''' window for the file, change the '''Build Action''' from ''Embedded Resource'' to ''AddInContent''. '''Note:''' For the CSWSearchDockWindow.sln project, there is not an ''AddInContent'' option. Leave the '''Build Action''' as ''Embedded Resource''.
+*Save the file.
+
+
+===UI file localization===
+UI files are usually found in the UI folder in the project solution, and are visible when you expand the form (.cs extension) that contains them. These files have an '.resx' extension. They define the actual form interface of the clients that the user sees, and also text that is displayed in message windows. The UI files work with the String files to associate text with the user interface. For example, a UI file might have a reference to a string managed in a string file. Steps for localizing UI files are below.
+
+'''Caution:''' For the UI files in the CSWSearchDockWindow.sln project (CSW Clients for ArcGIS Explorer), you will not need to create copies of the original files or change the original file names. Simply localize the original files according to steps 7 -10 below.
+#Browse to UI folder in the project solution.
+#Double click on the parent .cs node for the .resx file you are going to localize. Note that the form's properties are displayed in the Properties window.
+#In the Properties window, scroll down to the Language attribute. Change the Language from Default to the desired locale corresponding to the one you specified for your UI container file in container file localization steps.
+#Verify that the ''Localizable'' attribute beneath the ''Language'' attribute is set to ''True''.
+#Expand the node for the .cs form in the solution tree. Note that a new file has been created, and its name automatically includes the language code corresponding to the Language attribute of the form file.
+#Double click on the new .resx file to open it. Verify that the new file has the same information as the corresponding .resx file under the form. For example, a newly generated <tt>FormMessageBox.es.resx</tt> file should contain the same number of columns, rows, and have the same text in the cells as the <tt>FormMessageBox.resx</tt> file. If not, then copy the text from the old file into the new one so they match.
+#In the .resx files, there will be two or more columns. Two of the columns will be titled ''Name'' and ''Value''.
+#In the newly generated .resx file, find the ''Name'' and ''Value'' columns. Do not change information in the ''Name'' column. Update the information in the ''Value'' column only if the Name ends in a ''ToolTip, ToolTipText,'' or ''Text'' suffix. All other items are either related to non-localizable tool functionality, or are referenced by strings in the String files.
+#Update items that are ToolTips, ToolTipText, or Text, localizing them for your locale.
+#Save the file.
+#Repeat steps 2-12 for all UI Files in the user interface.
+
+
+===String message file localization===
+String files are found in the root of the project solution, except for in the CSWSearchDockWindow.sln project, they are found in the folder titled ''Resources''. The string files, like the UI files, also have a '.resx' extension. They define strings used in the forms defined by the UI files and other parts of the tool. Each client has one or two string files. Steps for localizing String files are below.
+
+'''Caution:''' For the String files in the CSWSearchDockWindow.sln project (CSW Clients for ArcGIS Explorer), you will not need to create copies of the original files or change the original file names. Simply localize the original files according to steps 4-5 below.
+#Browse to the first String file listed in the table in the Files that will be localized section for the client you are localizing. Copy the file.
+#Paste the copy into the same folder from which you copied the original String file.
+#Rename the copy to include your chosen locale. For example <tt>Copy of StringResources.resx</tt> will be renamed <tt>StringResources.es.resx</tt>.
+#Open the file and update the items in the Value column according to your locale. Unlike the UI files, you can update every item listed if you desire. However, like the UI files, it is important that you do not change the information in the Name column.
+#Save the file.
+#Repeat steps 1-5 for each String file for the Client.
+
+==Copy properties files==
+When the Geoportal Clients are installed using compiled code and the installer, a properties file that is called at runtime is installed for each tool. Because you have not run the installer but are testing with source code, you will need to copy the properties file into its correct location before testing in Debug mode.
+
+Copy the properties file listed in the ''Filename'' column from the location in the ''Initial Location'' column to the location in the ''Destination location'' column for the client you are localizing, as per the table below.
+
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+!style="border-style: solid; border-width: 1px"| Client
+!style="border-style: solid; border-width: 1px"| Filename
+!style="border-style: solid; border-width: 1px"| Initial Location
+!style="border-style: solid; border-width: 1px"| Destination Location
+|-
+|style="border-style: solid; border-width: 1px"| Publish Client
+|style="border-style: solid; border-width: 1px"| PublishClient.properties
+|style="border-style: solid; border-width: 1px"| \\PUBLISHCLIENT
+|style="border-style: solid; border-width: 1px"| \\PUBLISHCLIENT\bin\Debug
+|-
+|style="border-style: solid; border-width: 1px"| CSW Clients for ArcGIS Desktop
+|style="border-style: solid; border-width: 1px"| CswClient.properties
+|style="border-style: solid; border-width: 1px"| \\CSWCLIENTS\Common\DotNet\Src\CswClient
+|style="border-style: solid; border-width: 1px"| \\CSWCLIENTS\ArcMap\Src\CswSearch\bin\Debug
+|-
+|style="border-style: solid; border-width: 1px"| CSW Clients for ArcGIS Explorer
+|style="border-style: solid; border-width: 1px"| CswClient.properties
+|style="border-style: solid; border-width: 1px"| \\CSWCLIENTS\Common\DotNet\Src\CswClient
+|style="border-style: solid; border-width: 1px"| \\ArcGIS Explorer\Bin
+|-
+|style="border-style: solid; border-width: 1px"| WMC Client
+|style="border-style: solid; border-width: 1px"| WMCOpener.properties
+|style="border-style: solid; border-width: 1px"| \\WMCOPENER
+|style="border-style: solid; border-width: 1px"| \\WMCOPENER\bin\Debug
+|}
+
+'''Note:''' Before you copy the properties file for the CSWSearch.sln and CSWSearchDockWindow.sln projects, you will need to edit its ''dataFolder'' parameter. The dataFolder will by default be set to ''C:\\Program Files\\ESRI\\Portal\\CswClients\\Data''. This default location tells the CSW Clients where to look for the CSW Profiles, and when the client is installed via the windows installer, the Data folder is created in a specified directory (C:\Program Files\ESRI\Portal\CSWClients by default). Because this location for the Data folder does not yet exist when you are building a localized version, you need to point the dataFolder parameter in the properties file to the Data folder in your build structure. Steps for how to update the dataFolder parameter are below:
+*Open the <tt>CswClient.properties</tt> file in a text editor.
+*Change the dataFolder location from C:\\Program Files\\ESRI\\Portal\\CswClients\\Data to the location that matches your build structure. For example, if you are working with your CSW Client source code stored in a CSWClients folder on your C drive, the filepath would be changed to C:\\CSWClients\\Common\\Data
+*Save the updated file.
+*Copy and paste it to the ''Destination Location'' in the chart above.
+
+After you have localized the UI container files, UI files, and String messages for the Geoportal Client you are localizing, build the Solution. Then run the solution in Debug mode to test.

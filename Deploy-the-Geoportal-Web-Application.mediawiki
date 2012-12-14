@@ -1,0 +1,14 @@
+Copy the <code>geoportal.war</code> file from <code>/usr/local/etc/geoportal/Web\ Applications/Geoportal</code> to <code>/usr/local/tomcat6/webapps</code>.
+
+:<code>$ sudo cp /usr/local/etc/geoportal/Web\ Applications/Geoportal/geoportal.war /usr/local/tomcat6/webapps/</code>
+
+Apache Tomcat should automcatically create a new <code>geoportal</code> directory in the <code>webapps</code> directory. This is the location of the geoportal web interface. If the directory is not created, verify that the Apache Tomcat service is running and try restarting the service. You may need to reboot your computer.
+
+Open a web browser and go to http://localhost:8080/geoportal. The default geoportal home page should appear.
+
+----
+
+Next Step: [[Configure the gpt.xml File]]
+
+----
+<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>

@@ -1,0 +1,27 @@
+==How do I setup the LiveDVD for an internet proxy?==
+# If using the LiveDVD in a virtual machine (VM) first.
+## Within the virtual machine software, right-click the VM and choose settings.
+## Go to the Network (or Network Adapter) settings and change the network connection from ''NAT'' to ''Bridged''.
+### This will make your organization's network view the VM as a new and completely independent computer, so you may need to check with your IT department before doing this.
+# Boot up the LiveDVD directly or in a VM.
+# Click the ''Restore Window'' box in the top right of the browser to un-maximize it.
+# Click the terminal icon on the desktop to open the terminal.
+# Type <code>gnome-network-properties</code> into the terminal and press enter.
+# Edit the proxy configuration according to your network's requirements.
+# Close the Network Proxy Preferences window.
+# Back in the terminal restart the network by entering the following:
+##<code>sudo /etc/init.d/networking stop</code>
+##enter <code>geoportal</code> for the password.
+##<code>sudo /etc/init.d/networking start</code>
+#Back in the Web browser, reload the webpage.
+
+==How do I access the Debian main menu?==
+The UI for the liveDVD is generally locked down to keep the format simple and focused on the Geoportal demo. However, it is possible to access the Debian main menu by following the steps below.
+#Open terminal
+#Enter <code>gconf-editor</code>
+#In the window that opens go to ''apps'' > ''panel'' > ''global''
+#Uncheck ''locked_down''
+#Right-click panel at bottom of the screen and select ''Add to Panel''
+#Scroll down and select ''Main Menu'' and click ''Add''.
+----
+Back to [[Esri Geoportal Server LiveDVD Demo]]

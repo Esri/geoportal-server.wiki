@@ -1,0 +1,25 @@
+In the geoportal context, a 'theme' refers to the color, banner, images, and styling scheme used throughout the geoportal user interface. See [[Look and Feel of the User-Interface]] for instructions on how to update the geoportal UI, and how to apply a theme.
+
+This topic provides a gateway for themes users have provided, and info on how to contribute a theme.
+
+==How to Contribute a Theme==
+The process to contribute a theme is similar to the process to contribute a patch. After developing and testing your theme, zip the named theme folder and upload it with a description to the Geoportal Server sourceforge [http://sourceforge.net/tracker/?group_id=306452&atid=1291153 Patches] page. Make sure to include in the description the Geoportal Version with which your theme is compatible. The geoportal development team will test your theme to verify that it is compatible, and if so, mark it as 'Accepted'. The theme will then be added as a download from this page.
+
+==Available Themes==
+In addition to the red and blue themes that are distributed with the default geoportal web application, the following themes are available for you to download and work from. You should choose  a theme that is compatible - or closely compatible - with your geoportal version.
+
+{| style="border-collapse: separate; border-spacing: 0; border-width: 1px; border-style: solid; border-color: #000; padding: 0"
+|-
+! style="border-style: solid; border-width: 0 1px 1px 0"| theme name
+! style="border-style: solid; border-width: 0 1px 1px 0"| description
+! style="border-style: solid; border-width: 0 1px 1px 0"| download location
+! style="border-style: solid; border-width: 0 1px 1px 0"| thumbnail
+|-
+| style="border-style: solid; border-width: 0 1px 1px 0"| green_1_2
+| style="border-style: solid; border-width: 0 1px 1px 0"| green color theme compatible with Geoportal version 1.2
+| style="border-style: solid; border-width: 0 1px 1px 0"| [http://sourceforge.net/tracker/download.php?group_id=306452&atid=1291153&file_id=441147&aid=3517598 green_1_2.zip]
+| style="border-style: solid; border-width: 0 1px 1px 0"| [[File:green_1_2.png]]
+|}
+
+----
+Back to [[Look and Feel of the User-Interface]]

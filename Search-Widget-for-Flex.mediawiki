@@ -1,0 +1,69 @@
+The Geoportal Search Widget for Flex allows users to search other geoportals from within a Flex Viewer.
+
+The [http://resources.esri.com/arcgisserver/apis/Flex/ ArcGIS API for Flex] allows for the creation of Rich Internet applications on top of ArcGIS Server. It is based on the free [http://www.adobe.com/products/flex/ Adobe Flex] framework. Esri provides a [http://help.arcgis.com/en/webapps/flexviewer/index.html sample viewer application] that can be integrated with the geoportal, using the Geoportal Search Widget for Flex. This topic will address [[#How to Add the Geoportal Search Widget to an Existing Flex Viewer]], and [[#How to Use the Geoportal Search Widget for Flex]] once it is added.
+
+==How to Add the Geoportal Widget to a Flex Viewer Application==
+If you would like to add the Geoportal Search Widget to a Flex Viewer application, follow the steps below.
+
+*The following tools are required for project compilation and testing:
+**Flex Builder 4.x IDE
+**[http://www.adobe.com/devnet/flex/flex-sdk-download.html Flex 4.x SDK]
+**[http://help.arcgis.com/en/webapi/flex/index.html ArcGIS Flex API 2.x]
+**[http://help.arcgis.com/en/webapps/flexviewer/index.html ArcGIS Viewer for Flex 2.x]
+
+*Import Flex Viewer source code into Flex Builder.
+**Download [https://github.com/ArcGIS/ArcGISViewerForFlex/tags ArcGIS Flex Viewer 2.5 source code].
+**File-->Import Flash Builder Project.
+**Click "Browse" and navigate to Flex Viewer source code .zip file.
+*Integrate ArcGIS Flex API into Project.
+**Download [http://www.esri.com/apps/products/download/index.cfm?fuseaction=download.main&downloadid=699 ArcGIS Flex API 2.5 source code].
+**Unzip file and copy .swc file from /ArcGIS_Flex/libs to Flex Viewer libs folder.
+***Windows Default: C:\users\<name>\Adobe Flash Builder 4.6\FlexViewer\libs.
+**In Flex Builder go to Project-->Properties.
+**In Properties windows go to Flex Build Path and click Add SWC.
+**Browse to .swc from previous step and click ''OK''.
+***Optional: Change Output Folder and Output Folder URL to the directory and URL for your Web server.
+*Add Search Widget for Flex to Flex Viewer.
+**Go to [http://geoportal.svn.sourceforge.net/viewvc/geoportal/components/flex/extension/trunk/ Search Widget source code page].
+**Click ''Download GNU tarball''.
+**Extract geoportal-trunk.tar.gz and subsequent geoportal-trunk.tar files using 7-Zip or another similar program.
+**From the /geoportal-trunk/trunk/geoportal folder, copy the three folders below to the Flex Viewer folder (Windows Default: C:\users\<name>\Adobe Flash Builder 4.6\FlexViewer).
+***etc
+***locale
+***src
+**Yes to merge folders, but No to replace files.
+**In Flex Builder, return to Project-->Properties and go to Flex Modules.
+**Click ''Add'' and browse to FlexViewer-->src-->widgets-->Find Data, select ''FindDataWidget.mxml'', and click ''OK''.
+*Update config.xml file.
+**From /FlexViewer/etc folder, copy the config-eclipse.xml file to the /FlexViewer/src folder.
+**Rename ''config.xml'' to ''config_bak.xml''.
+**Rename ''config-eclipse.xml'' to ''config.xml''.
+*Compile Flex Viewer with Flex Widget.
+**In Flex Builder click ''Run''.
+*Test the Geoportal Search Widget for Flex integration using the information below on how to use the tool.
+
+<code>Special Thanks to Christopher Close of [http://www.esri.ca Esri Canada] for his assistance with this section.</code>
+
+==How to Use the Geoportal Search Widget for Flex==
+When the Geoportal Search Widget for Flex is properly integrated into your Flex Viewer, you should be able to launch a '''Find Data''' widget from the interface.  This '''Find Data''' window is the Geoportal Search Widget for Flex. To launch it, hover your mouse pointer over the cube '''Tools''' icon in the viewer's main menu, and you will see the '''Find Data''' tool displayed in the list of available tools. Click on it to launch the Find Data user interface.
+
+===How to search for resources===
+Notice that the '''Find Data''' window has one input field, a '''Search''' button, and three radio buttons. The input field accepts any lucene search query. You can type in a simple query, such as just one keyword to search, or you can develop more complex queries [[Using Lucene Search Text Queries]]. Furthermore, you can limit search results to a certain spatial extent. Select the appropriate radio button: '''Anywhere''' means no spatial filter will be applied, '''Intersecting''' will retrieve records that touch or overlap the spatial extent currently shown in the Flex Viewer, and '''Fully Within''' will retrieve records where the spatial extent falls fully within the extent currently shown in the Flex Viewer.
+
+Once you have entered the search criteria, click the '''Search''' button.
+
+Search results matching your criteria are returned. Doubleclick on one of the records, and the interface zooms to the spatial extent of the resource. Another window appears, showing information for that search result resource and links that provide the same functionality that you'd see on the geoportal search page. You will notice that no '''Preview''' link is generated, and instead an '''Add to Map link''' appears for Live Data. That is because in this Flex application, users preview the service when they chose to add it to the map with the '''Add to Map''' link.
+
+===Other tools in the Find Data window===
+At the top right side of the Find Data window, there are four icons. The first is a set of binoculars, and the second is a square chart. These two buttons allow for toggling between the search interface and the list of resources. Click on the binoculars to define a search; click on the chart to see the results from the previous search. The third and fourth buttons define the behavior of the window itself. Click on the green arrow to minimize the window. Click on the X button to close it.
+
+If you close the window, but want to open it again, hover the pointer over the cube '''Tools''' icon in the viewer's main menu, and you will see the '''Find Data''' tool displayed in the list of available tools. Click on it to restore it to the Find Data user interface.
+
+===Viewing a service in the interface===
+The Flex Viewer should support adding a variety of web services to the map, including ArcIMS, ArcGIS Server REST services, OGC WMS, and GeoRSS. If a service is not running or is of an unsupported service type, it will not appear on the map interface even though an '''Add to Map''' link is displayed with the search result.
+
+===How to navigate the Flex Viewer map===
+Documentation for how to use the Flex Viewer is specific to its implementing organization, and will be defined in the Flex Viewer's help by the organization hosting the viewer.
+
+------
+Back to [[Geoportal Clients for ArcGIS]]

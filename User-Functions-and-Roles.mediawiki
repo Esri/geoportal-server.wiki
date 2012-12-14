@@ -1,0 +1,33 @@
+===Related Topics===
+* [[Create a user account]]
+* [[How to Login and Manage my Password]]
+* [[How to Create and Manage My Profile]]
+* [[User Management Interface|Use the User Management Interface (Geoportal version 1.2.2)]]
+
+===Geoportal User Roles===
+
+Four different types of users (user roles) are accommodated by the geoportal:
+
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+!style="border-style: solid; border-width: 1px"| Role
+!style="border-style: solid; border-width: 1px"| Functionality
+|-
+|style="border-style: solid; border-width: 1px"| Anonymous user
+|style="border-style: solid; border-width: 1px"| Not required to login to the geoportal to use some of its key functions. This group of users can access the public functions of the geoportal, including: search, view results, and view resources.
+|-
+|style="border-style: solid; border-width: 1px"| Registered user
+|style="border-style: solid; border-width: 1px"| Has access to the same functions as the anonymous user. In addition, a registered user can save searches and manage their user profile. To become a registered user, click the '''Register''' link at the top of the geoportal screen and fill out the profile information. See [[Create a user account]] and [[How to Create and Manage My Profile]].
+|-
+|style="border-style: solid; border-width: 1px"| Publisher
+|style="border-style: solid; border-width: 1px"| Can register, upload, and create resources using the geoportal. Resources that a publisher publishes to the geoportal must be approved by the geoportal Administrator before they are discoverable through the geoportal search interface. Publishers are responsible for keeping their own resources - and the data items and services referenced by them - current and accessible. A publisher will see the '''Administration''' tab in the geoportal interface after logging in.
+|-
+|style="border-style: solid; border-width: 1px"| Administrator
+|style="border-style: solid; border-width: 1px"| The gatekeeper of the geoportal. Has access to the '''Administration''' tab on the geoportal interface and through that tab is able to see all resources maintained in the geoportal by all publishers. The geoportal Administrator handles the following activities:
+* Review and approve posted resources
+* Notify the geoportal's security administrators if someone should be made a publisher
+|}
+
+----
+
+Back to [[Using a Geoportal]]

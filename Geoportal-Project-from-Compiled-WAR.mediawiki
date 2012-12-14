@@ -1,0 +1,69 @@
+= Introduction =
+'''Purpose''':  Create a Geoportal Server project in Eclipse from the geoportal.war distribution so that you can create an environment to edit and manage CUSTOM CONFIGURATION of your Geoportal Server implementation.  
+
+'''Intended Audience''':  Users who want a managed environment for making custom localization and configuration of their geoportal server.
+
+;Benefits:
+* no Java programming expertise 
+* only uses compiled distribution releases
+* framework for testing configuration changes
+
+;Prerequisites:  
+* You have downloaded and unzipped the Geoportal distribution files (available at http://sourceforge.net/projects/geoportal)
+* This example assumes you are using the [http://www.eclipse.org/downloads/moreinfo/jee.php Elipse Java EE IDE for Web Developers]
+
+= Create Geoportal Server project in Eclipse =
+; Step 1. Create Workspace 
+:Eclipse uses a folder called a workspace to store project files.  We are going to create one for storing your Geoportal Server project.  Think about where you want to store your Geoportal Server project.  Create a folder that you want to use for the workspace (e.g. ..\Documents\eclipse\workspaceGeoportalServer).
+; Step 2. Tell Eclipse to use your workspace 
+* Start Eclipse. 
+* Go to the File menu
+* Choose  'Switch Workspace' and then 'Other ...'
+* In the dialog that opens, you need to select a workspace to use.  
+::[[File:eclipseFromWar00.png|none|thumb|click to enlarge]] 
+* Click the Browse button and navigate to and select the folder from Step 1 that you want to use
+* Click OK
+; Step 3. Import Geoportal WAR
+* Go to the File menu
+* Select 'Import...'
+::[[File:eclipseFromWar01.png|none|thumb|click to enlarge]]
+:: (Import Select dialog opens)
+* Choose 'Web', 'WAR file' in the Import Select dialog, and click 'Next'
+::[[File:eclipseFromWar02.png|none|thumb|click to enlarge]] 
+* Next to 'WAR file:', click the Browse button and navigate/select geoportal.war from your unzipped distribution folder (under ../Web Applications/Geoportal)
+* 'Web project:' should automatically get populated to 'geoportal'
+* Select the 'Target runtime', or create a new target runtime (see link).  Click Next
+* On the WAR Import: Web libraries, make sure none of the web library jars are selected (Deselect All)
+* Click Finish
+
+Wait while Eclipse builds the 'geoportal' project in your workspace from the geoportal.war.  The final result should look like this:
+::[[File:eclipseFromWar03.png|none|thumb|click to enlarge]] 
+
+At this point, you are technically finished and ready to make edits and/or changes to your configuration or JSP pages.
+
+= Building your geoportal.war  =
+When you are ready to build a new geoportal.war containing any custom configurations or custom JSP pages, you can simply: 
+* Right-click on 'geoportal' in the Project Explorer
+* Select 'Export' and 'WAR file' from the context sensitive menu
+* The WAR Export dialog will open and should display 'geoportal' as the Web project
+* Click 'Browse' button and select a desination folder for your new geoportal.war
+* Click the 'Save' button to complete the geoportal.war build and export
+
+
+= Where is my gpt.xml? =
+Once you have successfully imported the geoportal.war and created a geoportal project in Eclipse, you may be wondering where your configuration files have gone.  The folder structure of the geoportal project will look different than the deployment folder structure.  
+
+The quick answer is the configuration files that are normally in the WEB-INF directory are now located in the Java Resources > src folder of the project.  Expand 'Java Resources' in the Project Explorer window, then expand the 'src' folder.  You will then find all the files that will end up getting deployed to <code>WEB-INF/classes</code> for your geoportal web app.  
+
+In Java Resources > src, the files are arranged in folders corresponding to the deployment path within <code>WEB-INF/classes</code>.  For example, <code>gpt.xml</code> gets deployed to <code>WEB-INF/classes/gpt/config</code> will be found in the <code>gpt.config</code> folder of the src directory.
+::[[File:whereIsGptXml.png|none|thumb|click to enlarge]] 
+
+
+;Locations for other commonly accessed configuration files:
+:* <code>gpt.resources</code> is in Java Resources > src > gpt.resources
+:* <code>schemas.xml</code> is in Java Resources > src > gpt.metadata
+:* <code>browse-catalog.xml</code> is in Java Resources > src > gpt.search.browse
+
+
+----
+Back to [[IDE Topics]]

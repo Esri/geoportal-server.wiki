@@ -1,0 +1,54 @@
+==Enhancements==
+The list below includes enhancements and bug fixes in version 1.2. 
+
+===System Environment===
+* Support for MySQL 5.5 database
+* Support for PostgreSQL 9.1 database
+* Support for OpenDS and 389 directory server
+
+===Discovery===
+* Use WMS or OpenStreetMap service for the geoportal [[Search Map]] (also displays on Preview, Details, and Editor pages) - [http://sourceforge.net/tracker/?func=detail&aid=3152499&group_id=306452&atid=1291154 Feature Request #3152499].
+* Use WMTS service for geoportal [[Search Map]] - note, will not display for basemap on Preview page.
+* Set initial geographic extent for [[Search Map]] (also affects Preview) and Data Download map - [http://sourceforge.net/tracker/?func=detail&aid=3142986&group_id=306452&atid=1291154 Feature Request #3142986]
+* Filter so Preview link doesn't display for designated filetypes 
+* CSV format for [[How to Use Search Page Results#Access through the REST API|REST API]]
+* Support for point-based geography in metadata records - [http://sourceforge.net/tracker/?func=detail&aid=3432417&group_id=306452&atid=1291151 Bug Request #3432417]
+* Geoportal [[Search Widget for Flex]] source code updated to support Flex Viewer version 2.4
+
+===Publishing===
+* Support for [[Standards Support#UK Gemini|UK Gemini profile]]
+* Support for publishing SO 19115-2 metadata (Note: [[GXE Concepts|GXE Editor]] not yet available)
+* Schematron validation
+* Xslt used to render Details page by default
+* WAF harvesting enhancements (incremental harvest, ftp harvest)
+* Support for [[How to Publish Resources#Register a resource on the network|harvesting THREDDS endpoints]] - [http://sourceforge.net/tracker/?func=detail&aid=3167040&group_id=306452&atid=1291154 Feature Request #3167040]
+* Ability to enable editing for all publication methods
+* EBRIM CSW support
+* [[Collections]]
+* Additional configuration options for Lucene indexing
+
+==Known Issues==
+===System Environment===
+*Apache Tomcat 6.0.13 and earlier not supported. If used, then when users access certain pages (Register Network Resource, the Search page), they'll be redirected to the Home Page. Logfile will show an error that the EL expression cannot be parsed. This is an issue with Apache Tomcat and not Geoportal code. Workaround is to use later version of Tomcat; recommended is version 6.0.32 and higher (but not Tomcat 7.x).
+
+===User Management===
+*Geoportal does not support registering new users through Register page or changing a password through the My Profile page if configured with Active Directory.
+
+===Discovery===
+* The ability for a WMS service to be previewed will depend on the projections supported by the service specified for the Geoportal Search map. See the [[Search Map#Changing_the_Search_Map_Service|Important Notes in the Changing the Map Service Topic]] for details.
+*When the thumbnail in metadata is not found, an empty image displays in the search result/details page.
+*Thumbnails with partially encoded URL reference (e.g., <nowiki>http://www.testserver.com/images/Note%20the%20encoding%20here/but no encoding here.JPG</nowiki>), the  h:graphicImage java server faces component renders the link with plus signs in the spaces.  Workaround is to use fully encoded URLs in thumbnail links.
+*Searching ArcGIS.com through federated search allows users to choose Live Data and extent for a search criteria, but these are not supported by ArcGIS.com.
+*KML and KMZ file having html code in CDATA section as a description does not get rendered properly and show html string.
+* KML files that use a geometry other than points or rectangles (e.g., lines, other polygons) will not be rendered on the Preview page.
+*When a document title is long with no spaces, HTML rendering does not wrap the title in search results.
+*When OntologyService.war is deployed in weblogic without unzipping the .war file, the Ontology service does not return related terms.
+
+===Publishing===
+*Geoportal calendar does not work properly if a server is set with different locale in JVM such as Buddhist calendar.
+*When metadata status gets updated with the checkbox "Apply action to the entire result set", the status change gets updated in search and lucene index files when the next synchronization (to sync between lucene index and database) process runs and finishes.
+*THREDDS harvesting will harvest metadata from the THREDDS URL without including the 'catalog' parameter of the URL (included at the ISO link on the THREDDS html page as of THREDDS version 4.2.8). The catalog parameter enables retrieval of additional information items to enrich the metadata, such as what service endpoints are available.
+
+===Synchronization===
+*For CSW protocol, incremental Synchronization will not reharvest metadata that have been deleted from admin interface.
+*If a repository doesn't support last updated date info, Incremental sync will act like full sync.

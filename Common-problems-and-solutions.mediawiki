@@ -1,0 +1,10 @@
+The most common problems - and their solutions - users run into with a geoportal implementation are described in the following topics.
+
+* [[Connecting to a User Directory]]
+* [[Database problems]]
+* [[Error Messages in the Geoportal Web Application]]
+* [[Clear the Tomcat Work Folder|Clear the Tomcat Work Folder (e.g., "I made a change in the configuration but don't see it in the UI)"]]
+
+----
+
+Back to [[Troubleshooting]]

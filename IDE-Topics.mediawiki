@@ -1,0 +1,10 @@
+Topics on how to set up and use Geoportal Server in an Integrated Development Environment (IDE):
+
+*[[Eclipse Project from Source Code]]:  Setting up a Geoportal Server project from source code within the Eclipse IDE
+*[[Geoportal Project from Compiled WAR]]:  How to create a Geoportal Server project in Eclipse IDE from the geoportal.war distribution file
+*[[Best Practice for Edits to JSP files]]
+*[[Use Ant to build Geoportal]]
+
+
+----
+Back to [[Development Topics]]

@@ -1,0 +1,17 @@
+Geoportal Server 1.2.2 adds the following features and improvements (see [[Version 1.2.2|Release Notes]] for full details):
+* '''Support for new environments:''' Tomcat 7, Glassfish 3.1.2 and Internet Explorer 9 are now supported.
+* '''User Management Interface''': A simple user management UI for Geoportal administrators to manage groups - see [[User Management Interface]] for more.
+* '''Integration with FGDC Service Status Checker''' to check health of registered web services - see [[FGDC Service Checker Integration]] for more.
+* '''Preview''' of ArcGIS for Server 10.1 Services 
+* '''ArcGIS Viewer for Flex 2.5''' easily enabled and deployed with Geoportal FindData Widget - see [[Search Map]] and [[Search Widget for Flex]].
+* '''JSON response enhancement''' to include totalResults, startIndex, itemsPerPage and thumbnail URL
+* '''Add to Cart''' to group selected items from search results and execute custom functionality - see [[Cart Processor]] for more.
+* '''Support for European projections''' for base map in FindData widget in ArcGIS Viewer for Flex 2.5
+* '''GXE editor''' for ISO 19115-2 profile
+* '''Support for new ISO 19115 XSD''' (http://standards.iso.org/ittf/PubliclyAvailableStandards/ISO_19139_Schemas/gmd/metadataEntity.xsd)
+* '''Latest GEMINI schematron support'''
+* '''Support for ArcGIS for Server 10.1''' services harvest
+* '''Harvester status check''' for geoportal administrator
+* '''Portal for ArcGIS Integration''': Standard metadata support with GXE editor, and the ability to connect Portal for ArcGIS viewer to "Add to Map" as a Map Viewer. Also capabilities for custom projects (if you're interested in these capabilities, please contact portal(at)esri.com): Portal synchronization, CSW discovery service for Portal for ArcGIS.
+----
+Back to [[Main Page]]

@@ -1,0 +1,128 @@
+GXE is intended to support metadata profiles or additional metadata schemas.This section describes how to configure GXE for this as well as how to alter the behavior of the editor for existing metadata schemas. For general introduction and additional topics, see [[Geoportal_XML_Editor|Geoportal XML Editor]].
+
+== Core Geoportal XML Editor Definition Structure == 
+
+The files that define the core structure for the editor are located within the <code>[webapp]/WEB-INF/classes/gpt/gxe</code> directory. These files provide a foundation for reuse when defining the content of an editor. Although it is not mandatory to extend an editor from these files, the editors that ship with the Geoportal Server all extend from this core.
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/editor.xml</code> This is the base editor from which all other editors extend.
+
+== The <code>ui</code> Subdirectory ==
+
+The directory at <code>[webapp]/WEB-INF/classes/gpt/gxe/core/ui</code> contains a collection of reusable files
+associated with the binding of editor components to the user interface. Below is a description of files found in the ui directory.
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/ui</code> A collection of reusable files associated with the binding of editor components to the user interface.
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/ui/InputText.xml</code> seful for binding an input text box to the value of a target XML node (element text or attribute). The default definition will render an HTML <code>&lt;input&gt;</code> tag of type text with a size of 60 and max length of 2048. A JavaScript object of type <code>gxe.control.InputText</code> will be instantiated to process the component.
+
+<pre>
+<h:input xmlns:g="http://www.esri.com/geoportal/gxe"
+   xmlns:h="http://www.esri.com/geoportal/gxe/html"
+   h:tag="input" h:type="text" h:size="60" h:maxlength="2048"
+   g:jsClass="gxe.control.InputText"/>
+</pre>
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/ui/InputTextArea.xml</code> Useful for binding an input text area box to the value of a target XML node (element text). The default definition will render an HTML <code>&lt;textarea&gt;</code> tag of type text with 46 columns and 3 rows. A JavaScript object of type <code>gxe.control.InputTextArea</code> will be instantiated to process the component.
+
+<pre>
+<h:textarea xmlns:g="http://www.esri.com/geoportal/gxe"
+   xmlns:h="http://www.esri.com/geoportal/gxe/html"
+   h:tag="textarea" h:cols="46" h:rows="3"
+   g:jsClass="gxe.control.InputTextArea"/>
+</pre>
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/ui/InputSelectOne.xml</code> Useful for binding a select dropdown to the value of a target XML node (element text or attribute). The default definition will render an HTML <code>&lt;select&gt;</code> tag. A JavaScript object of type <code>gxe.control.InputSelectOne</code> will be instantiated to process the component. The selectable options are provided by the definition component extending this file.
+
+<pre>
+<h:select xmlns:g="http://www.esri.com/geoportal/gxe"
+   xmlns:h="http://www.esri.com/geoportal/gxe/html"
+   h:tag="select" g:jsClass="gxe.control.InputSelectOne">
+  <g:options g:overridable="true"/>
+</h:select>
+</pre>
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/ui/InputSelectMany.xml</code> Useful for binding a multiple checkbox control to the values associated with a repeatable XML target node (element text). The default definition will render an HTML &lt;ul&gt; tag with a CSS class named <code>gxeSelectMany</code>. A JavaScript object of type <code>gxe.control.InputSelectMany</code> will be instantiated to process the component. The selectable options are provided by the definition component extending this file, and will be rendered as checkboxes within HTML <code>&lt;li&gt;</code> tag.
+
+<pre>
+<h:ul xmlns:g="http://www.esri.com/geoportal/gxe"
+   xmlns:h="http://www.esri.com/geoportal/gxe/html"
+   h:tag="ul" h:class="gxeSelectMany"
+   g:jsClass="gxe.control.InputSelectMany">
+  <g:options g:overridable="true"/>
+</h:ul>
+</pre>
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/ui/InputDelimitedTextArea.xml</code> Useful for binding an input text area box (comma delimited by default) to the values associated with a repeatable XML target node (element text). The default definition will render an HTML <code>&lt;textarea&gt;</code> tag of type text with 60 columns and 10 rows. A JavaScript object of type <code>gxe.control.InputDelimitedTextArea</code> will be instantiated to process the component.
+
+== The <code>xml</code> Subdirectory ==
+
+The directory at <code>[webapp]/WEB-INF/classes/gpt/gxe/core/xml</code> contains a collection of reusable files associated with the binding of editor components to the targeted XML mapping. Below is a description of files found in the xml directory.
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/xml/Element.xml</code> Useful for binding a user interface component to a complex target XML element type (i.e. an element that has an attribute or children). This definition component extends from <code>$base/core/ui/Section.xml</code> (i.e., inherits structure and behavior). The qualified name for the component will be overridden as <code>g:element</code>. The JavaScript object (<code>g:jsClass</code>) instantiated to process the component will be overridden as <code>gxe.control.Element</code>.
+
+<pre>
+<g:element xmlns:g="http://www.esri.com/geoportal/gxe"
+xmlns:h="http://www.esri.com/geoportal/gxe/html"
+g:jsClass="gxe.control.Element"
+g:extends="$base/core/ui/Section.xml"/>
+</pre>
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/xml/ElementTextOnly.xml</code> Useful for binding a user interface component to a simple target XML element type (i.e., an element that has text content but no attribute or children). This definition component adds an input text box to the body of the underlying section. The input component is flagged as overridable and can be replaced if required by a component that extends this component.
+
+<pre>
+<g:element xmlns:g="http://www.esri.com/geoportal/gxe"
+   xmlns:h="http://www.esri.com/geoportal/gxe/html"
+   g:extends="$base/core/xml/Element.xml">
+  <g:body>
+    <g:input g:overridable="true" g:extends="$base/core/ui/InputText.xml"/>
+  </g:body>
+</g:element>
+</pre>
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/xml/Attribute.xml</code> Useful for binding a user interface component to a target XML attribute. This definition component adds an input text box to the body of the underlying section. The input component is flagged as overridable and can be replaced if required by a component that extends this component.
+
+<pre>
+<g:attribute xmlns:g="http://www.esri.com/geoportal/gxe"
+   xmlns:h="http://www.esri.com/geoportal/gxe/html"
+  g:jsClass="gxe.control.Attribute"
+  g:extends="$base/core/ui/Section.xml">
+  <g:body>
+    <g:input g:overridable="true" g:extends="$base/core/ui/InputText.xml"/>
+  </g:body>
+</g:attribute>
+</pre>
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/xml/ElementChoice.xml</code> Useful for binding an exclusive user interface choice component to a list of target XML element. A section will be added to the user interface (HTML <code>&lt;div&gt;</code> tag with a CSS class named <code>gxeTabs</code>, processed by a JavaScript object of type <code>gxe.control.ElementChoice</code>). A header will be added to the section (HTML <code>&lt;div&gt;</code> tag with a CSS class named gxeTabsHeader). An array of tabs will be added to the header (HTML <code>&lt;ul&gt;</code> tag with a CSS class named <code>gxeTabArray</code>, processed by a JavaScript object of type <code>gxe.control.TabArray</code>). A body will be added to the section (HTML <code>&lt;div&gt;</code> tag with a CSS class named <code>gxeTabsBody</code>, processed by a JavaScript object of type <code>gxe.control.ElementChoiceBody</code>). A radio button will be generated for each child declared within the body. Only one of these children will be selected at any given time, and only that element will be serialized within the resultant XML document.
+
+<pre>
+<g:elementChoice xmlns:g="http://www.esri.com/geoportal/gxe"
+   xmlns:h="http://www.esri.com/geoportal/gxe/html"
+   h:tag="div" h:class="gxeTabs"
+   g:label="$i18n.catalog.gxe.general.choose"
+   g:labelNone="$i18n.catalog.gxe.general.choose.none"
+   g:jsClass="gxe.control.ElementChoice">
+  <g:header g:extensible="true" h:tag="div" h:class="gxeTabsHeader">
+    <g:label g:extensible="true" h:tag="label"
+       h:class="gxeElementChoiceCaption"/>
+    <g:tabArray h:tag="ul" h:class="gxeTabArray"
+       g:jsClass="gxe.control.TabArray"/>
+  </g:header>
+  <g:body g:extensible="true" h:tag="div" h:class="gxeTabsBody"
+     g:jsClass="gxe.control.ElementChoiceBody"/>
+</g:elementChoice>
+</pre>
+
+* <code>[webapp]/WEB-INF/classes/gpt/gxe/core/xml/TextNode.xml</code> Useful for binding a user interface component to text content of a complex target XML type (i.e., an element that has text content but no attribute or children). This definition component adds an input text box to the body of the underlying section. The input component is flagged as overridable and can be replaced if required by a component that extends this component.
+
+<pre>
+<g:textNode xmlns:g="http://www.esri.com/geoportal/gxe"
+   xmlns:h="http://www.esri.com/geoportal/gxe/html"
+   g:extends="$base/core/ui/Section.xml">
+  <g:body>
+    <g:input g:overridable="true" g:extends="$base/core/ui/InputText.xml"/>
+  </g:body>
+</g:textNode>
+</pre>
+
+-----
+Back to [[Geoportal XML Editor]]

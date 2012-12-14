@@ -1,0 +1,75 @@
+In this step, you will prepare the PostgreSQL database to work with Geoportal Server. First, you will create the <code>geoportal</code> user and schema within the database and then populate the schema with necessary tables.
+
+===Prepare Database Script for Use===
+Change to the <code>Database Scripts</code> directory in the <code>geoportal</code> directory.
+
+:<code>$ cd /usr/local/etc/geoportal/Database\ Scripts</code>
+
+Change ownership and executability of scripts within the <code>PostgreSQL</code> directory.
+
+:<code>$ sudo chown -R postgres:postgres /usr/local/etc/geoportal/Database\ Scripts/PostgreSQL
+:$ sudo chmod -R +x /usr/local/etc/geoportal/Database\ Scripts/PostgreSQL</code>
+
+Change to the <code>PostgreSQL</code> directory and verify changes.
+
+:<code>$ cd /usr/local/etc/geoportal/Database\ Scripts/PostgreSQL
+:$ ls -l</code>
+
+===Set Up geoportal User and Geoportal Schema in PostgreSQL===
+Switch to the <code>postgres</code> user.
+
+:<code>$ su postgres</code>
+
+Type <code>./grants_linuxpg.sh</code> to see the usage instruction for this script; follow these instructions to execute this script.
+
+Type the following parameters and press Enter; you will be prompted to create a password for the <code>geoportal</code> user.
+
+:<code>$ ./grants_linuxpg.sh localhost 5432 postgres geoportal postgres geoportal</code>
+
+'''Note:''' This is not the same user as your <code>geoportal</code> login for Linux. This <code>geoportal</code> user is within the PostgreSQL database.
+
+===Populate Geoportal Schema in PostgreSQL===
+The next script takes the geoportal schema that you just created and populates it with the tables that Geoportal Server needs to operate.
+
+Type <code>./create_schema_linuxpg.sh</code> to see the usage instructions for this script.
+
+Execute the script by entering the following:
+
+:<code>$ ./create_schema_linuxpg.sh localhost 5432 postgres geoportal</code>
+
+For the <code>geoportal</code> user, enter the password you just created when running the <code>./grants_linuxpg.sh</code> scipt; this geoportal user is the <code>PostgreSQL</code> user, not your Linux login user.
+
+===Verify Geoportal Schema Was Generated Correctly===
+The following section uses the PostgreSQL command line to interact with and query the PostgreSQL database. Remain as the <code>PostgreSQL</code> user for this section.
+
+Enter the PostgreSQL command line.
+
+:<code>$ psql</code>
+
+Query the database for all schemas. You should see public and geoportal schemas.
+
+:<code>postgres=# \dn</code>
+
+Query for a list of the items within the geoportal schema.
+
+:<code>postgres=# \dtvs geoportal.*</code>
+
+You should see the following table:
+
+[[File:PostgreSQL_Schema_Table.png]]
+
+
+Exit the PostgreSQL command line.
+
+:<code>postgres=# \q</code>
+
+Switch back to the <code>geoportal</code> user.
+
+:<code>$ su geoportal</code>
+
+----
+
+Next Step: [[Deploy the Geoportal Web Application]]
+
+----
+<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>

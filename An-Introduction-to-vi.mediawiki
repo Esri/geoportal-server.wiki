@@ -1,0 +1,48 @@
+The program vi is used to make text edits to files in this tutorial; it is the Linux version of Microsoft Notepad. While not the only option, it is probably the most popular, and it is natively available in every distro of Linux tested.
+
+The two modes vi operates in are Edit mode and Command mode. Edit mode lets you make changes to the text in the file. Command mode lets you enter commands, such as save, quite, delete, or go to line. By default, vi opens in Command mode. Below is a table of commands that will make operating vi a lot easier.
+
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Action
+! Command
+|-
+| '''Open file to edit in vi'''
+| <code>sudo vi <file name></code>
+|-
+| '''Open file in vi as read-only'''
+| <code>vi <file name></code>
+|-
+| '''Save changes and quit'''
+| <code>:wq</code>
+|-
+| '''Quit without saving changes'''
+| <code>:q!</code>
+|-
+| '''Delete text under cursor'''
+| <code>del key</code>
+|-
+| '''Delete entire row'''
+| <code>dd</code>
+|-
+| '''Insert text before character under cursor'''
+| <code>i</code>
+|-
+| '''Insert text after character under cursor'''
+| <code>A</code>
+|-
+| '''Insert text on a new line after current line'''
+| <code>o</code>
+|-
+| '''Insert text on a new line before current line'''
+| <code>O</code>
+|-
+| '''Go to specific line'''
+| <code>:<line number></code>
+|-
+| '''Exit edit mode'''
+| <code>Esc key</code>
+|}
+
+----
+<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>

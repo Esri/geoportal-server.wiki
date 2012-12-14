@@ -1,0 +1,30 @@
+For a successful Geoportal Server 1.0 installation, follow the steps below.
+
+*Check that your system meets the requirements specified in the [[Preinstallation 1.0 and 1.1.x|Preinstallation]] topic.
+*Follow all of the steps and guidelines in the [http://sourceforge.net/projects/geoportal/files/Documents/Geoportal/1.0/GeoportalServer_InstallationGuide.pdf/download  Geoportal Server Installation Guide]. For certain system environments, additional documentation is provided in the documents listed below.
+
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+!style="border-style: solid; border-width: 1px"| Document
+!style="border-style: solid; border-width: 1px"| Geoportal Use Case
+|-
+|style="border-style: solid; border-width: 1px"| [http://sourceforge.net/projects/geoportal/files/Documents/Geoportal/1.0/GeoportalServer_MigrationGuide.pdf/download  Geoportal Server Migration Guide]
+|style="border-style: solid; border-width: 1px"| Organizations that have a Geoportal extension 9.3.x implementation and want to migrate their database to Geoportal Server
+|-
+|style="border-style: solid; border-width: 1px"| [http://sourceforge.net/projects/geoportal/files/Documents/Geoportal/1.0/GeoportalServer_InstallationGuide_Linux.pdf/download  Geoportal Server Linux Installation Guide]
+|style="border-style: solid; border-width: 1px"| Organizations who plan to deploy the geoportal web application in a Linux environment
+|-
+|style="border-style: solid; border-width: 1px"| [http://sourceforge.net/projects/geoportal/files/Documents/Geoportal/1.0/GeoportalServer_InstallationGuide_WebLogic.pdf/download  Geoportal Server WebLogic Installation Guide]
+|style="border-style: solid; border-width: 1px"| Organizations who plan to serve the geoportal web application using WebLogic
+|-
+|style="border-style: solid; border-width: 1px"| [http://sourceforge.net/projects/geoportal/files/Documents/Geoportal/1.0/GeoportalServer_InstallationGuide_Glassfish.pdf/download  Geoportal Server GlassFish Installation Guide]
+|style="border-style: solid; border-width: 1px"| Organizations who plan to serve the geoportal web application using GlassFish
+|-
+|style="border-style: solid; border-width: 1px"| [http://sourceforge.net/projects/geoportal/files/Documents/Geoportal/1.0/GeoportalServer_InstallationGuide_ServletExec.pdf/download  Geoportal Server ServletExec Installation Guide]
+|style="border-style: solid; border-width: 1px"| Organizations who plan to serve the geoportal web application using ServletExec. '''NOTE''': Servlet Exec deprecated at Geoportal Server version 0.9, and is not included in subsequent versions.
+|}
+
+*After the Geoportal Server is installed, carry out the [[Post Deployment Actions]].
+*Customize the Geoportal Server to suit the needs and design of your organization. Many customizations are discussed in the [[Customizations]] topic.
+
+The Geoportal Server uses some third-party technology in certain components. The [[Open Source Acknowledgements]] topic includes acknowledgments for these third-parties.

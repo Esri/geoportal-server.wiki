@@ -1,0 +1,45 @@
+Apache Tomcat is a web servlet software that manages web applications. A web servlet is required to deploy and access Esri Geoportal Server. Fortunately, it has a fairly straightforward installation.
+
+Switch back to the <code>geoportal</code> user, change to the <code>/usr/local/etc</code> directory, and download Apache Tomcat 6 by entering:
+
+:<code>$ sudo wget http://apache.org/dist/tomcat/tomcat-6/v6.0.35/bin/apache-tomcat-6.0.35.tar.gz</code>
+
+Extract and move the application to a  new directory by entering the following:
+
+:<code>$ sudo tar zxvf apache-tomcat-6.0.35.tar.gz
+:$ sudo mv /usr/local/etc/apache-tomcat-6.0.35 /usr/local/tomcat6</code>
+
+Change to the new directory and verify installation.
+
+:<code>$ cd /usr/local/tomcat6
+:$ ls -l</code>
+
+===Configure Apache Tomcat 6 to Autostart on Boot===
+
+Unlike PostgreSQL, Apache Tomcat 6 does not include a startup script for automatically starting Apache Tomcat 6 on boot. Below is a simple script that you'll set to run on boot that will start the Apache Tomcat service.
+
+To create the script, change to the <code>/usr/local/etc</code> directory and open vi for creating a new file by entering the following:
+
+:<code>$ sudo vi tomcat</code>
+
+In the empty file that open, enter the following 6 lines:
+
+<pre>
+#! /bin/sh
+
+# chkconfig: 2345 98 02
+# description: Apache Tomcat
+
+/usr/local/tomcat6/bin/startup.sh
+</pre>
+
+Save and exit vi.
+
+Set the <code>tomcat</code> script to automatically run in the startup sequence by following the [[Install PostgreSQL 9.1.2#Set Up Autostart on Booth for PostgreSQL|same steps that you followed for the <code>postgresql</code> script]].
+
+----
+
+Next Step: [[Install Esri Geoportal Server]]
+
+----
+<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>

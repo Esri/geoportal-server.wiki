@@ -1,0 +1,121 @@
+Prior to installing Esri Geoportal Server and its components, you need to update your syustem's software packages; install some support programs; create some new directories; and create the geoportal user, which will perform the installation process.
+
+This tutorial relies exclusively on the Linux Bash console. Opening the Bash console varies greatly from distribution to distribution. Some, such as Arch Linux, don't include a graphical user interface (GUI) and log in directly to the console by default. However, most distributions do include a default GUI, such as KDE or Gnome. Access to the console is usually provided in a System, Utilities, or Accessories menu or folder. Refer to the web help for your specific distribution to learn how to open the Bash console.
+
+=== Update Your System's Software Packages ===
+Updating your system's existing software packages from the command line depends on your specific distribution of Linux. Here are the most common:
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Arch Linux and Related
+|-
+| <code>pacman -Syu</code>
+|}
+
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Debian, Ubuntu, and Related
+|-
+| <code>sudo apt-get upgrade</code>
+|}
+
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Fedora, CentOS, and Related
+|-
+| <code>sudo yum upgrade</code>
+|}
+
+=== Install Support Software for the Installation ===
+Follow the below table to install additional required software.
+
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Distribution || Arch Linux || CentOS/RHEL || Fedora || Debian/Ubuntu
+|-
+| '''Installation Command''' || pacman -S <program name> 
+| colspan="2"| sudo yum install <program name> || sudo apt-get install <program name>
+|-
+| rowspan="7"| '''Program Names''' 
+|<code>sudo </code>|| <code>gcc</code> || <code>gcc</code> || <code>libreadline6-dev</code>
+|-
+|<code>gcc</code> || <code>readline-devel</code> || <code>readline-devel</code> || <code>zlib1g-dev</code>
+|-
+|<code>make</code> || <code>zlib-devel</code> || <code>zlib-devel</code> || <code>openjdk-6-jre</code>
+|-
+|<code>unzip</code> || <code>make</code> || <code>make</code> || 
+|-
+|<code>openjdk6</code> || <code>java-1.6.0-openjdk</code> || <code>chkconfig</code> || 
+|-
+| || || <code>java-1.6.0-openjdk</code> || 
+|-
+| || || <code>wget</code> || 
+|-
+|}
+
+Depending on your distribution of Linux, some additional software may be required.
+
+=== Create New Directories ===
+
+Create the <code>geoportal</code>, <code>lucene</code>, and <code>assertion</code> directories by entering the following:
+
+:<code>$ sudo mkdir /usr/local/etc/geoportal</code>
+:<code>$ sudo mkdir /usr/local/etc/lucene</code>
+:<code>$ sudo mkdir /usr/local/etc/lucene/assertion</code>
+
+=== Create the <code>geoportal</code> User ===
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Arch Linux and Related
+|-
+| For Arch Linux and related, you need to create the user, add it to the <code>wheel</code> group, and make the <code>wheel</code> group a superuser group.
+
+:<code>$ sudo adduser geoportal</code>
+
+Accept all defaults, except when asked if you want the new user included in any additional groups, enter <code>wheel</code>.
+
+Modify the <code>sudo</code> file by entering:
+
+:<code>$ sudo visudo</code>
+
+Uncomment the line that says, <code>%wheel    ALL(all)   ALL</code> by deleting the <code>#</code> at the beginning of the line.
+
+'''Note:''' For basic information about vi and how to use it, read [[An Introduction to vi]].
+
+|}
+
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Debian, Ubuntu, and Related
+|-
+| For Debian and related, you need to create the <code>geoportal</code> user and add it to the <code>sudo</code> group.
+:<code>$ sudo adduser geoportal
+:$ sudo addgroup geoportal sudo</code>
+|}
+
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Fedora, CentOS, and Related
+|-
+| For Fedora and related, you need to create the user and its password.
+:<code>$ sudo adduser -g wheel geoportal
+:$ sudo passwd geoportal</code>
+
+Verify that the wheel group has superuser permissions in the <code>sudo</code> file by entering the following:
+
+:<code>$ sudo visudo</code>
+
+If it is not already, uncomment the line that says, <code>%wheel    ALL(all)   ALL</code> by deleting the <code>#</code> at the beginning of the line.
+
+'''Note:''' For basic information about vi and how to use it, read [[An Introduction to vi]].
+|}
+
+=== Switch to the <code>geoportal</code> User ===
+You will perform the rest of the installation, except where noted, as the <code>geoportal</code> user. Switch to the <code>geoportal</code> user by entering the following:
+
+:<code>$ su geoportal</code>
+----
+
+Next Step: [[Set Up Systemwide Environment Variables]]
+
+----
+<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>

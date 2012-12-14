@@ -1,0 +1,32 @@
+The JDBC file allows the geoportal application to connect to and communicate with the PostgreSQL database.
+
+===Download JDBC File===
+Change to the <code>/usr/local/tomcat6/lib</code> directory and download the JDBC file.
+
+:<code>$ cd /usr/local/tomcat6/lib
+:$ sudo wget http://jdbc.postgresql.org/download/postgresql-9.1-901.jdbc4.jar</code>
+
+===Configure geoportal.xml File===
+The <code>geoportal.xml</code> files tells Tomcat how to use the JDBC to connect the geoportal application with the PostgreSQL database.
+
+Copy the <code>geoportal.xml</code> file to Apache Tomcat.
+
+:<code>$ sudo cp /usr/local/etc/geoportal/Other/JNDI\ Configuration/geoportal.xml /usr/local/tomcat6/conf/Catalina/localhost</code>
+
+Change to the <code>tomcat6/conf/Catalina/localhost</code> directory and make the <code>geoportal.xml</code> file editable and executable.
+
+:<code>$ cd /usr/local/tomcat6/conf/Catalina/localhost
+:$ sudo chmod +wx geoportal.xml</code>
+
+Open the <code>geoportal.xml</code> file in vi for eidting. Edit the file as shown in the table below.
+
+[[File:Geoportal Code JDBC.png]]
+
+Reboot your computer for all changes to take effect.
+
+----
+
+Next Step: [[Log In to the Geoportal]]
+
+----
+<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>

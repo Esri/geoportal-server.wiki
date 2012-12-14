@@ -1,0 +1,26 @@
+Optionally, you can register ArcGIS for Server and its associated services with your geoportal. This enables users to discover the services hosted on that server through the geoportal search interface. The server can be your own or one that is publicly available.
+
+'''Note:''' ArcGIS for Server is nor required to set up or manage Geoportal Server. Esri Geoportal Server supports a wide range of geospatial services, including Open Geospatial Consortium, Inc. (OGC), services (WMS, WCS, WFS, etc.); GeoRSS; ArcGIS services; Open Archive Initiative (OAI) services; THREDDS Data Servers; and even web-accessible folders.
+
+Log in to your geoportal. Click the <code>Administration</code> tab and click <code>Add</code>. Make sure <code>Register resource on the network</code> is selected and click <code>Proceed</code>.
+
+Select <code>Protocol Type: ArcGIS</code>.
+
+For the REST URL, type <code>http://services.arcgisonline.com/ArcGIS/rest/services</code>.
+
+For the SOAP URL, type <code>http://services.arcgisonline.com/ArcGIS/services</code>.
+
+For the title, type <code>Services from ArcGIS Online</code>. Click <code>test</code> to verify the connection. A green banner with <code>Connection successfully verified</code> should appear.
+
+Scroll down, keeping all other defaults, and click <code>Save</code>. A green banner with <code>Resource data saved successfully</code> should appear.
+
+Click <code>Manage</code> at the top of the <code>Administration</code> tab. <code>Services from ArcGIS Online</code> should be listed. Notice that the fifth icon, <code>Synchronize Content</code>, has been dimmed.
+
+Click the box to the left of the record. Above the records list, in the <code>For selected records</code>, choose <code>Set as Approved</code> and click <code>Execute Action</code>. The page should reload and a green banner should display the message <code>1 record(s) was updated</code>.
+
+The fifth icon, <code>Synchronize Content</code>, should now be in color. Click it. A dialog box entitled <code>The page at localhost:8080 says...</code> opens. Click <code>OK.</code> A green banner that indicates one resource has been qualified for synchronization should appear. Wait a few moments while the geoportal synchronizes services from the registered server.
+
+Click the last icon, <code>Show documents acquired from this repository</code>. the returned documents are metadata records created for services hosted on the registered server and are now discoverable through your geoportal.
+
+----
+<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>

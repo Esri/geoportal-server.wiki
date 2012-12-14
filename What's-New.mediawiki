@@ -1,0 +1,11 @@
+Click on the Geoportal Server project component version below to see what is new with each release.
+
+[[Geoportal Server v 1.2.2 - What's New]]
+
+[[Geoportal Server v 1.2 - What's New]]
+
+[[Geoportal Server v 1.1.1 - What's New]]
+
+[[Geoportal Server v 1.1 - What's New]]
+
+[[Geoportal Server v 1.0 - What's New]]

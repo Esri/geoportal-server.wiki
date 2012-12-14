@@ -1,0 +1,19 @@
+Change to the <code>geoportal</code> directory.
+
+:<code>$ cd /usr/local/etc/geoportal</code>
+
+Download the Esri Geoportal Server from SourceForge.
+
+:<code>$ sudo wget -O geoportal-1.2.zip http://sourceforge.net/projects/geoportal/files/latest/download</code>
+
+Extract and verify the download.
+
+:<code>$ sudo unzip geoportal-1.2.zip
+:$ ls -l</code>
+
+----
+
+Next Step: [[Configure geoportal User and Schema in the PostgreSQL Database]]
+
+----
+<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>

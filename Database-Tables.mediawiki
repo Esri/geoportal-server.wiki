@@ -1,0 +1,192 @@
+The geoportal database scripts create a set of tables that define database users, permissions, indexes, tables, and initial values for the database. Read about each table's columns and the meaning of that column's information in the chart below. 
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+!style="border-style: solid; border-width: 1px"| Table Name
+!style="border-style: solid; border-width: 1px"| Column Name
+!style="border-style: solid; border-width: 1px"| Meaning
+|-
+|rowspan="7" style="border-style: solid; border-width: 1px"| GPT_HARVESTING_HISTORY
+|style="border-style: solid; border-width: 1px"| UUID
+|style="border-style: solid; border-width: 1px"| Unique string associated with each harvesting history record
+|-
+|style="border-style: solid; border-width: 1px"| HARVEST_ID
+|style="border-style: solid; border-width: 1px"| ID of the repository that was harvested
+|-
+|style="border-style: solid; border-width: 1px"| HARVEST_DATE
+|style="border-style: solid; border-width: 1px"| Date of the harvest
+|-
+|style="border-style: solid; border-width: 1px"| HARVESTED_COUNT
+|style="border-style: solid; border-width: 1px"| Number of documents harvested (duplicated from harvest_report column for better performance and sorting)
+|-
+|style="border-style: solid; border-width: 1px"| VALIDATED_COUNT
+|style="border-style: solid; border-width: 1px"| Number of harvested documents that were valid (duplicated from harvest_report column for better performance and sorting)
+|-
+|style="border-style: solid; border-width: 1px"| PUBLISHED_COUNT
+|style="border-style: solid; border-width: 1px"| Number of harvested documents that were published to the portal (duplicated from harvest_report column for better performance and sorting)
+|-
+|style="border-style: solid; border-width: 1px"| HARVEST_REPORT
+|style="border-style: solid; border-width: 1px"| Information that will be displayed for the harvesting report text
+|-
+|rowspan="6" style="border-style: solid; border-width: 1px"| GPT_HARVESTING_JOBS_COMPLETED
+|style="border-style: solid; border-width: 1px"| UUID
+|style="border-style: solid; border-width: 1px"| Unique string associated with each completed harvesting job
+|-
+|style="border-style: solid; border-width: 1px"| HARVEST_ID
+|style="border-style: solid; border-width: 1px"| ID of the repository that was harvested in that job
+|-
+|style="border-style: solid; border-width: 1px"| INPUT_DATE
+|style="border-style: solid; border-width: 1px"| Date and timestamp marking when the harvesting job was created. This is the same INPUT_DATE that is in the GPT_HARVESTING_JOBS_PENDING table
+|-
+|style="border-style: solid; border-width: 1px"| HARVEST_DATE
+|style="border-style: solid; border-width: 1px"| Date and timestamp for when the harvesting job was completed. This is the same HARVEST_DATE that is in the GPT_HARVESTING_JOBS_PENDING table
+|-
+|style="border-style: solid; border-width: 1px"| JOB_TYPE
+|style="border-style: solid; border-width: 1px"| Harvesting job type (e.g., "full"=Full Harvest or "now"= Harvest Records that have been updated since last harvest. Same JOB_TYPE that is in the GPT_HARVESTING_JOBS_PENDING table
+|-
+|style="border-style: solid; border-width: 1px"| SERVICE_ID
+|style="border-style: solid; border-width: 1px"| The Harvesting Service ID of the Harvesting Service that took over the job. Its ID is defined through the Harvesting Service install wizard (e.g., GPT_Harvesting_Service)
+|-
+|rowspan="8" style="border-style: solid; border-width: 1px"| GPT_HARVESTING_JOBS_PENDING
+|style="border-style: solid; border-width: 1px"| UUID
+|style="border-style: solid; border-width: 1px"| Unique string associated with each pending harvesting job
+|-
+|style="border-style: solid; border-width: 1px"| HARVEST_ID
+|style="border-style: solid; border-width: 1px"| ID of the repository that will be harvested in this job
+|-
+|style="border-style: solid; border-width: 1px"| INPUT_DATE
+|style="border-style: solid; border-width: 1px"| Date and timestamp marking when the harvesting job was created. This is the same INPUT_DATE that is in the GPT_HARVESTING_JOBS_COMPLETED table
+|-
+|style="border-style: solid; border-width: 1px"| HARVEST_DATE
+|style="border-style: solid; border-width: 1px"| Date and timestamp for when the harvesting job was completed. This is the same HARVEST_DATE that is in the GPT_HARVESTING_JOBS_COMPLETED table
+|-
+|style="border-style: solid; border-width: 1px"| JOB_STATUS
+|style="border-style: solid; border-width: 1px"| Status of the harvesting job (e.g., "submitted" or "running")
+|-
+|style="border-style: solid; border-width: 1px"| JOB_TYPE
+|style="border-style: solid; border-width: 1px"| Harvesting job type (e.g., "full"=Full Harvest or "now"= Harvest Records that have been updated since last harvest. Same JOB_TYPE that is in the GPT_HARVESTING_JOBS_COMPLETED table
+|-
+|style="border-style: solid; border-width: 1px"| CRITERIA
+|style="border-style: solid; border-width: 1px"| XML string that defines the saved search
+|-
+|style="border-style: solid; border-width: 1px"| SERVICE_ID
+|style="border-style: solid; border-width: 1px"| The Harvesting Service ID of the Harvesting Service that will take over the job. Its ID is defined through the Harvesting Service install wizard (e.g., GPT_Harvesting_Service).
+|-
+|rowspan="21" style="border-style: solid; border-width: 1px"| GPT_RESOURCE
+|style="border-style: solid; border-width: 1px"| DOCUUID
+|style="border-style: solid; border-width: 1px"| Unique string associated with each resource
+|-
+|style="border-style: solid; border-width: 1px"| TITLE
+|style="border-style: solid; border-width: 1px"| Title of the resource
+|-
+|style="border-style: solid; border-width: 1px"| OWNER
+|style="border-style: solid; border-width: 1px"| UserID of the user who has ownership of the document. Corresponds to USERID in the GPT_USER table
+|-
+|style="border-style: solid; border-width: 1px"| INPUTDATE
+|style="border-style: solid; border-width: 1px"| Date resource was registered
+|-
+|style="border-style: solid; border-width: 1px"| UPDATEDATE
+|style="border-style: solid; border-width: 1px"| Date resource was last updated
+|-
+|style="border-style: solid; border-width: 1px"| ID
+|style="border-style: solid; border-width: 1px"| Number assigned to registered resources to provide backward compatibility with the Geoportal 9.3.x harvesting mechanisms
+
+'''Note: DOCUUID vs. ID:''' DOCUUID is used to uniquely identify resources. ID, being a numerical value, is also used because certain database operations are faster on numerical values. If you are migrating a Geoportal 9.3.x database to Geoportal Server, migration will extract the metadata xml out of the 9.3.x GPT_METADATA table to the Geoportal Server's GPT_RESOURCE_DATA table. Both GPT_RESOURCE and GPT_RESOURCE_DATA are linked together using the ID for performance on UPDATE requests. For searching, and reading/downloading raw metadata, the DOCUUID is better to use. Maintaining both the ID and the DOCUUID for resources is a balance that maintains backward compatibility, usability, and increases performance.
+|-
+|style="border-style: solid; border-width: 1px"| APPROVALSTATUS
+|style="border-style: solid; border-width: 1px"| Indicates if resource is approved ("approved"=approved, "NULL"= not approved, record has any other status)
+|-
+|style="border-style: solid; border-width: 1px"| PUBMETHOD
+|style="border-style: solid; border-width: 1px"| How the resource was published to the portal (e.g. "upload", "registration", "harvester" (synchronization), "batch", "editor")
+|-
+|style="border-style: solid; border-width: 1px"| SITEUUID
+|style="border-style: solid; border-width: 1px"| If the resource is synchronized, this is the site identifier string of the registered resource from which it came.
+|-
+|style="border-style: solid; border-width: 1px"| SOURCEURI
+|style="border-style: solid; border-width: 1px"| User id and originating filename/location of the resource
+|-
+|style="border-style: solid; border-width: 1px"| FILEIDENTIFIER
+|style="border-style: solid; border-width: 1px"| Value that may be stored in the resource's metadata xml to distinguish it from other resources. Because not every record may have a FileIdentifier in its XML, the geoportal assigns the DOCUUID to uniquely identify each record
+|-
+|style="border-style: solid; border-width: 1px"| ACL
+|style="border-style: solid; border-width: 1px"| Indicates the restriction policy (if any) on the record
+|-
+|style="border-style: solid; border-width: 1px"| HOST_URL
+|style="border-style: solid; border-width: 1px"| If the resource is a registered network resource, this is its URL
+|-
+|style="border-style: solid; border-width: 1px"| PROTOCOL_TYPE
+|style="border-style: solid; border-width: 1px"| If the resource is a registered network resource, this is the protocol it uses (e.g., "arcims", "res", "csw", "oai", "waf", "thredds")
+|-
+|style="border-style: solid; border-width: 1px"| PROTOCOL
+|style="border-style: solid; border-width: 1px"| Xml encoding of the resource's parameters, as defined when the resource is registered. An example with WAF: 
+<code><?xml version="1.0" encoding="UTF-8"?><protocol type="WAF"><username/><password/></protocol></code>
+|-
+|style="border-style: solid; border-width: 1px"| FREQUENCY
+|style="border-style: solid; border-width: 1px"| How often the resource should be synchronized (e.g., "Monthly", "BiWeekly", "Weekly", "Daily", "Hourly", "Once", "Skip")
+|-
+|style="border-style: solid; border-width: 1px"| SEND_NOTIFICATION
+|style="border-style: solid; border-width: 1px"| True/false: send user an email when resource is synchronized
+|-
+|style="border-style: solid; border-width: 1px"| FINDABLE
+|style="border-style: solid; border-width: 1px"| String associated with each metadata record, indicating whether it can be found when searching for metadata. The value can either be null for metadata that is not describing a searchable endpoint or true or false for metadata records that are describing a searchable endpoint.
+|-
+|style="border-style: solid; border-width: 1px"| SEARCHABLE
+|style="border-style: solid; border-width: 1px"| String associated with each metadata record indicating whether to include the resource in the distributed search list. The value can either be null for metadata that is not describing a searchable endpoint or true or false for metadata records that are describing a searchable endpoint.
+|-
+|style="border-style: solid; border-width: 1px"| SYNCHRONIZABLE
+|style="border-style: solid; border-width: 1px"| String associated with each metadata record indicating whether the content can be synchronized. The value can either be null for metadata that is not describing a searchable endpoint or true or false for metadata records that are describing a searchable endpoint.
+|-
+|style="border-style: solid; border-width: 1px"| LASTSYNCDATE
+|style="border-style: solid; border-width: 1px"| Date resource was last synchronized
+|-
+|rowspan="4" style="border-style: solid; border-width: 1px"| GPT_RESOURCE_DATA
+|style="border-style: solid; border-width: 1px"| DOCUUID
+|style="border-style: solid; border-width: 1px"| Unique string associated with each metadata record, connecting this table to the GPT_RESOURCE table
+|-
+|style="border-style: solid; border-width: 1px"| ID
+|style="border-style: solid; border-width: 1px"| Number assigned to registered resources to provide backward compatibility with the Geoportal 9.3.x harvesting mechanisms
+|-
+|style="border-style: solid; border-width: 1px"| XML
+|style="border-style: solid; border-width: 1px"| complete xml of the metadata record
+|-
+|style="border-style: solid; border-width: 1px"| THUMBNAIL
+|style="border-style: solid; border-width: 1px"| stored image associated with the thumbnail graphic for records containing binary image information in the metadata xml
+|-
+|rowspan="4" style="border-style: solid; border-width: 1px"| GPT_SEARCH
+|style="border-style: solid; border-width: 1px"| UUID
+|style="border-style: solid; border-width: 1px"| Unique string associated with each saved search
+|-
+|style="border-style: solid; border-width: 1px"| NAME
+|style="border-style: solid; border-width: 1px"| Name of the saved search
+|-
+|style="border-style: solid; border-width: 1px"| USERID
+|style="border-style: solid; border-width: 1px"| UserID of the user who saved the search
+|-
+|style="border-style: solid; border-width: 1px"| CRITERIA
+|style="border-style: solid; border-width: 1px"| XML string that defines the saved search
+|-
+|rowspan="3" style="border-style: solid; border-width: 1px"| GPT_USER
+|style="border-style: solid; border-width: 1px"| USERID
+|style="border-style: solid; border-width: 1px"| Unique number assigned to each user
+|-
+|style="border-style: solid; border-width: 1px"| DN
+|style="border-style: solid; border-width: 1px"| Full LDAP distinguished name (e.g., cn=gptadmin,ou=users,ou=system)
+|-
+|style="border-style: solid; border-width: 1px"| USERNAME
+|style="border-style: solid; border-width: 1px"| Username (e.g., gptadmin)
+|-
+|rowspan="2" style="border-style: solid; border-width: 1px"| GPT_COLLECTION&lowast; '''- (version 1.2 only)'''
+|style="border-style: solid; border-width: 1px"| COLUUID
+|style="border-style: solid; border-width: 1px"| Unique string associated with each collection
+|-
+|style="border-style: solid; border-width: 1px"| SHORTNAME
+|style="border-style: solid; border-width: 1px"| Name of the collection
+|-
+|rowspan="2" style="border-style: solid; border-width: 1px"| GPT_COLLECTION_MEMBER&lowast; '''- (version 1.2 only)'''
+|style="border-style: solid; border-width: 1px"| DOCUUID
+|style="border-style: solid; border-width: 1px"| Document UUID of the record in the collection
+|-
+|style="border-style: solid; border-width: 1px"| COLUUID
+|style="border-style: solid; border-width: 1px"| Collection ID of the collection containing the document
+|}
+
+&lowast; The GPT_COLLECTION and GPT_COLLECTION_MEMBER tables are unused unless your organization has collections enabled. See [[Collections]] for details.

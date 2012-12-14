@@ -1,0 +1,172 @@
+The PostgreSQL database will store the users, resource metadata, and harvesting schedule information for the geoportal. You will install PostgreSQL from its source code instead of installing it from your distribution's online repositories. This requires a little more effort in the installation but greatly simplifies the management of PostgreSQL as well as this tutorial.
+
+===Download PostgreSQL===
+Change to the <code>/usr/local/etc</code> directory. Download the PostgreSQL source code to this directory by entering the following:
+
+:<code>$ sudo wget ftp://ftp.postgresql.org/pub/source/v9.1.2/postgresql-9.1.2.tar.gz</code>
+
+The <code>.tar.gz</code> file format is how most files are packaged and compressed in Linux. It is basically the Linux version of the <code>.zip</code> format. Extract the <code>.tar.gz</code> file by entering the following:
+
+:<code>$ sudo tar zxvf postgresql-9.1.2.tar.gz</code>
+
+The contents of the <code>.tar.gz</code> file will automatically be extracted to a new <code>postgresql-9.1.2</code> directory within the <code>/usr/local/etc</code> directory.
+
+===Install PostgreSQL===
+
+You will now install PostgreSQL from the source code. It is a three-step process. First, you'll prepare your computer and the source code. Next, you'll compile the source code into the full program. Finally, you'll install the compiled program. Don't worry; it's a lot easier than it sounds.
+
+'''Note:''' This may seem unnecessarily complicated. Why not use just one command? This process allows advanced users of Linux to highly customize the installation of software to their system. It epitomizes the spirit of open source software, giving users control over the software they install on their computers instead of the other way around.
+
+Change to the new <code>postgresql-9.1.2</code> directory.
+
+:<code>$ cd /usr/local/etc/postgresql-9.1.2</code>
+
+The PostgreSQL source code includes a script that automatically prepares your computer and the source code for compiling.
+
+:<code>$ ./configure</code>
+
+Next, compile the source code for installation.
+
+:<code>$ make</code>
+
+Finally, you can install PostgreSQL
+
+:<code>$ sudo make install</code>
+
+'''Note:''' The <code>sudo</code> command is required for the last step because this step is where you're making actual changes to the operation of the computer. The <code>./configure</code> script and <code>make</code> command, while required for installing software from the source onto Linux, do not actually cause any changes to the operation of the computer.
+
+===Create the postgres User===
+
+For database security and integrity, you will create the <code>postgres</code> user for the PostgreSQL application. It will act like the Linux <code>root</code> user but only for the PostgreSQL database. Create the user like you [[Perform Preinstallation Computer Setup#Create the geoportal User|created the <code>geoportal</code> user]], but do not make it a member of the <code>wheel</code> or <code>sudo</code> group.
+
+===Create the Directory for PostgreSQL Data===
+In this step, you will create the directory where all the data stored in the PostgreSQL database will be stored. You will then make the <code>postgres</code> user the owner of this directory.
+
+Change to the newly created <code>/usr/local/pgsql</code> directory. This is where PostgreSQL was installed.
+
+:<code>$ cd /usr/local/pgsql</code>
+
+Create the data directory.
+
+:<code>$ sudo mkdir /usr/local/pgsql/data</code>
+
+Change ownership of this directory to the <code>postgres</code> user.
+
+:<code>$ sudo chown postgres:postgres /usr/local/pgsql/data</code>
+
+Now reboot your computer so all the changes that you have made so far take effect.
+
+:<code>$ sudo reboot</code>
+
+===Initialize and Start the PostgreSQL Server===
+
+Log back in to your computer, reopen the terminal, and switch to the <code>postgres</code> user.
+
+:<code>$ su postgres</code>
+
+Now initialize the PostgreSQL database by entering the following:
+
+:<code>$ pg_ctl initdb</code>
+
+Now start up the PostgreSQL database server by entering the following:
+
+:<code>$ pg_ctl start</code>
+
+You may have to press Enter to return to the command line.
+
+===Set Up Autostart on Booth for PostgreSQL===
+This step will prevent you from having to start up the PostgreSQL database server manually every time you reboot the machine.
+
+First, switch back to the geoportal user.
+
+:<code>$ su geoportal</code>
+
+Configuring autostart on boot depends heavily on which distribution of Linux you are using. Fortunately, PostgreSQL makes it easy by providing a startup script that works with most distributions of Linux.
+
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Arch Linux and Related
+|-
+| First, copy the PostgreSQL startup script to the <code>/etc/rc.d</code> directory.
+
+:<code>$ sudo cp /usr/local/etc/postgresql-9.1.2/contrib/start-scripts/linux /etc/rc.d/postgresql</code>
+
+Change ownership of the script to the <code>root</code> user.
+
+:<code>$ sudo chown root:root /etc/rc.d/postgresql</code>
+
+Make the script executable.
+
+:<code>$ sudo chmod +x /etc/rc.d/postgresql</code>
+
+Open <code>rc.conf</code> in vi for editing.
+
+:<code>$ sudo vi /etc/rc.conf</code>
+
+At the bottom of the file, add <code>postgresql</code> to the <code>daemons</code> list.
+
+:<code>DAEMONS=(syslog-ng network crond '''postgresql''')</code>
+
+Reboot the system for the changes to take effect.
+|}
+
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Debian, Ubuntu, and Related
+|-
+| First, copy the PostgreSQL startup script to the <code>/etc/init.d</code> directory.
+
+:<code>$ sudo cp /usr/local/etc/postgresql-9.1.2/contrib/start-scripts/linux /etc/init.d/postgresql</code>
+
+Change ownership of the script to the <code>root</code> user.
+
+:<code>$ sudo chown root:root /etc/init.d/postgresql</code>
+
+Make the script executable.
+
+:<code>$ sudo chmod +x /etc/init.d/postgresql</code>
+
+Add the <code>postgresql</code> script to the startup sequence.
+
+:<code>$ sudo update-rc.d postgresql defaults</code>
+
+Reboot the system for the changes to take effect.
+|}
+
+{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+|-
+! Fedora, CentOS, and Related
+|-
+| First, copy the PostgreSQL startup script to the <code>/etc/init.d</code> directory.
+
+:<code>$ sudo cp /usr/local/etc/postgresql-9.1.2/contrib/start-scripts/linux /etc/init.d/postgresql</code>
+
+Change ownership of the script to the <code>root</code> user.
+
+:<code>$ sudo chown root:root /etc/init.d/postgresql</code>
+
+Make the script executable.
+
+:<code>$ sudo chmod +x /etc/init.d/postgresql</code>
+
+Use <code>chkconfig</code> to add the script to the startup sequence.
+
+:<code>$ sudo chkconfig --add postgresql</code>
+
+Reboot the system for the changes to take effect.
+|}
+
+===Verify Autostart on Boot===
+After rebooting the system, reopen the terminal and switch to the <code>postgres</code> user. Change to the <code>/etc/local/</code> directory and enter the following:
+
+:<code>$ pg_ctl status</code>
+
+It will tell you that the PostgreSQL database server is running or not. If not, verify that the start script was initialized correctly.
+
+
+----
+
+Next Step: [[Install Apache Tomcat 6]]
+
+----
+<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>
