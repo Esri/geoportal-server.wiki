@@ -16,7 +16,7 @@ The CSW Clients bring geoportal discovery functionality into your ArcMap and Arc
 *Start ArcGIS Desktop. The CSW Client is used with the ArcMap component of ArcGIS Desktop.
 *Click '''Customize > Customize Mode'''. The '''Customize''' window appears.
 *Click the '''Commands''' tab in the Customize window.
-*Scroll down through the list of Commands and select '''Geoportal'''. The CSW Client icon [[File:csw_client_icon.png]] will appear in the Commands window on the right.
+*Scroll down through the list of Commands and select '''Geoportal'''. The CSW Client icon [[csw_client_icon.png]] will appear in the Commands window on the right.
 *Drag the CSW Client icon to any empty space on any toolbar in ArcMap that you wish.
 *Close the Customize window.
 
@@ -34,7 +34,7 @@ The CSW Client is now ready to be used. Read the section below for how to use th
 
 ==Use the CSW Clients for ArcGIS==
 
-The CSW Clients are used the same way in both ArcMap and ArcGIS Explorer. How to search a catalog for resources, view metadata, download metadata, and add a resource to the map are described below. In ArcMap, click the CSW Client [[File:csw_client_icon.png]] button to open the tool. In ArcGIS Explorer, select the '''Add-Ins''' tab, and select '''CSW Client''' to open the task.
+The CSW Clients are used the same way in both ArcMap and ArcGIS Explorer. How to search a catalog for resources, view metadata, download metadata, and add a resource to the map are described below. In ArcMap, click the CSW Client [[csw_client_icon.png]] button to open the tool. In ArcGIS Explorer, select the '''Add-Ins''' tab, and select '''CSW Client''' to open the task.
 
 ===Search a Catalog===
 To conduct a search:
@@ -52,15 +52,15 @@ To conduct a search:
 ===Use Search Results===
 
 Notice the tools located above the '''Results''' window. There are seven buttons that display, representing functionality related to the search results. Each button's associated functionality is described below.
-*The '''View Metadata''' tool [[File:view_metadata.png]] will open the resource's metadata document as XML in a new window.
-*The D'''ownload Metadata''' tool [[File:download_metadata.png]] allows the resource's metadata XML to be downloaded and saved.
-*The '''Add to Map''' tool [[File:addtomap.png]] will add the service described by the resource to the map or globe as a new layer. This button will be grayed out unless the resource has a content type of "Live Data and Maps". If you click the Add to Map button and no data is added to the map, it is possible that the resource's metadata does not include service information. In order to display the live service, service connection information must be provided in the metadata xml for that resource.
+*The '''View Metadata''' tool [[view_metadata.png]] will open the resource's metadata document as XML in a new window.
+*The D'''ownload Metadata''' tool [[download_metadata.png]] allows the resource's metadata XML to be downloaded and saved.
+*The '''Add to Map''' tool [[addtomap.png]] will add the service described by the resource to the map or globe as a new layer. This button will be grayed out unless the resource has a content type of "Live Data and Maps". If you click the Add to Map button and no data is added to the map, it is possible that the resource's metadata does not include service information. In order to display the live service, service connection information must be provided in the metadata xml for that resource.
 
 The next four buttons are related to the display of a resource's spatial footprint in the current map window. The extent shown in the footprint corresponds to the bounding box defined in the resource's metadata.
 *The '''Display Footprint''' tool will show the extent of the selected resource overlaid on the map document.
-*The '''Zoom to Footprint''' tool [[File:zoom_footprint.png]] will zoom to the extent of the selected resource. This is especially useful if the extent is a small region or the basemap uses a different projection.
-*The '''Show All Footprint''' tool [[File:show_footprint.png]] will add all the footprints in the Results window to the map at once. To hide them, click the same button again.
-*The '''Clear All Footprint''' tool [[File:clear_footprint.png]] will remove all footprints that have been added to the map.
+*The '''Zoom to Footprint''' tool [[zoom_footprint.png]] will zoom to the extent of the selected resource. This is especially useful if the extent is a small region or the basemap uses a different projection.
+*The '''Show All Footprint''' tool [[show_footprint.png]] will add all the footprints in the Results window to the map at once. To hide them, click the same button again.
+*The '''Clear All Footprint''' tool [[clear_footprint.png]] will remove all footprints that have been added to the map.
 
 Use these tools to view resource metadata, download it, and add the service or its footprint to the map or globe.
 
@@ -107,7 +107,7 @@ Conceptually, there are three spaces of interaction when using the CSW Clients: 
 ====Initial Request to a Service====
 The initial communication flow for the CS-W request and response is shown in the diagram below, and an explanation of the numbered steps follows.
 
-[[File:initial_communication_csw.png]]
+[[initial_communication_csw.png]]
 
 *'''1.''' When a user clicks the '''Find''' button for the CSW Clients, the CSW Clients references the <tt>CSWCatalogs.xml</tt> file to find the corresponding profile for that catalog service. The corresponding profile determines which GetRecordsRequest, GetRecordsResponse, and GetRecordByID_Response files will be used. Then, the CSW Clients create a generic xml. The generic xml looks like this:
  <code>
@@ -148,7 +148,7 @@ Look closely at what information is being transferred in this piece of code. Eac
 ====View Metadata and Download Metadata buttons====
 For the '''View Metadata''' and '''Download Metadata''' buttons, the CSW Clients do not need to apply stylesheets to interpret user input or display the catalog service's response. Instead, the CSW Clients use the catalog service's native GetRecordById requests and responses to retrieve the metadata. This communication flow is shown in the diagram below, and an explanation of the numbered steps follows.
 
-[[File:view_download_communication_csw.png]]
+[[view_download_communication_csw.png]]
 
 #When a user clicks the '''View Metadata''' or '''Download Metadata''' buttons, the CSW Clients request the full metadata document for the record using the catalog service's innate GetRecordById request defined in its GetCapabilities.
 #The catalog service responds with a GetRecordById response, and the full metadata is returned to the user interface.
@@ -156,7 +156,7 @@ For the '''View Metadata''' and '''Download Metadata''' buttons, the CSW Clients
 ====Add to Map button====
 An additional transformation, called the GetRecordByID_Response.xslt, comes into play when the user clicks the '''Add to Map''' button. The communication flow is shown in the diagram below, and an explanation of the numbered steps follows.
 
-[[File:get_record_by_id_csw.png]]
+[[get_record_by_id_csw.png]]
 
 #When a user clicks the Add to Map or Add Footprints button, the CSW Clients retrieve the GetRecordByID response from the catalog service.
 #The CSW Clients then apply the GetRecordByID_Response.xslt to the response to extract the URL that is used for the live service.
@@ -168,14 +168,14 @@ The CSW Clients are preconfigured to search Geospatial OneStop - the GOS2 OGC Co
 
 ===How to register a catalog service for use in the CSW Clients===
 *Start by clicking the '''Configure''' tab. On this tab you will see three input fields and three buttons. You will enter information into these fields that define the connection to the catalog service and provide the name for the service in the user interface.
-*Click the '''New''' button [[File:new_csw_profile.png]] to clear the form for your new catalog service entry.
+*Click the '''New''' button [[new_csw_profile.png]] to clear the form for your new catalog service entry.
 *In the '''Catalog Service URL''' input box, type the GetCapabilities URL of the service you wish to add. If you are registering your Geoportal Server catalog service, the format for the URL will be similar to the following:
 
  <code>http://serverName/geoportal/csw/discovery?Request=GetCapabilities&Service=CSW&Version=2.0.2</code>
 
 *In the '''Profile''' drop-down list, specify the profile that the catalog service uses. It is sometimes possible to find this information by pasting the GetCapabilities URL in a web browser and reading the resulting response for clues. If you cannot determine the profile from looking at the GetCapabilities response, you may have to contact the catalog service's host organization and ask about the profile. If you are registering a Geoportal Server catalog service, the profile will be the '''ArcGIS Server Geoportal Extension''' profile. If the catalog service uses a profile that is not in the default dropdown list, you can add the profile. See [[#How to Author and Add a New Profile]] for instructions.
 *Provide a display name for the catalog service by typing a name in the '''Display Name''' field.
-*Click the '''Save''' button [[File:save_csw_profile.png]] to add the new catalog to the catalog list.
+*Click the '''Save''' button [[save_csw_profile.png]] to add the new catalog to the catalog list.
 *Now, activate the '''Find''' tab. Your newly registered catalog service should appear in the '''In Catalog''' drop-down list.
 
 ===How to update an existing catalog service from the list===
@@ -187,7 +187,7 @@ The CSW Clients are preconfigured to search Geospatial OneStop - the GOS2 OGC Co
 ===How to delete an existing catalog service from the list===
 *Click the '''Configure''' tab.
 *Highlight the catalog service that you want to delete from the registered catalog list.
-*Click the '''Delete''' button [[File:delete_csw_profile.png]].
+*Click the '''Delete''' button [[delete_csw_profile.png]].
 *The system will display a confirmation dialog box. Click '''Yes''' to confirm the delete.
 
 ==How to Author and Add a New Profile==
