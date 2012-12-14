@@ -30,29 +30,8 @@ TODO - ADD TABLE BACK
 
 Each property-meaning in the ''property-meanings.xml'' file has attributes. These attributes for property-meanings are described below.
 
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
-!style="border-style: solid; border-width: 1px"| Attribute Name
-!style="border-style: solid; border-width: 1px"| Description
-|-
-|style="border-style: solid; border-width: 1px"| name
-|style="border-style: solid; border-width: 1px"| Unique name for the meaning in this file, and should match the meaning="" attribute in the definition.xml file. The name designated becomes a Lucene field that can be used for advanced searches, as per Lucene documentation. For example, designating a name of title and then typing title:water on your geoportal search page will only return items with water in the index Lucene has associated with the property-meaning title.
-|-
-|style="border-style: solid; border-width: 1px"| meaningType
-|style="border-style: solid; border-width: 1px"| Used to flag metadata elements that are tied to functionality within the geoportal. It is good practice to avoid altering the meaningType of a property-meaning.
-|-
-|style="border-style: solid; border-width: 1px"| valueType
-|style="border-style: solid; border-width: 1px"| Data type of the property value, e.g. Double, Geometry, Long, String, or Timestamp.
-|-
-|style="border-style: solid; border-width: 1px"| comparisonType
-|style="border-style: solid; border-width: 1px"| Indicates how Lucene will index the property values. There are three options defined in the ''property-meaning.xml'' file:
-*'''term''': phrases associated with this attribute are tokenized. For example, if "San Diego" is the word that is being stored, if it is associated with a meaning that has a '''comparisonType''' of '''term''', it will be stored as two separate words "San" and "Diego". Terms are also stored in a lowercase form, e.g. "san" and "diego".
-*'''keyword''': phrases associated with this attribute are not tokenized. For example, if "San Diego" is the word that is being stored, if it is associated with a meaning that has a '''comparisonType''' of '''keyword''', it will be stored as one phrase. A search for "San" will not return the record; only a search for "San Diego". Keywords are also stored in a lowercase form, e.g., "san diego". 
+TODO - ADD TABLE BACK
 
-'''Note:''' There is an issue with how lucene parses out property-meanings with the comparisonType set to 'keyword' if the value is a phrase containing a dash, a space, or an underscore. The limitation is that the specific field must be targeted, e.g., why ''keywords:"surface temperature"'' may retrieve results but searching for just ''"surface temperature"'' may not. The workaround is to index the values twice. This means that you not only index certain metadata fields as keywords (or dataTheme, or other indices that leverage comparisonType="keywords"), but you also index them as something more general. For example, you may set a property-meaning like 'body' from the property-meanings.xml file to index the same field as your keywords or dataTheme. You would set this property meaning="body" in the indexables.xml file.
-
-*'''value''': items associated with this attribute are stored as values, not phrases or words. Items are case-sensitive. An example would be the '''fileIdentifier''' meaning. Parameters with a '''meaning="fileIdentifier"''' likely hold unique identification strings, such as ''{F56408D6-4325-484C-B753-5E8FD4421E31}''. Searching for part of the string, such as "E31" will not retrieve the record because the string is stored as a complete value and not parsed. Searching for the string "{f56408d6-4325-b753-5e8fd4421e31}" will also not return the record because the value stored is case-sensitive.
-|}
 Some property-meanings have one or two additional sub-elements, '''<dc>''' and '''<consider>'''.
 *The '''<dc>''' element stands for "Dublin Core". The '''<dc>''' element facilitates the connection of property-meanings to Dublin Core concepts. This is essential to supporting the CS-W OGCORE profile, defining what is queriable and returnable through CS-W. Within the '''<dc>''' element, there are is an attribute for name and for aliases. The name attribute defines the name of the Dublin Core element. The aliases attribute defines alternate words that will be recognized when supplied as a CS-W property name.
 *The '''<consider>''' element is used only for the '''anytext''' property. It defines other property-meanings that should be included when a search target is '''anytext'''. For example, the property-meaning for anytext is shown below. Because anytext has four other property-meanings listed in its '''<consider>''' element, a search for anytext results in the title, abstract, keywords, and body properties being searched.
