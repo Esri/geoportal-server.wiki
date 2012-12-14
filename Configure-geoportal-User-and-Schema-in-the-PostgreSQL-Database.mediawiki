@@ -56,7 +56,7 @@ Query for a list of the items within the geoportal schema.
 
 You should see the following table:
 
-[[File:PostgreSQL_Schema_Table.png]]
+[[PostgreSQL_Schema_Table.png]]
 
 
 Exit the PostgreSQL command line.

@@ -15,7 +15,7 @@ To enable the collections feature, open the gpt.xml file and set the key="catalo
 =How to create a Collection=
 Creating collections is done through directly editing the geoportal database. Once collections are created, records can be added to the collection through the geoportal web application user interface. To create a collection, you can use database management tools - such as SQL Server Management Studio or PgAdmin - to edit the database, or you can edit directly through SQL queries. You  must connect to the GPT_COLLECTION table, and add new records for each collection you want to define. For example, if I want to add three collections called 'ocean', 'geology', and 'population', I would provide a value for the COLUUID and a shortname for each collection. The COLUUID can be any UUID you want, as long as its unique to your GPT_COLLECTION table.
 
-[[File:collection_table.png]]
+[[collection_table.png]]
 
 =Add records to a Collection=
 Once you've [[Collections#Enable Collections|enabled collections]] in your gpt.xml file and you've added the collections you want to your GPT_COLLECTION table, you are ready to add records to the collections you've defined. '''IMPORTANT:''' Only geoportal administrator users can add records to collections. This is an administrative functionality only at version 1.2.
@@ -28,14 +28,14 @@ If you want to take those records out of the collection, select them again and t
 
 To see which records belong to a collection, hover your mouse over the records 'Status' in the table.
 
-[[File:collection_hover.png]]
+[[collection_hover.png]]
 
 If you were to open your geoportal database and look at the GPT_COLLECTION_MEMBER table, you would see the records now added to this table with the associated collection in the 'COLUUID' column.
 
 =See Records that belong to a Collection on the Administration page=
 If you want to get a list of which records belong to which collections from the Manage page, there is  a filter on the page called 'isPartOf'. If you click this dropdown, you can select the collection for which you want to see member records. Select the collection of interest and then click the "is Part of" button to filter the records on the Manage page by collection.
 
-[[File:isPartOfFilter.png]]
+[[isPartOfFilter.png]]
 
 =Search for records from a Collection on the Search page=
 The isPartOf Dublin Core element is also a new lucene index. This means that users can define searches on the geoportal Search page using the isPartof index to limit their results to those of a particular collection. For example, if a collection with the shortname of 'ocean' is defined, searching on the search page for ''isPartOf:ocean'' will retrieve all records that belong to the ocean collection.
