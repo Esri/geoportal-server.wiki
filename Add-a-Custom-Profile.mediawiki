@@ -12,46 +12,11 @@ Before you customize the geoportal schema files to create a custom profile, firs
 #When an administrator approves the resource, the geoportal indexes the content of the metadata XML for search using the Lucene index. The geoportal uses that profile's ''indexables.xml'' file to define which elements should be indexed, and the ''property-meanings.xml'' file to define how those elements should be indexed.
 #When users search the geoportal for approved metadata content, the geoportal uses the Lucene index to look up indexed search terms from the metadata XML. The matching documents are retrieved from the geoportal catalog.
 
-[[File:custom_profile_files.png]]
+[[custom_profile_files.png]]
 
-In the process shown above, several files were identified that were important for creating a discoverable metadata document. There is an additional file that is also important called ''sample-schema.xml''. The locations and basic descriptions of these files are shown in the table below.
+In the process shown above, several files were identified that were important for creating a discoverable metadata document. There is an additional file that is also important called ''sample-schema.xml''. The locations and basic descriptions of these files are listed below.
 
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
-!style="border-style: solid; border-width: 1px"| Filename
-!style="border-style: solid; border-width: 1px"| Description
-!style="border-style: solid; border-width: 1px"| Location
-|-
-|style="border-style: solid; border-width: 1px"| sample-schema.xml
-|style="border-style: solid; border-width: 1px"| Defines the terms and schema for the definition.xml file. '''Tip:''' use this file as a reference when creating or altering a definition.xml file.
-|style="border-style: solid; border-width: 1px"| \\geoportal\WEB-INF\classes\gpt\metadata
-|-
-|style="border-style: solid; border-width: 1px"| schemas.xml
-|style="border-style: solid; border-width: 1px"| Defines the list of available profiles the publisher user can choose from on the Create Metadata page. There is only one schemas.xml file, which contains references to each available standard
-|style="border-style: solid; border-width: 1px"| \\geoportal\WEB-INF\classes\gpt\metadata
-|-
-|style="border-style: solid; border-width: 1px"| *template.xml
-|style="border-style: solid; border-width: 1px"| A metadata XML file that follows the structure of the standard, but is not populated with values. It is a template that the geoportal will populate with information the user enters in the online form
-|style="border-style: solid; border-width: 1px"| \\geoportal\WEB-INF\classes\gpt\metadata\<profile>\
-|-
-|style="border-style: solid; border-width: 1px"| *definition.xml
-|style="border-style: solid; border-width: 1px"| Can point to the GXE method for defining the form, or defines the elements and their appearance on the online form itself (in which case, it also directs the geoportal how to map information from the form to the template metadata document). This file also defines the interrogation rules to identify if a document conforms to this profile.  If an xslt is not used to render the Details page, this file will be used to render it.
-|style="border-style: solid; border-width: 1px"| \\geoportal\WEB-INF\classes\gpt\metadata\<profile>
-|-
-|style="border-style: solid; border-width: 1px"| gpt.properties
-|style="border-style: solid; border-width: 1px"| Defines label key values for the metadata editor's user interface and the values written to the output metadata document
-|style="border-style: solid; border-width: 1px"| \\geoportal\WEB-INF\classes\gpt\resources
-|-
-|style="border-style: solid; border-width: 1px"| *indexables.xml
-|style="border-style: solid; border-width: 1px"| Maps the property-meanings that should be applied to certain metadata elements to the xpath where that element can be found
-|style="border-style: solid; border-width: 1px"| \\geoportal\WEB-INF\classes\gpt\metadata\<profile>
-|-
-|style="border-style: solid; border-width: 1px"| property-meanings.xml
-|style="border-style: solid; border-width: 1px"| Defines property-meanings used to index metadata elements identified by the *indexables.xml file so they can be discovered through geoportal search
-|style="border-style: solid; border-width: 1px"| \\geoportal\WEB-INF\classes\gpt\metadata
-|-
-|style="border-style: solid; border-width: 1px" colspan="3"| * template.xml, definition.xml, and indexables.xml files will have a prefix that serves to identify them for their specific profile. For example, the prefix "dc" is seen with files of the Dublin Core profile, found in the "dc" folder within the \\geoportal\WEB-INF\classes\gpt\metadata directory, such as dc-definition.xml, dc-template.xml, and dc-indexables.xml.
-|}
+TODO - ADD TABLE BACK IN
 
 '''Note:''' You will notice that there are ''definition.xml'' file references in the ''schemas.xml'' that are not associated with a ''template.xml'' file. For example, in ''schemas.xml'' there is a reference to the ''opensearch-definition.xml'' file, from the ''\\gpt\metadata\other'' directory. If you open the ''opensearch-definition.xml'' file in a text editor, you notice that there is no reference to a ''template.xml'' file. This is the same for the ''georss-definition.xml'' file which is also in that same directory. These files are used to generate metadata when the '''Register a resource on the network''' publish method is chosen. Instead of a ''template.xml'' file, an xslt transformation is applied. In the opensearch and georss cases, the default transformation is to Dublin Core, using the file ''opensearch-toDC.xslt'' or ''georss-toDC.xslt'' transformations. A similar transformation is applied when OGC GetCapabilities documents are transformed into discoverable metadata for viewing in the geoportal web interface. The transformations for the OGC GetCapabilities documents are found in the ''\\gpt\metadata\ogc'' directory.
 

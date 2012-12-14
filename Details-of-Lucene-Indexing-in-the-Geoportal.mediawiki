@@ -26,102 +26,12 @@ Instructions for [[#How to define a new property meaning]] are provided later in
 ==The property-meanings.xml file==
 Before adding new meanings, check the ''property-meanings.xml'' file to see if an existing meaning will suit your need. Some of the meanings already defined in the file are listed in the table below, along with any functionality the geoportal code associates with that meaning. Additional meanings defined for ISO-based standards are also found in the ''property-meanings.xml'' file, but are not listed in the table. By using existing meanings, the effort to upgrade to future versions of the Geoportal Server is minimized. The existing meanings should satisfy most of the search needs.
 
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
-!style="border-style: solid; border-width: 1px"| property-meaning name
-!style="border-style: solid; border-width: 1px"| description
-!style="border-style: solid; border-width: 1px"| geoportal function
-|-
-|style="border-style: solid; border-width: 1px"| uuid
-|style="border-style: solid; border-width: 1px"| geoportal's primary key for identifying the document.
-|style="border-style: solid; border-width: 1px"| Typically you will see this value in URLs. For example: http://host:port/geoportal/rest/document?id=[uuid]
-|-
-|style="border-style: solid; border-width: 1px"| fileIdentifier
-|style="border-style: solid; border-width: 1px"| Represents an identifier from within the metadata document. Not all metadata standards support an internal identifier metadata element. If present, it is recommended that it be globally unique.
-|style="border-style: solid; border-width: 1px"| Used by the geoportal to avoid duplication of resources and as an alternative identifier for most of the REST-based functions. For example: http://host:port/geoportal/rest/document?id=[fileIdentifier]
-|-
-|style="border-style: solid; border-width: 1px"| sys.siteuuid
-|style="border-style: solid; border-width: 1px"| Internally used by the geoportal, associated with documents that are harvested from remote catalogs. Is the identifier of the remote catalog, and is available . Do not alter this.
-|style="border-style: solid; border-width: 1px"| Available for query.
-|-
-|style="border-style: solid; border-width: 1px"| dateModified
-|style="border-style: solid; border-width: 1px"| geoportal's modification datestamp associated with the last occurance that the resource's XML was updated.
-|style="border-style: solid; border-width: 1px"| Used in the Additional Options dialog on the geoportal Search page, and for sorting by date.
-|-
-|style="border-style: solid; border-width: 1px"| geometry
-|style="border-style: solid; border-width: 1px"| Represents the bounding envelope associated with the resource.
-|style="border-style: solid; border-width: 1px"| Used for spatial queries.
-|-
-|style="border-style: solid; border-width: 1px"| keywords
-|style="border-style: solid; border-width: 1px"| Keywords associated with the resource.
-|style="border-style: solid; border-width: 1px"| Available for query. 
-|-
-|style="border-style: solid; border-width: 1px"| body
-|style="border-style: solid; border-width: 1px"| Non-specific query; a catch-all for indexing and searching text in a metadata document.
-|style="border-style: solid; border-width: 1px"| If you want to index a certain element, but do not plan to query for that specific element, index it as body.
-|-
-|style="border-style: solid; border-width: 1px"| anytext
-|style="border-style: solid; border-width: 1px"| Anytext is not actually indexed. It represents a collection of properties that will be searched when the queriable anytext is specified.
-|style="border-style: solid; border-width: 1px"| General searches that are not directed to a specific property are anytext queries.
-|-
-|style="border-style: solid; border-width: 1px"| title
-|style="border-style: solid; border-width: 1px"| Title of the resource.
-|style="border-style: solid; border-width: 1px"| Used when the resource's title is displayed, for example in the list of search results on the Search page.
-|-
-|style="border-style: solid; border-width: 1px"| title.org
-|style="border-style: solid; border-width: 1px"| Captures the original title as provided from a resource's GetCapabilities response.
-|style="border-style: solid; border-width: 1px"| Enables geoportal to search both a user-given title for a registered resource, and its original title as per the GetCapabilities response.
-|-
-|style="border-style: solid; border-width: 1px"| abstract
-|style="border-style: solid; border-width: 1px"| Abstract associated in the resource.
-|style="border-style: solid; border-width: 1px"| Maps to the information displayed as text below the title or a record in the list of search results.
-|-
-|style="border-style: solid; border-width: 1px"| contentType
-|style="border-style: solid; border-width: 1px"| Esri concept for catagorizing resources.
-|style="border-style: solid; border-width: 1px"| Used for generating the icon for the resource listed in Search page results, and also as a filter on the Additional Options dialog.
-|-
-|style="border-style: solid; border-width: 1px"| dataTheme
-|style="border-style: solid; border-width: 1px"| ISO Topic Catagory code associated with the resource. ISO has defined the Topic Category codelist in the 19115 standard.
-|style="border-style: solid; border-width: 1px"| Maps to the ISO Categories in the Additional Options dialog.
-|-
-|style="border-style: solid; border-width: 1px"| resource.url
-|style="border-style: solid; border-width: 1px"| Primary endpoint for accessing the resource through the internet.
-|style="border-style: solid; border-width: 1px"| Used for generation of links in search results. For example, it is the URL accessed when the Preview or Open link is clicked. It is also sometimes used to determine the Esri contentType for the resource.
-|-
-|style="border-style: solid; border-width: 1px"| thumbnail.url
-|style="border-style: solid; border-width: 1px"| URL to the thumbnail image for the resource.
-|style="border-style: solid; border-width: 1px"| Used for generation of the thumbnail image next to the resource in the list of search results.
-|-
-|style="border-style: solid; border-width: 1px"| website.url
-|style="border-style: solid; border-width: 1px"| URL to a website associated with the resource.
-|style="border-style: solid; border-width: 1px"| Used for generation of a website link for the resource in the list of search results.
-|}
+TODO - ADD TABLE BACK
 
 Each property-meaning in the ''property-meanings.xml'' file has attributes. These attributes for property-meanings are described below.
 
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
-!style="border-style: solid; border-width: 1px"| Attribute Name
-!style="border-style: solid; border-width: 1px"| Description
-|-
-|style="border-style: solid; border-width: 1px"| name
-|style="border-style: solid; border-width: 1px"| Unique name for the meaning in this file, and should match the meaning="" attribute in the definition.xml file. The name designated becomes a Lucene field that can be used for advanced searches, as per Lucene documentation. For example, designating a name of title and then typing title:water on your geoportal search page will only return items with water in the index Lucene has associated with the property-meaning title.
-|-
-|style="border-style: solid; border-width: 1px"| meaningType
-|style="border-style: solid; border-width: 1px"| Used to flag metadata elements that are tied to functionality within the geoportal. It is good practice to avoid altering the meaningType of a property-meaning.
-|-
-|style="border-style: solid; border-width: 1px"| valueType
-|style="border-style: solid; border-width: 1px"| Data type of the property value, e.g. Double, Geometry, Long, String, or Timestamp.
-|-
-|style="border-style: solid; border-width: 1px"| comparisonType
-|style="border-style: solid; border-width: 1px"| Indicates how Lucene will index the property values. There are three options defined in the ''property-meaning.xml'' file:
-*'''term''': phrases associated with this attribute are tokenized. For example, if "San Diego" is the word that is being stored, if it is associated with a meaning that has a '''comparisonType''' of '''term''', it will be stored as two separate words "San" and "Diego". Terms are also stored in a lowercase form, e.g. "san" and "diego".
-*'''keyword''': phrases associated with this attribute are not tokenized. For example, if "San Diego" is the word that is being stored, if it is associated with a meaning that has a '''comparisonType''' of '''keyword''', it will be stored as one phrase. A search for "San" will not return the record; only a search for "San Diego". Keywords are also stored in a lowercase form, e.g., "san diego". 
+TODO - ADD TABLE BACK
 
-'''Note:''' There is an issue with how lucene parses out property-meanings with the comparisonType set to 'keyword' if the value is a phrase containing a dash, a space, or an underscore. The limitation is that the specific field must be targeted, e.g., why ''keywords:"surface temperature"'' may retrieve results but searching for just ''"surface temperature"'' may not. The workaround is to index the values twice. This means that you not only index certain metadata fields as keywords (or dataTheme, or other indices that leverage comparisonType="keywords"), but you also index them as something more general. For example, you may set a property-meaning like 'body' from the property-meanings.xml file to index the same field as your keywords or dataTheme. You would set this property meaning="body" in the indexables.xml file.
-
-*'''value''': items associated with this attribute are stored as values, not phrases or words. Items are case-sensitive. An example would be the '''fileIdentifier''' meaning. Parameters with a '''meaning="fileIdentifier"''' likely hold unique identification strings, such as ''{F56408D6-4325-484C-B753-5E8FD4421E31}''. Searching for part of the string, such as "E31" will not retrieve the record because the string is stored as a complete value and not parsed. Searching for the string "{f56408d6-4325-b753-5e8fd4421e31}" will also not return the record because the value stored is case-sensitive.
-|}
 Some property-meanings have one or two additional sub-elements, '''<dc>''' and '''<consider>'''.
 *The '''<dc>''' element stands for "Dublin Core". The '''<dc>''' element facilitates the connection of property-meanings to Dublin Core concepts. This is essential to supporting the CS-W OGCORE profile, defining what is queriable and returnable through CS-W. Within the '''<dc>''' element, there are is an attribute for name and for aliases. The name attribute defines the name of the Dublin Core element. The aliases attribute defines alternate words that will be recognized when supplied as a CS-W property name.
 *The '''<consider>''' element is used only for the '''anytext''' property. It defines other property-meanings that should be included when a search target is '''anytext'''. For example, the property-meaning for anytext is shown below. Because anytext has four other property-meanings listed in its '''<consider>''' element, a search for anytext results in the title, abstract, keywords, and body properties being searched.
