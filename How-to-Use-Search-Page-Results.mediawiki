@@ -18,7 +18,7 @@ The browse graphic enables users to see an image of the resource as defined by i
 ===Result Icon===
 The result's icon allows users to know what type of resource is being described, e.g. its content type. The metadata element ''contentType'' was created by Esri to help classify metadata documents for use in Esri software. Most metadata standards do not implement a ''contentType'' element; therefore, the Geoportal Server uses information within metadata documents to attempt to assign a content type value to records. If it cannot find information to assign a content type, it will assign the document to the '''Resource Undetermined''' category. The icons and associated resource type are shown below.
 
-[[File:contentType.png]]
+[[contentType.png]]
 
 ===Search Result Footprints===
 Search Result footprints allow users to see what the spatial extent of the selected resource. For each resource in the search results, a footprint of that resource's spatial extent is shown in the search results footprint map. As you scroll over the footprints in that map, the corresponding resource for that footprint will be highlighted in the search results list. Conversely, if you scroll over a particular resource in the list of search results, its spatial extent will be highlighted on the map.

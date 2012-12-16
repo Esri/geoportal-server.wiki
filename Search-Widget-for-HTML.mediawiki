@@ -1,10 +1,10 @@
 The Geoportal Search Widget for HTML can easily be included in other web pages or applications to enable searching the Geoportal. Users can type a search term or lucene search query in the search field, and retrieve a pop-up list of records that match that search. To see an example, access the geoportal's widget examples page, and enter a search term in the HTML widget interface that displays.
 
-[[File:searchWidget1.png]]
+[[searchWidget1.png]]
 
 Pop-up window displaying search results:
 
-[[File:searchWidget2.png]]
+[[searchWidget2.png]]
 
 ==How to Configure==
 Installing the Geoportal Search Widget for HTML consists of copying two lines of code and pasting it into the HTML page where you want the widget to appear. The first line of code references the JavaScript API that contains required tools for the search widget. The second line of code references the Geoportal catalog and provides the medium for searching. In the second line of code, replace "server_name" with your organization's Geoportal server.

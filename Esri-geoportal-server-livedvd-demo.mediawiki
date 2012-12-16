@@ -1,4 +1,4 @@
-[[File:Geoportal_LiveDVD_Screen_Shot.png|350px|thumb|Right|Esri Geoportal Server LiveDVD Demo Screen Shot]]
+[[Geoportal_LiveDVD_Screen_Shot.png|350px|thumb|Right|Esri Geoportal Server LiveDVD Demo Screen Shot]]
 The Esri Geoportal Server LiveDVD Demo is a preinstalled and preconfigured version of the Esri Geoportal Server in its own self-contained Linux operating system. Just boot and go.
 
 ===What's Included===

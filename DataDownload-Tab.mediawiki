@@ -3,7 +3,7 @@ The Download page is an optional component providing Extract Data and Email Task
 When downloading data, a user will draw the area they wish to download, select layers for download, select an output format for the data, and supply their E-Mail address. The geoportal data download page will then use the input information as inputs to the data download geoprocessing service. When the request has been completed, an E-Mail message will be sent to the user with an attached ZIP file of their data. See [[How to Use the Data Download Feature]] for more details.
 
 The figure below shows the primary components of the Data Download functionality and the communication interfaces among them.
-[[File:download_components.png]]
+[[download_components.png]]
 
 For Data Download to be functional in the geoportal, the following must be present and configured:
 * A map service to provide the view of the downloadable data
@@ -39,7 +39,7 @@ The geoprocessing task used for the geoprocessing service is created by followin
 From one map document will come both the map service and the geoprocessing service. This one map document - your ''DataDownload.mxd'' - must be prepared for the Extract Data and Email Task. This map document will be used to create a map and geoprocessing service within ArcGIS Server that will appear on the Download page of the geoportal. The geoprocessing service will be used to clip and deliver the data to the end user.
 
 '''Caution:''' The geoportal Download page can only display layers within one level of a Group layer in the Map Service. For example, below are three screenshots of the Table of Contents in ArcMap for three different mxd map documents. The one on the left would display all layers for download in the geoportal. The one in the middle would also display all the layers, even though they are within a Group layer. The one on the right would not display the layers in the second Group layer, because they are a Group within a Group.
-[[File:group_within_group.png]]
+[[group_within_group.png]]
 
 To prepare the DataDownload.mxd document do the following:
 

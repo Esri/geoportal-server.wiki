@@ -15,7 +15,7 @@ The [[Components|suite of software modules]] includes the following:
 *Widgets for searching geoportals from an HTML page, a Flex-based viewer, or a Silverlight-based viewer
 
 The basic components of a Geoportal Server implementation are shown below. 
-[[File:GeodiscoverySuiteComponents.png]]
+[[GeodiscoverySuiteComponents.png]]
 
 ==What is a resource?==
 A resource - in geoportal terms - is information, data, or a repository that hosts information or data. Resources can be metadata records, web services, Wikipedia articles, Flickr® content, YouTube videos, SharePoint® documents, RSS feeds, KML documents, REST URLs, metadata catalogs, and more.

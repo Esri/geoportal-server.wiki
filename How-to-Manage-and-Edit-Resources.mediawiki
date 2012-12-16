@@ -85,39 +85,39 @@ When results are returned, you can work with each resource individually, or if y
 !style="border-style: solid; border-width: 1px"| Description
 !style="border-style: solid; border-width: 1px"| Type of resource
 |-
-|style="border-style: solid; border-width: 1px"| View [[File:view.gif]]
+|style="border-style: solid; border-width: 1px"| View [[view.gif]]
 |style="border-style: solid; border-width: 1px"| Opens a new window displaying the raw metadata XML for the resource.
 |style="border-style: solid; border-width: 1px"| metadata resource
 |-
-|style="border-style: solid; border-width: 1px"| History [[File:history.gif]]
+|style="border-style: solid; border-width: 1px"| History [[history.gif]]
 |style="border-style: solid; border-width: 1px"| Navigates to the '''Synchronization History''' page, where it is possible to view reports on the synchronization sessions.
 |style="border-style: solid; border-width: 1px"| registered resource on the network
 |-
-|style="border-style: solid; border-width: 1px"| Edit [[File:edit.gif]]
+|style="border-style: solid; border-width: 1px"| Edit [[edit.gif]]
 |style="border-style: solid; border-width: 1px"| If the resource was published using an online form in the geoportal interface, then this icon will be activated. It opens the form and allows users to change the resource's metadata (for metadata resources) or registration information (for registered resources on the network). This button will be grayed out if the record was published through Upload, the Publish Client, or synchronization from another resource.
 |style="border-style: solid; border-width: 1px"| metadata resource and registered resource on the network
 |-
-|style="border-style: solid; border-width: 1px"| Download [[File:download.gif]]
+|style="border-style: solid; border-width: 1px"| Download [[download.gif]]
 |style="border-style: solid; border-width: 1px"| Allows the owner of the resource to download the metadata resource from the geoportal. The downloaded XML document can be imported in ArcCatalog with the original dataset or updated using external XML editors.
 |style="border-style: solid; border-width: 1px"| metadata resource
 |-
-|style="border-style: solid; border-width: 1px"| Synchronize content [[File:sync.gif]]
+|style="border-style: solid; border-width: 1px"| Synchronize content [[sync.gif]]
 |style="border-style: solid; border-width: 1px"| Initiates a synchronization session immediately upon clicking. Once clicked, the user will be prompted to continue and synchronization will begin.
 |style="border-style: solid; border-width: 1px"| registered resource on the network
 |-
-|style="border-style: solid; border-width: 1px"| Cancel Synchronization [[File:cancel_sync.gif]]
+|style="border-style: solid; border-width: 1px"| Cancel Synchronization [[cancel_sync.gif]]
 |style="border-style: solid; border-width: 1px"| If the resource is being synchronized at this moment, this icon will replace the Synchronize content icon. Clicking the Cancel synchronization icon will prompt the user if he/she wants to cancel the synchronization process. If he/she chooses to cancel it, all records that have already been synchronized during that session will remain in the geoportal, but the synchronization session will immediately halt.
 |style="border-style: solid; border-width: 1px"| registered resource on the network
 |-
-|style="border-style: solid; border-width: 1px"| Delete [[File:delete.gif]]
+|style="border-style: solid; border-width: 1px"| Delete [[delete.gif]]
 |style="border-style: solid; border-width: 1px"| Allows the owner of the resource to delete the selected resource from the collection.
 |style="border-style: solid; border-width: 1px"| metadata resource and registered resource on the network
 |-
-|style="border-style: solid; border-width: 1px"| Find Parent Resource [[File:find_parent.gif]]
+|style="border-style: solid; border-width: 1px"| Find Parent Resource [[find_parent.gif]]
 |style="border-style: solid; border-width: 1px"| Will find and display the parent resource from which the selected resource is synchronized.
 |style="border-style: solid; border-width: 1px"| metadata resource
 |-
-|style="border-style: solid; border-width: 1px"| Find Child Resources [[File:find_child.gif]]
+|style="border-style: solid; border-width: 1px"| Find Child Resources [[find_child.gif]]
 |style="border-style: solid; border-width: 1px"| Will find and display all resources synchronized from the selected registered network resource.
 |style="border-style: solid; border-width: 1px"| registered resource on the network
 |}
@@ -128,7 +128,7 @@ There are a number of ways to edit resources published to the geoportal. Best pr
 Sometimes it is not possible to edit metadata at the source. In these cases, it is possible to use tools provided by the geoportal to edit the information about the resource. For example, if you used the geoportal's dedicated editor to create metadata manually, then you can use the dedicated editor to edit and update the metadata. Or if you uploaded the metadata or it was synchronized from a registered resource on the network, you can edit the metadata using an external metadata editor. These two methods are described below.
 
 ===Edit metadata using the geoportal editor===
-The geoportal metadata editor is accessed from the '''Administration''' tab, when a publisher or administrator clicks the pencil icon [[File:edit.gif]] next to a record in the document table. The metadata editor form is loaded and populated with the information previously entered describing the resource. After updating information in the form, click the '''Save''' button at the bottom of the screen. The old information will be replaced with your new information, and the resource is republished.
+The geoportal metadata editor is accessed from the '''Administration''' tab, when a publisher or administrator clicks the pencil icon [[edit.gif]] next to a record in the document table. The metadata editor form is loaded and populated with the information previously entered describing the resource. After updating information in the form, click the '''Save''' button at the bottom of the screen. The old information will be replaced with your new information, and the resource is republished.
 
 '''Caution:'''If the metadata was not created using the geoportal metadata editor, then the pencil icon will be grayed out, and the edit option will not be available.
 

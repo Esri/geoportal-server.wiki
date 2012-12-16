@@ -13,7 +13,7 @@ To understand the design of the Web Harvester, you must understand its underlyin
 ==Modules==
 The Web Harvester consists of the following modules (Figure 1). These are described in detail below:
 
-[[File:web_harvester_graphic1.png]]
+[[web_harvester_graphic1.png]]
 ===Engine===
 The engine encapsulates core functionality of the Web Harvester. It controls the lifecycle of all dependent modules, and provides error handling, statistic collection, and report generation. It also produces and sends notification emails.
 ===Task Queue===
@@ -60,7 +60,7 @@ This represents an item which can be published to the Geoportal Server catalog. 
 ====Native interface====
 Native is just like the Publishable interface except it carries information about the remote repository itself. The Native interface has no new methods or fields and serves only to identify the semantics of the native resource description. 
 
-[[File:web_harvester_graphic2.PNG]]
+[[web_harvester_graphic2.PNG]]
 
 ===The query package:com.esri.gpt.framework.resource.query===
 Classes from this package define workflow.
@@ -71,7 +71,7 @@ The only function of the Query interface is to be executed. Once executed it sho
 ===Result interface===
 The Result interface provides a way to iterate over all the records from the repository matching query criteria.
 
-[[File:web_harvester_graphic3.PNG]]
+[[web_harvester_graphic3.PNG]]
 
 ===Persistency===
 The system can preserve protocol persistency. Each time user creates site to harvest, it declares a protocol which will be saved together with all site data into the database.

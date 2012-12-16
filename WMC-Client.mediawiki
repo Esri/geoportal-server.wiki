@@ -12,12 +12,12 @@ The following are steps to Download the WMC Client and Add it to the toolbar in 
 *Start ArcMap.
 *Click '''Customize > Customize Mode'''. The Customize window appears.
 *In the '''Customize''' dialog, select the '''Commands''' tab.
-*Scroll down through the list of Commands and select '''Geoportal'''. Select the '''WMC Client''' icon [[File:wmc_client.png]] under the Commands list on the right, and drag the icon to a toolbar in ArcGIS Desktop.
+*Scroll down through the list of Commands and select '''Geoportal'''. Select the '''WMC Client''' icon [[wmc_client.png]] under the Commands list on the right, and drag the icon to a toolbar in ArcGIS Desktop.
 *After dragging the icon, click '''Close''' to close the Customize window.
 
 ==Use WMC Client==
 WMC files are created either by saving the file through map viewing clients that support the WMC format, or by creating the WMC file through an XML editor. Instructions below assume that you have a WMC file that you want to use in ArcMap.
-*Open ArcMap and click the '''Open WMC Document''' [[File:wmc_client.png]] button
+*Open ArcMap and click the '''Open WMC Document''' [[wmc_client.png]] button
 *Enter the filepath to your saved WMC file, or click '''Browse''' and navigate to the file
 *Highlight the file and click '''Open'''
 *Once the file name is transferred to the '''Open Web Map Context Document''' dialog, click '''Open''' again

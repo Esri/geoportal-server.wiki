@@ -20,7 +20,7 @@ Change to the <code>tomcat6/conf/Catalina/localhost</code> directory and make th
 
 Open the <code>geoportal.xml</code> file in vi for eidting. Edit the file as shown in the table below.
 
-[[File:Geoportal Code JDBC.png]]
+[[Geoportal Code JDBC.png]]
 
 Reboot your computer for all changes to take effect.
 

@@ -18,11 +18,11 @@ This document is divided into two main sections:
 '''Step 2'''.	Go to the <Tomcat directory>\webapps\geoportal folder and inspect the folder modified dates.  Make a note of the folder dates (they should all be the same).  
 : ('''''Why?'''  We want to identify a date that separates the base geoportal installation files from the files that have been added or modified by the user'')
 : '''Example''':  date to note is 5/18/2011
-:[[File:Upgrading-fileSystem-A-step2.jpg]]
+:[[Upgrading-fileSystem-A-step2.jpg]]
 
 '''Step 3'''.	Open command window in the <Tomcat directory>\webapps\geoportal folder
 : '''example''':  
-:[[File:Upgrading-fileSystem-A-step3.jpg]]
+:[[Upgrading-fileSystem-A-step3.jpg]]
 
 '''Step 4'''.	Run an xcopy command to copy files newer than the date you identified in Step 2.  The pattern of the xcopy command will be:
 xcopy <source files pattern> <destination path> /D:<mm-dd-yyyy> /S
@@ -37,7 +37,7 @@ where
 
 '''Step 5'''.	Check that the files you expect to be copied were transferred to the directory you created in Step 1.
 : '''Example''':
-:[[File:Upgrading-fileSystem-A-step5.jpg]]
+:[[Upgrading-fileSystem-A-step5.jpg]]
  
 ===End Result:===  
 You should have an archive of all of your deployed geoportal user configuration and user modifications.
@@ -58,15 +58,15 @@ You should have an archive of all of your deployed geoportal user configuration 
 
 '''Step 3'''.	Make a copy of geoportal.war and rename it as geoportal.zip
 : '''Example''':  
-:[[File:Upgrading-fileSystem-B-step3.jpg]]
+:[[Upgrading-fileSystem-B-step3.jpg]]
  
 '''Step 4'''.	Unzip geoportal.zip
 : '''Example''':
-: [[File:Upgrading-fileSystem-B-step4.jpg]]
+: [[Upgrading-fileSystem-B-step4.jpg]]
  
 '''Step 5'''.	Go back to the directory where your geoportal user changes are stored
 : '''example''':  C:\geoportalServer\myGeoportalConfig 
-: [[File:Upgrading-fileSystem-B-step5.jpg]] 
+: [[Upgrading-fileSystem-B-step5.jpg]] 
 
 '''Step 6'''.	Sequentially go through each file in each subdirectory of your saved geoportal user changes and either:
 # Copy the file to the newRelease geoportal folder (created from unzipping the geoportal.war file), if the file does not exist there already
@@ -76,17 +76,17 @@ You should have an archive of all of your deployed geoportal user configuration 
 ** Install Notepad++ (http://notepad-plus-plus.org/download).  
 ** Open both old and new files in Notepad++.  
 ** Use the Compare Plugin to locate modified or new lines.  
-:[[File:Upgrading-fileSystem-B-step6.jpg]]
+:[[Upgrading-fileSystem-B-step6.jpg]]
 ** Copy any desired changes from the old myGeoportalConfig to the new newRelease version of the file.
 ** Save changes in the newRelease version of the file.
 
 '''Step 7'''.	Select all the files inside the newRelease version of the geoportal folder.
 : '''example''':  all files inside C:\geoportalServer\newRelease\geoportal-1.1\Web Applications\Geoportal\geoportal
-: [[File:Upgrading-fileSystem-B-step7.jpg]]
+: [[Upgrading-fileSystem-B-step7.jpg]]
 
 '''Step 8'''.	Zip all the file contents to geoportal.zip
 : '''Example''':  
-: [[File:Upgrading-fileSystem-B-step8.jpg]]
+: [[Upgrading-fileSystem-B-step8.jpg]]
 
 '''Step 9'''.	Rename geoportal.zip as geoportal.war
 

@@ -20,16 +20,16 @@
 * Go to the File menu
 * Choose  'Switch Workspace' and then 'Other ...'
 * In the dialog that opens, you need to select a workspace to use.  
-::[[File:eclipseFromWar00.png|none|thumb|click to enlarge]] 
+::[[eclipseFromWar00.png|none|thumb|click to enlarge]] 
 * Click the Browse button and navigate to and select the folder from Step 1 that you want to use
 * Click OK
 ; Step 3. Import Geoportal WAR
 * Go to the File menu
 * Select 'Import...'
-::[[File:eclipseFromWar01.png|none|thumb|click to enlarge]]
+::[[eclipseFromWar01.png|none|thumb|click to enlarge]]
 :: (Import Select dialog opens)
 * Choose 'Web', 'WAR file' in the Import Select dialog, and click 'Next'
-::[[File:eclipseFromWar02.png|none|thumb|click to enlarge]] 
+::[[eclipseFromWar02.png|none|thumb|click to enlarge]] 
 * Next to 'WAR file:', click the Browse button and navigate/select geoportal.war from your unzipped distribution folder (under ../Web Applications/Geoportal)
 * 'Web project:' should automatically get populated to 'geoportal'
 * Select the 'Target runtime', or create a new target runtime (see link).  Click Next
@@ -37,7 +37,7 @@
 * Click Finish
 
 Wait while Eclipse builds the 'geoportal' project in your workspace from the geoportal.war.  The final result should look like this:
-::[[File:eclipseFromWar03.png|none|thumb|click to enlarge]] 
+::[[eclipseFromWar03.png|none|thumb|click to enlarge]] 
 
 At this point, you are technically finished and ready to make edits and/or changes to your configuration or JSP pages.
 
@@ -56,7 +56,7 @@ Once you have successfully imported the geoportal.war and created a geoportal pr
 The quick answer is the configuration files that are normally in the WEB-INF directory are now located in the Java Resources > src folder of the project.  Expand 'Java Resources' in the Project Explorer window, then expand the 'src' folder.  You will then find all the files that will end up getting deployed to <code>WEB-INF/classes</code> for your geoportal web app.  
 
 In Java Resources > src, the files are arranged in folders corresponding to the deployment path within <code>WEB-INF/classes</code>.  For example, <code>gpt.xml</code> gets deployed to <code>WEB-INF/classes/gpt/config</code> will be found in the <code>gpt.config</code> folder of the src directory.
-::[[File:whereIsGptXml.png|none|thumb|click to enlarge]] 
+::[[whereIsGptXml.png|none|thumb|click to enlarge]] 
 
 
 ;Locations for other commonly accessed configuration files:

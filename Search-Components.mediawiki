@@ -1,6 +1,6 @@
 The primary components associated with the execution of a search against the geoportal metadata catalog are depicted in the figure below. 
 
-[[File:search_components.png]]
+[[search_components.png]]
 
 The website search page exposes a service endpoint for metadata discovery. Requests from the page are processed by a SearchController component that, in turn, executes requests through the SearchEngine component.
 

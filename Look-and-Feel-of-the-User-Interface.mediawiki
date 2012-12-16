@@ -54,7 +54,7 @@ The simplest way to create your own color theme is to use one of the pre-defined
 * Open the <tt>preview.css</tt> and modify it as well to define styling. This <tt>preview.css</tt> file defines styles for the geoportal live services previewing page.
 * Open the images directory in your new folder, and replace any of the images with your own.
 
-  [[File:Tip.png|Tip!]] To change the banner, you can do either of the following:
+  [[Tip.png|Tip!]] To change the banner, you can do either of the following:
     * Name your banner image 'banner.jpg', and copy it into this image folder, thus overwriting the default banner.jpg file.
     * If your banner image has a different name, you can find the reference to the banner.jpg file in the main.css file, and change it to match the name of your banner image.
 * Follow the steps in the Change the default color theme to another pre-defined one topic above to reference your new theme in <tt>lookAndFeel.jsp</tt>.

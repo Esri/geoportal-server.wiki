@@ -18,7 +18,7 @@ To carry out these instructions, you will need to download the [http://sourcefor
 
 ==Installation==
 * Create a new folder called 'geoportal' and copy the geoportal svn repository into a [https://sourceforge.net/scm/?type=svn&group_id=306452 geoportal trunk checkout]:<code>https://geoportal.svn.sourceforge.net/svnroot/geoportal/Geoportal/trunk</code>
-* Download the ''[http://sourceforge.net/tracker/?func=detail&aid=3506469&group_id=306452&atid=1291153 build_from_ant.zip]'' file, and unzip. Drop the ''build_from_ant'' folder into the  geoportal directory from the previous step.[[File:build_from_ant_copy.png]]
+* Download the ''[http://sourceforge.net/tracker/?func=detail&aid=3506469&group_id=306452&atid=1291153 build_from_ant.zip]'' file, and unzip. Drop the ''build_from_ant'' folder into the  geoportal directory from the previous step.[[build_from_ant_copy.png]]
 * Make a backup copy of the ''\\build_from_ant\build\local.properties-example'' file. Then change the name of the original ''local.properties-example'' file to ''local.properties''
 * Open ''local.properties'' and adjust the configuration options to match your environment. Notice that this file has configurations for a local and remote environment. In the file you will specify the following for each - Note, if you are only deploying in one or the other environment, you don't have to fill out the information for the environment you will not use:
 ** Tomcat Access information

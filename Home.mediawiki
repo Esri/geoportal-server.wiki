@@ -15,5 +15,5 @@ For more information visit the [http://esriurl.com/geoportalserver Geoportal Ser
 * [[Esri Geoportal Server LiveDVD Demo]]
 
 ----
-[[File:Tip.png|Tip!]] The geoportal interface includes 'context-sensitive' help, meaning you can click the &quot;Help&quot; link at the top of any geoportal webpage to get help on functionality associated with that page.
+[[Tip.png|Tip!]] The geoportal interface includes 'context-sensitive' help, meaning you can click the &quot;Help&quot; link at the top of any geoportal webpage to get help on functionality associated with that page.
 ----

@@ -32,7 +32,7 @@ interface.
 
 Below is a picture of the above snippet rendered on an HTML page:
 
-[[File:Gxe_sample_render.png]]
+[[Gxe_sample_render.png]]
 
 
 == Dynamic Logic ==
@@ -109,7 +109,7 @@ The editor definition element <code><g:element></code> binds a user interface co
 
 This is a picture of the above snippet rendered on an HTML page.
 
-[[file:Gxe_sample_editor_piece.png]]
+[[Gxe_sample_editor_piece.png]]
 
 This is the generated XML document.
 

@@ -18,7 +18,7 @@ In addition to the red and blue themes that are distributed with the default geo
 | style="border-style: solid; border-width: 0 1px 1px 0"| green_1_2
 | style="border-style: solid; border-width: 0 1px 1px 0"| green color theme compatible with Geoportal version 1.2
 | style="border-style: solid; border-width: 0 1px 1px 0"| [http://sourceforge.net/tracker/download.php?group_id=306452&atid=1291153&file_id=441147&aid=3517598 green_1_2.zip]
-| style="border-style: solid; border-width: 0 1px 1px 0"| [[File:green_1_2.png]]
+| style="border-style: solid; border-width: 0 1px 1px 0"| [[green_1_2.png]]
 |}
 
 ----

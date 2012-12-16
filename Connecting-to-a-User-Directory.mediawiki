@@ -63,7 +63,7 @@ The ''gpt.xml'' file has a section called '''<ldapConnectionProperties>'''. With
 
 Verify that your ''securityPrincipal'' is set to point to the DN of the user who has privileges to connect to the LDAP, and that your ''catalogAdminDN'' is configured to the DN of a Geoportal Administrator user. The graphic below shows that these are two different users, and where they would be in our example DIT.
 
-:[[File:security_catalog_dn.png]]
+:[[security_catalog_dn.png]]
 
 ==Configure the geoportal for Windows Active Directory, Oracle Internet Directory, or IBM Tivoli Directory Server==
 By default, the geoportal ''gpt.xml'' user directory integration is configured for Apache Directory Server. This section provides instructions for configuring the geoportal to integrate with Windows Active Directory, Oracle Internet Directory, or IBM Tivoli Directory Server. Use these steps and examples as a starting point; it's likely that your organization's configuration may vary from the examples provided. Steps are provided below.
@@ -78,20 +78,20 @@ By default, the geoportal ''gpt.xml'' user directory integration is configured f
 #*In the '''<userAttributeMap><attribute>''' element, find the key for '''username'''. Change the ldapName for this from ''uid'' to ''sAMAccountName''.
 #*In the '''<groups>''' element '''memberAttribute''', change ''uniquemember'' to ''member''.
 #*In '''memberSearchPattern''' change ''(&(objectclass=groupOfUniqueNames)(uniquemember={0}))'' to (''&(objectclass=group)(member:1.2.840.113556.1.4.1941:={0}))''.
-#*Example of the configured file:[[File:windows_ad_example.gif]]
+#*Example of the configured file:[[windows_ad_example.gif]]
 #*Proceed to Step 7.
 #If the directory server software is Oracle Internet Directory, do the following. If not, proceed to Step 6:
 #*In '''displayNameAttribute''' in the '''<users'''> tag, replace ''cn'' with ''uid''.
 #*In the '''usernameSearchPattern''' attribute, change ''(&(objectclass=person)(cn={0}))'' to read ''(&(objectclass=person)(uid={0})).''
 #*In the '''<userAttributeMap> <attribute>''' element, find the key for '''username'''. Verify that the ldapName for this is uid.
 #*In the '''<groups>''' element, find the '''DynamicMemberOfGroupsAttribute''' attribute, and enter ''controlid=2.16.840.1.113894.1.8.3''.
-#*Example of the configured file: [[File:oracle_id.gif]]
+#*Example of the configured file: [[oracle_id.gif]]
 #*Proceed to Step 7.
 #If the directory server software is IBM Trivoli, do the following:
 #*In the '''dynamicMemberOfGroupsAttribute''' '''<groups>''' tag, enter ''ibm-allgroups''.
 #*In the '''dynamicMembersAttribute''', enter ''ibm-allmembers''.
 #*In the '''memberAttribute''', change ''uniquemember'' to ''membe''r.
 #*In the '''memberSearchPattern''', change ''&(objectclass=groupOfNames)(uniquemember={0})'') to ''(&(objectclass=groupOfNames)(member={0}))''.
-#*Example of the configured file: [[File:ibm_trivoli.gif]]
+#*Example of the configured file: [[ibm_trivoli.gif]]
 #*Proceed to Step 7.
 #Save the ''gpt.xml'' file, and restart the geoportal web application for the changes to take effect.

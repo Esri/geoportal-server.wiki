@@ -1,6 +1,6 @@
 A Content Management System (CMS) is software that allows users to enter and change content on a website. There are a number of CMS available, and the geoportal can be integrated within a CMS, or a CMS can be integrated within the geoportal as a new tab (see [[Add Another Tab to the Geoportal Interface]]). A CMS is not a requirement of the geoportal, but integrating one can give a more directed view of the content of the geographic metadata catalog. CMS pages can highlight sets of geographic data and services that are applicable to certain user groups or topics. Several options are available for CMS integration, as illustrated in the figure below:
 
-[[File:cms_geoportal.png]]
+[[cms_geoportal.png]]
 
 *'''Option 1''' - A browser can embed CMS web pages within geoportal web pages through an HTML ''<iframe>'' tag. A typical approach would involve adding a tab to the geoportal user interface that references a CMS starting page.
 *'''Option 2''' - Conversely, a browser can embed geoportal web pages within CMS web pages through an HTML ''<iframe>'' tag. A typical approach would involve adding a tab to the CMS user interface that references a geoportal starting page.

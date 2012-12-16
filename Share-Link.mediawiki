@@ -1,6 +1,6 @@
 This customization enables a '''Share''' link for each metadata record that appears in the search results page. The '''Share''' link allows users to bookmark (i.e., Add to Favorites) or share (i.e., through Digg, MySpace, Google, etc.) a particular metadata record directly from the search results page using technology from [http://www.addthis.com/ AddThis].
 
-[[File:share_link.png]]
+[[share_link.png]]
 
 Follow the steps below to add the '''Share''' link to the geoportal implementation. To perform this customization, access to the geoportal .jsp files on the geoportal web application server is necessary.
 

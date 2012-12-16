@@ -1,6 +1,6 @@
 The primary data store for cataloged metadata documents is a relational database management system. Currently supported databases include: Oracle (9i, 10g ,and 11g), SQL Server (2005 and 2008), and PostgreSQL (8.3 and 8.4). The relational database contains tables (see [[Database Tables]])  associated with: resource approval status, publication method and additional identification attributes. It also contains tables for referenced users (users owning data within the catalog), remote repositories registered for synchronization, and saved searches per user. The geoportal will make use of the standard Java JDBC API when directly communicating with the relational database. The primary components associated with the publication of documents to the geoportal metadata catalog are depicted in the figure below.
 
-[[File:publication_components.png]]
+[[publication_components.png]]
 
 Metadata documents that are classified as either "Approved" or "Reviewed" by an administrator will be sent to the Apache Lucene index used by the geoportal. Documents stored within the index are discoverable through search (see [[Using Lucene Search Text Queries]]). Apache Lucene implements an Analyzer during the indexing (and searching) process. The job of the Analyzer is to tokenize terms, considering language based stop words and stemming. Additional Analyzers are available through the Apache Lucene contribution community. The website has two pages exposing metadata publication end points:
 *An upload page that provides a publisher the ability to upload metadata documents from a hard drive, or from an HTTP end point
@@ -8,7 +8,7 @@ Metadata documents that are classified as either "Approved" or "Reviewed" by an 
 
 The website contains a synchronization process that allows for resource document publication from the external catalogs. The diagram below shows the synchronizer components in more detail.
 
-[[File:synchronization_component.png]]
+[[synchronization_component.png]]
 
 Within the synchronization process the scheduler assigns registered resources to the queue for synchronization. The watchdog is used only in a load balanced environment to ensure the synchronization processes are coordinated. Once the queue receives resource information it acquires the resource connection information through the resource definition element and proceeds through the dedicated synchronization thread. The resource documents are either selected from the target catalog or created based on the resource information available. The output of the selection, iteration, and reading process is an xml document that will be sent through the publication request component described below. The dedicated synchronization thread also creates a report that is visible through the geoportal user interface on the '''Synchronization Report''' page of the resource. As an option on the '''Create''' or '''Edit Resource''' page you can choose to have an e-mail of the synchronization results sent.
 
