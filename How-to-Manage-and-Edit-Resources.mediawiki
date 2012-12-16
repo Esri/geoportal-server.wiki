@@ -11,88 +11,13 @@ TODO - FIX TABLE
 
 When results are returned, you can work with each resource individually, or if you are an Administrative user you can apply changes to the status of all resulting records by checking the '''Apply action to the entire result set''' checkbox. Note, this checkbox will only appear after you have carried out a search using the manage resources search fields, and any status changes you apply will be reflected in the Geoportal Search page after the Lucene index synchronizes with the Geoportal database (a process that occurs at a scheduled time increment set in the Geoportal configuration files).
 *'''For selected records drop down list''': Below the search fields section, there is a drop down box where publishers can dictate specific actions that change the status of selected resources in the resources table. The actions available from the drop down list are different for publishers and administrators. Actions are carried out when a user checks the checkbox next to one or more resources in the resources table, chooses an action, and clicks the '''Execute Actio'''n button. The table below describes the actions and which user roles can access them.
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
-!style="border-style: solid; border-width: 1px"| Action
-!style="border-style: solid; border-width: 1px"| Description
-!style="border-style: solid; border-width: 1px"| Roles that can access
-|-
-|style="border-style: solid; border-width: 1px"| Set as Posted
-|style="border-style: solid; border-width: 1px"| Posted resources have not yet been approved, and therefore cannot be discovered through the geoportal search interface.
-|style="border-style: solid; border-width: 1px"| publisher, administrator
-|-
-|style="border-style: solid; border-width: 1px"| Set as Approved
-|style="border-style: solid; border-width: 1px"| Marks the resource as searchable through the geoportal interface.
-|style="border-style: solid; border-width: 1px"| administrator
-|-
-|style="border-style: solid; border-width: 1px"| Set as Incomplete
-|style="border-style: solid; border-width: 1px"| Marks the resource as not having sufficient information to be approved.
-|style="border-style: solid; border-width: 1px"| publisher, administrator
-|-
-|style="border-style: solid; border-width: 1px"| Set as Disapproved
-|style="border-style: solid; border-width: 1px"| Marks the resource as being reviewed and not approved by the geoportal administrator. Disapproved resources are not discoverable through the geoportal search interface.
-|style="border-style: solid; border-width: 1px"| administrator
-|-
-|style="border-style: solid; border-width: 1px"| Set as Reviewed
-|style="border-style: solid; border-width: 1px"| Marks the resource as having been reviewed by the geoportal administrator, and discoverable in search results.
-|style="border-style: solid; border-width: 1px"| administrator
-|-
-|style="border-style: solid; border-width: 1px"| Transfer Ownership
-|style="border-style: solid; border-width: 1px"| Allows the administrator to select the resource's new owner from a drop down list that appears below the actions drop down box. Changing the ownership of a resource will not change its status or its update date.
-|style="border-style: solid; border-width: 1px"| administrator
-|-
-|style="border-style: solid; border-width: 1px"| Delete
-|style="border-style: solid; border-width: 1px"| Deletes the resource from the geoportal.
-|style="border-style: solid; border-width: 1px"| publisher, administrator
-|-
-|style="border-style: solid; border-width: 1px"| Set Access Level
-|style="border-style: solid; border-width: 1px"| Allows the publisher to determine what groups should be allowed access the resource. For more information, see [[How to Restrict Access to Resources]]
-|style="border-style: solid; border-width: 1px"| publisher, administrator
-|}      
+
+TODO - FIX TABLE
+      
 *'''Resources Table''': This table lists all of the resources returned as a result of the Manage Resources search field criteria. Above the resources table is text indicating how many records were returned and how many are displayed on the page. If many resources are returned, results may span more than one page, and can be navigated using the page number boxes just above the table. There are several headings in the table. The resources in the table can be sorted according to the headings by clicking on the heading. Each record has an empty checkbox and also buttons next to it. Select the record by clicking the checkbox, and then choose an action to be executed from the For selected records drop down list above the table.
 *'''Icons next to each resource in the table''': There are two types of resources in the resource table. One type is metadata documents that are published by uploading, using the Publish Client, synchronized from a network resource, or created using the geoportal editor. The other type is registered resources on the network. In the resources table, each resource button icons next to it. Some buttons appear for both types of resources, whereas others appear only for one or the other. The table below describes the buttons, their functionalities, and with which types of resources they are used.
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
-!style="border-style: solid; border-width: 1px"| Icon name
-!style="border-style: solid; border-width: 1px"| Description
-!style="border-style: solid; border-width: 1px"| Type of resource
-|-
-|style="border-style: solid; border-width: 1px"| View [[view.gif]]
-|style="border-style: solid; border-width: 1px"| Opens a new window displaying the raw metadata XML for the resource.
-|style="border-style: solid; border-width: 1px"| metadata resource
-|-
-|style="border-style: solid; border-width: 1px"| History [[history.gif]]
-|style="border-style: solid; border-width: 1px"| Navigates to the '''Synchronization History''' page, where it is possible to view reports on the synchronization sessions.
-|style="border-style: solid; border-width: 1px"| registered resource on the network
-|-
-|style="border-style: solid; border-width: 1px"| Edit [[edit.gif]]
-|style="border-style: solid; border-width: 1px"| If the resource was published using an online form in the geoportal interface, then this icon will be activated. It opens the form and allows users to change the resource's metadata (for metadata resources) or registration information (for registered resources on the network). This button will be grayed out if the record was published through Upload, the Publish Client, or synchronization from another resource.
-|style="border-style: solid; border-width: 1px"| metadata resource and registered resource on the network
-|-
-|style="border-style: solid; border-width: 1px"| Download [[download.gif]]
-|style="border-style: solid; border-width: 1px"| Allows the owner of the resource to download the metadata resource from the geoportal. The downloaded XML document can be imported in ArcCatalog with the original dataset or updated using external XML editors.
-|style="border-style: solid; border-width: 1px"| metadata resource
-|-
-|style="border-style: solid; border-width: 1px"| Synchronize content [[sync.gif]]
-|style="border-style: solid; border-width: 1px"| Initiates a synchronization session immediately upon clicking. Once clicked, the user will be prompted to continue and synchronization will begin.
-|style="border-style: solid; border-width: 1px"| registered resource on the network
-|-
-|style="border-style: solid; border-width: 1px"| Cancel Synchronization [[cancel_sync.gif]]
-|style="border-style: solid; border-width: 1px"| If the resource is being synchronized at this moment, this icon will replace the Synchronize content icon. Clicking the Cancel synchronization icon will prompt the user if he/she wants to cancel the synchronization process. If he/she chooses to cancel it, all records that have already been synchronized during that session will remain in the geoportal, but the synchronization session will immediately halt.
-|style="border-style: solid; border-width: 1px"| registered resource on the network
-|-
-|style="border-style: solid; border-width: 1px"| Delete [[delete.gif]]
-|style="border-style: solid; border-width: 1px"| Allows the owner of the resource to delete the selected resource from the collection.
-|style="border-style: solid; border-width: 1px"| metadata resource and registered resource on the network
-|-
-|style="border-style: solid; border-width: 1px"| Find Parent Resource [[find_parent.gif]]
-|style="border-style: solid; border-width: 1px"| Will find and display the parent resource from which the selected resource is synchronized.
-|style="border-style: solid; border-width: 1px"| metadata resource
-|-
-|style="border-style: solid; border-width: 1px"| Find Child Resources [[find_child.gif]]
-|style="border-style: solid; border-width: 1px"| Will find and display all resources synchronized from the selected registered network resource.
-|style="border-style: solid; border-width: 1px"| registered resource on the network
-|}
+
+TODO - FIX TABLE	     
 
 ==Editing Resources==
 There are a number of ways to edit resources published to the geoportal. Best practice is to edit metadata at its source, and then republish the metadata so it is updated in the geoportal catalog. For example, if you use ArcGIS Desktop to author and update metadata, you would want to make your edits to the metadata using ArcCatalog, and then republish by either registering your resource on the network, uploading the updated metadata xml, or running the Publish Client. This way, the latest information is published to the geoportal, but the information is also associated with your data resource as well.
