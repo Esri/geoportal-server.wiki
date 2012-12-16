@@ -19,34 +19,7 @@ The query expresses a search seeking for resources having the '''apiso.OperatesO
 
 For example, consider the following two INSPIRE metadata records, '''Example A''' and '''Example B'''. Example A has its '''apiso.ResourceIdentifier''' property set to ''{FC784D97-30F7-4AB0-A9EA-A690D43E1295''}. Example B has its '''apiso.OperatesOn''' property set to the same value. Under these circumstances, the resources related with Example A according to a "usedBy" relationship would include Example B:
 
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
-!style="border-style: solid; border-width: 1px"| Example A
-!style="border-style: solid; border-width: 1px"| Example B
-|-
-|style="border-style: solid; border-width: 1px"| 
- <MD_Metadata xmlns ="http://www.isotc211.org/2005/gmd"
- xmlns:gco ="http://www.isotc211.org/2005/gco" 
- mlns:gmd = http://www.isotc211.org/2005/gmd >
- <INSPIRE metadata for datasets..>
- <identifier>
- <MD_Identifier>
- <gco:CharacterString>
- {FC784D97-30F7-4AB0-A9EA-A690D43E1295} 
- </gco:CharacterString>
- </MD_Identifier>
- </identifier>
- <..>
- </MD_Metadata>
-|style="border-style: solid; border-width: 1px"| 
- <MD_Metadata xmlns ="http://www.isotc211.org/2005/gmd" 
- xmlns:gco ="http://www.isotc211.org/2005/gco" 
- xmlns:gmd =http://www.isotc211.org/2005/gmd >
- <INSPIRE metadata for services..>
- <srv:operatesOn xmlns:xlink =" http://www.w3.org/1999/xlink" 
- uuidref =" {FC784D97-30F7-4AB0-A9EA-A690D43E1295}"/>
- <..>
- </MD_Metadata>
-|}
+TODO - FIX TABLE	     
+
 
 Similarly, it is possible to implement relationships based on the fact that the resource has the same value in a given field (e.g. title, content type).
