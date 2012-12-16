@@ -31,7 +31,7 @@ In this process, you will author three xslt's that are used for communicating wi
 
 ===Author the GetRecords_Request.xslt===
 The geoportal applies a transformation that translates the generic XML from the geoportal user interface into a CS-W GetRecordsRequest that the catalog service can interpret. The code snippet below shows a generic GetRecords_Request.xslt with annotation in the commented sections describing details for important parts of the file. Copy this text into a text editor such as Notepad, and make the adjustments described in the comments.
- <code>
+
  <?xml version="1.0" encoding="UTF-8"?>
  <xsl:stylesheet version="1.0"
  xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
@@ -175,7 +175,8 @@ The geoportal applies a transformation that translates the generic XML from the 
  <xsl:value-of select="/GetRecords/MaxRecords"/>
  </xsl:attribute>
  </xsl:attribute-set>
- </xsl:stylesheet></code>
+</xsl:stylesheet>
+
 When you have finished editing the text, save the file as ''GetRecords_Request.xslt''.
 
 ===Author the GetRecords_Response.xslt===
