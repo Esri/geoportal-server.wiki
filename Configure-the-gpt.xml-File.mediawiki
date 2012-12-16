@@ -2,7 +2,7 @@ Change to the <code>/usr/local/tomcat6/webapps/geoportal/WEB-INF/classes/gpt/con
 
 Open the <code>gpt.xml</code> file in vi and make the edits shown in the table below.
 
-[[Geoportal Code GPT.png]]
+[[128px-Geoportal_Code_GPT.png]]
 
 '''Note:''' Be sure to pay attention to indentation when commenting out sections.
 
