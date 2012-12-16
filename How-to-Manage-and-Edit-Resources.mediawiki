@@ -6,36 +6,8 @@ Resources are managed through the '''Administration > Manage''' interface in the
 ** '''Manage''': brings users to the Manage Resources page, and is activated by default when a user first clicks the Administration tab.
 ** '''Add''': directs users to a list of choices for adding a resource to the geoportal through publishing.
 *'''Manage resources search fields''': The Manage Resources search allows publishers to search through the resources they published to the geoportal. Underneath the Manage Resources text, there are fields that help organize the list of resources. By filling these fields with terms, publishers can filter the records he/she owns to find specific records. Each field is described below. The filters are applied when the publisher clicks '''Search'''. 
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
-!style="border-style: solid; border-width: 1px"| Filter
-!style="border-style: solid; border-width: 1px"| Description
-|-
-|style="border-style: solid; border-width: 1px"| Document title
-|style="border-style: solid; border-width: 1px"| searches the resources' title elements for the search term
-|-
-|style="border-style: solid; border-width: 1px"| Document UUID
-|style="border-style: solid; border-width: 1px"| searches for the DocUID from the geoportal database (will be the same DocUID in the resource's REST URL)
-|-
-|style="border-style: solid; border-width: 1px"| Document owner
-|style="border-style: solid; border-width: 1px"| Select a publisher from this drop down list to search for resources that are owned by that publisher. If you are not a geoportal administrator, this drop down list will only populate with your username.
-|-
-|style="border-style: solid; border-width: 1px"| Approval status
-|style="border-style: solid; border-width: 1px"| Select a status from this drop down list to search for resources that have a status of Posted, Approved, Incomplete, Disapproved, Reviewed, or Draft. If the Any option is selected, then resources will be returned regardless of their status.
-|-
-|style="border-style: solid; border-width: 1px"| Publication method
-|style="border-style: solid; border-width: 1px"| Select a publication method from this drop down list to search for resources that were published to the geoportal by a certain method:
-* Any: resources will be returned regardless of their publication method
-* Registration: resources registered as a network resource
-* Upload: resources published by Uploading
-* Editor: resources published through the Geoportal's Create Metadata form
-* Synchronization: resources published from synchronizing with a registered network resource
-* Batch: resources published using the Geoportal Publish Client
-* Other: resources published by a means other than Registration, Upload, Editor, Synchronization, or Batch
-|-
-|style="border-style: solid; border-width: 1px"| Update date
-|style="border-style: solid; border-width: 1px"| These two fields define the beginning and ending dates between which the resource was most recently updated
-|}	     
+
+TODO - FIX TABLE	     
 
 When results are returned, you can work with each resource individually, or if you are an Administrative user you can apply changes to the status of all resulting records by checking the '''Apply action to the entire result set''' checkbox. Note, this checkbox will only appear after you have carried out a search using the manage resources search fields, and any status changes you apply will be reflected in the Geoportal Search page after the Lucene index synchronizes with the Geoportal database (a process that occurs at a scheduled time increment set in the Geoportal configuration files).
 *'''For selected records drop down list''': Below the search fields section, there is a drop down box where publishers can dictate specific actions that change the status of selected resources in the resources table. The actions available from the drop down list are different for publishers and administrators. Actions are carried out when a user checks the checkbox next to one or more resources in the resources table, chooses an action, and clicks the '''Execute Actio'''n button. The table below describes the actions and which user roles can access them.
