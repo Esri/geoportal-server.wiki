@@ -28,44 +28,7 @@ By registering a resource on the network, you provide connection information to 
 '''Step 2: Fill out info that corresponds to the chosen protocol'''
 After you have chosen the protocol, fields that correspond to that protocol will display. Enter information in the fields. The table below describes what each field means.
 
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
-!style="border-style: solid; border-width: 1px"| Description
-!style="border-style: solid; border-width: 1px"| Field
-|-
-|style="border-style: solid; border-width: 1px"| '''URL'''
-|style="border-style: solid; border-width: 1px"| URL by which the geoportal should access the resource. The geoportal will use the information available from the URL to generate the metadata document describing the resource. You can test that the service is running by clicking the Test button next to the URL input box.
-|-
-|style="border-style: solid; border-width: 1px"| '''Title'''
-|style="border-style: solid; border-width: 1px"| The title of the resource. Some resources, such as CS-W catalogs, have titles by default. Entering a title for a resource that already has a title will result in the new title being displayed on search results.
-|-
-|style="border-style: solid; border-width: 1px"| Additional fields for '''ArcGIS''' protocol
-|style="border-style: solid; border-width: 1px"| 
-* '''REST Url''': the REST URL to the ArcGIS Server service.
-* '''SOAP Url''': Because the REST URL for an ArcGIS Server service is not explicitly associated with its SOAP URL, this allows the SOAP URL to be associated with the resource in the geoportal catalog. If the SOAP URL usually contains "?wsdl", leave this off of the URL, e.g., <nowiki> http://servername/arcgis/services instead of http://servername/arcgis/services?wsdl.</nowiki>
-|-
-|style="border-style: solid; border-width: 1px"| Additional fields for '''ESRI MS''' protocol
-|style="border-style: solid; border-width: 1px"| 
-* '''Port Number''': port upon which the metadata service is running.
-* '''Service Name''': name of the metadata service to be accessed - e.g. Browse_Metadata.
-* '''User Name''': user name if service is secure.
-* '''User Password''': user password if service is secure.
-* '''Root Folder''': if you want to harvest only from a certain publisher's folder, indicate which folder here.
-|-
-|style="border-style: solid; border-width: 1px"| Additional fields for '''OAI''' protocol
-|style="border-style: solid; border-width: 1px"| 
-* '''Prefix''': prefix of the metadata records stored in the OAI database.
-* '''Set''': name of the set or database from which you want to retrieve resources.
-|-
-|style="border-style: solid; border-width: 1px"| Additional fields for '''WAF''' protocol
-|style="border-style: solid; border-width: 1px"| 
-* '''User Name''': if the folder is secure, then this is the username to access to the folder.
-* '''User Password''': if the folder is secure, then this is the password to access to the folder. '''Note''': Subfolders will be automatically included.
-|-
-|style="border-style: solid; border-width: 1px"| Additional fields for '''CSW''' protocol
-|style="border-style: solid; border-width: 1px"| 
-* '''Profile''': CSW profile used to communicate with the resource. If you are registering an Esri Geoportal Server, the CSW profile is usually ''ArcGIS Server Geoportal Extension (GPT)''. For a list of supported CSW profiles and details on how to add support for additional profiles to your geoportal implementation, see [[Supported CSW Profiles for Synchronization]].
-|}
+TODO - FIX TABLE
 
 '''Step 3: Choose additional options for Synchronization'''
 #After you have filled out the additional fields related to the '''Protocol Type''', specify who will own the resources retrieved from the registered resources by choosing a user from the '''Resource ownership''' dropdown.
