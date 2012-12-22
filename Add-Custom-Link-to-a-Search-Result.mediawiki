@@ -64,7 +64,9 @@ Save the file.
 == Update gpt.properties with the link's label ==
 As a final step, open ''\\geoportal\WEB-INF\classes\gpt\resources\gpt.properties, and add a value that will represent the name of the new link to appear on the search result:
 
-```catalog.property.customLink.label.esri   = CustomLink```
+```
+catalog.property.customLink.label.esri = CustomLink
+```
 
 '''Note:''' It doesn't matter where in the ''gpt.properties'' file you add this value. However, the value should begin with the term 'catalog'.
 
