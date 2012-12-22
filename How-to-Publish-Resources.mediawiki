@@ -86,16 +86,18 @@ After you have chosen the protocol, fields that correspond to that protocol will
 * Even for registered endpoints, a geoportal Administrator must approve your endpoint before it can be scheduled for synchronization. See [[How to Manage and Edit Resources]] for more information on managing registered resources.
 
 ==Register an endpoint for federated search==
-Federated search allows users to search a remote endpoint - such as a CSW endpoint, ArcGIS.com, YouTube, etc. - from the Geoportal search interface. The records returned from a federated search are not stored in the geoportal database, but at their respective endpoints. Out of the box, your geoportal is configured to search its own catalog and ArcGIS.com.  You can see this when you go to the geoportal Search page, and expand the "Records shown from:" box to reveal a list of supported search endpoints (see 'federated search' in the table for the Geoportal Search topic - [[How_to_Search_for_Resources#Geoportal_basic_and_advanced_search]].
+Federated search allows users to search a remote endpoint - such as a CSW endpoint, ArcGIS.com, YouTube, etc. - from the Geoportal search interface. The records returned from a federated search are not stored in the geoportal database, but at their respective endpoints. Out of the box, your geoportal is configured to search its own catalog and ArcGIS.com.  You can see this when you go to the geoportal Search page, and expand the "Records shown from:" box to reveal a list of supported search endpoints (see 'federated search' in the table for the Geoportal Search topic - [[How-to-Search-for-Resources]].
 
 There are two ways to register an endpoint for federated search, as described below.
+
 ===CSW endpoints===
-For CSW endpoints, it is possible to register the endpoint using a similar workflow for how you [[#Register a resource on the network]]. Do the following:
+For CSW endpoints, it is possible to register the endpoint as follows:
 * Login to the geoportal as a publisher, and click the Administration tab. Then, click the "register a resource on the network" link.
 * In the Register a Network Resource form, enter the URL of the endpoint you wish to support in the federated search, and also the protocol that matches that endpoint. See [[Supported CSW Profiles for Synchronization]] if you need to know what CSW profiles are supported out of the box, or to configure the geoportal to support additional profiles.
 * Fill out the rest of the form, making sure to deselect the 'Allow this resource to be synchronized at an interval' option (which disables harvesting) and select the 'Include this endpoint on the federated search list' option (which includes the endpoint in the federated search list).
 * Save the form, and  then have a geoportal Administrator user Approve the registered endpoint from the Administration page.
 * After approving the registered resource, you should see the endpoint listed in the federated search list on the Search page.
+
 ===OpenSearch endpoints===
 For OpenSearch endpoints, transformation template information will need to be added into the geoportal's configuration file and is not possible through the geoportal interface at this time. For steps on how to update the geoportal's configuration file to support your OpenSearch endpoint, see [[Add an OpenSearch endpoint for Federated Search]]). 
 
