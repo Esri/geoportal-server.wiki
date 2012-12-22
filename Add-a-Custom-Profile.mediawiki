@@ -88,9 +88,13 @@ Now that you have a plan for your profile, you will need to create the files to 
 
 The ''template.xml'' file is a skeleton metadata document that gets populated with the information the publisher enters into the online form. Your ''template.xml'' file will look like an output metadata XML document, except that its tags are not populated. In general, most of the elements in your ''template.xml'' file will be empty, except in the case where namespace validation rules require text values to be present. An example of a snippet from a ''template.xml'' file where the element must be populated is shown for the '''CI_RoleCode''' codeList element below.
 
- <code><role>
- <CI_RoleCode codeList="http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml#CI_RoleCode" codeListValue="custodian"/>
- </role></code>
+```
+<role>
+  <CI_RoleCode 
+    codeList="http://www.isotc211.org/2005/resources/Codelist/gmxCodelists.xml#CI_RoleCode"
+    codeListValue="custodian"/>
+</role>
+```
 
 You will need to open your ''template.xml'' file for your profile in a text or XML editor, and update it to include XML tags at the correct xpath locations for the new elements that you planned to add. You will also need to delete the elements that you do not want to support from the ''template.xml'' file. Make sure that the content within the metadata elements is left empty, except in cases where the namespace requires a placeholder element to be present.
 
@@ -101,12 +105,16 @@ To update the ''definition.xml'' file, open your ''definition.xml'' file in a te
 
 ===Obligation rules===
 Reference the Obligation rules that you wrote out earlier, which defined which elements should be mandatory and which ones optional or conditional optional. Set the parameters' obligation rules using the '''<validation required=""/>''' attribute for each parameter.
+
 ===The templateFile attribute===
 At the top of the ''definition.xml'' file, you will see a '''<schema>''' tag. Within that tag, there is a '''templateFile''' attribute. Update this attribute to reference the name and filepath for the template.xml file for your profile.
+
 ===Interrogation rules===
 Near the top of the ''definition.xml'' file is another important tag, called '''<interrogation>'''. The information in this tag is used to identify if a metadata document conforms to this profile. It is very important that the '''count''' attribute in this tag can uniquely identify records that conform to your profile. It would be unwise to define an interrogation that counts the presence of common metadata elements such as a '''title''' or an '''abstract''', as many metadata profiles use the same xpaths for these metadata elements. The best interrogations include an xpath that is mandatory according to your profile's obligation rules, but not present in other metadata profiles. For example, the ISO standard for services - ISO 19119 - uses the following as its interrogation, as other profiles will likely not have '''srv:SV_ServiceIdentification''' metadata elements:
 
- <code><interrogation count="count(/gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification)"/></code>
+```
+<interrogation count="count(/gmd:MD_Metadata/gmd:identificationInfo/srv:SV_ServiceIdentification)"/>
+```
 
 Carefully craft an interrogation that counts the presence of a mandatory element unique to your profile. This allows the geoportal to correctly identify metadata records published that conform to your profile.
 
