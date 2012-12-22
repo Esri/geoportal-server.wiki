@@ -13,13 +13,27 @@ The browsing structure to view resource relationships is defined in the ''\\geop
 '''Note:''' The available property-meanings can be found in the ''property-meanings.xml'' file, in the ''\\geoportal\WEB-INF\classes\gpt\metadata'' folder.
 
 For example, the second '''<query>''' tag in the default ''browse-resource.xml'' file defines the '''usedBy''' relationship, which is usually used with services that operate on specified datasets. Within it the '''<query>''' tag, you will see the following string:
- <code>urn:esri:geoportal:browse:resourceRelationship:apiso.ResourceIdentifier-apiso.OperatesOn</code>
+
+ urn:esri:geoportal:browse:resourceRelationship:apiso.ResourceIdentifier-apiso.OperatesOn
 
 The query expresses a search seeking for resources having the '''apiso.OperatesOn''' property matching the '''apiso.ResourceIdentifier''' property value of the selected resource.
 
-For example, consider the following two INSPIRE metadata records, '''Example A''' and '''Example B'''. Example A has its '''apiso.ResourceIdentifier''' property set to ''{FC784D97-30F7-4AB0-A9EA-A690D43E1295''}. Example B has its '''apiso.OperatesOn''' property set to the same value. Under these circumstances, the resources related with Example A according to a "usedBy" relationship would include Example B:
+For example, consider the following two INSPIRE metadata snippets, '''Example A''' and '''Example B'''. Example A has its '''apiso.ResourceIdentifier''' property set to ''{FC784D97-30F7-4AB0-A9EA-A690D43E1295''}. Example B has its '''apiso.OperatesOn''' property set to the same value. Under these circumstances, the resources related with Example A according to a "usedBy" relationship would include Example B:
 
-TODO - FIX TABLE	     
-
-
+{|style="border-collapse: collapse; border-width: 1px;"
+|-
+| Example A
+| Example B
+|-
+| <nowiki><identifier>
+ <MD_Identifier>
+ <gco:CharacterString>
+ {FC784D97-30F7-4AB0-A9EA-A690D43E1295} 
+ </gco:CharacterString>
+ </MD_Identifier>
+ </identifier></nowiki>
+|  <nowiki><srv:operatesOn xmlns:xlink =" http://www.w3.org/1999/xlink" 
+                  uuidref =" {FC784D97-30F7-4AB0-A9EA-A690D43E1295}"/>
+</nowiki>
+|}
 Similarly, it is possible to implement relationships based on the fact that the resource has the same value in a given field (e.g. title, content type).
