@@ -3,13 +3,14 @@ When referencing FGDC xsds in your geoportal definition.xml files, care must be 
 The workaround is to download the xsds, make a change such that this error is not thrown, and reference the local copy of the xsds in the geoportal FGDC definition files. Alternatively, there may be other versions of the FGDC xsd hosted elsewhere that already have the change, and those other versions could be referenced in the geoportal FGDC definition files.
 
 The adjustment to the FGDCstring simpleType element is shown below:
- <code>
- <xs:simpleType name="FGDCstring">
- <xs:restriction base="xs:string">
- <xs:whiteSpace value="collapse"/>
- <xs:minLength value="1"/>
- </xs:restriction>
- </xs:simpleType></code>
+```
+<xs:simpleType name="FGDCstring">
+  <xs:restriction base="xs:string">
+    <xs:whiteSpace value="collapse"/>
+    <xs:minLength value="1"/>
+  </xs:restriction>
+</xs:simpleType>
+```
 
 -----
 Back to [[FGDC Biological Profile and Remote Sensing Extension]].
