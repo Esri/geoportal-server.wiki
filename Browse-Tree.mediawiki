@@ -4,47 +4,48 @@ By default, the browse displays '''Content Type''' and '''ISO Topic Category'''.
 
 When you modify browse categories, you will need to add or alter the '''<item>''' elements in the ''browse-catalog.xml'' file. For example, to filter by Application, the tags within the '''item''' tags would read:
 
-<code>
- <item>
- <id>2</id>
- <name resourceKey="catalog.search.filterContentTypes.application"></name>
- <query>contentType=application</query>
- </item></code>
+```
+<item>
+  <id>2</id>
+  <name resourceKey="catalog.search.filterContentTypes.application"></name>
+  <query>contentType=application</query>
+</item>
+```
 
 To add a sub-heading to a parent heading, embed another item section. For example, to filter Live Data and Map services by continent - North America and South America, respectively -  add the following items. Note that the <id> values are 32 and 33 for the new <items> because they must be unique and id values 0-31 are already used in this configuration:
 
-<code>
- <item>
- <id>8</id>
- <name resourceKey="catalog.search.filterContentTypes.liveData"></name>
- <query>contentType=liveData</query>
- <item>
- <id>32</id>
- <name resourceKey="catalog.search.filterContentTypes.liveData.nAmerica"></name>																									
- <query>bbox=-169.3864,6.3096,-44.1136,82.8652</query>																							
- </item>
- <item>
- <id>33</id>
- <name resourceKey="catalog.search.filterContentTypes.liveData.sAmerica"></name>																									
- <query>bbox=-118.6966,-56.9329,-2.9177,13.8209</query>																							
- </item>
- </item>
-</code>
+```
+<item>
+  <id>8</id>
+  <name resourceKey="catalog.search.filterContentTypes.liveData"></name>
+  <query>contentType=liveData</query>
+  <item>
+    <id>32</id>
+    <name resourceKey="catalog.search.filterContentTypes.liveData.nAmerica" />
+    <query>bbox=-169.3864,6.3096,-44.1136,82.8652</query>
+  </item>
+  <item>
+    <id>33</id>
+    <name resourceKey="catalog.search.filterContentTypes.liveData.sAmerica" />
+    <query>bbox=-118.6966,-56.9329,-2.9177,13.8209</query>
+  </item>
+</item>
+```
 
 Another example shows searching a specific field from the [[Details of Lucene Indexing in the Geoportal|Lucene]] index. Here we are configuring the browse tree according to the keyword "water":
 
-<code>
- <item>
- <name resourceKey="catalog.search.customBrowseTree.keywords.water">
- </name>
- <query>searchText=keywords:"water"</query>
- </item>
-</code>
+```
+<item>
+  <name resourceKey="catalog.search.customBrowseTree.keywords.water"></name>
+  <query>searchText=keywords:"water"</query>
+</item>
+```
 
 '''Note''':  In addition to adding these elements to the ''browse-catalog.xml'' file, you also have to add text values that correspond to the '''resourceKey''' to the gpt.properties file. For example, the North America key would be added to the ''gpt.properties'' file, as shown below.
 
-<code>
-catalog.search.filterContentTypes.liveData.nAmerica  = North America</code>
+```
+catalog.search.filterContentTypes.liveData.nAmerica = North America
+```
 
 -----
 Back to [[Customizations]]
