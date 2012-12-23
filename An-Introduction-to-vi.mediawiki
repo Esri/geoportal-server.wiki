@@ -45,4 +45,4 @@ The two modes vi operates in are Edit mode and Command mode. Edit mode lets you 
 |}
 
 ----
-<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>
+[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]
