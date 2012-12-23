@@ -16,10 +16,10 @@ To make your custom home page edits get reflected in the Geoportal web applicati
 ```
 
 
-;Benefits of this approach
+Benefits of this approach
 
-:*Better Upgradability - By separating your custom edits from the default distribution JSP page, then when you upgrade to a new release, your edits do not get overwritten during the upgrade and can be easily integrated in a new release deployment
-:*Default Recovery Plan - If you make a change to the custom JSP page that breaks your geoportal, you can easily reconfigure the geoportal to use the default JSP page from the original distribution
+*Better Upgradability - By separating your custom edits from the default distribution JSP page, then when you upgrade to a new release, your edits do not get overwritten during the upgrade and can be easily integrated in a new release deployment
+*Default Recovery Plan - If you make a change to the custom JSP page that breaks your geoportal, you can easily reconfigure the geoportal to use the default JSP page from the original distribution
 
 
 ----
