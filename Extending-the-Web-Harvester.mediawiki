@@ -139,7 +139,9 @@ We will start with creating a package to for a newly developed module. The packa
 ==UncFile==
 ''UncFile'' represents a single metadata file ready to publish. Because it represents an entity which is publishable, it has to implement the Publishable interface from Geoportal Server. In fact, ''UncFile'' is an ''adaptor'' to the actual ''File'' class from Java SDK, which converts that class into ''Publishable'' type.
 Let's create a stub first. It will have all the necessary imports required later on.
- <code><pre>package com.esri.gpt.control.webharvest.client.unc;
+
+```
+package com.esri.gpt.control.webharvest.client.unc;
  
  import com.esri.gpt.framework.resource.api.Publishable;
  import com.esri.gpt.framework.resource.api.Resource;
@@ -159,10 +161,14 @@ Let's create a stub first. It will have all the necessary imports required later
   public UncFile(File file) {
     this.file = file;
   }
- }</pre></code>
+ }
+```
+
 Note, this doesn't have to be a ''public'' class. 
 Next, provide the implementation of all methods defined in ''Publishable'' interface.
- <code><pre>class UncFile implements Publishable {
+
+```
+class UncFile implements Publishable {
   private File file;
   
   public UncFile(File file) {
@@ -191,7 +197,9 @@ Next, provide the implementation of all methods defined in ''Publishable'' inter
     }
     return sb.toString();
   }
- }</pre></code>
+ }
+```
+
 The '''getNodes()''' method lists all the nodes for a given resource. Since a file as a resource doesn't have any sub-nodes, this method returns an empty list.
 
 The '''getSourceUri()''' method provides a unique URI identifying the resource. It has to be unique; otherwise there will be duplicated items in the Geoportal Server catalog. In our case an absolute path is unique and can be used for that purpose.
@@ -202,7 +210,9 @@ The '''getContent()''' method provides content of the file as a string. We will 
 
 ==UncFolder==
 ''UncFolder'' represents a single folder which can contain multiple files or other folders. Similar to ''UncFile'', this is an ''adaptor'' to the ''File'' class. However, a folder is not an entity being published to the catalog, and therefore it doesn't need to extend ''Publishable'' interface; only ''Resource'' interface is needed here.
- <code><pre>package com.esri.gpt.control.webharvest.client.unc;
+
+```
+package com.esri.gpt.control.webharvest.client.unc;
 
 import com.esri.gpt.control.webharvest.IterationContext;
 import com.esri.gpt.framework.resource.api.Resource;
@@ -222,7 +232,9 @@ class UncFolder implements Resource {
     this.criteria = criteria;
     this.root = root;
   }
- }</pre></code>
+ }
+```
+
 Unlike the ''UncFile'', constructor of ''UncFolder'' takes two additional arguments besides the ''File'' type argument:  '''context''' and '''criteria'''. Although, neither context nor criteria will be used in our example, it is worth mentioning their purpose.
 
 '''context''' an instance of an object implementing the ''IterationContext'' interface. It is created by the harvesting engine each time a new harvest session is started. The sole purpose of this argument is to let the algorithm report any exception which may occur during harvesting. Refer to the implementation of the CSW protocol client or OAI protocol client to have better understanding how ''context'' can be used.
@@ -231,7 +243,8 @@ Unlike the ''UncFile'', constructor of ''UncFolder'' takes two additional argume
 
 Let's implement the only remaining method from the ''Resource'' interface: '''getNodes()'''. But before we can do that, we need to create an iterator.
 
- <code><pre>class UncFolder implements Resource {
+```
+class UncFolder implements Resource {
  ...
   private class UncIterator extends ReadOnlyIterator<Resource> {
     private Iterator<Resource> resources;    
@@ -255,7 +268,7 @@ Let's implement the only remaining method from the ''Resource'' interface: '''ge
   }
  ...
  }
-</pre></code>
+```
 
 First, notice that ''UncIterator'' extends something called ''ReadOnlyIterator''. It could just implement the ''Iterator'' interface from the Java SDK, but in that case it would need to implement the ''delete()'' method. The ''ReadOnlyIterator'' is an abstract class which has the ''delete()'' method already implemented, so extending ''ReadOnlyIterator'' class is a convenient way to provide a custom iterator without unnecessary overhead.
 
@@ -263,7 +276,8 @@ First, notice that ''UncIterator'' extends something called ''ReadOnlyIterator''
 
 Now, let's finish the implementation of ''UncFolder'' and create the remaining ''getNodes()'' method. According to the method signature, it should return an instance of ''Iterable''. The only method in ''Iterable'' is ''iterator()'', so we will create an anonymous class of ''Iterable'' creating an instance of ''UncIterator''.
 
-<code><pre>class UncFolder implements Resource {
+```
+class UncFolder implements Resource {
  ...
   public Iterable<Resource> getNodes() {
     return new Iterable<Resource>() {
@@ -277,13 +291,15 @@ Now, let's finish the implementation of ''UncFolder'' and create the remaining '
   ...
   }
  }
-</pre></code>
+```
 
 ==UncQuery==
 ''UncQuery'' carries all the information about harvesting conditions (context, criteria, starting point), and at the time of the request it must provide a ''Result''. A ''Result'' doesn't need to know about all of the items to be obtained from the repository. Instead, it can use lazy computation and like in our example, provide a way to iterate over the entire catalog of the repository while obtaining information about folders, sub-folders and files as it goes.
 
 Our implementation uses a helper class: ''CommonResult''. This class can take a number of different types of arguments and convert it into the ''Result'' (in that sense ''CommonResult'' is an adaptor). In our case it takes a single instance of ''UncFolder'' representing a root folder.
- <code><pre>package com.esri.gpt.control.webharvest.client.unc;
+
+```
+package com.esri.gpt.control.webharvest.client.unc;
 
  import com.esri.gpt.control.webharvest.IterationContext;
  import com.esri.gpt.control.webharvest.common.CommonResult;
@@ -306,12 +322,14 @@ Our implementation uses a helper class: ''CommonResult''. This class can take a 
     return new CommonResult(new UncFolder(context, criteria, root));
   }
 }
-</pre></code>
+```
+
 Note that during harvesting session, ''context'' and ''criteria'' will be provided by the harvesting engine while the root argument will come from the repository definition stored in the database.
 
 ==UncQueryBuilder==
 ''UncQueryBuilder'' is a factory class. Its method ''newQuery()'' defined in the ''QueryBuilder'' interface creates an instance of a concrete class implementing ''Query''; in our example this is an instance of ''UncQuery''.
- <code><pre>package com.esri.gpt.control.webharvest.client.unc;
+```
+package com.esri.gpt.control.webharvest.client.unc;
 
 import com.esri.gpt.control.webharvest.IterationContext;
 import com.esri.gpt.control.webharvest.common.CommonCapabilities;
@@ -343,7 +361,8 @@ public class UncQueryBuilder implements QueryBuilder {
     return new CommonCapabilities();
   }
 }
-</pre></code>
+```
+
 '''getNativeResource()''' should return an instance of the class implementing the ''Native'' interface. This class is just like the ''Publishable'' interface except that the ''getContent()'' method will provide a descriptor XML of the repository itself instead of the metadata record. In our case there is a repository descriptor, so it returns a null value. Refer to the [[Extending the Web Harvester#CSW_protocol_example|CSW protocol client example]] to understand how it might be used.
 
 '''getCapabilities()''' has currently no valuable meaning and is not used anywhere else by the harvest engine. This is legacy code, but because the ''QueryBuilder'' defines it, we need to provide some sort of implementation. Thus, we simply return an instance of the ''CommonCapabilities'' class.
@@ -351,7 +370,8 @@ public class UncQueryBuilder implements QueryBuilder {
 ==UncHarvestProtocol==
 ''UncHarvestProtocol'' represents information to be stored in the database. This is an extension of the ''HarvestProtocol'' abstract class. Both are placed in a preexisting package com.esri.gpt.catalog.harvest.protocols. 
 
- <code><pre>package com.esri.gpt.catalog.harvest.protocols;
+```
+package com.esri.gpt.catalog.harvest.protocols;
 
 import com.esri.gpt.catalog.harvest.clients.exceptions.HRConnectionException;
 import com.esri.gpt.control.webharvest.IterationContext;
@@ -380,7 +400,7 @@ public class UncHarvestProtocol extends HarvestProtocol {
     }
   }  
 }
-</pre></code>
+```
 
 '''getType()''' is a legacy method; we have to implement and return a null value.
 
@@ -392,7 +412,9 @@ public class UncHarvestProtocol extends HarvestProtocol {
 
 ==UncProtocolFactory==
 ''UncProtocolFactory'' is a factory class used to create in instance of the class implementing the ''Protocol'' interface. In our case it will be an instance of the ''UncProtocol'' class.
- <code><pre>package com.esri.gpt.control.webharvest.protocol.factories;
+
+```
+package com.esri.gpt.control.webharvest.protocol.factories;
 
 import com.esri.gpt.catalog.harvest.protocols.UncHarvestProtocol;
 import com.esri.gpt.control.webharvest.protocol.Protocol;
@@ -408,7 +430,7 @@ public class UncProtocolFactory implements ProtocolFactory {
     return new UncHarvestProtocol();
   }  
 }
-</pre></code>
+```
 
 '''getName()''' returns a name of the harvest protocol just like ''getKind()'' from ''HarvestProtocol''.
 
@@ -416,7 +438,9 @@ public class UncProtocolFactory implements ProtocolFactory {
 
 ==ProtocolFactories==
 ''ProtocolFactories'' is a collection of all known harvest protocol factories. It could be configured through the ''gpt.xml'' configuration file, but in our case we will use an alternative way and add information about UNC protocol client by hardcoding it.
- <code><pre>...
+
+```
+...
 public class ProtocolFactories extends TreeMap<String, ProtocolFactory> {
 ...
 public void initDefault() {
@@ -432,19 +456,23 @@ public void initDefault() {
 }
 ...
 }
-</pre></code>
+```
 
 All we have to do is alter the ''initDefault()'' method and put a new protocol factory under the name exactly as ''getName()'' from ''UncProtocolFactory'' returns.
 
 ==gpt.properties==
 ''gpt.properties'' is a resource file stored in the ''src\src\gpt\properties'' folder. It holds all the localized strings for any UI element displayed to the user. We will add just one line at the end of the file.
- <code><pre>...
+
+```
+...
 catalog.harvest.manage.edit.protocol.unc = UNC
-</pre></code>
+```
 
 ==HarvestController==
 The ''HarvestController'' class handles input from the harvest repository registration page. It is stored in the com.esri.gpt.control.harvest package. The only thing we need to do is to inform this controller about new harvest protocol client.
- <code><pre>public class HarvestController extends BaseHarvestController {
+
+```
+public class HarvestController extends BaseHarvestController {
 ...
 private static final ProtocolDef [] protocolDefs = {
   new ProtocolDef("res", "catalog.harvest.manage.edit.protocol.resource", false),
@@ -458,11 +486,13 @@ private static final ProtocolDef [] protocolDefs = {
 };
 ...
 }
-</pre></code>
+```
 
 ==ManageMetadataController==
 The ''ManageMetadataController'' class handles input from the resources management page. It is stored in the com.esri.gpt.control.publication package. The only thing we need to do is to inform this controller about the new harvest protocol client.
- <code><pre>public class ManageMetadataController extends BaseActionListener {
+
+```
+public class ManageMetadataController extends BaseActionListener {
 ...
 private static final ProtocolDef [] protocolDefs = {
   new ProtocolDef("res", "catalog.harvest.manage.edit.protocol.resource", false),
@@ -476,11 +506,13 @@ private static final ProtocolDef [] protocolDefs = {
 };
 ...
 }
-</pre></code>
+```
 
 ==harvestBody.jsp==
 Last but not least is the ''harvestBody.jsp'' page stored in ''web\catalog\harvest'' folder. The most important action associated with adding a new harvest protocol client is to add a new section handling extra parameters required for that protocol to work - for example, the 'CSW profile' parameter for the CSW protocol. Since the UNC protocol doesn't need any extra information besides the file system path, we only need to make sure that these sections are correctly being shown or hidden once user clicks on the radio buttons selecting a protocol. This a small change to the JavaScript code on the page.
- <code><pre>function selectSection(section) {
+
+```
+function selectSection(section) {
   enableSection("res", section=="res");
   enableSection("arcgis", section=="arcgis");
   enableSection("arcims", section=="arcims");
@@ -493,7 +525,8 @@ Last but not least is the ''harvestBody.jsp'' page stored in ''web\catalog\harve
 
 ...
 }
-</pre></code>
+```
+
 When you have completed this step, you will compile your new custom files, deploy them, and test.
 ----
 Back to [[Customizations]]
