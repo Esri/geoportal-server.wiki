@@ -3,6 +3,7 @@ The Download page is an optional component providing Extract Data and Email Task
 When downloading data, a user will draw the area they wish to download, select layers for download, select an output format for the data, and supply their E-Mail address. The geoportal data download page will then use the input information as inputs to the data download geoprocessing service. When the request has been completed, an E-Mail message will be sent to the user with an attached ZIP file of their data. See [[How to Use the Data Download Feature]] for more details.
 
 The figure below shows the primary components of the Data Download functionality and the communication interfaces among them.
+
 [[download_components.png]]
 
 For Data Download to be functional in the geoportal, the following must be present and configured:
@@ -12,15 +13,16 @@ For Data Download to be functional in the geoportal, the following must be prese
 * The ArcGIS SOC account must have access to the data sources used in your map and geoprocessing services. Access must be Full Control (Read, Write, and Execute). If your data is in SDE, then the ArcSOC account must have these same privileges to the data. The ArcSOC account must also have Full Control privileges to the folder where the interim clipped output file is stored, and the arcgisserver folder.
 * The ArcGIS Server machine must have access to the JavaScript API referenced in your ''gpt.xml'' file at the ''<interactiveMap jsapiUrl'' parameter. By default, this refers to the JavaScript API hosted on ArcGIS.com. If your geoportal will not have external internet access, you may have to deploy a local instance of the JavaScript API. Instructions for installing the JavaScript API locally are part of the ArcGIS JavaScript API product.
 * Optional: Fully licensed Data Interoperability extension for ArcGIS Desktop and ArcGIS Server to provide certain additional output formats.
+
 ==Configure DataDownload Tab==
 This section describes how to configure the geoportal to enable data download from a custom map document using the ArcGIS 10 Extract Data and Email Task. This is a sample, and may require customization and testing by your organization to suit your organization's needs. Configuring Data Download for the geoportal entails four steps, each described in a section below:
-:[[#Prepare the geoprocessing task (Extract Data and Email Task)]]
-:[[#Prepare the map service and geoprocessing service mxd file]]
-:[[#Publish the map and geoprocessing services into ArcGIS Server]]
-:[[#Configure the geoportal to use these services in the Download tab]]
+* Prepare the geoprocessing task (Extract Data and Email Task)
+* Prepare the map service and geoprocessing service mxd file
+* Publish the map and geoprocessing services into ArcGIS Server
+* Configure the geoportal to use these services in the Download tab
 
 ==Prepare the geoprocessing task (Extract Data and Email Task)==
-The geoprocessing task used for the geoprocessing service is created by following instructions from the webhelp topic [http://help.arcgis.com/en/arcgisdesktop/10.0/help/index.html#//00540000000v000000.htm  Extract Data and Email Task]. After configuration according to this help topic, you should have your custom toolbox with the ''Extract Data and Email Task''. A brief summary of the necessary steps to prepare the custom toolbox are below.
+The geoprocessing task used for the geoprocessing service is created by following instructions from the webhelp topic [[http://help.arcgis.com/en/arcgisdesktop/10.0/help/index.html#//00540000000v000000.htm  Extract Data and Email Task]]. After configuration according to this help topic, you should have your custom toolbox with the ''Extract Data and Email Task''. A brief summary of the necessary steps to prepare the custom toolbox are below.
 #Open ArcMap with a blank document, to which you will add the layers that will be downloadable and your Extract Data and Email Task.
 #Enable the ArcToolbox window. Right click on the ArcToolbox icon and select '''Add Toolbox''' from the menu.
 #In the Add Toolbox dialog, click on either '''My Toolboxes''' or '''System Toolboxes''', and select the new toolbox icon at the top right to create a new toolbox. Name this toolbox ''geoportal_data_download''.
@@ -39,6 +41,7 @@ The geoprocessing task used for the geoprocessing service is created by followin
 From one map document will come both the map service and the geoprocessing service. This one map document - your ''DataDownload.mxd'' - must be prepared for the Extract Data and Email Task. This map document will be used to create a map and geoprocessing service within ArcGIS Server that will appear on the Download page of the geoportal. The geoprocessing service will be used to clip and deliver the data to the end user.
 
 '''Caution:''' The geoportal Download page can only display layers within one level of a Group layer in the Map Service. For example, below are three screenshots of the Table of Contents in ArcMap for three different mxd map documents. The one on the left would display all layers for download in the geoportal. The one in the middle would also display all the layers, even though they are within a Group layer. The one on the right would not display the layers in the second Group layer, because they are a Group within a Group.
+
 [[group_within_group.png]]
 
 To prepare the DataDownload.mxd document do the following:
@@ -54,23 +57,25 @@ To prepare the DataDownload.mxd document do the following:
 
 ==Publish the map and geoprocessing services into ArcGIS Server==
 You can use ArcGIS Server manager or ArcCatalog to publish the ''DataDownload.mxd'' file. Please read instructions from the webhelp topic [http://help.arcgis.com/en/arcgisserver/10.0/help/arcgis_server_dotnet_help/index.html#//00930000002t000000.htm  Publishing geoprocessing services] for the detailed process to publish into ArcGIS Server. At ArcGIS Server 10, ArcGIS Server will automatically generate a map service when you publish your geoprocessing service. Publish ''DataDownload.mxd'' as a geoprocessing service, and both the map and geoprocessing services will be available for integration into the geoportal.
+
 '''Note:''' After creating the two services, it is necessary to refresh the ArcGIS REST cache so they can be accessed by your geoportal. Refresh the ArcGIS REST cache by doing the following:
-#Open a web browser and type the following (substituting your ArcGIS Server machine): http://yourArcGISServer/arcgis/rest/admin
-#The '''ArcGIS REST API Admin''' page should appear. Log in to the page with your ArcGIS Server admin account.
-#After logging in, you will see the '''REST API Admin''' page. Select the '''Clear Cache Options''' link.
-#On the '''Clear Cache Options''' page, click the '''Clear Cache Now''' link.
-#Logout and close the browser.
+* Open a web browser and type the following (substituting your ArcGIS Server machine): http://yourArcGISServer/arcgis/rest/admin
+* The '''ArcGIS REST API Admin''' page should appear. Log in to the page with your ArcGIS Server admin account.
+* After logging in, you will see the '''REST API Admin''' page. Select the '''Clear Cache Options''' link.
+* On the '''Clear Cache Options''' page, click the '''Clear Cache Now''' link.
+* Logout and close the browser.
 
 ==Configure the geoportal to use these services in the Download tab==
 The Extract Data and Email Task configuration is located in the '''<downloadData>''' element in your ''gpt.xml'' file. To configure this element, do the following:
-#Navigate to the ''\\geoportal\WEB-INF\classes\gpt\config'' folder and open the ''gpt.xml'' file in a text editor.
-#Scroll to the '''<downloadData>''' element.
-#Find the '''taskUrl''' attribute, and update it with the ArcGIS Server REST URL to your published DataDownload geoprocessing service. To get the REST URL to the ExtractDataTool, open a web browser and enter the following address (substituting your ArcGIS Server): <code>http://yourArcGISServer/rest/services/ </code>. The DataDownload geoprocessing service should be listed in this list. Click on the ''Extract Data and Email Task'' link on that page. When the page redirects, copy the URL that is in the web browser and paste it in the ''taskUrl'' attribute, as shown below.      <code>taskUrl="http://yourArcGISServer/rest/services/DataDownload/GPServer/Extract%20Data%20and%20Email%20Task"</code>
-#Find the '''mapServiceUrl''' attribute and update it with the ArcGIS Server REST URL to the published DataDownload map service. You can get the REST URL to the map service by going to the same ArcGIS REST services link as you did for the geoprocessing service (http://yourArcGISServer/rest/services/) and clicking on the link to your map service. In this example:<code>mapServiceUrl="http://yourArcGISServer/rest/services/DataDownload/MapServer"</code>
-#Find the '''mapServiceType''' attribute and update it with the value ''dynamic''. This represents your data download map service's type, usually ''tiled'' or ''dynamic''. Even if your map is a tiled map, enter ''dynamic'' as the value, as the display map will not display correctly if this value reads tiled.
-#(Optional) Add a '''mapInitialExtent''' attribute to the <downloadData> node: Starting with Geoportal Server 1.2, it is possible to define an initial extent of the map and therefore override the initial extent of the service. The value of that attribute is a JSON complaint definition of the Esri JavaScript API extent (http://help.arcgis.com/en/webapi/javascript/arcgis/help/jsapi/extent.htm#webprint). An example would be: ''<downloadData mapInitialExtent="xmin:0,ymin:0,xmax:90,ymax:45,spatialReference:{wkid:4326}"''
-#Save the ''gpt.xml'' file.
-#Restart your geoportal web application.
+
+* Navigate to the ''\\geoportal\WEB-INF\classes\gpt\config'' folder and open the ''gpt.xml'' file in a text editor.
+* Scroll to the '''<downloadData>''' element.
+* Find the '''taskUrl''' attribute, and update it with the ArcGIS Server REST URL to your published DataDownload geoprocessing service. To get the REST URL to the ExtractDataTool, open a web browser and enter the following address (substituting your ArcGIS Server): <code>http://yourArcGISServer/rest/services/ </code>. The DataDownload geoprocessing service should be listed in this list. Click on the ''Extract Data and Email Task'' link on that page. When the page redirects, copy the URL that is in the web browser and paste it in the ''taskUrl'' attribute, as shown below.      <code>taskUrl="http://yourArcGISServer/rest/services/DataDownload/GPServer/Extract%20Data%20and%20Email%20Task"</code>
+* Find the '''mapServiceUrl''' attribute and update it with the ArcGIS Server REST URL to the published DataDownload map service. You can get the REST URL to the map service by going to the same ArcGIS REST services link as you did for the geoprocessing service (http://yourArcGISServer/rest/services/) and clicking on the link to your map service. In this example:<pre>mapServiceUrl="http://yourArcGISServer/rest/services/DataDownload/MapServer"</pre>
+* Find the '''mapServiceType''' attribute and update it with the value ''dynamic''. This represents your data download map service's type, usually ''tiled'' or ''dynamic''. Even if your map is a tiled map, enter ''dynamic'' as the value, as the display map will not display correctly if this value reads tiled.
+* (Optional) Add a '''mapInitialExtent''' attribute to the <downloadData> node: Starting with Geoportal Server 1.2, it is possible to define an initial extent of the map and therefore override the initial extent of the service. The value of that attribute is a JSON complaint definition of the Esri JavaScript API extent (http://help.arcgis.com/en/webapi/javascript/arcgis/help/jsapi/extent.htm#webprint). An example would be: ''<downloadData mapInitialExtent="xmin:0,ymin:0,xmax:90,ymax:45,spatialReference:{wkid:4326}"''
+* Save the ''gpt.xml'' file.
+* Restart your geoportal web application.
 
 There should now be a '''Download''' tab appearing on the interface, and your map services should be visible when the '''Download''' tab is selected.
 
@@ -83,12 +88,13 @@ You will likely want to configure the geoportal to offer different output file f
 The Data Interoperability extension uses Feature Manipulation Engine (FME) technology from SafeSoftware. To get the information that you will need to update the list of output formats, you will need to reference the [http://www.safe.com/products/desktop/formats/index.php  FME website]. The example below shows adding the ESRI ArcInfo format to the list of ''<features>'' feature output formats. Use a similar process to add a format to the ''<rasters>'' raster output formats.
 *Obtain the format identifier and file extension information by accessing the FEM website and clicking the link next to the format in which you are interested. This will redirect to a .pdf file giving additional details.
 *Find ''Format Identifier'' and ''Typical File Extensions''. For ''ESRI ArcInfo Export'', format identifier is ''"E00"'' and typical file extension is ''".e00"''.
-*In the ''gpt.xml'' file, insert an additional ''<feature>'' element with the following attributes into the <features> element to include the supported output format.
+*In gpt.xml, insert an additional <feature> element with the following attributes into the <features> element to include the supported output format.
 :'''key:''' {Format Identifier} - ({typical file extension}). In the ArcInfo example, it should be ''E00 - (.e00)''
 :'''alias:''' optional - repeat the file extension.
 :'''resKey:''' assigns the key for referencing the display name as defined in ''gpt.properties'' for this format. Should be unique. In this example, ''resKey'' is ''catalog.download.feature.e00''.
 *The new E00 entry has been added to the default list in the example below:
-<code>
+
+```
 <features>
 :<feature key="File Geodatabase - GDB - .gdb" alias="gdb" resKey="catalog.download.feature.gdb"/>
 :<feature key="Shapefile - SHP - .shp" alias="shp" resKey="catalog.download.feature.shp"/>
@@ -96,7 +102,8 @@ The Data Interoperability extension uses Feature Manipulation Engine (FME) techn
 :<feature key="Autodesk AutoCAD - ACAD - .dwg" alias="dwg"  resKey="catalog.download.feature.dwg"/>
 :<feature key="Bentley Microstation Design (V8) - DGN_V8 - .dgn" alias="dgn"  :resKey="catalog.download.feature.dgn"/>
 :<feature key="E00 - (.e00) " alias = "e00" resKey="catalog.download.feature.e00"/>
-:</features></code>
+:</features>
+```
 
 Now you need to add the resource key from the new ''<feature>'' to the ''gpt.properties'' file.
 #Open the gpt.properties file in your \\geoportal\WEB-INF\classes\gpt\resources folder
