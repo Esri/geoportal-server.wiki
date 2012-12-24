@@ -29,17 +29,17 @@ Things to check:
 
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
-!style="border-style: solid; border-width: 1px"| # TYPE
-!style="border-style: solid; border-width: 1px"| DATABASE
-!style="border-style: solid; border-width: 1px"| USER
-!style="border-style: solid; border-width: 1px"| CIDR-ADDRESS
-!style="border-style: solid; border-width: 1px"| METHOD
+| TYPE
+| DATABASE
+| USER
+| CIDR-ADDRESS
+| METHOD
 |- 
-|style="border-style: solid; border-width: 1px"| host
-|style="border-style: solid; border-width: 1px"| all
-|style="border-style: solid; border-width: 1px"| all
-|style="border-style: solid; border-width: 1px"| <database server IP Address>/32
-|style="border-style: solid; border-width: 1px"| trust
+| host
+| all
+| all
+| <nowiki><</nowiki>database server IP Address>/32
+| trust
 |}
 
 
