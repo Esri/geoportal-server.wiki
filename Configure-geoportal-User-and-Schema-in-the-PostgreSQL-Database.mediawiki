@@ -12,8 +12,8 @@ Change ownership and executability of scripts within the <code>PostgreSQL</code>
 
 Change to the <code>PostgreSQL</code> directory and verify changes.
 
-:<code>$ cd /usr/local/etc/geoportal/Database\ Scripts/PostgreSQL
-:$ ls -l</code>
+:<code>$ cd /usr/local/etc/geoportal/Database\ Scripts/PostgreSQL</code>
+:<code>$ ls -l</code>
 
 ===Set Up geoportal User and Geoportal Schema in PostgreSQL===
 Switch to the <code>postgres</code> user.
