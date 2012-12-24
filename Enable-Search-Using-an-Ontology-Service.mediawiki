@@ -18,46 +18,55 @@ To deploy the sample ontology service, deploy the <tt>OntologyService.war</tt> f
 
 To check if the service is running, access its URL. The URL is shown below, where the ''host'' is the machine hosting the service and the ''port'' is your web server port number. The page will display an interface where you can test the ontology service as a standalone.
 
- <code>http://<host>:<port>/OntologyService</code>
+```
+http://<host>:<port>/OntologyService
+```
 
 In the OntologyService interface, notice that entering a search term results in a lucene query at the bottom of the interface. When the '''submit''' button is clicked, the request is processed and the ontology for that term is returned.
 
 Again, be patient for the ontology service to respond. It takes longer to do searches based on the ontology service because this sample implementation is built upon third party software libraries not optimized for performance. If your organization deploys its own ontology service, performance can be improved.
 
 You can further customize the ontology service by overriding its default settings in the <tt>\\OntologyService\WEB-INF\web.xml</tt> file. You may have to restart the OntologyService web application for configuration changes to take affect:
+
 {|style="border-collapse: separate; border-spacing: 0; border-width: 1px; border-style: solid; border-color: #000; padding: 0"
 |-
-!style="border-style: solid; border-width: 1px"| setting
-!style="border-style: solid; border-width: 1px"| meaning
-!style="border-style: solid; border-width: 1px"| default value
+| setting
+| meaning
+| default value
 |-
-|style="border-style: solid; border-width: 1px"| <init-param><param-name>categories
-|style="border-style: solid; border-width: 1px"| categories relative or full path to the "Categories" enumeration (this is an XML file containing association between category keyword and category name)
-|style="border-style: solid; border-width: 1px"| categories-lite.xml
+| <init-param><param-name>categories
+| categories relative or full path to the "Categories" enumeration (this is an XML file containing association between category keyword and category name)
+| categories-lite.xml
 |-
-|style="border-style: solid; border-width: 1px"| <init-param><param-name>gemet
-|style="border-style: solid; border-width: 1px"| gemet relative or full path to the "GEMET" database file (this is XML file containing definition of all terms and relationship between them)
-|style="border-style: solid; border-width: 1px"| gemet_ont.owl
+| <init-param><param-name>gemet
+| gemet relative or full path to the "GEMET" database file (this is XML file containing definition of all terms and relationship between them)
+| gemet_ont.owl
 |-
-|style="border-style: solid; border-width: 1px"| <load-on-startup>1</load-on-startup>
-|style="border-style: solid; border-width: 1px"| comment this out if you do not want the ontology service to load when your web server is started. This is good for verifying that your geoportal is functioning smoothly and to isolate if errors are related to your ontology service
-|style="border-style: solid; border-width: 1px"| uncommented
+| <load-on-startup>1</load-on-startup>
+| comment this out if you do not want the ontology service to load when your web server is started. This is good for verifying that your geoportal is functioning smoothly and to isolate if errors are related to your ontology service
+| uncommented
 |}
 
 ==Integrate the OntologyService with the Geoportal==
 *Navigate to the <tt>\\geoportal\WEB-INF\classes\gpt\config</tt> folder and open the gpt.xml file in a text editor
 *Find the section where the <lucene> configuration is defined
 *Find the commented out adapter section, and uncomment the code:
- <code><adaptor name="like"
+
+```
+<adaptor
+ name="like"
  className="com.esri.gpt.catalog.lucene.StandardNetworkParserAdaptor">
- <attribute key="baseUrl" value="http://serverName/OntologyService/query?threshold=0.25&amp;term="/>
- </adaptor></code>
+  <attribute
+   key="baseUrl"
+   value="http://serverName/OntologyService/query?threshold=0.25&amp;term="/>
+</adaptor>
+```
 
 *Update the parameters in this section as described below:
 **'''name''' - name of the adaptor; will be used within user interface to call Ontology Service; can be short for convenience or leave as default "like". '''Tip''': setting this to something intuitive for users, such as "like", may help with usability.
 **'''className''' - standard parser adaptor class supplied with the geoportal. Do not change.
 **'''attribute key''' - "baseUrl"; required by standard parser adaptor. Do not change.
-**'''attribute value''' - ontology service base URL; for this sample implementation of the Ontology Service, input the following value replacing host with your OntologyService web application's host server name, and port with the servlet engine port number: "http://<host>:<port>/OntologyService/query?threshold=0.25&term="
+**'''attribute value''' - ontology service base URL; for this sample implementation of the Ontology Service, input the following value replacing host with your OntologyService web application's host server name, and port with the servlet engine port number: <tt>http://<nowiki><</nowiki>host>:<nowiki><</nowiki>port>/OntologyService/query?threshold=0.25&term=</tt>.
 
 '''Caution:''' do not forget to leave the query?threshold=0.25&term= part in the URL.
 *Save the <tt>gpt.xml</tt> file.
