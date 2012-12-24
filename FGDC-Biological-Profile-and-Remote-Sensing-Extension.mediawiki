@@ -19,20 +19,22 @@ The gpt.properties file maintains all the string names within the geoportal inte
 * Open the \\geoportal\WEB-INF\classes\gpt\resources\gpt.properties file.
 * Find where the schema names are defined - e.g., search for '# schemas'.
 * Add two new strings as shown - one for the biological profile and one for the remote sensing profile. These strings come from the <label> element in the bio-fgdc-definition.xml and the remotesensing-fgdc-definition.xml files, respectively:
-<code>
+```
 catalog.mdParam.schema.fgdc.bioprofile
-
-catalog.mdParam.schema.fgdc.remotesensing</code>
+catalog.mdParam.schema.fgdc.remotesensing
+```
 * Save the gpt.properties file.
 
 ==Update the schemas.xml file to reference the new profiles==
 * Open the \\geoportal\WEB-INF\classes\gpt\metadata\schemas.xml file.
 * Add the references to the x and y files just above the reference to the fgdc-definition.xml file, as shown below. '''IMPORTANT:''' The biological and/or remote sensing profiles must come before the fgdc-definition file reference because the order of interrogation of these profiles is from top to bottom. Because biological and remote sensing records do contain elements from the general FGDC standard, if you list these profiles after the fgdc-definition file, biological and remote sensing records will be identified as general FGDC records.
-<code><schema fileName="gpt/metadata/fgdc/bio-fgdc-definition.xml"/>
 
+```
+<schema fileName="gpt/metadata/fgdc/bio-fgdc-definition.xml"/>
 <schema fileName="gpt/metadata/fgdc/remotesensing-fgdc-definition.xml"/>
+<schema fileName="gpt/metadata/fgdc/fgdc-definition.xml"/>
+```
 
-<schema fileName="gpt/metadata/fgdc/fgdc-definition.xml"/></code>
 * Save the schemas.xml file.
 
 ==Restart the geoportal web application==
