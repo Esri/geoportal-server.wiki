@@ -6,14 +6,19 @@ To configure the geoportal to search YouTube, do the following:
 * Once you've confirmed the presence of the files, open the \\geoportal\WEB-INF\classes\gpt\config\gpt.xml file.
 * Find the <repositories> element within the gpt.xml file.
 * Under the last closing </repository> tag, add another <repository> section, as shown below - '''NOTE''', you will need to escape the ampersands, e.g., use the ampersand symbol and 'amp' with a semicolon:
-<code><nowiki><repository key="YouTube" 
-class="com.esri.gpt.catalog.search.SearchEngineRest" 
-labelResourceKey="catalog.search.searchSite.youtubesearch" 
-abstractResourceKey="catalog.search.searchSite.youtubesearch.abstract"> 
-<parameter key="endPointSearchUrl" 
-value="http://gdata.youtube.com/feeds/api/videos?v=2&amp;safeSearch=moderate&amp;q={searchTerms}&amp;start-index={startIndex}&amp;max-results={count}"/> 
-<parameter key="profileId" 
-value="urn:esri:gpt:HTTP:XML:GOOGLE:YOUTUBE" /></repository></nowiki></code>
+
+```
+<repository key="YouTube" 
+ class="com.esri.gpt.catalog.search.SearchEngineRest" 
+ labelResourceKey="catalog.search.searchSite.youtubesearch" 
+ abstractResourceKey="catalog.search.searchSite.youtubesearch.abstract"> 
+  <parameter key="endPointSearchUrl" 
+   value="http://gdata.youtube.com/feeds/api/videos?v=2&amp;safeSearch=moderate&amp;q={searchTerms}&amp;start-index={startIndex}&amp;max-results={count}"/> 
+  <parameter key="profileId" 
+   value="urn:esri:gpt:HTTP:XML:GOOGLE:YOUTUBE" />
+</repository>
+```
+
 * Save the gpt.xml file, and restart the geoportal web application in your web app server (e.g., Tomcat)
 * Test on the Search page if YouTube now shows up as an option in the "Search In:" section.
 ------
