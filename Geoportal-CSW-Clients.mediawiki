@@ -72,33 +72,35 @@ The CSW Clients need three pieces of information in order to retrieve records fr
 #A '''catalog profile:''' The catalog service's profile is selected from a dropdown menu on the Configure tab of the CSW Clients. The catalog profile designation indicates to the CSW Clients which profile the catalog service uses. The mapping between the catalog service and its profile is defined in a file called <tt>CSWCatalogs.xml</tt>. This file is updated each time a new catalog is configured with the CSW Clients Configure tab. The CSW Clients reference <tt>CSWCatalogs.xml</tt> to find out what profile the catalog uses. The list of available profiles is defined in another file, <tt>CSWProfiles.xml</tt>. The profile will indicate which xslt files will be used to formulate requests between the CSW Clients and the catalog.
 
 The CSW Clients maintain a list of supported profiles in a file called CSWProfiles.xml. Navigate to the <tt>\\CSWClients\Data</tt> directory and open the <tt>CSWProfiles.xml</tt> file. Notice that for each profile in the list, there are three xslt files referenced: GetRecords_Request, GetRecords_Response, and GetRecordByID_Response. These three xslt's transform requests and responses to and from the catalog service for interaction with the ArcMap or ArcGIS Explorer interface. An excerpt from the <tt>CSWProfiles.xml</tt> file, showing the ArcGIS Server Geoportal Extension profile, is shown below.
- <code>
- <?xml version="1.0" encoding="utf-8" ?> 
- <CSWProfiles> 
- <!-- OGCCORE ESRI GPT -->
- <Profile>
- <ID>urn:ogc:CSW:2.0.2:HTTP:OGCCORE:ESRI:GPT</ID> 
- <Name>ArcGIS Server Geoportal Extension</Name>
- <CswNamespace>http://www.opengis.net/cat/csw/2.0.2</CswNamespace> 
- <Description /> 
- <GetRecords>
- <XSLTransformations> 
- <Request>CSW_2.0.2_OGCCORE_ESRI_GPT_GetRecords_Request.xslt</Request>
- <Response>CSW_2.0.2_OGCCORE_ESRI_GPT_GetRecords_Response.xslt</Response>
- </XSLTransformations>
- </GetRecords>
- <GetRecordByID> 
- <RequestKVPs>
- <![CDATA[service=CSW&request=GetRecordById&version=2.0.2&ElementSetName=full]]> 
- </RequestKVPs>
- <XSLTransformations> 
- <Response>CSW_2.0.2_OGCCORE_ESRI_GPT_GetRecordByID_Response.xslt</Response>
- </XSLTransformations> 
- </GetRecordByID> 
- <SupportSpatialQuery>True</SupportSpatialQuery>
- <SupportContentTypeQuery>True</SupportContentTypeQuery> 
- <SupportSpatialBoundary>True</SupportSpatialBoundary> 
- </Profile></code>
+
+```
+<?xml version="1.0" encoding="utf-8" ?> 
+<CSWProfiles> 
+  <!-- OGCCORE ESRI GPT -->
+  <Profile>
+    <ID>urn:ogc:CSW:2.0.2:HTTP:OGCCORE:ESRI:GPT</ID> 
+    <Name>ArcGIS Server Geoportal Extension</Name>
+    <CswNamespace>http://www.opengis.net/cat/csw/2.0.2</CswNamespace> 
+    <Description /> 
+    <GetRecords>
+      <XSLTransformations> 
+        <Request>CSW_2.0.2_OGCCORE_ESRI_GPT_GetRecords_Request.xslt</Request>
+        <Response>CSW_2.0.2_OGCCORE_ESRI_GPT_GetRecords_Response.xslt</Response>
+      </XSLTransformations>
+    </GetRecords>
+    <GetRecordByID> 
+      <RequestKVPs>
+        <![CDATA[service=CSW&request=GetRecordById&version=2.0.2&ElementSetName=full]]> 
+      </RequestKVPs>
+      <XSLTransformations> 
+        <Response>CSW_2.0.2_OGCCORE_ESRI_GPT_GetRecordByID_Response.xslt</Response>
+      </XSLTransformations> 
+    </GetRecordByID> 
+    <SupportSpatialQuery>True</SupportSpatialQuery>
+    <SupportContentTypeQuery>True</SupportContentTypeQuery> 
+    <SupportSpatialBoundary>True</SupportSpatialBoundary> 
+  </Profile>
+```
 
 ===Flow of information using the xslt's===
 
@@ -110,32 +112,41 @@ The initial communication flow for the CS-W request and response is shown in the
 [[initial_communication_csw.png]]
 
 *'''1.''' When a user clicks the '''Find''' button for the CSW Clients, the CSW Clients references the <tt>CSWCatalogs.xml</tt> file to find the corresponding profile for that catalog service. The corresponding profile determines which GetRecordsRequest, GetRecordsResponse, and GetRecordByID_Response files will be used. Then, the CSW Clients create a generic xml. The generic xml looks like this:
- <code>
- <csw:GetRecords version="2.0.2" service="CSW"
- resultType="RESULTS" startPosition="1" maxRecords="10"
+
+```
+<csw:GetRecords 
+ version="2.0.2" 
+ service="CSW"
+ resultType="RESULTS" 
+ startPosition="1" 
+ maxRecords="10"
  xmlns:csw="http://www.opengis.net/cat/csw/2.0.2">
- <csw:Query typeNames="csw:Record"
- xmlns:ogc="http://www.opengis.net/ogc"
- xmlns:dc="http://purl.org/dc/elements/1.1/"
- xmlns:gml="http://www.opengis.net/gml">
- <csw:ElementSetName>full</csw:ElementSetName>
- <csw:Constraint version="1.0.0">
- <ogc:Filter xmlns="http://www.opengis.net/ogc">
- <ogc:And>
- <ogc:PropertyIsLike wildCard="" escape=""
- singleChar="">
- <ogc:PropertyName>AnyText</ogc:PropertyName>
- <ogc:Literal>wms</ogc:Literal>
- </ogc:PropertyIsLike>
- <ogc:PropertyIsEqualTo>
- <ogc:PropertyName>Format</ogc:PropertyName>
- <ogc:Literal>liveData</ogc:Literal>
- </ogc:PropertyIsEqualTo>
- </ogc:And>
- </ogc:Filter>
- </csw:Constraint>
- </csw:Query>
- </csw:GetRecords></code>
+  <csw:Query
+   typeNames="csw:Record"
+   xmlns:ogc="http://www.opengis.net/ogc"
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:gml="http://www.opengis.net/gml">
+    <csw:ElementSetName>full</csw:ElementSetName>
+    <csw:Constraint version="1.0.0">
+      <ogc:Filter xmlns="http://www.opengis.net/ogc">
+        <ogc:And>
+          <ogc:PropertyIsLike
+           wildCard=""
+           escape=""
+           singleChar="">
+            <ogc:PropertyName>AnyText</ogc:PropertyName>
+            <ogc:Literal>wms</ogc:Literal>
+          </ogc:PropertyIsLike>
+          <ogc:PropertyIsEqualTo>
+            <ogc:PropertyName>Format</ogc:PropertyName>
+            <ogc:Literal>liveData</ogc:Literal>
+          </ogc:PropertyIsEqualTo>
+        </ogc:And>
+      </ogc:Filter>
+    </csw:Constraint>
+  </csw:Query>
+</csw:GetRecords>
+```
  
 Look closely at what information is being transferred in this piece of code. Each bit of information corresponds to what is input into the CSW Clients UI. In the GetRecords element, there is an attribute telling how many records should be retrieved - maxRecords, and in this example, ten records will be returned. There is an element defining the search term that is input - PropertyName AnyText, and in this example the search term is 'wms'. Then there is a parameter for retrieving the content type of the document, if available - PropertyName Format, and in this example, records to be retrieved should be liveData (the Live Data and Maps Only checkbox in the UI).
 '''Note:''' There can be additional parameters in this generic xml for spatial extent, ISO Topic Category, and Modified Date. The parameters for ISO Topic and Modified Date are for use within the geoportal web application alone, and do not need to be specified for use with the CSW Clients.
@@ -171,7 +182,9 @@ The CSW Clients are preconfigured to search Geospatial OneStop - the GOS2 OGC Co
 *Click the '''New''' button [[new_csw_profile.png]] to clear the form for your new catalog service entry.
 *In the '''Catalog Service URL''' input box, type the GetCapabilities URL of the service you wish to add. If you are registering your Geoportal Server catalog service, the format for the URL will be similar to the following:
 
- <code>http://serverName/geoportal/csw/discovery?Request=GetCapabilities&Service=CSW&Version=2.0.2</code>
+```
+http://serverName/geoportal/csw/discovery?Request=GetCapabilities&Service=CSW&Version=2.0.2
+```
 
 *In the '''Profile''' drop-down list, specify the profile that the catalog service uses. It is sometimes possible to find this information by pasting the GetCapabilities URL in a web browser and reading the resulting response for clues. If you cannot determine the profile from looking at the GetCapabilities response, you may have to contact the catalog service's host organization and ask about the profile. If you are registering a Geoportal Server catalog service, the profile will be the '''ArcGIS Server Geoportal Extension''' profile. If the catalog service uses a profile that is not in the default dropdown list, you can add the profile. See [[#How to Author and Add a New Profile]] for instructions.
 *Provide a display name for the catalog service by typing a name in the '''Display Name''' field.
@@ -195,35 +208,42 @@ If you want to register a catalog service that does not use one of the profiles 
 
 ===Author the GetRecords_Request.xslt===
 Remember that the CSW Clients apply a transformation that translates the generic XML from the CSW Clients user interface into a CS-W GetRecordsRequest that the catalog service can interpret. The code snippet below shows a generic GetRecords_Request.xslt with annotation in the commented sections describing details for important parts of the file. Copy this text into a text editor such as Notepad, and make the adjustments described in the comments.
- <code>
- <?xml version="1.0" encoding="UTF-8"?>
- <xsl:stylesheet version="1.0"
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet
+ version="1.0"
  xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
- <xsl:output method="xml" indent="no" encoding="UTF-8"
- omit-xml-declaration="yes"/>
- <xsl:template match="/">
- <xsl:element name="csw:GetRecords"
- use-attribute-sets="GetRecordsAttributes"
- xmlns:csw="http://www.opengis.net/cat/csw/2.0.2"
- xmlns:ogc="http://www.opengis.net/ogc"
- xmlns:dc="http://purl.org/dc/elements/1.1/"
- xmlns:gml="http://www.opengis.net/gml">
- <csw:Query typeNames="csw:Record">
- <csw:ElementSetName>full</csw:ElementSetName>
- <csw:Constraint version="1.0.0">
- <ogc:Filter xmlns="http://www.opengis.net/ogc">
- <ogc:And>
- <nowiki><!-- CSW Client must retrieve the following information to
- define the search the user specifies in the User Interface:
- 'KeyWord' corresponds to the search term the user inputs,
- 'LiveDataMap' corresponds to if the user specifies "Live Data and
- Maps Only", and 'Envelope' specifies the bounding box for a search
- based on the current extent of the ArcMap window. The 'tmpltDate'
- corresponds to searching a catalog via the geoportal, in the
- Additional Options, Modified Date search on the Search page.
- --></nowiki>
-  <nowiki><!-- Key Word search --> </nowiki>
- <xsl:apply-templates select="/GetRecords/KeyWord"/>
+  <xsl:output
+   method="xml"
+   indent="no"
+   encoding="UTF-8"
+   omit-xml-declaration="yes"/>
+    <xsl:template match="/">
+    <xsl:element
+     name="csw:GetRecords"
+     use-attribute-sets="GetRecordsAttributes"
+     xmlns:csw="http://www.opengis.net/cat/csw/2.0.2"
+     xmlns:ogc="http://www.opengis.net/ogc"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:gml="http://www.opengis.net/gml">
+      <csw:Query typeNames="csw:Record">
+        <csw:ElementSetName>full</csw:ElementSetName>
+        <csw:Constraint version="1.0.0">
+          <ogc:Filter xmlns="http://www.opengis.net/ogc">
+            <ogc:And>
+              <!--
+                CSW Client must retrieve the following information to
+                 define the search the user specifies in the User Interface:
+                 'KeyWord' corresponds to the search term the user inputs,
+                'LiveDataMap' corresponds to if the user specifies "Live Data and
+                 Maps Only", and 'Envelope' specifies the bounding box for a search
+                 based on the current extent of the ArcMap window. The 'tmpltDate'
+                 corresponds to searching a catalog via the geoportal, in the
+                 Additional Options, Modified Date search on the Search page.
+               -->
+               <!-- Key Word search -->
+               <xsl:apply-templates select="/GetRecords/KeyWord"/>
   <nowiki><!-- LiveDataOrMaps search --> </nowiki>
  <xsl:apply-templates select="/GetRecords/LiveDataMap"/>
   <nowiki><!-- Envelope search, e.g. ogc:BBOX --> </nowiki>
@@ -339,101 +359,106 @@ Remember that the CSW Clients apply a transformation that translates the generic
  <xsl:value-of select="/GetRecords/MaxRecords"/>
  </xsl:attribute>
  </xsl:attribute-set>
- </xsl:stylesheet></code>
+ </xsl:stylesheet>
+```
+
 When you have finished editing the text, save the file as ''GetRecords_Request.xslt''.
 
 ===Author the GetRecords_Response.xslt===
 Remember that the CSW Clients apply a transformation that translates the catalog service response to the submitted search criteria into resulting records for display by the CSW Client interface. The code snippet below shows a generic GetRecords_Response.xslt with annotation in the commented sections describing details for important parts of the file. Copy this text into a text editor and make the adjustments described in the comments. Note that where specific metadata elements are referenced in select statements in this example, you need to verify the metadata schema that your catalog service uses and that the selected elements comply with that schema. For example, in the <ID> element below, the example shows that the ''dc:identifier'' element will be selected. This is correct if the catalog service's response is based on Dublin Core. But if your catalog service's response is based on ISO 19139, the <ID> element's select statement should be changed to ''gmd:fileIdentifier/gco:CharacterString'' instead.
- <code>
- <?xml version="1.0" encoding="UTF-8"?>
- <xsl:stylesheet version="1.0"
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0"
  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
  xmlns:csw="http://www.opengis.net/cat/csw/2.0.2"
  xmlns:dct="http://purl.org/dc/terms/"
  xmlns:ows="http://www.opengis.net/ows"
  xmlns:dc="http://purl.org/dc/elements/1.1/"
  exclude-result-prefixes="csw dc dct ows">
- <xsl:output method="xml" indent="no" encoding="UTF-8"
- omit-xml-declaration="yes" />
- <xsl:template match="/">
- <xsl:choose>
- <nowiki><!-- if CSW response returns some exception, do the following
- --></nowiki>
- <xsl:when test="/ows:ExceptionReport">
- <exception>
- <exceptionText>
- <xsl:for-each
- select="/ows:ExceptionReport/ows:Exception">
- <xsl:value-of select="ows:ExceptionText"/>
- </xsl:for-each>
- </exceptionText>
- </exception>
- </xsl:when>
- <xsl:otherwise>
- <Records>
- <xsl:attribute name="maxRecords">
- <xsl:value-of
- select="/csw:GetRecordsResponse/csw:SearchResults/@numberOfRecordsMatched"/>
- </xsl:attribute>
- <xsl:for-each
- select="/csw:GetRecordsResponse/csw:SearchResults/csw:Record |
- /csw:GetRecordsResponse/csw:SearchResults/csw:BriefRecord |
- /csw:GetRecordByIdResponse/csw:Record |
- /csw:GetRecordsResponse/csw:SearchResults/csw:SummaryRecord">
- <Record>
- <ID>
- <xsl:choose>
- <xsl:when
- test="string-length(normalize-space(dc:identifier[@scheme='urn:x-esri:specification:ServiceType:ArcIMS:Metadata:DocID']/text()))
- > 0">
- <xsl:value-of
- select="normalize-space(dc:identifier[@scheme='urn:x-esri:specification:ServiceType:ArcIMS:Metadata:DocID'])"/>
- </xsl:when>
- <xsl:otherwise>
- <xsl:value-of select="normalize-space(dc:identifier)"/>
- </xsl:otherwise>
- </xsl:choose>
- </ID>
- <Title>
- <xsl:value-of select="dc:title"/>
- </Title>
- <Abstract>
- <xsl:value-of select="dct:abstract"/>
- </Abstract>
- <Type>
- <xsl:value-of select="dc:type"/>
- </Type> <nowiki><!--each profile could have a different type of
- bounding box. Some of have two, some have four. This one has four
- --></nowiki>
- <LowerCorner>
- <xsl:value-of
- select="ows:WGS84BoundingBox/ows:LowerCorner"/>
- </LowerCorner>
- <UpperCorner>
- <xsl:value-of
- select="ows:WGS84BoundingBox/ows:UpperCorner"/>
- </UpperCorner>
- <MaxX>
- <xsl:value-of
- select="normalize-space(substring-before(ows:WGS84BoundingBox/ows:UpperCorner,
- ' '))"/>
- </MaxX>
- <MaxY>
- <xsl:value-of
- select="normalize-space(substring-after(ows:WGS84BoundingBox/ows:UpperCorner,
- ' '))"/>
- </MaxY>
- <MinX>
- <xsl:value-of
- select="normalize-space(substring-before(ows:WGS84BoundingBox/ows:LowerCorner,
- ' '))"/>
- </MinX>
- <MinY>
- <xsl:value-of
- select="normalize-space(substring-after(ows:WGS84BoundingBox/ows:LowerCorner,
- ' '))"/>
- </MinY>
- <ModifiedDate>
+  <xsl:output method="xml" indent="no" encoding="UTF-8"
+   omit-xml-declaration="yes" />
+
+  <xsl:template match="/">
+    <xsl:choose>
+      <!-- if CSW response returns some exception, do the following -->
+      <xsl:when test="/ows:ExceptionReport">
+        <exception>
+          <exceptionText>
+            <xsl:for-each
+             select="/ows:ExceptionReport/ows:Exception">
+              <xsl:value-of select="ows:ExceptionText"/>
+            </xsl:for-each>
+          </exceptionText>
+        </exception>
+      </xsl:when>
+      <xsl:otherwise>
+        <Records>
+          <xsl:attribute name="maxRecords">
+            <xsl:value-of
+             select="/csw:GetRecordsResponse/csw:SearchResults/@numberOfRecordsMatched"/>
+            </xsl:attribute>
+            <xsl:for-each
+             select="/csw:GetRecordsResponse/csw:SearchResults/csw:Record |
+                /csw:GetRecordsResponse/csw:SearchResults/csw:BriefRecord |
+                                    /csw:GetRecordByIdResponse/csw:Record |
+                /csw:GetRecordsResponse/csw:SearchResults/csw:SummaryRecord">
+              <Record>
+                <ID>
+                  <xsl:choose>
+                    <xsl:when
+                     test="string-length(normalize-space(dc:identifier[@scheme='urn:x- esri:specification:ServiceType:ArcIMS:Metadata:DocID']/text()))
+                       > 0">
+                      <xsl:value-of
+                       select="normalize-space(dc:identifier[@scheme='urn:x-
+                        esri:specification:ServiceType:ArcIMS:Metadata:DocID'])"/>
+                    </xsl:when>
+                    <xsl:otherwise>
+                      <xsl:value-of select="normalize-space(dc:identifier)"/>
+                    </xsl:otherwise>
+                  </xsl:choose>
+                </ID>
+                <Title>
+                  <xsl:value-of select="dc:title"/>
+                </Title>
+                <Abstract>
+                  <xsl:value-of select="dct:abstract"/>
+                </Abstract>
+                <Type>
+                  <xsl:value-of select="dc:type"/>
+                </Type>
+                <!--each profile could have a different type of
+                  bounding box. Some of have two, some have four. This one has four
+                -->
+                <LowerCorner>
+                  <xsl:value-of
+                   select="ows:WGS84BoundingBox/ows:LowerCorner"/>
+                </LowerCorner>
+                <UpperCorner>
+                  <xsl:value-of
+                   select="ows:WGS84BoundingBox/ows:UpperCorner"/>
+                </UpperCorner>
+                <MaxX>
+                  <xsl:value-of
+                   select="normalize-space(substring-before(ows:WGS84BoundingBox/ows:UpperCorner,
+                          ' '))"/>
+                </MaxX>
+                <MaxY>
+                  <xsl:value-of
+                   select="normalize-space(substring-after(ows:WGS84BoundingBox/ows:UpperCorner,
+                          ' '))"/>
+                </MaxY>
+                <MinX>
+                  <xsl:value-of
+                   select="normalize-space(substring-before(ows:WGS84BoundingBox/ows:LowerCorner,
+                          ' '))"/>
+                </MinX>
+                <MinY>
+                  <xsl:value-of
+                   select="normalize-space(substring-after(ows:WGS84BoundingBox/ows:LowerCorner,
+                          ' '))"/>
+                </MinY>
+                <ModifiedDate>
  <xsl:value-of select="./dct:modified"/>
  </ModifiedDate>
  <nowiki><!-- used to extract any urls in the document. It gets the urls
@@ -449,8 +474,8 @@ Remember that the CSW Clients apply a transformation that translates the catalog
  <xsl:text>&#x2715;</xsl:text>
  </xsl:for-each>
  </References>
- <nowiki><!-- this extracts content type information. Can be used to
- highlight add to map button--></nowiki>
+ <!-- this extracts content type information. Can be used to
+ highlight add to map button-->
  <Types>
  <xsl:for-each select="./dc:type">
  <xsl:value-of select="."/>
@@ -465,37 +490,49 @@ Remember that the CSW Clients apply a transformation that translates the catalog
  </xsl:otherwise>
  </xsl:choose>
  </xsl:template>
- </xsl:stylesheet></code>
+ </xsl:stylesheet>
+```
+
 When you have finished editing the text, save the file as 'GetRecords_Response.xslt'.
 
 ===Author the GetRecordByID_Response.xslt===
 Remember that the CSW Clients apply the GetRecordByID_Response.xslt to a GetRecordsByID response from the catalog service only to extract the URL that is used to display a live service in the interface. The code snippet below shows a generic GetRecordsByID_Response.xslt. The important part of customizing this is to identify where in the CS-W response information about a live service would be found. This should be defined in the ''<xsl:template>'' section with select statements. The example shown below is for a Dublin Core catalog service, and we see that the xpath to the service information can be found at the ''csw:record/dct:references'' element. For examples that use ArcIMS CS-W connectors or ISO 19139-based connectors, open other GetRecordByID_Response xslt's within the <tt>\\CSWClients\Data</tt> folder and look for an example that is similar to the standard that your catalog service uses.
- <code>
- <?xml version="1.0" encoding="UTF-8"?> 
- <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:csw="http://www.opengis.net/cat/csw/2.0.2" xmlns:dct="http://purl.org/dc/terms/" xmlns:ows="http://www.opengis.net/ows" exclude-result-prefixes="csw dct">
- <xsl:output method="text" indent="no" encoding="UTF-8"/> 
- <xsl:template match="/"> 
- <xsl:choose>
- <xsl:when test="/ows:ExceptionReport">
- <exception>
- <exceptionText>
- <xsl:for-each select="/ows:ExceptionReport/ows:Exception">
- <xsl:value-of select="ows:ExceptionText"/> 
- </xsl:for-each> </exceptionText>
- </exception>
- </xsl:when> 
- <xsl:otherwise>
- <xsl:apply-templates select="//csw:Record/dct:references"/>
- </xsl:otherwise>
- </xsl:choose>
- </xsl:template>
- <xsl:template match="//csw:Record/dct:references"> 
- <xsl:value-of select="."/>
- <xsl:text>&#x2714;</xsl:text>
- <xsl:value-of select="@scheme"/>
- <xsl:text>&#x2715;</xsl:text>
- </xsl:template>
- </xsl:stylesheet></code>
+
+```
+<?xml version="1.0" encoding="UTF-8"?> 
+<xsl:stylesheet version="1.0"
+ xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+ xmlns:csw="http://www.opengis.net/cat/csw/2.0.2"
+ xmlns:dct="http://purl.org/dc/terms/"
+ xmlns:ows="http://www.opengis.net/ows"
+ exclude-result-prefixes="csw dct">
+  <xsl:output method="text" indent="no" encoding="UTF-8"/> 
+  <xsl:template match="/"> 
+    <xsl:choose>
+      <xsl:when test="/ows:ExceptionReport">
+        <exception>
+          <exceptionText>
+            <xsl:for-each select="/ows:ExceptionReport/ows:Exception">
+              <xsl:value-of select="ows:ExceptionText"/> 
+            </xsl:for-each>
+          </exceptionText>
+        </exception>
+      </xsl:when> 
+      <xsl:otherwise>
+        <xsl:apply-templates select="//csw:Record/dct:references"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
+
+  <xsl:template match="//csw:Record/dct:references"> 
+    <xsl:value-of select="."/>
+    <xsl:text>&#x2714;</xsl:text>
+    <xsl:value-of select="@scheme"/>
+    <xsl:text>&#x2715;</xsl:text>
+  </xsl:template>
+</xsl:stylesheet>
+```
+
 When you have finished editing the text, save the file as 'GetRecordByID_Response.xslt'.
 
 ===Add your profile to the CSWProfiles.xml file===
@@ -503,57 +540,60 @@ After you have authored the three xslt's, you need to reference them in the <tt>
 *Decide on a prefix that will distinguish your xslt's from the others found in the <tt>\\CSWClients\Data</tt> directory. Change the names of your three xslt's to include this prefix. For example, <tt>GetRecords_Request.xslt</tt> becomes <tt>MyOrganizationName_GetRecords_Request.xslt</tt>.
 *Navigate to the <tt>\\CSWClients\Data</tt> folder and open the <tt>CSWProfiles.xml</tt> file in a text editor.
 *Copy the following text into an entry at the top of the file, just below the '''<CSWProfiles>''' tag. Update the commented sections to reference the name of your new profile and the three xslt's that you have authored.
- <code>
+
+```
  <?xml version="1.0" encoding="utf-8" ?> 
  <CSWProfiles>
- <nowiki><!-- insert the name of your profile here within comments --></nowiki>
+ <!-- insert the name of your profile here within comments -->
  <Profile>
- <nowiki><!-- update the ID value with a unique urn value. Doesn't matter what it is as long as it is unique within this file --></nowiki>
+ <!-- update the ID value with a unique urn value. Doesn't matter what it is as long as it is unique within this file -->
  <ID>urn:ogc:CSW:2.0.2:HTTP:YourProfile </ID> 
- <nowiki><!-- update the Name value with the name you want to display for your profile in the Profile drop-down on the Register network resource page in the geoportal--></nowiki> 
+ <!-- update the Name value with the name you want to display for your profile in the Profile drop-down on the Register network resource page in the geoportal-->
  <Name> Unique name for display of Profile </Name>
- <nowiki><!-- update the CswNamespace value with the namespace for your CSW service. For CSW 2.0.2 services, this will typically be http://www.opengis.net/cat/csw/2.0.2. For earlier CSW services, this may be http://www.opengis.net/cat/csw or another namespace --></nowiki> 
+ <!-- update the CswNamespace value with the namespace for your CSW service. For CSW 2.0.2 services, this will typically be http://www.opengis.net/cat/csw/2.0.2. For earlier CSW services, this may be http://www.opengis.net/cat/csw or another namespace -->
  <CswNamespace> http://www.opengis.net/cat/csw/2.0.2 </CswNamespace> 
  <Description />
  <GetRecords> 
  <XSLTransformations>
- <nowiki><!-- update with the name of your custom profile's GetRecords_Request.xslt file--></nowiki>
+ <!-- update with the name of your custom profile's GetRecords_Request.xslt file-->
  <Request>MyOrganizationName_GetRecords_Request.xslt </Request>
- <nowiki><!-- update with the name of your custom profile's GetRecords_Response.xslt file--></nowiki>
+ <!-- update with the name of your custom profile's GetRecords_Response.xslt file-->
  <Response> MyOrganizationName_GetRecords_Response.xslt </Response>
  </XSLTransformations>
  </GetRecords>
  <GetRecordByID>
  <RequestKVPs>
- <nowiki><!-- update with syntax appropriate for issuing a GetRecordById request to the type catalog service to which you want to connect. In this example, the service would use CS-W 2.0.2 protocol and the full set of metadata record elements from each source record that should be presented in the response (ElementSetName) --></nowiki>
+ <!-- update with syntax appropriate for issuing a GetRecordById request to the type catalog service to which you want to connect. In this example, the service would use CS-W 2.0.2 protocol and the full set of metadata record elements from each source record that should be presented in the response (ElementSetName) -->
  <![CDATA[service=CSW&request=GetRecordById&version=2.0.2&ElementSetName=full]]>
  </RequestKVPs> 
  <XSLTransformations> 
- <nowiki><!-- update with the name of your custom profile's GetRecordByID_Response.xslt file--></nowiki> 
+   <!-- update with the name of your custom profile's GetRecordByID_Response.xslt file--> 
  <Response>MyOrganizationName_GetRecordByID_Response.xslt </Response>
  </XSLTransformations>
  </GetRecordByID>
- <nowiki><!-- update with True if the CS-W service supports returning queries defined by an extent--></nowiki> 
+ <!-- update with True if the CS-W service supports returning queries defined by an extent-->
  <SupportSpatialQuery>True </SupportSpatialQuery> 
- <nowiki><!-- update with True if the CS-W service supports returning the content type of a metadata record--></nowiki> 
+ <!-- update with True if the CS-W service supports returning the content type of a metadata record--> 
  <SupportContentTypeQuery> True </SupportContentTypeQuery> 
- <nowiki><!-- update with True if the CS-W service supports returning bounding box information --></nowiki>
+ <!-- update with True if the CS-W service supports returning bounding box information -->
  <SupportSpatialBoundary> True </SupportSpatialBoundary>
- </Profile></code>
+ </Profile>
+```
 
 *By default, when a user clicks the '''View Metadata''' button, the metadata XML is returned from the catalog service's GetRecordByID response without any styling applied. If you want to define the styling on the metadata document so it is easier to read, you can use the '''<StyleResponse>''' tag instead of the '''<Response>''' tag within the '''<GetRecordByID>''' section for your profile in the <tt>CSWProfiles.xml</tt> file. Do the following:
 **Author a stylesheet (.xsl) that will interpret and render the metadata returned from the GetRecordById response from the catalog service. Save the stylesheet in the same folder as your CSWProfiles.xml file.
 **In the <tt>CSWProfiles.xml</tt> file, scroll to the section that defines the profile to which you want to apply the styling. Within that section, find the '''<GetRecordByID>''' element. Within the <GetRecordByID> element, find the '''<XSLTransformations>''' element.
 **Replace the '''<Response>''' element section with '''<StyleResponse>'''.
 **Within the '''<StyleResponse>''' open and closed tags, type the name of the stylesheet that you created to render the GetRecordByID response. An example is shown below:
- <code>
- <GetRecordByID>
- <RequestKVPs>
- <![CDATA[service=CSW&request=GetRecordById&version=2.0.2&ElementSetName=full&outputSchema=original]]>
- </RequestKVPs>
- <XSLTransformations> 
- <StyleResponse>Custom_Render.xsl</StyleResponse> 
- </XSLTransformations>
- </GetRecordByID></code>
+```
+<GetRecordByID>
+  <RequestKVPs>
+    <![CDATA[service=CSW&request=GetRecordById&version=2.0.2&ElementSetName=full&outputSchema=original]]>
+  </RequestKVPs>
+  <XSLTransformations> 
+    <StyleResponse>Custom_Render.xsl</StyleResponse> 
+  </XSLTransformations>
+</GetRecordByID>
+```
 
 *Save the <tt>CSWProfiles.xml</tt> file. The next time you open the CSW Clients in ArcMap or ArcGIS Explorer, you should see your profile listed.
