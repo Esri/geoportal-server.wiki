@@ -14,6 +14,8 @@ For Data Download to be functional in the geoportal, the following must be prese
 * The ArcGIS Server machine must have access to the JavaScript API referenced in your ''gpt.xml'' file at the ''<interactiveMap jsapiUrl'' parameter. By default, this refers to the JavaScript API hosted on ArcGIS.com. If your geoportal will not have external internet access, you may have to deploy a local instance of the JavaScript API. Instructions for installing the JavaScript API locally are part of the ArcGIS JavaScript API product.
 * Optional: Fully licensed Data Interoperability extension for ArcGIS Desktop and ArcGIS Server to provide certain additional output formats.
 
+XXXX
+
 ==Configure DataDownload Tab==
 This section describes how to configure the geoportal to enable data download from a custom map document using the ArcGIS 10 Extract Data and Email Task. This is a sample, and may require customization and testing by your organization to suit your organization's needs. Configuring Data Download for the geoportal entails four steps, each described in a section below:
 * Prepare the geoprocessing task (Extract Data and Email Task)
@@ -46,6 +48,8 @@ From one map document will come both the map service and the geoprocessing servi
 
 To prepare the DataDownload.mxd document do the following:
 
+XXXX
+
 #Add feature layers and/or raster layers that you want users to be able to clip and download.
 #In the ArcToolbox panel, expand the custom '''geoportal_data_download''' toolbox you created earlier.
 #Drag the '''Extract Data and Email Task''' model from that toolbox into your ''DataDownload'' map document's Table of Contents. Place the model at the top level of the Table of Contents, so it is listed as the first item and is above the other layers.
@@ -65,6 +69,9 @@ You can use ArcGIS Server manager or ArcCatalog to publish the ''DataDownload.mx
 * On the '''Clear Cache Options''' page, click the '''Clear Cache Now''' link.
 * Logout and close the browser.
 
+XXXX
+
+
 ==Configure the geoportal to use these services in the Download tab==
 The Extract Data and Email Task configuration is located in the '''<downloadData>''' element in your ''gpt.xml'' file. To configure this element, do the following:
 
@@ -81,6 +88,8 @@ There should now be a '''Download''' tab appearing on the interface, and your ma
 
 '''Tip:''' If you think the geoprocessing task is not working correctly, you can look at the ''message.xml'' log file in your %scratchworkspace%, e.g. ''C:\arcgisserver\arcgisjobs\extractdata_gpserver\{current job id}\scratch\''.
 
+XXXX
+
 ==Additional Output Formats==
 You will likely want to configure the geoportal to offer different output file formats for the feature or raster layers in the Data Download interface. Feature output file formats are defined in the ''<features>'' tag in the ''gpt.xml'' file, and raster output file formats are defined in the ''<rasters>'' tag. Instructions for parameters within each ''<feature>'' and ''<raster>'' entry are described below.
 '''Note:''' For some output formats, the Esri Data Interoperability extension must be installed and enabled in ArcGIS Desktop for the map service basemap and geoprocessing task basemap, and the Data Interoperability extension for ArcGIS Server must also be installed on the machine hosting ArcGIS Server. You may also need to adjust the Extract Data and Email ArcGIS Desktop task to handle the specified format. Because this customization is not included in the Geoportal Server general documentation, the [http://forums.arcgis.com/forums/13-Geoportal  Geoportal Server User Forum] is a good place to find out how other users may have added additional data types for download.
@@ -96,16 +105,17 @@ The Data Interoperability extension uses Feature Manipulation Engine (FME) techn
 
 ```
 <features>
-:<feature key="File Geodatabase - GDB - .gdb" alias="gdb" resKey="catalog.download.feature.gdb"/>
-:<feature key="Shapefile - SHP - .shp" alias="shp" resKey="catalog.download.feature.shp"/>
-:<feature key="Autodesk AutoCAD - ACAD - .dxf" alias="dxf" resKey="catalog.download.feature.dxf"/>
-:<feature key="Autodesk AutoCAD - ACAD - .dwg" alias="dwg"  resKey="catalog.download.feature.dwg"/>
-:<feature key="Bentley Microstation Design (V8) - DGN_V8 - .dgn" alias="dgn"  :resKey="catalog.download.feature.dgn"/>
-:<feature key="E00 - (.e00) " alias = "e00" resKey="catalog.download.feature.e00"/>
-:</features>
+  <feature key="File Geodatabase - GDB - .gdb" alias="gdb" resKey="catalog.download.feature.gdb"/>
+  <feature key="Shapefile - SHP - .shp" alias="shp" resKey="catalog.download.feature.shp"/>
+  <feature key="Autodesk AutoCAD - ACAD - .dxf" alias="dxf" resKey="catalog.download.feature.dxf"/>
+  <feature key="Autodesk AutoCAD - ACAD - .dwg" alias="dwg"  resKey="catalog.download.feature.dwg"/>
+  <feature key="Bentley Microstation Design (V8) - DGN_V8 - .dgn" alias="dgn"
+           resKey="catalog.download.feature.dgn"/>
+  <feature key="E00 - (.e00) " alias = "e00" resKey="catalog.download.feature.e00"/>
+</features>
 ```
 
-Now you need to add the resource key from the new ''<feature>'' to the ''gpt.properties'' file.
-#Open the gpt.properties file in your \\geoportal\WEB-INF\classes\gpt\resources folder
-#Add the display names for the added format in the ''# download data'' section, using your ''resKey'' described above as a guide. For example, we could add the key below to match the ''resKey'' in the ''gpt.xml'' file: <code>catalog.download.feature.e00= E00 - (.e00)</code>
-#Save the ''gpt.properties'' file and the ''gpt.xml'' file. Restart the geoportal web application for you changes to take effect.
+Now you need to add the resource key from the new <nowiki><feature></nowiki> to gpt.properties.
+#Open gpt.properties from /geoportal/WEB-INF/classes/gpt/resources.
+#Add the display names for the added format in the ''download data'' section, using your ''resKey'' described above as a guide. For example, we could add the key below to match the ''resKey'' in ''gpt.xml'': catalog.download.feature.e00= E00 - (.e00).
+#Save ''gpt.properties'' and ''gpt.xml''. Restart the geoportal web application for you changes to take effect.
