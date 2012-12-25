@@ -19,7 +19,9 @@ Install the Publish Client by running its setup file, or silently from the comma
 ===Installation from the command line (silent installation)===
 *Download the Publish Client that corresponds to your ArcGIS version and unzip the file.
 *Copy the following string into a text editor, such as Notepad:
- <code>msiexec /i "[install_path_for_Publish_Client_msi]\Geoportal Extension Publish Client.msi" /qn ALLUSERS=1 INSTALLDIR_FS="C:/Program Files/ESRI/Geoportal/Geoportal_Publish_Client/" LOGDIR="C:\Documents and Settings\All Users\Application Data\ESRI\GeoportalPublishClient"</code>
+```
+msiexec /i "[install_path_for_Publish_Client_msi]\Geoportal Extension Publish Client.msi" /qn ALLUSERS=1 INSTALLDIR_FS="C:/Program Files/ESRI/Geoportal/Geoportal_Publish_Client/" LOGDIR="C:\Documents and Settings\All Users\Application Data\ESRI\GeoportalPublishClient"
+```
 
 *Replace the [install_path_for_Publish_Client_msi] with the location of the Publish Client msi file (eg, C:\Downloads\)
 *After editing the string, open a command prompt.
