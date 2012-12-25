@@ -16,31 +16,35 @@ The gpt.xml configuration for the two geoportal servers and the geoportal harves
 ===Geoportal1 and Geoportal2===
 In the example below, you will update and add the following parameters to the gpt.xml file for the two user-facing geoportals. Remember to replace the ''url_to_the_harvester_machine'' with the url to your geoportal instance that you want to dedicate solely to harvesting.
 
-<code>
-    <parameter key="webharvester.updateindex" value="false"/>
-    <thread class="com.esri.gpt.catalog.context.CatalogSynchronizer" at="01:00"/>
-    <thread class="com.esri.gpt.control.webharvest.engine.ScheduledPause" at="00:45">
-      <parameter key="remoteIndexingUrls"
-                 value="url_to_the_harvester_machine"/>
-      <parameter key="connectionTimeout"    value="30[MINUTE]"/>
-      <parameter key="responseTimeout"      value="30[MINUTE]"/>
-      <parameter key="initialSleepTime"     value="30[MINUTE]"/>
-      <parameter key="consecutiveSleepTime" value="15[MINUTE]"/>
-    </thread></code>
+```
+<parameter key="webharvester.updateindex" value="false"/>
+<thread class="com.esri.gpt.catalog.context.CatalogSynchronizer" at="01:00"/>
+<thread class="com.esri.gpt.control.webharvest.engine.ScheduledPause" at="00:45">
+  <parameter key="remoteIndexingUrls"
+             value="url_to_the_harvester_machine"/>
+  <parameter key="connectionTimeout"    value="30[MINUTE]"/>
+  <parameter key="responseTimeout"      value="30[MINUTE]"/>
+  <parameter key="initialSleepTime"     value="30[MINUTE]"/>
+  <parameter key="consecutiveSleepTime" value="15[MINUTE]"/>
+</thread>
+```
 
 ===Geoportal Harvester===
-On the harvesting geoportal, the configuration would be the same except that for the <code><parameter key="remoteIndexingUrls" value="url_to_the_harvester_machine"/></code>, the value should be set to 'self', as shown in the example below:
-<code>
-    <parameter key="webharvester.updateindex" value="false"/>
-    <thread class="com.esri.gpt.catalog.context.CatalogSynchronizer" at="01:00"/>
-    <thread class="com.esri.gpt.control.webharvest.engine.ScheduledPause" at="00:45">
-      <parameter key="remoteIndexingUrls"
-                 value="self"/>
-      <parameter key="connectionTimeout"    value="30[MINUTE]"/>
-      <parameter key="responseTimeout"      value="30[MINUTE]"/>
-      <parameter key="initialSleepTime"     value="30[MINUTE]"/>
-      <parameter key="consecutiveSleepTime" value="15[MINUTE]"/>
-    </thread></code>
+On the harvesting geoportal, the configuration would be the same except that for the parameter <tt>remoteIndexingUrls</tt>, the value should be set to 'self', as shown in the example below:
+
+```
+<parameter key="webharvester.updateindex" value="false"/>
+<thread class="com.esri.gpt.catalog.context.CatalogSynchronizer" at="01:00"/>
+<thread class="com.esri.gpt.control.webharvest.engine.ScheduledPause" at="00:45">
+  <parameter key="remoteIndexingUrls"
+             value="self"/>
+  <parameter key="connectionTimeout"    value="30[MINUTE]"/>
+  <parameter key="responseTimeout"      value="30[MINUTE]"/>
+  <parameter key="initialSleepTime"     value="30[MINUTE]"/>
+  <parameter key="consecutiveSleepTime" value="15[MINUTE]"/>
+</thread>
+```
+
 ==Spatial Ranking==
 Another setting in the gpt.xml file that can be adjusted is the one responsible for spatial ranking. Spatial ranking is an automatic attempt to rank records in the geoportal catalog by their spatial relevance. When there are many records, this ranking becomes resource-intensive.  To change the maximum number of records your geoportal should support spatial ranking for, update the ''spatialRelevance.ranking.maxDoc'' parameter in the gpt.xml file. You may want to set this number lower e.g., 100,000 so the ranking does not happen for your large catalog.
 ----
