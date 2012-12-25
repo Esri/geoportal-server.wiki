@@ -7,7 +7,8 @@ A Content Management System (CMS) is software that allows users to enter and cha
 *'''Option 3''' - Geoportal web pages could simply launch the CMS in a separate window by adding an HTML ''<a>'' tag to the geoportal user interface.
 *'''Option 4''' - CMS web pages could simply launch the geoportal in a separate window by adding an HTML ''<a>'' tag to the CMS user interface.
 *'''Option 5''' - The CMS could also ingest targeted content through the geoportal's Rest API. The Rest API allows for the submission of catalog query requests through a simple URL, and can return the results of the query in HTML, HTML fragment (no <html> header tag), GeoRSS, KML, JSON, or CSV format. As an example:
- <code>http://host:port/[GeoportalApplicationName]?searchText=maps&f=georss&max=100</code>
+
+ http://host:port/[GeoportalApplicationName]?searchText=maps&f=georss&max=100
 
 This example search would be executed against the term ''maps'' and a GeoRSS response would be returned with a maximum of 100 records. The CMS would then render the response.
 
@@ -20,9 +21,13 @@ In this example, you will install JSP Wiki from the [http://www.jspwiki.org/ JSP
 *Install JSP Wiki.
 *Create a new page in JSP Wiki into which you will insert GeoRSS feeds.
 *Go to the edit mode of the page, and paste the string below into it. This change will insert GeoRSS feeds from your geoportal. In the string, the '''url''' attribute should reference the REST result string for the search you want to display on the wiki page. For example, if you want the wiki page to display wildfire-related resources, the '''url''' parameter would look like the one in the example below. The parameters such as '''detail, ttl, date,''' and '''maxitems''' are parameters defined by the plugin, and can be adjusted according to the syntax documentation on the [http://www.jspwiki.org/wiki/RssViewerPlugin RssViewerPlugin page]:
- <code>[{fr.univ.reunion.iremia.rss.RssViewer  
- url='http://yourGeoportalserver/geoportal/rest/find/document?searchText=wildfire' detail='1'  
- ttl='120' date='1' maxitems='20'}]</code>
+
+```
+[{fr.univ.reunion.iremia.rss.RssViewer  
+  url='http://yourGeoportalserver/geoportal/rest/find/document?searchText=wildfire' detail='1'  
+  ttl='120' date='1' maxitems='20'}]
+```
+
 *You can define more complex search results by using the [[REST API Syntax]] to specify extent, topic categories, dates, and more.
 *Save the wiki page, exit the edit mode, and you will see a page displaying results corresponding to the search criteria you specified with the RssViewer URL. 
 
@@ -32,7 +37,8 @@ It is also possible to display your REST results using the geoportal REST API. I
 *Install the <tt>xslt_plugin.jar</tt>, available at [http://www.jspwiki.org/wiki/XSLTPlugin http://www.jspwiki.org/wiki/XSLTPlugin]:
 *Go to the '''Attach''' tab on the website, and copy the <tt>xslt_plugin.jar file</tt> into your <tt>\\JSPwiki\WEB-INF\lib</tt> folder.
 *Add the following entry to your <tt>jspwiki.properties</tt> file in the '''Plugin search paths''' section:
- <code>
+
+```
  #############################################################################
  #
  #  Plugin search paths.
@@ -50,37 +56,49 @@ It is also possible to display your REST results using the geoportal REST API. I
  #  jspwiki.plugin.searchPath = org.myorganisation.jspwiki.myplugins,com.foobar.myplugins
  #
  jspwiki.plugin.searchPath =net.panonet.XSLTPlugin
- </code>
+```
+
 *Create the <tt>IdentityTransform.xsl</tt> file, and save it to your JSPWiki folder. You can name the file whatever you want, as long as you reference it in your JSPWiki. The text for the file is:
- <code><?xml version="1.0" encoding="UTF-8"?>
- <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
  xmlns:fo="http://www.w3.org/1999/XSL/Format">
- <xsl:output method="text"/>
- <xsl:template match="/"><xsl:for-each select="//item">
- &lt;div&gt;
- <xsl:text>&amp;lt;a </xsl:text> href="<xsl:value-of select="link/@href"/>" target="_blank" 
- <xsl:text>&amp;gt;</xsl:text>
- <xsl:text>&amp;lt;h4&amp;gt;</xsl:text>
- <xsl:value-of select="title"/>
- <xsl:text>&amp;lt;/h4&amp;gt;</xsl:text>
- <xsl:text>&amp;lt;/a&amp;gt;</xsl:text>
- &lt;p&gt;
- <xsl:value-of select="description"/>
- &lt;/p&gt;
- <xsl:text>&amp;lt;br&amp;gt;</xsl:text>
- </div>
- </xsl:for-each>
- </xsl:template>
- </xsl:stylesheet>
- </code>
+  <xsl:output method="text"/>
+  <xsl:template match="/">
+    <xsl:for-each select="//item">
+      &lt;div&gt;
+      <xsl:text>&amp;lt;a </xsl:text>
+      href="<xsl:value-of select="link/@href"/>" target="_blank" 
+      <xsl:text>&amp;gt;</xsl:text>
+      <xsl:text>&amp;lt;h4&amp;gt;</xsl:text>
+      <xsl:value-of select="title"/>
+      <xsl:text>&amp;lt;/h4&amp;gt;</xsl:text>
+      <xsl:text>&amp;lt;/a&amp;gt;</xsl:text>
+      &lt;p&gt;
+      <xsl:value-of select="description"/>
+      &lt;/p&gt;
+      <xsl:text>&amp;lt;br&amp;gt;</xsl:text>
+      </div>
+    </xsl:for-each>
+  </xsl:template>
+</xsl:stylesheet>
+```
+
 *Now you will create a new JSP wiki page, and integrate the geoportal REST API results within it.
 **Create the JSP wiki page.
 **Go to the edit mode of the page.
 **Paste the string below into it. The '''xml=''' parameter will need to have the URL of your search result page for the geoportal REST API results, and the '''xsl=''' parameter will need to reference the URL to your published <tt>IdentityTransform.xsl</tt>.
- <code>
+
+```
  [{INSERT net.panonet.XSLTPlugin WHERE xml='{url to document (or search result page) of Geoportal 
- REST API}', xsl='{url to IdentityTransform.xsl}'}]</code>
+ REST API}', xsl='{url to IdentityTransform.xsl}'}]
+```
 For example: Wildfire Metadata
- <code>
- [{INSERT net.panonet.XSLTPlugin WHERE xml='http:// yourGeoportalServer/geoportal/rest/find/document?searchText=wildfire*', xsl='C:/Tomcat/webapps/JSPWiki/channelPage.xsl'}]</code>
+
+```
+ [{INSERT net.panonet.XSLTPlugin WHERE 
+   xml='http:// yourGeoportalServer/geoportal/rest/find/document?searchText=wildfire*', 
+   xsl='C:/Tomcat/webapps/JSPWiki/channelPage.xsl'}]
+```
 *Save the page, exit the edit mode, and you will see search results in the page that correspond to the REST URL you input to the XSLTPlugin.
