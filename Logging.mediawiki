@@ -44,11 +44,10 @@ Each property file has the following three settings, which can be set as describ
 
 
 ===The CswClient.log file for the CSW Clients===
-Once you've [[#Enable logging for the Geoportal Clients|enabled logging for the CSW Clients]], you can investigate the logfile to see the requests sent from the CSW Clients to the CSW catalog endpoints. For more information about the requests and responses managed by the CSW Client, see 
-[[Geoportal CSW Clients#How the CSW Clients Work|How the CSW Clients Work]]. Investigating the communication in the ''CswClient.log'' file can often reveal if there is a problem with the endpoint, the profile being used to communicate, or another communication issue.
+Once you've enabled logging for the CSW Clients, you can investigate the logfile to see the requests sent from the CSW Clients to the CSW catalog endpoints. Investigating the communication in the ''CswClient.log'' file can often reveal if there is a problem with the endpoint, the profile being used to communicate, or another communication issue.
 
 ===The publishMetadata.log file for the Publish Client===
-Once you've [[#Enable logging for the Geoportal Clients|enabled logging for the Publish Client]], you can investigate the ''publishMetadata.log'' logfile for information on your publish sessions and publish session results in more detail.
+Once you've enabled logging for the Publish Client, you can investigate the ''publishMetadata.log'' logfile for information on your publish sessions and publish session results in more detail.
 
 ===The WMCOpener.log for the WMC Client===
-Once you've [[#Enable logging for the Geoportal Clients|enabled logging for the WMC Client]], you can investigate the ''WMCOpener.log'' logfile for information on the services referenced when you used the WMC Client. The ''WMCOpener.log'' will provide the service information read from the WMC file, and report if the layer was actually added to the map. If there is a problem with the service and it is not added to the map, the service information will be listed in the log, but it will not say that it has been added.
+Once you've enabled logging for the WMC Client, you can investigate the ''WMCOpener.log'' logfile for information on the services referenced when you used the WMC Client. The ''WMCOpener.log'' will provide the service information read from the WMC file, and report if the layer was actually added to the map. If there is a problem with the service and it is not added to the map, the service information will be listed in the log, but it will not say that it has been added.
