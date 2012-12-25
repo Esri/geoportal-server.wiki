@@ -29,7 +29,7 @@ These links appear when the resource is an ArcGIS Server service, and provide di
 ===Access through the REST API===
 Every resource in the geoportal catalog is accessible through the a REST URL. This URL is visible at the bottom of the '''Details''' page, and is formatted similar to the example below. In the example below, you see that the URL references the document ID for the metadata document, shown below after the 'id=' parameter in the URL. By pasting the REST URL in a web browser, you can access the resource's details information.
 
- <code>/geoportal/rest/document?f=html&id=%7BF6B6CCA6-9013-4018-9FFE-5F8163E27FBD%7D</code>
+ /geoportal/rest/document?f=html&id=%7BF6B6CCA6-9013-4018-9FFE-5F8163E27FBD%7D
 
 It is also possible to see search results as a list in different formats through the [[REST API Syntax]]. By using the REST API to define a search, you can easily access resources that meet your search criteria without using the geoportal interface to define the search. You can embed the REST URL in an external webpage, list it as an entry in your content management system, or subscribe to it through an RSS feed. Any time the link is accessed, all resources published to the geoportal that meet the search criteria will be displayed. Scroll to the bottom of the search result page and note the REST format options: '''GEORSS, ATOM, HTML, FRAGMENT, KML, JSON''' and '''CSV''' (csv support starts at version 1.2). The format options and how to use them are further described in the [[REST API Syntax]] topic.
 
