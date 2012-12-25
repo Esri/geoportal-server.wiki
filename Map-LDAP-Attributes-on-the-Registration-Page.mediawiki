@@ -1,4 +1,4 @@
-Out of the box, the geoportal Registration page show several fields that can map to an organization's LDAP. Note that the Username and Password are mandatory because they are required for logging in. Email is mandatory so the geoportal administrator can contact a user if necessary. Other fields are optional. This topic explains how fields can be added or removed from this registration page. '''IMPORTANT''': Verify that you understand the LDAP concepts outlined [[Connecting to a User Directory#Important directory connection concepts]] before proceeding.
+Out of the box, the geoportal Registration page show several fields that can map to an organization's LDAP. Note that the Username and Password are mandatory because they are required for logging in. Email is mandatory so the geoportal administrator can contact a user if necessary. Other fields are optional. This topic explains how fields can be added or removed from this registration page. '''IMPORTANT''': Verify that you understand the LDAP concepts outlined in [[Connecting to a User Directory|directory connection concepts]] before proceeding.
 
 The fields shown on the registration page are mapped in LDAP, and called "attributes". You can see the attributes available in your LDAP when you view a user, using a Directory browsing tool such as JXplorer. In JXplorer, select a user from the tree and click the "Table Editor" tab in the window to the right. All of the attributes assigned to that user are displayed. Every entity in the LDAP structure has attributes associated with it. These attributes are defined by LDAP Data Interchange Format, and map information to the user or group. The geoportal's gpt.xml file uses attributes defined in LDAP to define fields in the geoportal Registration page. Notice the name of the attributes in the "attribute type" column to the left. If you open the gpt.xml file from your \\geoportal\WEB-INF\classes\gpt\config folder, you will see that these attributes correspond to the attributes' "ldapName" values defined in the <userAttributeMap> section.
 
@@ -11,32 +11,41 @@ Follow the steps below to add an additional field to the geoportal registration 
 **For the key attribute, give it any string value, preferably one that easily identifies the data to be entered (i.e. telephoneExtension, employeeNumber)
 **For the ldapName attribute, choose an LDAP attribute not in use for any other attribute. This attribute must correspond to an LDAP attribute managed in your directory server.  For this step, it may be useful to connect to your user structure using a directory server viewing client (such as Apache Directory Suite or JXplorer).
 **For example, to add a field for the Home Phone Number on the geoportal Registration page, add a new attribute to the list in gpt.xml, as shown below. Assign the key attribute to be "home_phone", and map the ldapName attribute to "homePhone" - an unused attribute in LDAP as seen in one example below.
- <code><userAttributeMap>          
- <attribute key="username"     ldapName="uid"/>          
- <attribute key="password"     ldapName="userPassword"/>          
- <attribute key="email"        ldapName="mail"/>          
- <attribute key="firstName"    ldapName="givenName"/>          
- <attribute key="lastName"     ldapName="sn"/>          
- <attribute key="organization" ldapName="o"/> 
- <attribute key="affiliation"  ldapName="businessCategory"/>    
- <attribute key="street"       ldapName="street"/>        
- <attribute key="city"         ldapName="l"/>     
- <attribute key="stateOrProv"  ldapName="st"/>     
- <attribute key="postalCode"   ldapName="postalCode"/> 
- <attribute key="country"      ldapName=""/> 
- <attribute key="phone"        ldapName="telephoneNumber"/>          
- <attribute key="home_phone" ldapName="homePhone"/>          
- </userAttributeMap></code>
+
+```
+<userAttributeMap>          
+  <attribute key="username"     ldapName="uid"/>          
+  <attribute key="password"     ldapName="userPassword"/>          
+  <attribute key="email"        ldapName="mail"/>          
+  <attribute key="firstName"    ldapName="givenName"/>          
+  <attribute key="lastName"     ldapName="sn"/>          
+  <attribute key="organization" ldapName="o"/> 
+  <attribute key="affiliation"  ldapName="businessCategory"/>    
+  <attribute key="street"       ldapName="street"/>        
+  <attribute key="city"         ldapName="l"/>     
+  <attribute key="stateOrProv"  ldapName="st"/>     
+  <attribute key="postalCode"   ldapName="postalCode"/> 
+  <attribute key="country"      ldapName=""/> 
+  <attribute key="phone"        ldapName="telephoneNumber"/>          
+  <attribute key="home_phone" ldapName="homePhone"/>          
+</userAttributeMap>
+```
 
 *Now, navigate to the \\geoportal\catalog\identity folder, and open userAttributes.jsp in a text editor. Add a new set of output label tags, taking care to use the attribute's key name in the parameters:
- <code><% // home phone number %>
- <h:outputLabel for="home_phone" rendered="#{SelfCareController.hasUserAttribute['home_phone']}" 
+
+```
+<% // home phone number %>
+<h:outputLabel for="home_phone" rendered="#{SelfCareController.hasUserAttribute['home_phone']}" 
  value="#{gptMsg['catalog.identity.profile.label.home_phone']}"/>
- <h:inputText id="home_phone" size="30" maxlength="128"  rendered="#{SelfCareController.hasUserAttribute['home_phone']}" 
- value="#{SelfCareController.activeUserAttributes['home_phone'].value}"/></code>
+
+<h:inputText id="home_phone" size="30" maxlength="128" 
+ rendered="#{SelfCareController.hasUserAttribute['home_phone']}" 
+ value="#{SelfCareController.activeUserAttributes['home_phone'].value}"/>
+```
 
 *Notice that the 'catalog.identity.profile.label.home_phone' is used to generate the name of the label on the Registration page. You need to add this entry to your gpt.properties file in the \\geoportal\WEB-INF\classes\gpt\resources folder. The new entry in gpt.properties for our Home Phone Number example is:
- <code>catalog.identity.profile.label.home_phone	= Home Phone Number:</code>
+
+ catalog.identity.profile.label.home_phone = Home Phone Number:
 
 *After updating both userAttributes.jsp and gpt.properties, save both files and close them. Then restart the geoportal web application.
 *To see how your Registration page relates to LDAP, launch the geoportal site and click the "Register" button.
