@@ -1,5 +1,5 @@
 This section describes what's new for the Geoportal Server 1.1.1: 
 
-Building on the [[Geoportal_XML_Editor | new metadata editor]] ([[Geoportal_Server_v_1.1_-_What%27s_New|introduced at version 1.1]]), version 1.1.1 of the Geoportal Server adds a new FGDC editor that has the same capabilities.
+Building on the [[Geoportal-XML-Editor|new metadata editor]] ([[Geoportal-Server-v-1.1---What's-New|introduced at version 1.1]]), version 1.1.1 of the Geoportal Server adds a new FGDC editor that has the same capabilities.
 
 For the INSPIRE community, the Discovery Service has been updated to the INSPIRE Technical Guidance v3.0 specifications. For more details, please visit the [http://resources.arcgis.com/content/arcgis-inspire/1.0/about Esri ArcGIS for INSPIRE Resource Center]. The Esri Geoportal Server 1.1.1 is included in the ArcGIS for INSPIRE 1.0 SP1 release.
