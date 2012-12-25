@@ -1,4 +1,4 @@
-This section describes how to enable GXE and what Geoportal Server components are responsible for supporting it. For a general overview and other topics, see [[Geoportal_XML_Editor|Geoportal XML Editor]].
+This section describes how to enable GXE and what Geoportal Server components are responsible for supporting it. For a general overview and other topics, see [[Geoportal-XML-Editor|Geoportal XML Editor]].
 
 == Integration with Geoportal Publication Workflow ==
 
@@ -23,6 +23,6 @@ When a document is saved from the editor, its XML is submitted to the Geoportal 
 endpoint via HTTP PUT: <nowiki>http://host:port/[geoportal]/rest/manage/document</nowiki>. The Java class <code>com.esri.gpt.control.rest.ManageDocumentServlet</code> handles the request; publication follows the same underlying flow as any other Geoportal publication process.
 
 -----
-Back to [[Geoportal XML Editor]]
+Back to [[Geoportal-XML-Editor]]
 
-Forward to [[GXE_Structure|Core Geoportal XML Editor Definition Structure]]
+Forward to [[GXE-Structure|Core Geoportal XML Editor Definition Structure]]
