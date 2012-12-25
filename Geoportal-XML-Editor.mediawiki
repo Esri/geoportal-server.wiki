@@ -50,11 +50,11 @@ Editor User Interface / XML Document Processor
 
 See below links for more details on GXE:
 
-* [[GXE_Concepts|Concepts]] - GXE is driven from a number of definition files. These definition files determine the components of the user interface for GXE. The simplest view of the editor is a web browser client that dynamically constructs elements of an HTML page through JavaScript.
+* [[GXE-Concepts|Concepts]] - GXE is driven from a number of definition files. These definition files determine the components of the user interface for GXE. The simplest view of the editor is a web browser client that dynamically constructs elements of an HTML page through JavaScript.
 
-* [[GXE_Workflow|Integration with Geoportal Publication Workflow]] - GXE is an integral part of Geoportal Server and transition from the previous editor to GXE is straightforward. This section describes how to enable GXE and what Geoportal Server components are responsible for supporting it.
+* [[GXE-Workflow|Integration with Geoportal Publication Workflow]] - GXE is an integral part of Geoportal Server and transition from the previous editor to GXE is straightforward. This section describes how to enable GXE and what Geoportal Server components are responsible for supporting it.
 
-* [[GXE_Structure|Core Geoportal XML Editor Definition Structure]] - GXE is intended to support metadata profiles or additional metadata schemas.This section describes how to configure GXE for this as well as how to alter the behavior of the editor for existing metadata schemas.
+* [[GXE-Structure|Core Geoportal XML Editor Definition Structure]] - GXE is intended to support metadata profiles or additional metadata schemas.This section describes how to configure GXE for this as well as how to alter the behavior of the editor for existing metadata schemas.
 
 -----
 Back to [[Components]]
