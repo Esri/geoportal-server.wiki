@@ -9,7 +9,7 @@ constructs elements of an HTML page through JavaScript. Below is an example show
 XML that you may find within an editor definition file. It defines HTML components of the user
 interface.
 
-<pre>
+```
 <h:div xmlns:g="http://www.esri.com/geoportal/gxe"
        xmlns:h="http://www.esri.com/geoportal/gxe/html">
 
@@ -28,7 +28,7 @@ interface.
     </h:li>
   </h:ul>
 </h:div>
-</pre>
+```
 
 Below is a picture of the above snippet rendered on an HTML page:
 
@@ -39,18 +39,18 @@ Below is a picture of the above snippet rendered on an HTML page:
 
 The editor definition files need an ability to introduce dynamic logic on the page. JavaScript is used to provide functionality as a result of user interaction with elements on the page, or to override the default behavior of the editor. The way that JavaScript is introduced is by associating a JavaScript object with an element of the editor definition, as shown in example below.
 
-<pre>
+```
 <h:a h:href="http://www.esri.com/" 
      h:target="_blank" 
      g:jsClass="mySampleClass">Esri</h:a>
-</pre>
+```
 
 The attribute g:jsClass is used to associate a JavaScript class with a renderable editor definition
 element. The specified g:jsClass must extend from the editor's base class for all renderable controls
 (gxe.control.Control found within [webapp]/catalog/js/v1.1.1/gxe.js). The Dojo Toolkit is used a
 JavaScript framework.
 
-<pre>
+```
 dojo.provide("mySampleClass");
 
 dojo.declare("mySampleClass",gxe.control.Control,{
@@ -65,19 +65,18 @@ dojo.declare("mySampleClass",gxe.control.Control,{
     }));
   }
 });
-</pre>
-
+```
 
 == Reuse ==
 
 The editor definition files need an ability to reuse portions. An editor definition consists of a set of definition files. These files can be used in multiple sections of the editor. Reuse limits repetition and redundancy. There are two primary methods associated with reuse.
 
-<pre>
+```
 <g:import g:src="Example1.xml"/>
 <h:div g:extends="$base/Example2.xml"/>
-</pre>
+```
 
-The editor definition element <g:import> instructs the processor to load the definition file located at the path specified by the associated g:src attribute. The editor definition attribute g:extends instructs the processor to load and extend the definition file located at the path specified by the value of the attribute.
+The editor definition element <nowiki><</nowiki>g:import> instructs the processor to load the definition file located at the path specified by the associated g:src attribute. The editor definition attribute g:extends instructs the processor to load and extend the definition file located at the path specified by the value of the attribute.
 In the above example $base/Example2.xml contains a value predicate named $base. A number of such predicates are recognized by the editor. The purpose of such a predicate is to provide a logical context for interpreting a value. In particular, $base provides the context for determining the order of precedence when loading editor definition files.
 
 
@@ -85,7 +84,7 @@ In the above example $base/Example2.xml contains a value predicate named $base. 
 
 The purpose of the editor is to provide functionality to create and update XML documents of a particular standard or profile. The editor definition files need an ability to bind user interface components to values within the targeted XML standard mapping. There are two primary methods for binding such values.
 
-<pre>
+```
 <g:element g:targetName="ex:element1"
    g:extends="$base/core/xml/ElementTextOnly.xml" />
 
@@ -103,9 +102,9 @@ The purpose of the editor is to provide functionality to create and update XML d
 
   </g:body>
 </g:element>
-</pre>
+```
 
-The editor definition element <code><g:element></code> binds a user interface component to a target XML element specified by the qualified name contained within the <code>g:targetName</code> attribute. The editor definition element <code><g:attribute></code> binds a user interface component to a target XML attribute specified by the qualified name contained within the <code>g:targetName</code> attribute. In the above example, the <code>g:extends</code> attribute is used to leverage definition components that provide predefined user interface functionality. The editor definition attributes <code>g:minOccurs</code> and <code>g:maxOccurs</code> define the multiplicity for the target XML element. They mirror corresponding attributes within XML Schema. By default <code>g:minOccurs='1'</code> and <code>g:maxOccurs='1'</code>. The editor definition attribute <code>g:use</code> defines the whether an attribute is optional or required. Attributes are optional by default.
+The editor definition element <code><nowiki><</nowiki>g:element></code> binds a user interface component to a target XML element specified by the qualified name contained within the <code>g:targetName</code> attribute. The editor definition element <code><nowiki><</nowiki>g:attribute></code> binds a user interface component to a target XML attribute specified by the qualified name contained within the <code>g:targetName</code> attribute. In the above example, the <code>g:extends</code> attribute is used to leverage definition components that provide predefined user interface functionality. The editor definition attributes <code>g:minOccurs</code> and <code>g:maxOccurs</code> define the multiplicity for the target XML element. They mirror corresponding attributes within XML Schema. By default <code>g:minOccurs='1'</code> and <code>g:maxOccurs='1'</code>. The editor definition attribute <code>g:use</code> defines the whether an attribute is optional or required. Attributes are optional by default.
 
 This is a picture of the above snippet rendered on an HTML page.
 
@@ -113,14 +112,14 @@ This is a picture of the above snippet rendered on an HTML page.
 
 This is the generated XML document.
 
-<pre>
+```
 <?xml version="1.0" encoding="UTF-8"?>
 <ex:example xmlns:ex="http://www.example.com">
   <ex:element1>elementValue1</ex:element1>
   <ex:element2 ex:attribute1="Tab1-attributeValue1" ex:attribute2="Tab1-attributeValue2"/>
   <ex:element2 ex:attribute1="Tab2-attributeValue1" ex:attribute2="Tab2-attributeValue2"/>
 </ex:example>
-</pre>
+```
 
 -----
 Back to [[Geoportal XML Editor]]
