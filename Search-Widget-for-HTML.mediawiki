@@ -8,9 +8,11 @@ Pop-up window displaying search results:
 
 ==How to Configure==
 Installing the Geoportal Search Widget for HTML consists of copying two lines of code and pasting it into the HTML page where you want the widget to appear. The first line of code references the JavaScript API that contains required tools for the search widget. The second line of code references the Geoportal catalog and provides the medium for searching. In the second line of code, replace "server_name" with your organization's Geoportal server.
- <code><pre><script type="text/javascript" src="http://serverapi.arcgisonline.com/jsapi/arcgis/?v=2.5"></script>  
-<script type="text/javascript" src="http://server_name/geoportal/widgets/searchjs.jsp"></script></pre>
-</code>
+
+```
+<script type="text/javascript" src="http://serverapi.arcgisonline.com/jsapi/arcgis/?v=2.5"></script>  
+<script type="text/javascript" src="http://server_name/geoportal/widgets/searchjs.jsp"></script>
+```
 
 ==Additional Installation Options==
 Supported search option parameters are:
@@ -29,10 +31,12 @@ Supported search option parameters are:
 * before: published before
 
 For example, to render the widget as a link and return only ten records, use the following link for the widget URL:
- <code>http://server_name/geoportal/widgets/searchjs.jsp?anchor=link&max=10</code>
+
+ http://server_name/geoportal/widgets/searchjs.jsp?anchor=link&max=10
 
 Or when wanting to search all content of the Geoportal for a certain geography, such as the State of Delaware, use the following link for the widget URL:
- <code>http://server_name/geoportal/widgets/searchjs.jsp?bbox=-79.71068%2C36.989765%2C-74.81832%2C40.659035&spatialRel=esriSpatialRelWithin</code>
+
+ http://server_name/geoportal/widgets/searchjs.jsp?bbox=-79.71068%2C36.989765%2C-74.81832%2C40.659035&spatialRel=esriSpatialRelWithin
 
 '''Tip:''' To determine the widget URL, perform the type of search you are interested in using the advanced search options and then look at the results as a GeoRSS feed. The URL that is displayed in the browser's address bar will show the proper values for the optional parameters listed above.
 ==For Geoportal Implementations without Internet Access==
