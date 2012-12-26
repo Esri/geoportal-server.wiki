@@ -4,18 +4,27 @@ By adding this map viewer link into the ''gpt.xml'' file it will expose an '''Ad
 *Open the ''gpt.xml'' file.
 *Find the instance URL attribute of the '''<mapviewer>''' element.
 *Input the URL to your map viewer application in the instance URL element.
-'''Note:''' The example below uses a Flex based map viewer. The '''className''' attribute must be in the same domain and port in order for layering of resources to work.<code>
-      <mapviewer>
-      <instance url="[URL to your flex viewer's index.jsp file]"
-      className="com.esri.gpt.catalog.search.MapViewerFlex">
-      <parameter key="width" value="1000"/>
-      <parameter key="height" value="700"/>
-      <parameter key="regexCanConsumeUrl" value=""/>
-      </instance>
-      </mapViewer></code>
+'''Note:''' The example below uses a Flex based map viewer. The '''className''' attribute must be in the same domain and port in order for layering of resources to work.
+
+```
+<mapviewer>
+  <instance url="[URL to your flex viewer's index.jsp file]"
+   className="com.esri.gpt.catalog.search.MapViewerFlex">
+    <parameter key="width" value="1000"/>
+    <parameter key="height" value="700"/>
+    <parameter key="regexCanConsumeUrl" value=""/>
+  </instance>
+</mapViewer>
+```
+
 *If you want to adjust the width, height, or additional file formats and you are using the FlexMapViewer class, then update the following attributes.
 **'''width''': width of the map viewer application (particular to the FlexMapViewer class)
 **'''height''': height of the map viewer application (particular to the FlexMapViewer class)
-**'''regexCanConsumeUrl''': regular expression to enable the '''Add to Map''' link for other file formats (particular to the FlexMapViewer class). Additional formats would require some customization. An example of how to complete the regular expression section is shown here:<code><parameter key="regexCanConsumeUrl" value="*.zip|*.rar"/></code>
+**'''regexCanConsumeUrl''': regular expression to enable the '''Add to Map''' link for other file formats (particular to the FlexMapViewer class). Additional formats would require some customization. An example of how to complete the regular expression section is shown here:
+
+```
+<parameter key="regexCanConsumeUrl" value="*.zip|*.rar"/>
+```
+
 *Save the ''gpt.xml'' file.
 *Restart the geoportal web application.
