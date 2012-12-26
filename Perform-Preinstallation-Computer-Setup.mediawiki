@@ -6,49 +6,40 @@ This tutorial relies exclusively on the Linux Bash console. Opening the Bash con
 Updating your system's existing software packages from the command line depends on your specific distribution of Linux. Here are the most common:
 {| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
 |-
-! Arch Linux and Related
+|Arch Linux and Related
+| pacman -Syu
 |-
-| <code>pacman -Syu</code>
-|}
-
-{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+| Debian, Ubuntu, and Related
+| sudo apt-get upgrade
 |-
-! Debian, Ubuntu, and Related
-|-
-| <code>sudo apt-get upgrade</code>
-|}
-
-{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
-|-
-! Fedora, CentOS, and Related
-|-
-| <code>sudo yum upgrade</code>
+| Fedora, CentOS, and Related
+| sudo yum upgrade
 |}
 
 === Install Support Software for the Installation ===
 Follow the below table to install additional required software.
 
-{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+{| 
 |-
 ! Distribution || Arch Linux || CentOS/RHEL || Fedora || Debian/Ubuntu
 |-
-| '''Installation Command''' || pacman -S <program name> 
-| colspan="2"| sudo yum install <program name> || sudo apt-get install <program name>
+| '''Installation Command''' || pacman -S <nowiki><</nowiki>program name> 
+| colspan="2"| sudo yum install <nowiki><</nowiki>program name> || sudo apt-get install <nowiki><</nowiki>program name>
 |-
 | rowspan="7"| '''Program Names''' 
-|<code>sudo </code>|| <code>gcc</code> || <code>gcc</code> || <code>libreadline6-dev</code>
+| sudo ||  gcc  ||  gcc  ||  libreadline6-dev
 |-
-|<code>gcc</code> || <code>readline-devel</code> || <code>readline-devel</code> || <code>zlib1g-dev</code>
+| gcc || readline-devel || readline-devel || zlib1g-dev
 |-
-|<code>make</code> || <code>zlib-devel</code> || <code>zlib-devel</code> || <code>openjdk-6-jre</code>
+| make || zlib-devel || zlib-devel || openjdk-6-jre
 |-
-|<code>unzip</code> || <code>make</code> || <code>make</code> || 
+| unzip || make || make || 
 |-
-|<code>openjdk6</code> || <code>java-1.6.0-openjdk</code> || <code>chkconfig</code> || 
+| openjdk6 || java-1.6.0-openjdk || chkconfig || 
 |-
-| || || <code>java-1.6.0-openjdk</code> || 
+| &nbsp; || &nbsp; || java-1.6.0-openjdk ||
 |-
-| || || <code>wget</code> || 
+| &nbsp; || &nbsp; || wget ||
 |-
 |}
 
@@ -56,66 +47,57 @@ Depending on your distribution of Linux, some additional software may be require
 
 === Create New Directories ===
 
-Create the <code>geoportal</code>, <code>lucene</code>, and <code>assertion</code> directories by entering the following:
+Create the geoportal, lucene, and assertion directories by entering the following:
 
-:<code>$ sudo mkdir /usr/local/etc/geoportal</code>
-:<code>$ sudo mkdir /usr/local/etc/lucene</code>
-:<code>$ sudo mkdir /usr/local/etc/lucene/assertion</code>
+:$ sudo mkdir /usr/local/etc/geoportal
+:$ sudo mkdir /usr/local/etc/lucene
+:$ sudo mkdir /usr/local/etc/lucene/assertion
 
-=== Create the <code>geoportal</code> User ===
-{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+=== Create the geoportal User ===
+{| 
 |-
 ! Arch Linux and Related
-|-
-| For Arch Linux and related, you need to create the user, add it to the <code>wheel</code> group, and make the <code>wheel</code> group a superuser group.
+| For Arch Linux and related, you need to create the user, add it to the wheel group, and make the wheel group a superuser group.
 
-:<code>$ sudo adduser geoportal</code>
+:$ sudo adduser geoportal
 
-Accept all defaults, except when asked if you want the new user included in any additional groups, enter <code>wheel</code>.
+Accept all defaults, except when asked if you want the new user included in any additional groups, enter wheel.
 
-Modify the <code>sudo</code> file by entering:
+Modify the sudo file by entering:
 
-:<code>$ sudo visudo</code>
+:$ sudo visudo
 
-Uncomment the line that says, <code>%wheel    ALL(all)   ALL</code> by deleting the <code>#</code> at the beginning of the line.
+Uncomment the line that says, %wheel    ALL(all)   ALL by deleting the # at the beginning of the line.
 
 '''Note:''' For basic information about vi and how to use it, read [[An Introduction to vi]].
 
-|}
-
-{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
 |-
 ! Debian, Ubuntu, and Related
-|-
-| For Debian and related, you need to create the <code>geoportal</code> user and add it to the <code>sudo</code> group.
-:<code>$ sudo adduser geoportal
-:$ sudo addgroup geoportal sudo</code>
-|}
-
-{| style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000" width="100%"
+| For Debian and related, you need to create the geoportal user and add it to the sudo group.
+: $ sudo adduser geoportal
+:$ sudo addgroup geoportal sudo
 |-
 ! Fedora, CentOS, and Related
-|-
 | For Fedora and related, you need to create the user and its password.
-:<code>$ sudo adduser -g wheel geoportal
-:$ sudo passwd geoportal</code>
+: $ sudo adduser -g wheel geoportal
+:$ sudo passwd geoportal
 
-Verify that the wheel group has superuser permissions in the <code>sudo</code> file by entering the following:
+Verify that the wheel group has superuser permissions in the sudo file by entering the following:
 
-:<code>$ sudo visudo</code>
+: $ sudo visudo
 
-If it is not already, uncomment the line that says, <code>%wheel    ALL(all)   ALL</code> by deleting the <code>#</code> at the beginning of the line.
+If it is not already, uncomment the line that says, %wheel    ALL(all)   ALL by deleting the  # at the beginning of the line.
 
 '''Note:''' For basic information about vi and how to use it, read [[An Introduction to vi]].
 |}
 
-=== Switch to the <code>geoportal</code> User ===
-You will perform the rest of the installation, except where noted, as the <code>geoportal</code> user. Switch to the <code>geoportal</code> user by entering the following:
+=== Switch to the geoportal User ===
+You will perform the rest of the installation, except where noted, as the geoportal user. Switch to the geoportal user by entering the following:
 
-:<code>$ su geoportal</code>
+: $ su geoportal
 ----
 
 Next Step: [[Set Up Systemwide Environment Variables]]
 
 ----
-<nowiki><<</nowiki>[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]<nowiki>>></nowiki>
+[[How to Set Up an Esri Geoportal Server on Linux]] | [[Perform Preinstallation Computer Setup]] | [[Set Up Systemwide Environment Variables]] | [[Install PostgreSQL 9.1.2]] | [[Install Apache Tomcat 6]] | [[Install Esri Geoportal Server]] | [[Configure geoportal User and Schema in the PostgreSQL Database]] | [[Deploy the Geoportal Web Application]] | [[Configure the gpt.xml File]] | [[Install the JDBC .jar Files]] | [[Log In to the Geoportal]] | [[Register ArcGIS for Server with the Geoportal]]
