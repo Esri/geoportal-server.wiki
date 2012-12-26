@@ -4,14 +4,17 @@ This topic discusses how to enable ratings and comments, and the options for thi
 
 To enable comments and ratings, follow these steps.
 
-* Open the \\geoportal\WEB-INF\classes\gpt\config\gpt.xml file.
+* Open \\geoportal\WEB-INF\classes\gpt\config\gpt.xml.
 * Find the section shown below:
-    <code><parameter key="assertion.index.enabled" value="true"/>
-    <parameter key="assertion.index.location" value=""/>
-    <parameter key="assertion.index.allowNonLocalResourceIds" value="false"/>
-    <parameter key="assertion.rating.enabled" value="true"/>
-    <parameter key="assertion.comment.enabled" value="true"/>
-    <parameter key="assertion.comment.maxLength" value="2048"/></code>
+
+```
+<parameter key="assertion.index.enabled" value="true"/>
+<parameter key="assertion.index.location" value=""/>
+<parameter key="assertion.index.allowNonLocalResourceIds" value="false"/>
+<parameter key="assertion.rating.enabled" value="true"/>
+<parameter key="assertion.comment.enabled" value="true"/>
+<parameter key="assertion.comment.maxLength" value="2048"/>
+```
 
 * This section defines if ratings and comments are enabled. Update each parameter as desired, using the guidance below.
 ** '''assertion.index.enabled''': Set the value="true" if you want to enable comments and ratings.
