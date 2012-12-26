@@ -4,7 +4,9 @@ The Geoportal Server REST interface allows for search of the Geoportal's catalog
 
 By using multiple '''rid''' parameters, you can search multiple repositories at the same time. Use the following url pattern: ''//machineName/geoportal/rest/distributed?rid=repositoryID1&rid=repositoryID2&requestParameter''
 
-Here is an example: ''//exampleserver/geoportal/rest/distributed?rid=local&rid=ArcGIS.COM&start=1&max=10&orderBy=relevance&searchText=water&f=atom''
+Here is an example: [http://gptogc.esri.com/geoportal/rest/distributed?rid=local&rid=ArcGIS.COM&start=1&max=10&orderBy=relevance&searchText=water&f=atom Return items from gptogc.esri.com and ArcGIS Online containing 'water']
+
+ http://gptogc.esri.com/geoportal/rest/distributed?rid=local&rid=ArcGIS.COM&start=1&max=10&orderBy=relevance&searchText=water&f=atom
 
 The table below lists the parameters that are available in the Geoportal Server REST API. For a full description of each parameter, refer to the '''com.esri.gpt.control.georss''' and '''com.esri.gpt.control.rest.search''' packages in the Geoportal Server Javadoc. For requests that have more than one parameter, the parameters must be concatenated using the '''ampersand (&''') symbol. Use the following URL pattern: ''//machineName/geoportal/rest/find/document?requestParameter1&requestParameter2&...''
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
