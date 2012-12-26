@@ -51,7 +51,9 @@ By default, the initial extent of the geoportal's map is the same as the initial
 In the gpt.xml file's interactiveMap element, add a 'mapInitialExtent' attribute. The value of that attribute is a JSON-complaint definition of the Esri JavaScript API extent (http://help.arcgis.com/en/webapi/javascript/arcgis/help/jsapi/extent.htm#webprint).
 
 Example:
-''<interactiveMap mapInitialExtent="xmin:0,ymin:0,xmax:90,ymax:45,spatialReference:{wkid:4326}"''
+```
+<interactiveMap mapInitialExtent="xmin:0,ymin:0,xmax:90,ymax:45,spatialReference:{wkid:4326}" />
+```
 
 ==Change the Search Map Dimensions==
 
@@ -61,16 +63,27 @@ If you change the default search map that appears on the search page, you may ha
 *The div has an associated width and height specified in its style attribute. Change the width and height values as needed.
 *The div that holds the interactiveMap has a parent div that creates the border around the map. If you change the dimensions of the child div, you must also update the dimensions of this parent div. Locate the div declaration immediately above the interactiveMap div. Change the width and height values of the style attribute as needed.
 *An example where the height and width are changed to 537 pixels and 360 pixels respectively is shown below:
- <code>&lt;f:verbatim>
-      &lt;div id="locatorCandidates" class="locatorCandidates"></div>
-      &lt;div style="width: 537px; height: 360px; margin-top: 1px; border: 1px solid #000000;">
-      &lt;div id="interactiveMap" dojotype="dijit.layout.ContentPane" style="width:537px; height:360px; cursor:pointer;"></div>
-      &lt;/div>
-      &lt;/f:verbatim></code>
+
+```
+<f:verbatim>
+  <div id="locatorCandidates" class="locatorCandidates"></div>
+  <div style="width: 537px; height: 360px; margin-top: 1px; border: 1px solid #000000;">
+    <div 
+     id="interactiveMap" 
+     dojotype="dijit.layout.ContentPane" 
+     style="width:537px; height:360px; 
+     cursor:pointer;">
+    </div>
+  </div>
+</f:verbatim>
+```
 
 *It is also important to change the width of the Geoportal page size to accomodate your larger map. To change the width, open the preview.css from the \\geoportal\catalog\skins\themes\[color theme] folder. In that file, increase the size of page by adjusting the width value. In the example below, the width is increased from 880px to 980px:
- <code>div#gptMainWrap {
-      width: 980px;</code>
+
+```
+div#gptMainWrap {
+      width: 980px;
+```
 
 *Save the altered files, restart the geoportal web application, and open a new browser window for your geoportal to see the change in effect.
 
