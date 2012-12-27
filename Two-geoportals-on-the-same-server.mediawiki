@@ -23,8 +23,18 @@ For this demonstration, the initial geoportal instance is called 'geoportal_firs
 *Rename this copy to match the name of your newer geoportal instance, e.g.,'' geoportal_second.xml''
 *Open the ''geoportal_second.xml'' file.
 *You can leave all the database settings the same, but you must change the following settings:
-**the ''<Context>'' element's ''docBase'' and ''path'' variables must be updated to the name of the corresponding geoportal web application. E.g., in this example, it looks like: <code><Context docBase="geoportal_second" path="/geoportal_second"</code>
-**the ''<Resource>'' element's ''name'' attribute must be updated to match the ''jndiName'' attribute from the ''gpt.xml'' file. In this example, we update it to <code><Resource name="jdbc/gpt2"</code>
+**the ''<Context>'' element's ''docBase'' and ''path'' variables must be updated to the name of the corresponding geoportal web application. E.g., in this example, it looks like: 
+
+```
+<Context docBase="geoportal_second" path="/geoportal_second"...
+```
+
+**the ''<Resource>'' element's ''name'' attribute must be updated to match the ''jndiName'' attribute from the ''gpt.xml'' file. In this example, we update it to 
+
+```
+<Resource name="jdbc/gpt2"...
+```
+
 *Save the ''geoportal_second.xml'' file.
 *Restart your geoportal_second web application.
 *Give the geoportal_second web application time to index before testing search, but you can test the login and page display in the meantime.
