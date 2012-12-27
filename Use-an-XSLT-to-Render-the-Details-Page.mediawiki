@@ -1,6 +1,6 @@
 This customization assumes familiarity with two topics:
-*[[How to Use Search Page Results#Details_link | How to Use Search Page Results]]
-*[[Add_a_Custom_Profile#Update_your_definition.xml_file | Update the definition.xml file]]
+*[[How to Use Search Page Results | How to Use Search Page Results]]
+*[[Add a Custom Profile | Update the definition.xml file]]
 
 '''Note:''' As of version 1.2, the UK Gemini profile and the INSPIRE profile use an xslt to render the Details page by default.
 
@@ -16,7 +16,11 @@ Another way to render the Details page is to use a custom xsl or xslt.  The bene
 * To reference the xslt, open the definition.xml file for which you want to associate the xslt. Find the <schema> tag. After the ''templateFile'' attribute, add a new attribute called ''detailsXslt''.
 * Set the detailsXslt attribute to reference the filepath to your xslt. See an example for the fgdc-definition.xml file below that references an xslt called ''FGDC_Classic.xsl''.
 
-<code><schema key="fgdcbio" templateFile="gpt/metadata/fgdc/fgdc-template.xml" detailsXslt="gpt/metadata/fgdc/xslt/FGDC_Classic.xsl"></code>
+```
+<schema key="fgdcbio" 
+ templateFile="gpt/metadata/fgdc/fgdc-template.xml" 
+ detailsXslt="gpt/metadata/fgdc/xslt/FGDC_Classic.xsl">
+```
 
 * After making the change, save the definition.xml file and restart your geoportal application. 
 
