@@ -5,7 +5,6 @@ This document is divided into two main sections:
 * Step A:  Separating and Archiving User Changes from the Base Geoportal
 * Step B:  Merging User Changes from a Previous Configuration into a New Geoportal Release
 
-
 ==Step A:  Separating and Archiving User Changes from the Base Geoportal==
 
 '''Recommended preparation:'''  Copy the geoportal.xml file from the <Tomcat directory>/conf/Catalina/localhost folder to <Tomcat directory>/webapps/geoportal/META-INF folder.  Rename the geoportal.xml file to context.xml.  (Why do this?  First, it saves your JDBC connection information.  Secondly, if you repackage your geoportal installation as a war file and include a context.xml file in the META-INF folder, the geoportal.xml file will automatically get created from the context.xml file when you redeploy the .war file)
@@ -38,10 +37,9 @@ where
 '''Step 5'''.	Check that the files you expect to be copied were transferred to the directory you created in Step 1.
 : '''Example''':
 :[[Upgrading-fileSystem-A-step5.jpg]]
- 
+
 ===End Result:===  
 You should have an archive of all of your deployed geoportal user configuration and user modifications.
-
 
 ==Step B:  Merging User Changes from a Previous Configuration into a New Geoportal Release==
 '''Purpose''':  Upgrade an existing geoportal deployment to a new geoportal server release.  
@@ -59,11 +57,11 @@ You should have an archive of all of your deployed geoportal user configuration 
 '''Step 3'''.	Make a copy of geoportal.war and rename it as geoportal.zip
 : '''Example''':  
 :[[Upgrading-fileSystem-B-step3.jpg]]
- 
+
 '''Step 4'''.	Unzip geoportal.zip
 : '''Example''':
 : [[Upgrading-fileSystem-B-step4.jpg]]
- 
+
 '''Step 5'''.	Go back to the directory where your geoportal user changes are stored
 : '''example''':  C:\geoportalServer\myGeoportalConfig 
 : [[Upgrading-fileSystem-B-step5.jpg]] 
@@ -94,5 +92,3 @@ You should have an archive of all of your deployed geoportal user configuration 
 
 ===End Result:===  
 You should have a geoportal webapp deployed that contains all of your user-configured settings and modifications from the former installation while the underlying geoportal software has been upgraded to the newer release.
-
- 
