@@ -121,7 +121,7 @@ This single sign-on configuration is tested against Weblogic 10.3.1, and assumes
 **'''Port''': The port number on which the LDAP server is listening.
 *Click '''Save'''.
 
-===Alter the '''DefaultAuthenticator''' in '''myrealm'''===
+===Alter the DefaultAuthenticator in myrealm===
 Weblogic has its own security provider that protects weblogic resources, that provider is called ''DefaultAuthenticator''. You will need to adjust the '''Control Flag''' setting of the DefaultAuthenticator.
 *Click '''Security Realms''' under the Domain Structure table of contents.
 *Select '''myrealm'''.
