@@ -7,7 +7,7 @@ It is also possible to add this customized element search as a search filter in 
 Steps for how to add a custom search criteria are discussed in this topic.
 
 ==Designate a Specific Element for Search and Verify that it is Indexed==
-This section assumes that you have an initial understanding of the geoportal's ''property-meanings.xml'' file as described in [[Details of Lucene Indexing in the Geoportal]]. In this example, you will configure the geoportal to index an element from the ISO metadata schema, as defined by the ''\\geoporta\WEB-INF\classes\gpt\metadata\iso\apiso-indexables.xml'' file.
+This section assumes that you have an initial understanding of the geoportal's ''property-meanings.xml'' file as described in [[Details of Lucene Indexing in the Geoportal]]. In this example, you will configure the geoportal to index an element from the ISO metadata schema, as defined by the ''\\geoportal\WEB-INF\classes\gpt\metadata\iso\apiso-indexables.xml'' file.
 
 '''Tip:''' This customization does not require the Geoportal Server source code; however, you will be creating a new java class in this customization, so basic java programming knowledge is highly recommended. If you use an IDE (such as Eclipse) to compile the new class, remember to import the geoportal.war file into your project as you develop.
 
@@ -212,9 +212,9 @@ restParams += "&lineage=" + encodeURIComponent(scLineage)+"&";
 *Scroll down to the '''<%//modification date %>''' section. You will insert your custom search field code just below the whole '''<%//modification date %>''' section, after the final '''</h:panelGroup>''' tag in the modification date section. Find this section and insert the following (substituting your element for the ''lineage'' one here):
 ```
 <% // lineage (added) %>
-<h:outputText escape="false" value="<nowiki><h3></nowiki>"/>
+<h:outputText escape="false" value="<h3>"/>
 <h:outputText id="scLblLineage" value="#{gptMsg['catalog.search.filterLineage.title']}" />
-<h:outputText escape="false" value="<nowiki></h3></nowiki>"/>
+<h:outputText escape="false" value="</h3>"/>
 <h:inputText id="scLineage" onchange="javascript:updateHiddenValue(this)" value="#{SearchFilterLineage.lineage}" maxlength="4000" styleClass="searchBox" />
 ```
 *Note that the value defined for the '''outputText id=scLbl''' will be a string that will need to be referenced in the ''gpt.properties'' file. This string defines the label for your field in the '''Additional Options''' interface; we add this string to the gpt.properties file in the next step after making changes to the criteria.jsp file.
