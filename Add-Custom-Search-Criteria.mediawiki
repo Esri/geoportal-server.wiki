@@ -24,7 +24,7 @@ It is necessary to ensure that your indexed element is available through CS-W. T
   </property-meaning>  
 ```
 ==Add the New Search Element to the Additional Options Dialog==
-In this task, you will prepare your search element for search and display in the '''Additional Options''' dialog. Note that in this example, our new searchable element, ''lineage'', is a text field. If your new element is a date field or a multiselect field, the steps below should be adapted to the type of the field.
+Now you will prepare your search element for search and display in the '''Additional Options''' dialog. Note that in this example, our new searchable element, ''lineage'', is a text field. If your new element is a date field or a multiselect field, the steps below should be adapted to the type of the field.
 ===Build a new class for the new search filter===
 The geoportal compiled code already includes classes for the default search options seen in the '''Additional Options''' dialog. To include your additional filter in the dialog, you will need to create a new class that provides information to the geoportal about your element. The new class must implement the ''ISearchFilter'' interface, or extend/implement one of the children of ''ISearchFilter''. You can use any name for your new class, but if you want to follow the naming convention of the other search filter classes within the geoportal, the name of your class would be ''SearchFilter<name_of_your_indexing_field>.java''. The code shown below is an example of a class that could be used for adding our example lineage element. After you author and compile the new class, put the resulting class file into the ''\\geoportal\WEB-INF\classes'' directory.
 ```
