@@ -209,7 +209,7 @@ if(scLineage != "") {
 restParams += "&lineage=" + encodeURIComponent(scLineage)+"&";
 }
 ```
-*Scroll down to the '''<%//modification date %>''' section. You will insert your custom search field code just below the whole '''<%//modification date %>''' section, after the final '''</h:panelGroup>''' tag in the modification date section. Find this section and insert the following (substituting your element for the ''lineage'' one here):
+*Scroll down to the '''<% // modification date %>''' section. You will insert your custom search field code just below the whole '''<% // modification date %>''' section, after the final '''</h:panelGroup>''' tag in the modification date section. Find this section and insert the following (substituting your element for the ''lineage'' one here):
 ```
 <% // lineage (added) %>
 <h:outputText escape="false" value="<h3>"/>
