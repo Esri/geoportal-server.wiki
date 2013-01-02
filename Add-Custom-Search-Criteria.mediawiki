@@ -225,7 +225,9 @@ restParams += "&lineage=" + encodeURIComponent(scLineage)+"&";
  <h:inputHidden id="scDateToHidden" value="#{SearchFilterTemporal.dateModifiedTo}"/> 
  <h:inputHidden id="scDateFromHidden" value="#{SearchFilterTemporal.dateModifiedFrom}"/> 
  <h:inputHidden id="scSelContentHidden" value="#{SearchFilterContentTypes.selectedContentType}"/> 
- <h:inputHidden id="scSelThemeHidden" value="#{SearchFilterThemeTypes.selectedThemes}"> 
+ <h:inputHidden id="scSelThemeHidden" value="#{SearchController.searchCriteria.searchFilterThemes.selectedThemes}">
+  <f:converter  converterId="gpt.ListToString" />
+</h:inputHidden>
  <h:inputHidden id="scLineageHidden" value="#{SearchFilterLineage.lineage}"/>
 ```
 *Save the ''criteria.jsp'' file.
