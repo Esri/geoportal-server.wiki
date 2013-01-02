@@ -86,7 +86,7 @@ throw new SearchException("this should throw an exception");
 ===Store instances of your new class in the geoportal session variables===
 Search parameters and their values are stored in session variables. These variables are created when a user loads the first web page of the site, and the variables then persist till the user closes the browser or does not create any web requests for a certain amount of time. The JavaServer Faces framework, upon which the Geoportal Server is built, has a configuration file where session variables are stored. This file is located in the ''\\geoportal\WEB-INF'' directory, and is called ''gpt-faces-config.xml''. You will need to update this file in two places.
 
-*Under the section titled '''<!-- Search Beans -->''', add the following new managed bean to store your new variables in the session. Note that in the example below, we reference our example ''Lineage'' element; you will need to edit this to match the element for which you are customizing the search:
+*Under the section titled ```<!-- Search Beans -->```, add the following new managed bean to store your new variables in the session. Note that in the example below, we reference our example ''Lineage'' element; you will need to edit this to match the element for which you are customizing the search:
 
 ```
 <!--managed bean for lineage search-->
