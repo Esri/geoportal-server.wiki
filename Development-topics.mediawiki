@@ -1,5 +1,3 @@
-==Introduction==
-
 The following topics are likely of interest to developers or folks that want to customize or modify their geoportal implementation:
 
 * [[Components|Components of the geoportal]]: descriptions and diagrams of the internal components and how they work within the geoportal.
