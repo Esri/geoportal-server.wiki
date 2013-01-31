@@ -1,9 +1,26 @@
+==Introduction==
+
 The following topics are likely of interest to developers or folks that want to customize or modify their geoportal implementation:
 
 * [[Components|Components of the geoportal]]: descriptions and diagrams of the internal components and how they work within the geoportal.
 * [[Customizations]]: further customizations that you can do with little or no code modification.
 * [[Modifying]]: how to access the source code and how to submit changes back to the Esri geoportal team.
-* [[IDE Topics]]: how to set up and use Geoportal Server in an Integrated Development Environment
+* [[IDE Topics]]: how to set up and use Geoportal Server in an Integrated Development Environment.
+
+
+==Javadoc==
+The Geoportal Server Javadoc contains details on the packages used in the Geoportal Server web application. The Javadoc is accessible for web use and downloadable for local use, and is available for released Geoportal Server versions as listed below.
+* version 1.2.2 [http://esri.github.com/geoportal-server/javadoc/current web accessible], [http://esri.github.com/geoportal-server/javadoc/1.2.2.zip download].
+* version 1.2 [http://esri.github.com/geoportal-server/javadoc/1.2 web accessible], [http://esri.github.com/geoportal-server/javadoc/1.2.zip download].
+* version 1.1.1 [http://esri.github.com/geoportal-server/javadoc/1.1.1 web accessible], [http://esri.github.com/geoportal-server/javadoc/1.1.1 download].
+* version 1.1 [http://esri.github.com/geoportal-server/javadoc/1.1 web accessible], [http://esri.github.com/geoportal-server/javadoc/1.1.zip download].
+* version 1.0 [http://esri.github.com/geoportal-server/javadoc/1.0 web accessible], [http://esri.github.com/geoportal-server/javadoc/1.0.zip download].
+
+==XML Editor==
+The Geoportal XML Editor(GXE) documentation is consist of javascript documentation to explain javascript classes and XML documentation to describe xml elements used in GXE configuration file.
+
+* [http://esri.github.com/geoportal-server/gxe/jsdoc javascript documentation].
+* [http://esri.github.com/geoportal-server/gxe/xmldoc XML documentation].
 
 ----
 Back to [[Main Page]]
