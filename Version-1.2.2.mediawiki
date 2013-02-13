@@ -49,6 +49,7 @@ The list below includes enhancements and bug fixes in version 1.2.2.
 * KML files that use a geometry other than points or rectangles (e.g., lines, other polygons) will not be rendered on the Preview page.
 *When a document title is long with no spaces, HTML rendering does not wrap the title in search results.
 *When OntologyService.war is deployed in weblogic without unzipping the .war file, the Ontology service does not return related terms.
+*For metadata records published with the first letter of their title being a diacritic letter, the records will be sorted with diacritic titles below the non-diacritic titles if Search results are ordered by title.
 ===Publishing===
 *Geoportal calendar does not work properly if a server is set with different locale in JVM such as Buddhist calendar.
 *When metadata status gets updated with the checkbox "Apply action to the entire result set", the status change gets updated in search and lucene index files when the next synchronization (to sync between lucene index and database) process runs and finishes.
