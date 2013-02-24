@@ -6,7 +6,7 @@
 * When: Thursday, February 23, 2012
 * Panelists: Kim Jenkins, Clive Reece, Marten Hogeweg, and David Parrish (moderator)
 | valign="top"|
-[[Image:Feduc2012_sig.jpg|right|100px|x]]
+[[feduc2012_sig.jpg|right|100px|x]]
 |}
 
 ===Technology and Standards===
