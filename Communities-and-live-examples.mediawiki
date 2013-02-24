@@ -8,8 +8,8 @@ Many communities are actively using the Geoportal Server to manage their spatial
 
 ===User Group Meeting Notes===
 The Geoportal/SDI special interest group typically meets at Esri Federal and International User Conferences. Meeting notes from past gatherings are accessible below.
+* [[2013 - Esri Federal UC]]
 * [[2012 - Esri Federal UC]]
-** See [http://t.co/qGkirTwu photo] - it was a full house!
 *[[2011 - Esri Federal UC]]
 *[[2010 - Esri International UC]]
 *[[2010 - Esri Federal UC]]
