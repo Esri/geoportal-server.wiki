@@ -1,6 +1,6 @@
 # 2013 Esri Federal GIS Conference
 
-### Where and When
+## Where and When
 * Tuesday, February 26, 9:00 AM - 10:00 AM (Eastern)
 * Room 304, Esri Federal GIS Conference Washington DC Convention Center, Washington, DC
 * Teleconference Information
@@ -8,15 +8,14 @@
  * Webinar: http://esri.adobeconnect.com/sdisig 
 
 
-### Agenda
-* Introduction (10 Mins)
-* Room Introductions
+## Agenda
+### Introduction
 
-### Geoportal Server Update (20 Mins)
+### Geoportal Server Update
 
-### Roadmap Discussion (20 Mins)
+### Roadmap Discussion
 * Semantic Markup of Catalogs and websites
 * User Interface Makeover
 * User Contributions/Suggestions 
 
-### Recap and Closing Comments (10 Mins)
+### Recap and Closing Comments
