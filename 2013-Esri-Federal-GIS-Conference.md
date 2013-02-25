@@ -14,8 +14,5 @@
 ### Geoportal Server Update
 
 ### Roadmap Discussion
-* Semantic Markup of Catalogs and websites
-* User Interface Makeover
-* User Contributions/Suggestions 
 
 ### Recap and Closing Comments
