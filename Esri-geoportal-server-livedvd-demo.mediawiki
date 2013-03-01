@@ -12,5 +12,5 @@ A Debian Linux LiveDVD with a running Esri Geoportal Server.
 
 ===Support===
 This evaluation software is provided as a complimentary service as is supported only through Web resources.
-*[http://sourceforge.net/projects/geoportal/forums/forum/1096644 Support Forums]
+*[https://github.com/Esri/geoportal-server/issues Support Forums]
 *[[Troubleshooting Tips]]
