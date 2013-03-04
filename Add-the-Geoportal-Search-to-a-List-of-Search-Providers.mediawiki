@@ -1,7 +1,9 @@
 Often users want to search Geoportals without launching the Geoportal webpage. Because the Geoportal advertises its OpenSearch document in its webpages (just view the source on any geoportal page and look for OpenSearch in the source), it is easy to register the Geoportal in clients that support OpenSearch. The instructions below describe two examples of this: 1) how to include the geoportal as a search provider in a web browser navigation tab, and 2) how to include it in Windows Explorer for Windows versions that support OpenSearch (e.g., Windows 7).
 ===Include the geoportal as a search provider in a web browser navigation tab===
 After this configuration, it will be possible to retrieve search results in the GEORSS format simply by typing a search term into the searchbox, as shown below.
+
 [[geoportalOpenSearch.png]]
+
 To register the Geoportal in your list of search providers, do the following.
 # Launch the desired Geoportal homepage in a web browser that supports OpenSearch, such as Mozilla Firefox 3 or Internet Explorer 7 or 8.
 # Click on the icon to the left of the search box. A dropdown list will appear.
