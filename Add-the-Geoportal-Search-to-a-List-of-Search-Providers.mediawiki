@@ -17,7 +17,7 @@ After carrying out these steps, you will be able to type a search term in the se
 # After the /geoportal part of the URL, type openSearchDescription - e.g., http://gptogc.esri.com/geoportal/openSearchDescription
 # After a moment, Windows will show a popup asking if "You want to add this search connector to Windows" (see below). Click the "Add" button.
 [[windows7_OpenSearch1.png]]
-# Now when you launch Windows Explorer, you will see the Geoportal Search in your list of Favorites (see below), or the list of Search Providers.
+Now when you launch Windows Explorer, you will see the Geoportal Search in your list of Favorites (see below), or the list of Search Providers.
 [[windows7_OpenSearch2.png]]
 
 -----
