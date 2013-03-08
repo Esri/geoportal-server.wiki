@@ -56,7 +56,7 @@ Example:
 ```
 or like this, for Web Mercator (extent is state of Oregon):
 ```
-<interactiveMapmapInitialExtent="xmin:-123.98,ymin:41.95,xmax:-116.94,ymax:46.25,spatialReference:{wkid:102100}" />
+<interactiveMap mapInitialExtent="xmin:-123.98,ymin:41.95,xmax:-116.94,ymax:46.25,spatialReference:{wkid:102100}" />
 ```
 
 ==Change the Search Map Dimensions==
