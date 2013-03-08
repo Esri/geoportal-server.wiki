@@ -45,14 +45,18 @@ Make sure that the search map service you use considers the following:
 * For versions 1.0 and 1.1.x only: If you plan to use a map service for your search map that uses a coordinate system other than WGS 1984 - EPSG 4326, then you may have to set the jsapiUrl parameter in the gpt.xml file to reference the version 1.6 JavaScript API instead of the default version 2.0.
 
 ==Change the Initial Extent of the Map==
-By default, the initial extent of the geoportal's map is the same as the initial extent of the service itself. At Geoportal Server version 1.2, it is possible to define the initial extent of the map and therefore override initial extent of the service. This functionality is available for any service type, regardless whether its 'dynamic', 'openstreet', 'wms', or 'wmts'. However, it only affects the map on search page and preview page; it is not enabled on the metadata details page (it already zooms to the envelope), or the metadata editor (which either zooms to the envelope if editing already existing metadata or utilizes a separate mechanism of defining the initial extent if creating new metadata).
+By default, the initial extent of the geoportal's map is the same as the initial extent of the service itself. At Geoportal Server version 1.2 and higher, it is possible to define the initial extent of the map and therefore override initial extent of the service. This functionality is available for any service type, regardless whether its 'dynamic', 'openstreet', 'wms', or 'wmts'. However, it only affects the map on search page and preview page; it is not enabled on the metadata details page (it already zooms to the envelope), or the metadata editor (which either zooms to the envelope if editing already existing metadata or utilizes a separate mechanism of defining the initial extent if creating new metadata).
 
 ===How to Configure the Initial Extent===
-In the gpt.xml file's interactiveMap element, add a 'mapInitialExtent' attribute. The value of that attribute is a JSON-complaint definition of the Esri JavaScript API extent (http://help.arcgis.com/en/webapi/javascript/arcgis/help/jsapi/extent.htm#webprint).
+In the gpt.xml file's interactiveMap element, add a 'mapInitialExtent' attribute as shown below. Note, the x and y values must be in Decimal Degrees, regardless of spatial reference. The value of that attribute is a JSON-complaint definition of the Esri JavaScript API extent (http://help.arcgis.com/en/webapi/javascript/arcgis/help/jsapi/extent.htm#webprint).
 
 Example:
 ```
 <interactiveMap mapInitialExtent="xmin:0,ymin:0,xmax:90,ymax:45,spatialReference:{wkid:4326}" />
+```
+or like this, for Web Mercator (extent is state of Oregon):
+```
+<interactiveMapmapInitialExtent="xmin:-123.98,ymin:41.95,xmax:-116.94,ymax:46.25,spatialReference:{wkid:102100}" />
 ```
 
 ==Change the Search Map Dimensions==
