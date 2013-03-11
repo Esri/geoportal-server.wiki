@@ -11,7 +11,7 @@ For Data Download to be functional in the geoportal, the following must be prese
 * A geoprocessing service to extract and process the selected data
 * A mail server to send the clipped and zipped data to the requesting user via email
 * The ArcGIS SOC account must have access to the data sources used in your map and geoprocessing services. Access must be Full Control (Read, Write, and Execute). If your data is in SDE, then the ArcSOC account must have these same privileges to the data. The ArcSOC account must also have Full Control privileges to the folder where the interim clipped output file is stored, and the arcgisserver folder.
-* The ArcGIS Server machine must have access to the JavaScript API referenced in your ''gpt.xml'' file at the ''<interactiveMap jsapiUrl'' parameter. By default, this refers to the JavaScript API hosted on ArcGIS.com. If your geoportal will not have external internet access, you may have to deploy a local instance of the JavaScript API. Instructions for installing the JavaScript API locally are part of the ArcGIS JavaScript API product.
+* The ArcGIS Server machine must have access to the JavaScript API referenced in your ''gpt.xml'' file at the ''interactiveMap jsapiUrl'' parameter. By default, this refers to the JavaScript API hosted on ArcGIS.com. If your geoportal will not have external internet access, you may have to deploy a local instance of the JavaScript API. Instructions for installing the JavaScript API locally are part of the ArcGIS JavaScript API product.
 * Optional: Fully licensed Data Interoperability extension for ArcGIS Desktop and ArcGIS Server to provide certain additional output formats.
 
 XXXX
@@ -73,14 +73,14 @@ XXXX
 
 
 ==Configure the geoportal to use these services in the Download tab==
-The Extract Data and Email Task configuration is located in the '''<downloadData>''' element in your ''gpt.xml'' file. To configure this element, do the following:
+The Extract Data and Email Task configuration is located in the '''downloadData''' element in your ''gpt.xml'' file. To configure this element, do the following:
 
 * Navigate to the ''\\geoportal\WEB-INF\classes\gpt\config'' folder and open the ''gpt.xml'' file in a text editor.
-* Scroll to the '''<downloadData>''' element.
+* Scroll to the '''downloadData''' element.
 * Find the '''taskUrl''' attribute, and update it with the ArcGIS Server REST URL to your published DataDownload geoprocessing service. To get the REST URL to the ExtractDataTool, open a web browser and enter the following address (substituting your ArcGIS Server): <code>http://yourArcGISServer/rest/services/ </code>. The DataDownload geoprocessing service should be listed in this list. Click on the ''Extract Data and Email Task'' link on that page. When the page redirects, copy the URL that is in the web browser and paste it in the ''taskUrl'' attribute, as shown below.      <code>taskUrl="http://yourArcGISServer/rest/services/DataDownload/GPServer/Extract%20Data%20and%20Email%20Task"</code>
 * Find the '''mapServiceUrl''' attribute and update it with the ArcGIS Server REST URL to the published DataDownload map service. You can get the REST URL to the map service by going to the same ArcGIS REST services link as you did for the geoprocessing service (http://yourArcGISServer/rest/services/) and clicking on the link to your map service. In this example:<pre>mapServiceUrl="http://yourArcGISServer/rest/services/DataDownload/MapServer"</pre>
 * Find the '''mapServiceType''' attribute and update it with the value ''dynamic''. This represents your data download map service's type, usually ''tiled'' or ''dynamic''. Even if your map is a tiled map, enter ''dynamic'' as the value, as the display map will not display correctly if this value reads tiled.
-* (Optional) Add a '''mapInitialExtent''' attribute to the <downloadData> node: Starting with Geoportal Server 1.2, it is possible to define an initial extent of the map and therefore override the initial extent of the service. The value of that attribute is a JSON complaint definition of the Esri JavaScript API extent (http://help.arcgis.com/en/webapi/javascript/arcgis/help/jsapi/extent.htm#webprint). An example would be: ''<downloadData mapInitialExtent="xmin:0,ymin:0,xmax:90,ymax:45,spatialReference:{wkid:4326}"''
+* (Optional) Add a '''mapInitialExtent''' attribute to the downloadData node: Starting with Geoportal Server 1.2, it is possible to define an initial extent of the map and therefore override the initial extent of the service. The value of that attribute is a JSON complaint definition of the Esri JavaScript API extent (http://help.arcgis.com/en/webapi/javascript/arcgis/help/jsapi/extent.htm#webprint). An example would be: ''downloadData mapInitialExtent="xmin:0,ymin:0,xmax:90,ymax:45,spatialReference:{wkid:4326}"''
 * Save the ''gpt.xml'' file.
 * Restart your geoportal web application.
 
@@ -91,13 +91,13 @@ There should now be a '''Download''' tab appearing on the interface, and your ma
 XXXX
 
 ==Additional Output Formats==
-You will likely want to configure the geoportal to offer different output file formats for the feature or raster layers in the Data Download interface. Feature output file formats are defined in the ''<features>'' tag in the ''gpt.xml'' file, and raster output file formats are defined in the ''<rasters>'' tag. Instructions for parameters within each ''<feature>'' and ''<raster>'' entry are described below.
+You will likely want to configure the geoportal to offer different output file formats for the feature or raster layers in the Data Download interface. Feature output file formats are defined in the ''features'' tag in the ''gpt.xml'' file, and raster output file formats are defined in the ''rasters'' tag. Instructions for parameters within each ''feature'' and ''raster'' entry are described below.
 '''Note:''' For some output formats, the Esri Data Interoperability extension must be installed and enabled in ArcGIS Desktop for the map service basemap and geoprocessing task basemap, and the Data Interoperability extension for ArcGIS Server must also be installed on the machine hosting ArcGIS Server. You may also need to adjust the Extract Data and Email ArcGIS Desktop task to handle the specified format. Because this customization is not included in the Geoportal Server general documentation, the [http://forums.arcgis.com/forums/13-Geoportal  Geoportal Server User Forum] is a good place to find out how other users may have added additional data types for download.
 
-The Data Interoperability extension uses Feature Manipulation Engine (FME) technology from SafeSoftware. To get the information that you will need to update the list of output formats, you will need to reference the [http://www.safe.com/products/desktop/formats/index.php  FME website]. The example below shows adding the ESRI ArcInfo format to the list of ''<features>'' feature output formats. Use a similar process to add a format to the ''<rasters>'' raster output formats.
+The Data Interoperability extension uses Feature Manipulation Engine (FME) technology from SafeSoftware. To get the information that you will need to update the list of output formats, you will need to reference the [http://www.safe.com/products/desktop/formats/index.php  FME website]. The example below shows adding the ESRI ArcInfo format to the list of ''features'' feature output formats. Use a similar process to add a format to the ''rasters'' raster output formats.
 *Obtain the format identifier and file extension information by accessing the FEM website and clicking the link next to the format in which you are interested. This will redirect to a .pdf file giving additional details.
 *Find ''Format Identifier'' and ''Typical File Extensions''. For ''ESRI ArcInfo Export'', format identifier is ''"E00"'' and typical file extension is ''".e00"''.
-*In gpt.xml, insert an additional <feature> element with the following attributes into the <features> element to include the supported output format.
+*In gpt.xml, insert an additional feature element with the following attributes into the features element to include the supported output format.
 :'''key:''' {Format Identifier} - ({typical file extension}). In the ArcInfo example, it should be ''E00 - (.e00)''
 :'''alias:''' optional - repeat the file extension.
 :'''resKey:''' assigns the key for referencing the display name as defined in ''gpt.properties'' for this format. Should be unique. In this example, ''resKey'' is ''catalog.download.feature.e00''.
