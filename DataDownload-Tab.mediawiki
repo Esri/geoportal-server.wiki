@@ -47,12 +47,12 @@ To prepare the DataDownload.mxd document do the following:
 
 #Add feature layers and/or raster layers that you want users to be able to clip and download.
 #Save the mxd
-#Open your configured Extract Data and Email Task model from your '''geoportal_data_download''' toolbox. In the first field “Layers to Clip”, select from the dropdown the layers that appear in your map. Important: any layers you do not add to this parameter will not be able to be downloaded by the geoprocessing service.
+#Open your configured Extract Data and Email Task model from your '''geoportal_data_download''' toolbox. In the first field “Layers to Clip”, select from the dropdown the layers that appear in your map. '''Important:''' any layers you do not add to this parameter will not be able to be downloaded by the geoprocessing service.
 #Fill out the rest of the parameters to the model. It is a good idea to use your own email address as the target, so you will know if the model completed successfully. Click OK to run the model.
 #The model runs.  If it doesn’t complete successfully, then you should troubleshoot the way you’ve configured the Extract Data and Email Task model, or how your mail server handles incoming attachments. Do not proceed to the next step if you see errors from running the model.
 #After the model runs successfully, you should she no errors in the geoprocessing dialog and you should have received a .zip file in your email.  The .zip file may be empty – that is okay.
 #Now, open the geoprocessing results view in ArcMap (Geoprocessing menu > Results), and expand your current session. Right click on the last results set when you ran the Email Extract and Download model (should have been a successful run). 
-#Select Share As… and then “Geoprocessing Service” to begin the process of publishing a geoprocessing service (see http://resources.arcgis.com/en/help/main/10.1/index.html#//005700000042000000 for additional information). This will open the “Share as Service” dialog.
+#Select "Share As…" and then “Geoprocessing Service” to begin the process of publishing a geoprocessing service (see http://resources.arcgis.com/en/help/main/10.1/index.html#//005700000042000000 for additional information). This will open the “Share as Service” dialog.
 #Select the Publish a Service option. Complete the publish service dialog to finish publishing your geoprocessing service.
 #Now to publish your map service, first make sure the symbology, layer ordering, and scales are all as you want them for your map service. Then save the mxd.
 #Go to the File menu and select “Share as…”, then “Service”
