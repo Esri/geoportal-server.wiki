@@ -1,4 +1,4 @@
-The Download page is an optional component providing Extract Data and Email Task functionality for datasets. The data download interfaces with an ArcGIS Server Map Service and Geoprocessing service to provide the functionality to clip layers and download them. The data download customization does not come standard as part of the default geoportal implementation. The sample discussed in this topic should be used as a starting point to create a customized task that suits your organization's needs.
+The Download page is an optional component providing Extract Data and Email Task functionality for datasets. The data download interfaces with an ArcGIS for Server Map Service and Geoprocessing service to provide the functionality to clip layers and download them. The data download customization does not come standard as part of the default geoportal implementation. The sample discussed in this topic should be used as a starting point to create a customized task that suits your organization's needs.
 
 When downloading data, a user will draw the area they wish to download, select layers for download, select an output format for the data, and supply their E-Mail address. The geoportal data download page will then use the input information as inputs to the data download geoprocessing service. When the request has been completed, an E-Mail message will be sent to the user with an attached ZIP file of their data. See [[How to Use the Data Download Feature]] for more details.
 
@@ -11,20 +11,17 @@ For Data Download to be functional in the geoportal, the following must be prese
 * A geoprocessing service to extract and process the selected data
 * A mail server to send the clipped and zipped data to the requesting user via email
 * The ArcGIS SOC account must have access to the data sources used in your map and geoprocessing services. Access must be Full Control (Read, Write, and Execute). If your data is in SDE, then the ArcSOC account must have these same privileges to the data. The ArcSOC account must also have Full Control privileges to the folder where the interim clipped output file is stored, and the arcgisserver folder.
-* The ArcGIS Server machine must have access to the JavaScript API referenced in your ''gpt.xml'' file at the ''interactiveMap jsapiUrl'' parameter. By default, this refers to the JavaScript API hosted on ArcGIS.com. If your geoportal will not have external internet access, you may have to deploy a local instance of the JavaScript API. Instructions for installing the JavaScript API locally are part of the ArcGIS JavaScript API product.
+* The ArcGIS for Server machine must have access to the JavaScript API referenced in your ''gpt.xml'' file at the ''interactiveMap jsapiUrl'' parameter. By default, this refers to the JavaScript API hosted on ArcGIS.com. If your geoportal will not have external internet access, you may have to deploy a local instance of the JavaScript API. Instructions for installing the JavaScript API locally are part of the ArcGIS JavaScript API product.
 * Optional: Fully licensed Data Interoperability extension for ArcGIS Desktop and ArcGIS Server to provide certain additional output formats.
 
-XXXX
-
 ==Configure DataDownload Tab==
-This section describes how to configure the geoportal to enable data download from a custom map document using the ArcGIS 10 Extract Data and Email Task. This is a sample, and may require customization and testing by your organization to suit your organization's needs. Configuring Data Download for the geoportal entails four steps, each described in a section below:
+This section describes how to configure the geoportal to enable data download from a custom map document using the ArcGIS 10.1 Extract Data and Email Task. This is a sample, and may require customization and testing by your organization to suit your organization's needs. Configuring Data Download for the geoportal entails three steps, each described in a section below:
 * Prepare the geoprocessing task (Extract Data and Email Task)
-* Prepare the map service and geoprocessing service mxd file
-* Publish the map and geoprocessing services into ArcGIS Server
+* Prepare and publish the map service and geoprocessing services
 * Configure the geoportal to use these services in the Download tab
 
 ==Prepare the geoprocessing task (Extract Data and Email Task)==
-The geoprocessing task used for the geoprocessing service is created by following instructions from the webhelp topic [[http://help.arcgis.com/en/arcgisdesktop/10.0/help/index.html#//00540000000v000000.htm  Extract Data and Email Task]]. After configuration according to this help topic, you should have your custom toolbox with the ''Extract Data and Email Task''. A brief summary of the necessary steps to prepare the custom toolbox are below.
+The geoprocessing task used for the geoprocessing service is created by following instructions from the webhelp topic [[http://resources.arcgis.com/en/help/main/10.1/index.html#//00540000000v000000  Extract Data and Email Task]]. After configuration according to this help topic, you should have your custom toolbox with the ''Extract Data and Email Task''. A brief summary of the necessary steps to prepare the custom toolbox are below.
 #Open ArcMap with a blank document, to which you will add the layers that will be downloadable and your Extract Data and Email Task.
 #Enable the ArcToolbox window. Right click on the ArcToolbox icon and select '''Add Toolbox''' from the menu.
 #In the Add Toolbox dialog, click on either '''My Toolboxes''' or '''System Toolboxes''', and select the new toolbox icon at the top right to create a new toolbox. Name this toolbox ''geoportal_data_download''.
@@ -37,39 +34,29 @@ The geoprocessing task used for the geoprocessing service is created by followin
 #Doubleclick the '''Send Email With Zip File Attachment''' box in the model. The input dialog box for the '''Send Email With Zip File Attachment''' tool should appear.
 #Enter values for ''From, Subject, Text, Max File Size,'' and ''SMTP Email Server''. Click '''OK''' to persist the values you entered in the model.
 #Save and exit the model.
-#Save your map document whatever suits your organization. In this example, it will be called ''DataDownload.mxd''.
+#Save the map document - In this example, we save it as DataDownload.mxd.
 
-==Prepare the map service and geoprocessing service mxd file==
-From one map document will come both the map service and the geoprocessing service. This one map document - your ''DataDownload.mxd'' - must be prepared for the Extract Data and Email Task. This map document will be used to create a map and geoprocessing service within ArcGIS Server that will appear on the Download page of the geoportal. The geoprocessing service will be used to clip and deliver the data to the end user.
+==Prepare and publish the map service and geoprocessing services==
+From one map document will come both the map service and the geoprocessing service that will be used by the geoportal. The geoprocessing service will be used to clip and deliver the data to the end user. Before proceeding with this step, verify that you had publish or administrator privelages to the ArcGIS for Server endpoint to which you will publish these services. Also, this service endpoint should also be accessible to your geoportal web application.  
 
-'''Caution:''' The geoportal Download page can only display layers within one level of a Group layer in the Map Service. For example, below are three screenshots of the Table of Contents in ArcMap for three different mxd map documents. The one on the left would display all layers for download in the geoportal. The one in the middle would also display all the layers, even though they are within a Group layer. The one on the right would not display the layers in the second Group layer, because they are a Group within a Group.
+'''Caution:''' : In the step below where you add data to your mxd, do not use groups within a group layer. The geoportal Download page can only display layers within one level of a Group layer in the Map Service. For example, in the screenshots below, the sample on the right  would not display the layers in the second Group layer, because they are a Group within a Group.
 
 [[group_within_group.png]]
 
 To prepare the DataDownload.mxd document do the following:
 
-XXXX
-
 #Add feature layers and/or raster layers that you want users to be able to clip and download.
-#In the ArcToolbox panel, expand the custom '''geoportal_data_download''' toolbox you created earlier.
-#Drag the '''Extract Data and Email Task''' model from that toolbox into your ''DataDownload'' map document's Table of Contents. Place the model at the top level of the Table of Contents, so it is listed as the first item and is above the other layers.
-#Right-click the '''Extract Data and Email Task''' model layer in the Table of Contents, and select '''Open'''.
-#Provide the inputs requested for your tool. Click '''OK''' to run.
-#Save the ''DataDownload.mxd''. 
-
-'''Tip:''' If you want to change the functions of the Extract Data and Email Task or other python scripts referenced in your document, you can make these changes and also change the model building without republishing mxd files. Republishing is needed only when you change input parameters to your model.
-
-==Publish the map and geoprocessing services into ArcGIS Server==
-You can use ArcGIS Server manager or ArcCatalog to publish the ''DataDownload.mxd'' file. Please read instructions from the webhelp topic [http://help.arcgis.com/en/arcgisserver/10.0/help/arcgis_server_dotnet_help/index.html#//00930000002t000000.htm  Publishing geoprocessing services] for the detailed process to publish into ArcGIS Server. At ArcGIS Server 10, ArcGIS Server will automatically generate a map service when you publish your geoprocessing service. Publish ''DataDownload.mxd'' as a geoprocessing service, and both the map and geoprocessing services will be available for integration into the geoportal.
-
-'''Note:''' After creating the two services, it is necessary to refresh the ArcGIS REST cache so they can be accessed by your geoportal. Refresh the ArcGIS REST cache by doing the following:
-* Open a web browser and type the following (substituting your ArcGIS Server machine): http://yourArcGISServer/arcgis/rest/admin
-* The '''ArcGIS REST API Admin''' page should appear. Log in to the page with your ArcGIS Server admin account.
-* After logging in, you will see the '''REST API Admin''' page. Select the '''Clear Cache Options''' link.
-* On the '''Clear Cache Options''' page, click the '''Clear Cache Now''' link.
-* Logout and close the browser.
-
-XXXX
+#Save the mxd
+#Open your configured Extract Data and Email Task model from your '''geoportal_data_download''' toolbox. In the first field “Layers to Clip”, select from the dropdown the layers that appear in your map. Important: any layers you do not add to this parameter will not be able to be downloaded by the geoprocessing service.
+#Fill out the rest of the parameters to the model. It is a good idea to use your own email address as the target, so you will know if the model completed successfully. Click OK to run the model.
+#The model runs.  If it doesn’t complete successfully, then you should troubleshoot the way you’ve configured the Extract Data and Email Task model, or how your mail server handles incoming attachments. Do not proceed to the next step if you see errors from running the model.
+#After the model runs successfully, you should she no errors in the geoprocessing dialog and you should have received a .zip file in your email.  The .zip file may be empty – that is okay.
+#Now, open the geoprocessing results view in ArcMap (Geoprocessing menu > Results), and expand your current session. Right click on the last results set when you ran the Email Extract and Download model (should have been a successful run). 
+#Select Share As… and then “Geoprocessing Service” to begin the process of publishing a geoprocessing service (see http://resources.arcgis.com/en/help/main/10.1/index.html#//005700000042000000 for additional information). This will open the “Share as Service” dialog.
+#Select the Publish a Service option. Complete the publish service dialog to finish publishing your geoprocessing service.
+#Now to publish your map service, first make sure the symbology, layer ordering, and scales are all as you want them for your map service. Then save the mxd.
+#Go to the File menu and select “Share as…”, then “Service”
+#Publish the mxd as a map service.
 
 
 ==Configure the geoportal to use these services in the Download tab==
@@ -86,13 +73,11 @@ The Extract Data and Email Task configuration is located in the '''downloadData'
 
 There should now be a '''Download''' tab appearing on the interface, and your map services should be visible when the '''Download''' tab is selected.
 
-'''Tip:''' If you think the geoprocessing task is not working correctly, you can look at the ''message.xml'' log file in your %scratchworkspace%, e.g. ''C:\arcgisserver\arcgisjobs\extractdata_gpserver\{current job id}\scratch\''.
+'''Tip:''' If you think the geoprocessing task is not working correctly,  you can look at the ArcGIS for Server log files for insight.
 
-XXXX
-
-==Additional Output Formats==
+==Additional Output Formats (Optional)==
 You will likely want to configure the geoportal to offer different output file formats for the feature or raster layers in the Data Download interface. Feature output file formats are defined in the ''features'' tag in the ''gpt.xml'' file, and raster output file formats are defined in the ''rasters'' tag. Instructions for parameters within each ''feature'' and ''raster'' entry are described below.
-'''Note:''' For some output formats, the Esri Data Interoperability extension must be installed and enabled in ArcGIS Desktop for the map service basemap and geoprocessing task basemap, and the Data Interoperability extension for ArcGIS Server must also be installed on the machine hosting ArcGIS Server. You may also need to adjust the Extract Data and Email ArcGIS Desktop task to handle the specified format. Because this customization is not included in the Geoportal Server general documentation, the [http://forums.arcgis.com/forums/13-Geoportal  Geoportal Server User Forum] is a good place to find out how other users may have added additional data types for download.
+'''Note:''' For some output formats, the Esri Data Interoperability extension must be installed and enabled in ArcGIS Desktop for the map service basemap and geoprocessing task basemap, and the Data Interoperability extension for ArcGIS for Server must also be installed on the machine hosting ArcGIS for Server. You may also need to adjust the Extract Data and Email ArcGIS Desktop task to handle the specified format. Because this customization is not included in the Geoportal Server general documentation, the [http://forums.arcgis.com/forums/13-Geoportal  Geoportal Server User Forum] is a good place to find out how other users may have added additional data types for download.
 
 The Data Interoperability extension uses Feature Manipulation Engine (FME) technology from SafeSoftware. To get the information that you will need to update the list of output formats, you will need to reference the [http://www.safe.com/products/desktop/formats/index.php  FME website]. The example below shows adding the ESRI ArcInfo format to the list of ''features'' feature output formats. Use a similar process to add a format to the ''rasters'' raster output formats.
 *Obtain the format identifier and file extension information by accessing the FEM website and clicking the link next to the format in which you are interested. This will redirect to a .pdf file giving additional details.
