@@ -1,6 +1,6 @@
 The user interface of the geoportal utilizes the JavaServer Faces (JSF) framework. Requests from website pages are processed by Faces and routed to the appropriate geoportal controller for execution. Following execution, Faces navigates to the appropriate page to render the response. Controllers and navigation rules are configured within ''\\geoportal\WEB-INF\gpt-faces-config.xml''.
 
-The layout for website pages is based upon the Apache Struts Tiles framework. Tiles define the page template, allowing for consistency across all pages. Tile definitions are configured within ''\\geoportal\WEB-INF\tiles-defs.xml'' and implemented within ''\\geoportal\catalog\skins\centeredLayout.jsp''. For more about the tiles framework, see [[#Geoportal Layout and Tiles]].
+The layout for website pages is based upon the Apache Struts Tiles framework. Tiles define the page template, allowing for consistency across all pages. Tile definitions are configured within ''\\geoportal\WEB-INF\tiles-defs.xml'' and implemented within ''\\geoportal\catalog\skins\centeredLayout.jsp''. For more about the tiles framework, see the '''Geoportal Layout & Tiles''' section below.
 
 The style for website pages (colors, fonts, etc.) is based upon a Cascading Style Sheet (CSS) and a corresponding set of graphics (by default: \\geoportal\catalog\skins\red\main.css and \\geoportal\catalog\skins\red\images).
 
