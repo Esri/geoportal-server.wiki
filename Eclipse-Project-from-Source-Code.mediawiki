@@ -7,175 +7,49 @@ Make sure the following software has been installed and working properly prior t
 :http://www.oracle.com/technetwork/java/javase/downloads/jdk-6u27-download-440405.html
 ;Eclipse IDE for Java EE Developers 3.5 and above
 :http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/indigor
-;Tomcat 6.x
+;Tomcat 6.x or 7.x
 :http://tomcat.apache.org/download-60.cgi (.zip recommended for development)
-;TortoiseSVN
-:http://tortoisesvn.net/downloads.html
+;The geoportal database
+:per the [http://sourceforge.net/projects/geoportal/files/Documents/Geoportal/1.2.2/GeoportalServer_InstallationGuide.pdf/download geoportal installation guide]. If you have not created the geoportal database by running the database scripts, you should do that before proceeding. Recommendation is to create a new clean geoportal database for your dev environment so there are no conflicts with the GPT_USERS table and this simple user authentication example.
 ;JDBC driver for development database
 :'''Example''': Postgres jdbc driver: http://jdbc.postgresql.org/download.html-http://jdbc.postgresql.org/download.html
 :(The jdbc driver .jar file will be used later while configuring the geoportal application)
 
 == 3.0 Create the Geoportal Project within Eclipse IDE ==
-;3.1. Launch Eclipse and create new dynamic web project (File > New < Dynamic Web Project).
-[[180px-DynamicWebProject.png|none|thumb|click to enlarge]]
-
-;3.2. Provide project name as "geoportal", set dynamic web module version 2.5 and set configuration as "custom". Set project location. 
-:[[180px-NewDynamicWebProject.png|none|thumb|click to enlarge]]
-
-;3.3. Add new runtime if you don't have already (click on "New Runtime" button), select "Appache Tomcat v6.0" in the dialog, click "Next".
-:[[180px-NewServerRuntimeEnv.png|none|thumb|click to enlarge]]
-
-;3.4. Browse to Tomcat home directory, set the JRE to be used by Tomcat server, click "Finish".
-:[[180px-NewServerRuntimeEnvJRE.png|none|thumb|click to enlarge]]
-
-;3.5. After finish setting the target runtime, click "Next" on the "New Dynamic Web Project" dialog.
-:[[180px-NewDynamicWebProjectNext1.png|none|thumb|click to enlarge]]
-
-;3.6. Change the default output folder to "www\WEB-INF\classes", the complied classes and files will be stored there. Click "Next".
-:[[180px-NewDynamicWebProjectSrc.png|none|thumb|click to enlarge]]
-
-;3.7. Change the Content directory to name it as "www", uncheck "Generate web.xml deployment descriptor". Click "Finish" to create the project.
-:[[180px-NewDynamicWebProjectModule.png|none|thumb|click to enlarge]]
-
-;3.8. Verify the empty geoportal project is created with Eclipse project explorer.
-:[[180px-ProjectExplorer.png|none|thumb|click to enlarge]]
-
+* Launch Eclipse and create new '''dynamic web project''' (File > New < Dynamic Web Project).
+* Provide project name as '''"geoportal"''', set dynamic web module version to '''2.5''' and set configuration as '''"custom"''. Set the project location. 
+* Add a new runtime if you don't have one already (click on "New Runtime" button), select "Apache Tomcat v6.0" in the dialog, click "Next".
+* Browse to the Tomcat home directory, set the JRE to be used by Tomcat server, click "Finish".
+* After finish setting the target runtime, click "Next" on the "New Dynamic Web Project" dialog.
+* Change the default output folder to '''"www\WEB-INF\classes"''', the complied classes and files will be stored there. Click "Next".
+* Change the Content directory to name it as '''"www"''', uncheck "Generate web.xml deployment descriptor". Click "Finish" to create the project.
+* Verify the empty geoportal project is created with Eclipse project explorer.
 == 4.0 Load Geoportal Sourcecode into the Eclipse Geoportal Project ==
-The Steps in this section assume TortoiseSVN are used to check out and manage sourcecode, it is also possible to use other SVN browser/plug in such as Eclipse svn plugin to perform similar operation.
-;4.1. Right click on the project and click properties on the context popup menu.
-:[[180px-LoadSrcCode1.png|none|thumb|click to enlarge]]
-
-;4.2. Obtain the project location from Resource view.
-:[[180px-LoadSrcCode2.png|none|thumb|click to enlarge]]
-
-;4.3. Open the project location within Windows Explorer.
-:[[180px-LoadSrcCode3.png|none|thumb|click to enlarge]]
-
-;4.4. Get the svn path of Geoportal server source code. 
-(https://geoportal.svn.sourceforge.net/svnroot/geoportal/Geoportal/trunk)
-:[[180px-LoadSrcCode4.png|none|thumb|click to enlarge]]
-
-;4.5. Right click on the current project folder within Windows Explorer and select svn checkout 
-(This will be available in context menu if you have Tortoise svn installed, you can use other svn browser to perform similar operation)
-:[[180px-LoadSrcCode5.png|none|thumb|click to enlarge]]
-
-;4.6. Provide the URL path to the repository
-(The url for geoportal is https://geoportal.svn.sourceforge.net/svnroot/geoportal)  
-Checkout directory and do 'Fully recursive' check out by click 'Ok' button.
-:[[180px-LoadSrcCode6.png|none|thumb|click to enlarge]]
-
-;4.7. Click 'Yes' on the TortoiseSVN dialog.
-:[[180px-LoadSrcCode7.png|none|thumb|click to enlarge]]
-
-;4.8. With the checkout operation in progress, the following dialog will be displayed.
-:[[180px-LoadSrcCode8.png|none|thumb|click to enlarge]]
-
-;4.9. Click 'Ok' Once the checkout operation is finished. 
-:[[180px-LoadSrcCode9.png|none|thumb|click to enlarge]]
-
-
-;4.10. Refresh the project folder location to see the svn source code check out being displayed. 
-TortoiseSVN shows green check icon to indicate check out status.
-:[[180px-LoadSrcCode10.png|none|thumb|click to enlarge]]
-
-
-;4.11. Go back to Eclipse project and right click and click refresh to load the imported files in the Eclipse project view.
-:[[180px-LoadSrcCode11.png|none|thumb|click to enlarge]]
-
-
-;4.12. Once refresh, the project will build the newly added files. 
-:[[180px-LoadSrcCode12.png|none|thumb|click to enlarge]]
-
-
-;13. The compilation, validation and other errors will be shown in the Markers tab of Eclipse.  
-:[[180px-LoadSrcCode13.png|none|thumb|click to enlarge]]
-
-== 5.0 Copy Necessary JAR Files Required by the Geoportal ==
-;5.1. Open the lib folder, right click and copy the selected jar files.
-:[[180px-copyJars1.png|none|thumb|click to enlarge]]
-
-
-;5.2. Paste the copies jar file to www\WEB-INF\lib location. 
-:[[180px-copyJars2.png|none|thumb|click to enlarge]]
-
-== 6.0 Configure JDBC Connection ==
-;6.1. Add the JDBC jar for your database to www\WEB-INF\lib location. 
-:[[180px-configureJdbc1.png|none|thumb|click to enlarge]]
-
-;6.2. Create a context.xml and provide JNDI configuration to your Geoportal database.
-Example context.xml
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<Context 
- crossContext="true" 
- debug="0" 
- docBase="geoportal" 
- path="/geoportal" 
- reloadable="true">
-  <Resource 
-   name="jdbc/gpt" 
-   auth="Container"  
-   type="javax.sql.DataSource"
-   driverClassName="org.postgresql.Driver"
-   url="jdbc:postgresql:geoportal1"
-   username="gpt" 
-   password="gpt" 
-   maxActive="20" 
-   maxIdle="10" 
-   maxWait="-1"/>
-</Context>
-```
-
-;6.3. Copy the context.xml file to www\META-INF folder.
-:[[180px-configureJdbc2.png|none|thumb|click to enlarge]]
-
-The java compilation error should be resolved once the required jars are made available at www\WEB-INF\lib location. If there are other validation (xml, html) errors, they can be revisited during development work.
-:[[180px-configureJdbc3.png|none|thumb|click to enlarge]]
-
-== 7.0 Update gpt.xml and Deploy Geoportal to Tomcat ==
-	
-;7.1. Update gpt.xml with values specific to the configuration environment, recommend to go through the entire gpt.xml and verify all parameter values are set correctly.
-:[[180px-deploy1.png|none|thumb|click to enlarge]]
-
-:[[180px-deploy1b.png|none|thumb|click to enlarge]]
-
-;7.2. Proceed to deploying Geoportal to Tomcat server configured with Eclipse after gpt.xml has been configured. To do this, go to the Servers tab within Eclipse and right click to add a new server.
-:[[180px-deploy2.png|none|thumb|click to enlarge]]
-
-;7.3. Select 'Tomcat v6.0 Server', and click 'Next'
-:[[180px-deploy3.png|none|thumb|click to enlarge]]
-
-;7.4. Add the Geoportal web resource to 'Configured' section by clicking 'Add' button.
-:[[180px-deploy4.png|none|thumb|click to enlarge]]
-
-;7.5. Click 'Finish'.
-:[[180px-deploy5.png|none|thumb|click to enlarge]]
-
-;7.6. Start Tomcat server in run or debug mode, it starts publishing the web resource to the Tomcat server.
-:[[180px-deploy6.png|none|thumb|click to enlarge]]
-
-;7.7. Check the console output for messages/errors. If there are errors revisit the gpt.xml and check the configurations. Make sure all required jar files are available. 
-:[[180px-deploy7.png|none|thumb|click to enlarge]]
-
-== 8.0 Test the Geoportal ==
-
-;8.1. Once the Geoportal application is deployed without errors you can proceed to launch your Geoportal application in browser 
-:(e.g. http://localhost:8080/geoportal), it is available at the port where Tomcat is configured to run (e.g. 8080), and the context path is /geoportal (as configured during creation of project).  
-:[[180px-testGeoportal1.png|none|thumb|click to enlarge]]
-
-== 9.0 Export and deploy the Geoportal WAR file ==
-
-;9.1. With initial testing done, you now export the project to a WAR file that can be deployed to a production server running Tomcat (or other web container).
-
-;9.2. Right-click on the project title in the Project Explorer pane.  
-Go to Export then select WAR file
-:[[180px-exportDeploy1.png|none|thumb|click to enlarge]]
-
-;9.3. Click Browse to select the destination for the war file. 
-:[[180px-exportDeploy3.png|none|thumb|click to enlarge]]
-
-;9.4. Deploy the war file to your web container.
+There are many ways to load the geoportal source into your Eclipse project. The method described here shows manual steps.
+* Copy all the files from the '''\\geoportal\www\WEB-INF''' directory in your downloaded source code to your '''www\WEB-INF''' directory in the Eclipse project.
+* Copy the src files from the '''\\geoportal\src''' location in the source code you downloaded, and paste them into your '''src''' folder in your Eclipse project.
+* Copy the lib files from the '''\\geoportal\lib''' location in the source code you downloaded into the WEB-INF\lib location in your Eclipse project.
+* You will also need to copy the jdbc driver for the database you’ll use for your geoportal into this WEB-INF\lib location in Eclipse. Note, the jdbc driver is not part of the geoportal source code distribution. Refer to the geoportal installation guide for information on jdbc driver compatibility.
+* Now copy the catalog, csw, gpt, misc, webhelp, and widgets directories from the '''\\geoportal\www''' location in your downloaded source code, and paste those directories into the '''www''' directory in your Eclipse project.
+* Refresh the geoportal project in Eclipse (right-click the top level project name, select “Refresh”).
+* Go to the '''/geoportal/src/gpt/config''' node in your project and open the ''gpt.xml'' file for editing. For a basic dev configuration, configure the following – note, there are many additional configuration options for the gpt.xml file, but here we are only doing the ones necessary to run the geoportal from source:
+** add your database connection information into this file.  In test or production, you won’t want the database connection here in the file because you’ll want to take advantage of connection pooling and also keep your database password more secure. But here, we can save time and configuration by defining our database connection in the gpt.xml file. Locate the '''gptConfig''' node, at the top of the file. Just beneath it, comment out the existing '''databaseReference''' node.  Just below the commented out portion, add the following – note, you’ll need to update the driver, url, username, and password information according to your database configuration per the geoportal installation guide:
+<nowiki><databaseReference name="gpt" driver="com.mysql.jdbc.Driver" 
+      url="jdbc:mysql://localhost:3306/geoportal?useUnicode=true&amp;characterEncoding=utf8" 
+      username="dev" password="adminadmin"/></nowiki>
+*Find the '''lucene indexLocation=""''' attribute in the ''gpt.xml'' file.  Update with the folder location for your lucene index.
+* Find the '''identity''' element in the ''gpt.xml'' file. You’ll note that the '''simpleAdapter''' section is commented out. Uncomment this whole '''simpleAdapter''' section, and note that the '''account''' parameter defines the username and password you will use to login to your geoportal. Note here, if you’re using a geoportal database that references users defined from an LDAP connection in the GPT_USERS table, you may have to create a new geoportal database for this project so there are not user conflicts when logging in.
+* Remove or comment out the whole '''ldapAdapter''' section in the ''gpt.xml'' file, as we'll be using the simple authentication method to login to the geoportal instead of connecting to an LDAP server. Note, there are comments within this section that will need to be uncommented so the whole '''ldapAdapter''' section is deactivated.
+* Save the gpt.xml file.
+* Now you should be able to run your geoportal eclipse project in Tomcat. Start the Tomcat server in run or debug mode, it starts publishing the web resource to the Tomcat server.
+* Check the console output for messages/errors. If there are errors revisit the ''gpt.xml'' file and check the configurations. Make sure all required jar files are available. 
+== 5.0 Test the Geoportal ==
+* Once the Geoportal application is deployed without errors you can proceed to launch your Geoportal application in a browser (e.g. http://localhost:8080/geoportal), it is available at the port where Tomcat is configured to run (e.g. 8080), and the context path is /geoportal (as configured during creation of project).  
+== 6.0 Export and deploy the Geoportal WAR file ==
+* With initial testing done, you now export the project to a WAR file that can be deployed to a production server running Tomcat (or other web container).
+* Right-click on the project title in the Project Explorer pane. Go to Export then select WAR file.
+* Click Browse to select the destination for the war file. 
+* Deploy the war file to your web container.
 
 ----
 Back to [[IDE Topics]]
