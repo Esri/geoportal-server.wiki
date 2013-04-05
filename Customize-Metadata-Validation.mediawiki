@@ -7,7 +7,7 @@ When a metadata documented is evaluated by the Geoportal Server during the [[How
  cswOutputSchema="http://www.isotc211.org/2005/gmd" 
  cswBriefXslt="gpt/metadata/iso/apiso-brief.xslt" 
  cswSummaryXslt="gpt/metadata/iso/apiso-summary.xslt" 
- '''xsdLocation="http://www.isotc211.org/2005/gmd/metadataEntity.xsd'''">
+ xsdLocation="http://www.isotc211.org/2005/gmd/metadataEntity.xsd">
 ```
 
 * '''Validation rules defined by Schematron.''' The definition.xml file can reference a [http://www.schematron.com/ Schematron] file for validation.  To reference a Schematron document, first make sure the Schematron is available at a location accessible to your geoportal (e.g., a local directory or location on the web). Then add a new attribute to the <schema> element in the definition.xml file called ''schematronXslt''. Set the schematronXslt attribute equal to the location of the Schematron, as shown in the gemini-iso-19115-definition.xml file below where the Schematron location is provided by default:
