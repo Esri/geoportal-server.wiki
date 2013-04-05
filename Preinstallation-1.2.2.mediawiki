@@ -30,7 +30,7 @@ The Geoportal Server supports the following databases. The Geoportal Server data
 *MySQL 5.5
 
 === Java ===
-Java JDK 6 (32 or 64 bit) is required on the server hosting the geoportal web application.
+Java JDK 6 (32 or 64 bit) or Java JDK 7 (7 if you're using Tomcat 7.x) is required on the server hosting the geoportal web application.
 
 === Servlet Container===
 The geoportal web application is based on Java Servlet technology and therefore requires the use of a Servlet container. The following software provide Java Servlet support and have been tested and verified to run the geoportal web application.
