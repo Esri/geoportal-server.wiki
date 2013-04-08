@@ -224,7 +224,7 @@ function scReadRestUrlParams() {
     var restParams = "";
     var bIsRemoteCatalog = scIsRemoteCatalog();      
     var scLineage = GptUtils.valChkStr(
-dojo.byId('frmSearchCriteria:scLineageHidden').value);
+dojo.byId('frmSearchCriteria:scLineage').value);
 if(scLineage != "") {
 restParams += "&lineage=" + encodeURIComponent(scLineage)+"&";
 }
