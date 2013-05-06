@@ -1,5 +1,5 @@
 ==What is a geoportal?==
-A geoportal is a gateway to Web-based geospatial resources (see [[#What is a resource?]]), enabling users to discover, view and access geospatial information and services made available by their providing organizations. Likewise, data providers can use the geoportal to make their geospatial resources discoverable, viewable, and accessible to others.
+A geoportal is a gateway to Web-based geospatial resources (see [[What-is-a-geoportal-and-the-geoportal-server#what-is-a-resource|What is a resource?]]), enabling users to discover, view and access geospatial information and services made available by their providing organizations. Likewise, data providers can use the geoportal to make their geospatial resources discoverable, viewable, and accessible to others.
 ==What is the Geoportal Server?==
 The Geoportal Server is a suite of software modules that together allow an organization to build a custom geoportal that meet its style, resource needs, and use objectives. The Geoportal Server provides seamless communication with data services that use a wide range of communication protocols, and also supports searching, publishing, and managing standards-based resources.
 
