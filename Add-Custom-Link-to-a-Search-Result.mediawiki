@@ -25,7 +25,7 @@ The geoportal is going to use CSW protocol to retrieve information when the cust
 Save the file, but do not close it.
 
 == Verify the full CSW access ==
-After you have verified that the xpath is indexed, you should be familiar with the property-meanings.xml file.  Open this file again, and scroll to the where the 'Dublin Core response property sets' are defined. Find the <full> element, and then the <dc> element within it. Is the property-meaning that is mapped to your index in the list of <meaning-names> information?  If not, you need to add it to one of the <meaning-names> elements.  Enter the same name you used for the 'name' attribute of the property-meaning, and put it in the <meaning-names> element where it makes most sense. For example, because in our example we are adding a link for an FTP site, it makes sense that we would include our new property meaning in the <meaning-names> element that has other URL references. Therefore, our example looks like this:
+After you have verified that the xpath is indexed, you should be familiar with the property-meanings.xml file.  Open this file again, and scroll to the where the 'Dublin Core response property sets' are defined. Find the '''full''' element, and then the '''dc''' element within it. Is the property-meaning that is mapped to your index in the list of '''meaning-names''' information?  If not, you need to add it to one of the '''meaning-names''' elements.  Enter the same name you used for the 'name' attribute of the property-meaning, and put it in the '''meaning-names''' element where it makes most sense. For example, because in our example we are adding a link for an FTP site, it makes sense that we would include our new property meaning in the <meaning-names> element that has other URL references. Therefore, our example looks like this:
 
 ```
 <full>
@@ -45,7 +45,7 @@ Save the file.
 == Update the Geoportal's CSW Response xslt ==
 Now that you have added a new index and/or verified that it referenced in the property-meanings.xml and indexables.xml file, you will add code to the Geoportal's CSW response xslt such that a link is rendered from the CSW response from your index.
 
-Open ''\\geoportal\WEB-INF\classes\gpt\search\profiles\CSW_2.0.2_OGCCORE_ESRI_GPT_GetRecords_Response.xslt''. Add the following in between the </Types> and the </Record> end elements:
+Open ''\\geoportal\WEB-INF\classes\gpt\search\profiles\CSW_2.0.2_OGCCORE_ESRI_GPT_GetRecords_Response.xslt''. Add the following in between the closing '''Types''' and the closing '''Record''' elements:
 
 ```
 <Links>
