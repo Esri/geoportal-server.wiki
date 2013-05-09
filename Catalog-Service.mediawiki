@@ -30,7 +30,7 @@ The geoportal CS-W implementation supports the mandatory CS-W requests as well a
 | GetRecords
 | mandatory
 | yes
-| KVP+POST+SOAP
+| POST+SOAP
 |-
 | GetRecordById
 | optional
@@ -52,9 +52,6 @@ The geoportal CS-W implementation supports the mandatory CS-W requests as well a
 | yes
 | POST+SOAP
 |}
-
-For each of the supported operations, the geoportal CS-W implementation supports KVP, POST, and SOAP implementations
-
 
 ===Namespaces===
 The following table lists the namespace prefix declarations that are used throughout this document and the associated specification and version.
