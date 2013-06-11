@@ -80,7 +80,7 @@ After you have chosen the protocol, fields that correspond to that protocol will
 #*'''Automatically approve newly acquired resources''': Checking this option means that all harvested child resources from the registered resource will be automatically approved after they are synchronized and published to the geoportal. 
 #After checking the synchronization options, indicate '''How often do you want this resource so be synchronized''' by selecting one of the radios.
 #Next, indicate if you prefer to receive a notification email that provides the results of the synchronization activity. You can update your email information by clicking the '''My Profile''' link at the top right of the geoportal interface.
-#Click the '''Save''' button at the bottom of the form. This publishes a metadata document that describes the resource. The resource will be added to the list of resources in the geoportal on the '''Administration > Manage''' page.
+#Click the '''Create''' or '''Create and Close''' button at the bottom of the form. This publishes a metadata document that describes the resource. The resource will be added to the list of resources in the geoportal on the '''Administration > Manage''' page.
 
 '''Step 4: Get Approval for your registered endpoint to be harvested'''
 * Even for registered endpoints, a geoportal Administrator must approve your endpoint before it can be scheduled for synchronization. See [[How to Manage and Edit Resources]] for more information on managing registered resources.
