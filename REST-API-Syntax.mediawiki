@@ -65,7 +65,7 @@ The table below lists the parameters that are available in the Geoportal Server 
 |-
 |style="border-style: solid; border-width: 1px"| f
 |style="border-style: solid; border-width: 1px"| the response format.
-|style="border-style: solid; border-width: 1px"| String value. One of georss (default), atom, json, pjson, kml, html, htmlfragment, searchpage (as of 1.1.1), CSV (as of 1.2).
+|style="border-style: solid; border-width: 1px"| String value. One of georss (default), atom, json, pjson, xjson, kml, html, htmlfragment, searchpage (as of 1.1.1), CSV (as of 1.2), xjson output compliants with geojson 1.0 and contains more detailed information(1.2.4).
 |-
 |style="border-style: solid; border-width: 1px"| style
 |style="border-style: solid; border-width: 1px"| CSS stylesheet for HTML results.
