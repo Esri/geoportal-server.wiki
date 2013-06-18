@@ -18,6 +18,9 @@ Resources are managed through the '''Administration > Manage''' interface in the
 | Document UUID
 | searches for the DocUID from the geoportal database (will be the same DocUID in the resource's REST URL)
 |-
+| Site UUID
+| searches for the Site UUID from the geoportal database.
+|-
 | Document owner
 | Select a publisher from this drop down list to search for resources that are owned by that publisher. If you are not a geoportal administrator, this drop down list will only populate with your username.
 |-
@@ -33,6 +36,9 @@ Resources are managed through the '''Administration > Manage''' interface in the
 * Synchronization: resources published from synchronizing with a registered network resource
 * Batch: resources published using the Geoportal Publish Client
 * Other: resources published by a means other than Registration, Upload, Editor, Synchronization, or Batch
+|-
+| Protocol Type
+| Select a protocol type from this drop down list to search for resources that were registered with the geoportal as a certain protocol, the protocol types include: Any, URL, ArcGIS, Esri MS, OAI, WAF, CSW, THREDDS, ATOM, AGP-TO-AGP.
 |-
 | Update date
 | These two fields define the beginning and ending dates between which the resource was most recently updated
@@ -73,6 +79,14 @@ When results are returned, you can work with each resource individually, or if y
 |-
 | Delete
 | Deletes the resource from the geoportal.
+| publisher, administrator
+|-
+| Share With
+| Share the resource with another user group (option disabled by default).
+| administrator
+|-
+| Don't Share With
+| Restrict access for the resource (option disabled by default).
 | publisher, administrator
 |-
 | Set Access Level
