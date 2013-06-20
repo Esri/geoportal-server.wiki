@@ -1,3 +1,6 @@
+'''IMPORTANT:''' This topic pertains to the [[Installation Tutorials|https://github.com/Esri/geoportal-server/wiki/Installation#installation-tutorials-for-test-instances]] for quickly setting up a Geoportal Server test instance.  Please see the [[Installation]] topic for thorough information about configuring the gpt.xml file.
+
+===Instructions===
 Change to the <code>/usr/local/tomcat6/webapps/geoportal/WEB-INF/classes/gpt/config</code> directory to find the <code>gpt.xml</code> file.
 
 Open the <code>gpt.xml</code> file in vi and make the edits shown in the table below.
