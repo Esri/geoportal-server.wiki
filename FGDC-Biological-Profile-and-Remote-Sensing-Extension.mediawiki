@@ -5,7 +5,7 @@ In the case that your organization wants Biological and/or Remote Sensing record
 This customization applies interrogation rules that will identify records that are biological or remote sensing. You will be downloading additional files for the ''\\geoportal\WEB-INF\classes\gpt\metadata\fgdc'' directory, making minor edits to them, and adjusting the ''\\geoportal\WEB-INF\classes\gpt\metadata\schemas.xml'' and ''\\geoportal\WEB-INF\classes\gpt\resources\gpt.properties'' file to accommodate the new profiles. Follow the steps as described below.
 
 ==Copy the new fgdc profile files==
-* Download the [http://sourceforge.net/tracker/?func=detail&aid=3392598&group_id=306452&atid=1291153 bio-fgdc-definition.xml] and/or [http://sourceforge.net/tracker/?func=detail&aid=3392599&group_id=306452&atid=1291153 remotesensing-fgdc-definition.xml] files.
+* Download the [https://github.com/Esri/geoportal-server/blob/develop/geoportal/profiles/metadata/fgdc/bio-fgdc-definition.xml bio-fgdc-definition.xml] and/or [https://github.com/Esri/geoportal-server/blob/develop/geoportal/profiles/metadata/fgdc/remotesensing-fgdc-definition.xml remotesensing-fgdc-definition.xml] files.
 * Copy the bio-fgdc-definition.xml and/or remotesensing-fgdc-definition.xml files to your ''\\geoportal\WEB-INF\classes\gpt\metadata\fgdc'' directory.
 
 ==Edit the files to reference the biological and/or remote sensing xsds==
