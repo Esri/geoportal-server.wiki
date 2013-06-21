@@ -81,7 +81,7 @@ After you've verified the xpaths for the metadata elements, you will need to des
 ==Copy the required files==
 Now that you have a plan for your profile, you will need to create the files to support it. Start by navigating to the ''\\geoportal\WEB-INF\classes\gpt\metadata\'' folder and open the subfolder that contains the ''template.xml'', ''definition.xml'', and ''indexables.xml'' files that most closely matches what you desire for your custom profile. Copy these three files and paste them in this same directory, or create a new directory with your custom profile name. Rename the copied files with a prefix that distinguishes your profile from the others in the geoportal.
 
-'''Note:''' If you want to enable the [[Geoportal XML Editor]] for your custom profile, here you will need to copy corresponding files from the applicable \\geoportal\WEB-INF\classes\gpt\gxe folder.  After doing so, you should follow instructions at the following topics to customize the GXE editor: [[GXE Concepts]], [[GXE_Workflow|Integration with Geoportal Publication Workflow]] and [[GXE_Structure|Core Geoportal XML Editor Definition Structure]].
+'''Note:''' If you want to enable the [[Geoportal XML Editor]] for your custom profile, here you will need to copy corresponding files from the applicable \\geoportal\WEB-INF\classes\gpt\gxe folder.  After doing so, you should follow instructions at the following topics to customize the GXE editor: [[GXE Concepts]], [[GXE_Workflow|Integration with Geoportal Publication Workflow]] and [[GXE-Structure|Core Geoportal XML Editor Definition Structure]].
 
 ==Update your template.xml file==
 '''Note:''' If you are enabling the GXE Editor, then you do not need to define a template.xml file, and you can skip to the next step.
