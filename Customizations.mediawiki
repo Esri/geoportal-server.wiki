@@ -47,7 +47,6 @@ In addition to the popular metadata standards and profiles supported out-of-the-
 *[[Customize Metadata Validation|Customize Metadata Validation
 (also xsd and Schematron)]]
 *[[FGDC Biological Profile and Remote Sensing Extension]]
-*[[ISO-Only Geoportal]]
 *[[Add v1.1.1 FGDC editor to a previous Geoportal release]]
 
 ==Publication Management==
