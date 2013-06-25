@@ -3,7 +3,7 @@ The Geoportal Facets Customization (GFC) is a prototype component that can be de
 The GFC consists of a backend component and a user interface component, both of which leverage an [http://lucene.apache.org/solr/4_1_0 Apache solr 4.1.0] index.  The backend component parses XML into the solr index according to customizable rules, and also writes documents from a Geoportal Server database to the solr index.  The user interface interacts with the solr indices through a faceting and filtering display.
 Architecture for the GFC is shown below. You can see that solr is deployed separately from the Esri Geoportal Server, and maintains a separate lucene index. Records can be pushed into this index from the Esri Geoportal Server or from other systems.  The Custom solr UI exposes the solr index; this UI can be placed into the Esri Geoportal Server page structure, or can be maintained outside of the Esri Geoportal Server.
 
-[images:xx]
+[[geoportal-facets-architecture.PNG]]
 
 ==How to setup the GFC==
 To setup the GFC, you’ll first set up solr. Then you will deploy a custom web application that will connect your geoportal to the solr instance. Then you will configure the web application and the user interface for viewing the solr index.
@@ -140,7 +140,7 @@ After configuring the html file, restart Tomcat or whatever servlet application 
 ==How to Use the Sample User Interface==
 The sample user interface provides a view into the solr index.   When you first deploy the sample user interface, you will see something like the following (note, you will have to click on the Map filter to show the map):
 
-[image.xxx]
+[[geoportal-facets-gui.PNG]]
 
 The categories on the left correspond to facets and filters. See the section below on ''Changing the GFC Configurations'' for how these can be customized. If you click on a category within a facet, that facet is applied to the list of results on the right, and the counts in the categories are updated.
 
@@ -156,9 +156,13 @@ In this default interface all the categories are facets except the ''Map'' and '
 
 ==Developer Tools for the Facets==
 Each facet has a tool icon to the right of it (this example is the ''Organizations'' facet):
-[image.x]
+
+[[geoportal-facets-dev1.PNG]]
+
 If you click this icon, a popup like the following displays:
-[image.x]
+
+[[geoportal-facets-dev2.PNG]]
+
 This popup is a developer tool, included in the release for this version. It can be used to manipulate how the facets display information, as described below. When you click the OK button, your new settings are applied to the facet in the user interface.
 
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
