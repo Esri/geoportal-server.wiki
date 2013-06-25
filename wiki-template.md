@@ -18,18 +18,10 @@ I am the [[Developer's Toolbox]] **AND SO CAN YOU**!! Go ahead, make your day.
 
 #### UC 2013
 
- * [UC Staff Scheduling and Lodging](http://eventsint.esri.com/uc/2013/staffschedule)
-
+ * [placeholder link]
  * Figure out hackathon
 
  * No longer a single dev-area
 
 
 
-
-Some Microsoft Hackathon thing at Esri...
-
-
-
-
-Suggestion for an [entry-level](Public-Apps-Dev-Plan) developer subscription
