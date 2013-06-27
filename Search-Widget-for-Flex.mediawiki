@@ -12,9 +12,9 @@ If you would like to add the Geoportal Search Widget to a Flex Viewer applicatio
 *[http://help.arcgis.com/en/webapps/flexviewer/index.html ArcGIS Viewer for Flex 2.x]
 
 #Import Flex Viewer source code into Flex Builder.
-#:*Download [https://github.com/ArcGIS/ArcGISViewerForFlex/tags ArcGIS Flex Viewer 2.5 source code].
-#:*File-->Import Flash Builder Project.
-#:*Click "Browse" and navigate to Flex Viewer source code .zip file.
+##Download [https://github.com/ArcGIS/ArcGISViewerForFlex/tags ArcGIS Flex Viewer 2.5 source code].
+##File-->Import Flash Builder Project.
+##Click "Browse" and navigate to Flex Viewer source code .zip file.
 
 #Integrate ArcGIS Flex API into Project.
 #:**Download [http://www.esri.com/apps/products/download/index.cfm?fuseaction=download.main&downloadid=699 ArcGIS Flex API 2.5 source code].
