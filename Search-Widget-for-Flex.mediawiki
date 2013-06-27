@@ -12,7 +12,7 @@ Prerequisite: The following tools are required for project compilation and testi
 *[http://help.arcgis.com/en/webapps/flexviewer/index.html ArcGIS Viewer for Flex 2.x]
 
 #Import Flex Viewer source code into Flex Builder.
-##Download [https://github.com/ArcGIS/ArcGISViewerForFlex/tags ArcGIS Flex Viewer 2.5 source code].
+##Download [http://help.arcgis.com/en/webapps/flexviewer/] (For Geoportal Server Release 1.2.4 or higher, please download Flex Viewer 3.3 or higher [https://github.com/Esri/arcgis-viewer-flex] ).
 ##File-->Import Flash Builder Project.
 ##Click "Browse" and navigate to Flex Viewer source code .zip file.
 
