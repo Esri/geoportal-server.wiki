@@ -3,8 +3,7 @@ An external map viewing application is not necessary for full geoportal function
 By adding this map viewer link into the ''gpt.xml'' file it will expose an '''Add to Map''' link for a search result on the search page and a link labeled '''Launch Map Viewer''' on your geoportal main menu. The '''Add to Map''' functionality depends on the implementation of the supporting class. For example out of the box, there is a class called ''com.esri.gpt.catalog.search.MapViewerFlex'' which supports adding ArcIMS, ArcGIS Server REST services, OGC WMS, and GeoRSS to a Flex based map viewer application. The steps below describe how to enable this functionality.
 #Open the ''gpt.xml'' file.
 #Find the instance URL attribute of the '''<mapviewer>''' element.
-#Input the URL to your map viewer application in the instance URL element.
-'''Note:''' The example below uses a Flex based map viewer. The '''className''' attribute must be in the same domain and port in order for layering of resources to work.
+#Input the URL to your map viewer application in the instance URL element. '''Note:''' The example below uses a Flex based map viewer. The '''className''' attribute must be in the same domain and port in order for layering of resources to work.
 
 ```
 <mapviewer>
@@ -21,9 +20,6 @@ By adding this map viewer link into the ''gpt.xml'' file it will expose an '''Ad
 *'''width''': width of the map viewer application (particular to the FlexMapViewer class)
 *'''height''': height of the map viewer application (particular to the FlexMapViewer class)
 *'''regexCanConsumeUrl''': regular expression to enable the '''Add to Map''' link for other file formats (particular to the FlexMapViewer class). Additional formats would require some customization. An example of how to complete the regular expression section is shown here:
-
-{{<parameter key="regexCanConsumeUrl" value="*.zip|*.rar"/>}}
-
 
 ```
 <parameter key="regexCanConsumeUrl" value="*.zip|*.rar"/>
