@@ -23,7 +23,7 @@ By adding this map viewer link into the ''gpt.xml'' file it will expose an '''Ad
   </instance>
 </mapViewer>
 ```
-<br></br>
+<br />
 '''Example 2''' shows how to complete the regular expression section for regexCanConsumeUrl if you want to customize additional format:
 
 ```
