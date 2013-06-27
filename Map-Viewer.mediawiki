@@ -7,11 +7,7 @@ By adding this map viewer link into the ''gpt.xml'' file it will expose an '''Ad
 #If you want to adjust the width, height, or additional file formats and you are using the FlexMapViewer class, then update the following attributes.
 #:*'''width''': width of the map viewer application (particular to the FlexMapViewer class)
 #:*'''height''': height of the map viewer application (particular to the FlexMapViewer class)
-#:*'''regexCanConsumeUrl''': regular expression to enable the '''Add to Map''' link for other file formats (particular to the FlexMapViewer class). Additional formats would require some customization. An example of how to complete the regular expression section is shown here:<br />
-#:```
-<parameter key="regexCanConsumeUrl" value="*.zip|*.rar"/>
-#:```
-
+#:*'''regexCanConsumeUrl''': regular expression to enable the '''Add to Map''' link for other file formats (particular to the FlexMapViewer class). Additional formats would require some customization. 
 #Save the ''gpt.xml'' file.
 #Restart the geoportal web application.
 
@@ -28,14 +24,9 @@ By adding this map viewer link into the ''gpt.xml'' file it will expose an '''Ad
 </mapViewer>
 ```
 
-#If you want to adjust the width, height, or additional file formats and you are using the FlexMapViewer class, then update the following attributes.
-*'''width''': width of the map viewer application (particular to the FlexMapViewer class)
-*'''height''': height of the map viewer application (particular to the FlexMapViewer class)
-*'''regexCanConsumeUrl''': regular expression to enable the '''Add to Map''' link for other file formats (particular to the FlexMapViewer class). Additional formats would require some customization. An example of how to complete the regular expression section is shown here:
+If you want to customize additional formats, an example of how to complete the regular expression section for regexCanConsumeUrl is shown here:
 
 ```
 <parameter key="regexCanConsumeUrl" value="*.zip|*.rar"/>
 ```
 
-#Save the ''gpt.xml'' file.
-#Restart the geoportal web application.
