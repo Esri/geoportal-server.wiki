@@ -1,6 +1,6 @@
 The Geoportal Search Widget for Flex allows users to search other geoportals from within a Flex Viewer.
 
-The [http://resources.esri.com/arcgisserver/apis/Flex/ ArcGIS API for Flex] allows for the creation of Rich Internet applications on top of ArcGIS Server. It is based on the free [http://www.adobe.com/products/flex/ Adobe Flex] framework. Esri provides a [http://help.arcgis.com/en/webapps/flexviewer/index.html sample viewer application] that can be integrated with the geoportal, using the Geoportal Search Widget for Flex. This topic will address how to add the Geoportal Search Widget to an existing Flex Viewer and how to use the Geoportal Search Widget for Flex once it is added.
+The [http://resources.arcgis.com/en/communities/flex-api/ ArcGIS API for Flex] allows for the creation of Rich Internet applications on top of ArcGIS Server. It is based on the free [http://www.adobe.com/products/flex/ Adobe Flex] framework. Esri provides a [http://help.arcgis.com/en/webapps/flexviewer/index.html sample viewer application] that can be integrated with the geoportal, using the Geoportal Search Widget for Flex. This topic will address how to add the Geoportal Search Widget to an existing Flex Viewer and how to use the Geoportal Search Widget for Flex once it is added.
 
 ==How to Add the Geoportal Widget to a Flex Viewer Application==
 If you would like to add the Geoportal Search Widget to a Flex Viewer application, follow the steps below.
