@@ -6,15 +6,16 @@ The [http://resources.arcgis.com/en/communities/flex-api/ ArcGIS API for Flex] a
 If you would like to add the Geoportal Search Widget to a Flex Viewer application, follow the steps below.
 
 *Prerequisite: The following tools are required for project compilation and testing:
-**Flex Builder 4.x IDE
-**[http://www.adobe.com/devnet/flex/flex-sdk-download.html Flex 4.x SDK]
-**[http://help.arcgis.com/en/webapi/flex/index.html ArcGIS Flex API 2.x]
-**[http://help.arcgis.com/en/webapps/flexviewer/index.html ArcGIS Viewer for Flex 2.x]
+*Flex Builder 4.x IDE
+*[http://www.adobe.com/devnet/flex/flex-sdk-download.html Flex 4.x SDK]
+*[http://help.arcgis.com/en/webapi/flex/index.html ArcGIS Flex API 2.x]
+*[http://help.arcgis.com/en/webapps/flexviewer/index.html ArcGIS Viewer for Flex 2.x]
 
 #Import Flex Viewer source code into Flex Builder.
-#:**Download [https://github.com/ArcGIS/ArcGISViewerForFlex/tags ArcGIS Flex Viewer 2.5 source code].
-#:**File-->Import Flash Builder Project.
-#:**Click "Browse" and navigate to Flex Viewer source code .zip file.
+#:*Download [https://github.com/ArcGIS/ArcGISViewerForFlex/tags ArcGIS Flex Viewer 2.5 source code].
+#:*File-->Import Flash Builder Project.
+#:*Click "Browse" and navigate to Flex Viewer source code .zip file.
+
 #Integrate ArcGIS Flex API into Project.
 #:**Download [http://www.esri.com/apps/products/download/index.cfm?fuseaction=download.main&downloadid=699 ArcGIS Flex API 2.5 source code].
 #:**Unzip file and copy .swc file from /ArcGIS_Flex/libs to Flex Viewer libs folder.
