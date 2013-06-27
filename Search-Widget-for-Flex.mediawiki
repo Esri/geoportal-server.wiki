@@ -7,7 +7,7 @@ The [http://resources.arcgis.com/en/communities/flex-api/ ArcGIS API for Flex] a
 *Flex Builder 4.x IDE
 *[http://www.adobe.com/devnet/flex/flex-sdk-download.html Flex 4.x SDK]
 *[http://www.esri.com/apps/products/download/index.cfm?fuseaction=download.all ArcGIS Flex API 2.x]
-*[http://help.arcgis.com/en/webapps/flexviewer/index.html ArcGIS Viewer for Flex 2.x](For Geoportal Server Release 1.2.4 or higher, please download [https://github.com/Esri/arcgis-viewer-flex ArcGIS Viewer for Flex 3.x] )
+*[http://help.arcgis.com/en/webapps/flexviewer/index.html ArcGIS Viewer for Flex 2.x] (For Geoportal Server Release 1.2.4 or higher, please download [https://github.com/Esri/arcgis-viewer-flex ArcGIS Viewer for Flex 3.x] )
 
 If you would like to add the Geoportal Search Widget to a Flex Viewer application, follow the steps below.
 
