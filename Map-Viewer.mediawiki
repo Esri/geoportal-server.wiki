@@ -8,9 +8,9 @@ By adding this map viewer link into the ''gpt.xml'' file it will expose an '''Ad
 #:*'''width''': width of the map viewer application (particular to the FlexMapViewer class)
 #:*'''height''': height of the map viewer application (particular to the FlexMapViewer class)
 #:*'''regexCanConsumeUrl''': regular expression to enable the '''Add to Map''' link for other file formats (particular to the FlexMapViewer class). Additional formats would require some customization. An example of how to complete the regular expression section is shown here:<br />
-'''
+```
 <parameter key="regexCanConsumeUrl" value="*.zip|*.rar"/>
-'''
+```
 
 #Save the ''gpt.xml'' file.
 #Restart the geoportal web application.
