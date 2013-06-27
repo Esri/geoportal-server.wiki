@@ -5,42 +5,42 @@ The [http://resources.arcgis.com/en/communities/flex-api/ ArcGIS API for Flex] a
 ==How to Add the Geoportal Widget to a Flex Viewer Application==
 If you would like to add the Geoportal Search Widget to a Flex Viewer application, follow the steps below.
 
-*The following tools are required for project compilation and testing:
+*Prerequisite: The following tools are required for project compilation and testing:
 **Flex Builder 4.x IDE
 **[http://www.adobe.com/devnet/flex/flex-sdk-download.html Flex 4.x SDK]
 **[http://help.arcgis.com/en/webapi/flex/index.html ArcGIS Flex API 2.x]
 **[http://help.arcgis.com/en/webapps/flexviewer/index.html ArcGIS Viewer for Flex 2.x]
 
-*Import Flex Viewer source code into Flex Builder.
-**Download [https://github.com/ArcGIS/ArcGISViewerForFlex/tags ArcGIS Flex Viewer 2.5 source code].
-**File-->Import Flash Builder Project.
-**Click "Browse" and navigate to Flex Viewer source code .zip file.
-*Integrate ArcGIS Flex API into Project.
-**Download [http://www.esri.com/apps/products/download/index.cfm?fuseaction=download.main&downloadid=699 ArcGIS Flex API 2.5 source code].
-**Unzip file and copy .swc file from /ArcGIS_Flex/libs to Flex Viewer libs folder.
-***Windows Default: C:\users\<nowiki><</nowiki>name>\Adobe Flash Builder 4.6\FlexViewer\libs.
-**In Flex Builder go to Project-->Properties.
-**In Properties windows go to Flex Build Path and click Add SWC.
-**Browse to .swc from previous step and click ''OK''.
-***Optional: Change Output Folder and Output Folder URL to the directory and URL for your Web server.
-*Add Search Widget for Flex to Flex Viewer.
-**Go to [http://geoportal.svn.sourceforge.net/viewvc/geoportal/components/flex/extension/trunk/ Search Widget source code page].
-**Click ''Download GNU tarball''.
-**Extract geoportal-trunk.tar.gz and subsequent geoportal-trunk.tar files using 7-Zip or another similar program.
-**From the /geoportal-trunk/trunk/geoportal folder, copy the three folders below to the Flex Viewer folder (Windows Default: C:\users\<nowiki><</nowiki>name>\Adobe Flash Builder 4.6\FlexViewer).
-***etc
-***locale
-***src
-**Yes to merge folders, but No to replace files.
-**In Flex Builder, return to Project-->Properties and go to Flex Modules.
-**Click ''Add'' and browse to FlexViewer-->src-->widgets-->Find Data, select ''FindDataWidget.mxml'', and click ''OK''.
-*Update config.xml file.
-**From /FlexViewer/etc folder, copy the config-eclipse.xml file to the /FlexViewer/src folder.
-**Rename ''config.xml'' to ''config_bak.xml''.
-**Rename ''config-eclipse.xml'' to ''config.xml''.
-*Compile Flex Viewer with Flex Widget.
-**In Flex Builder click ''Run''.
-*Test the Geoportal Search Widget for Flex integration using the information below on how to use the tool.
+#Import Flex Viewer source code into Flex Builder.
+#:**Download [https://github.com/ArcGIS/ArcGISViewerForFlex/tags ArcGIS Flex Viewer 2.5 source code].
+#:**File-->Import Flash Builder Project.
+#:**Click "Browse" and navigate to Flex Viewer source code .zip file.
+#*Integrate ArcGIS Flex API into Project.
+#:**Download [http://www.esri.com/apps/products/download/index.cfm?fuseaction=download.main&downloadid=699 ArcGIS Flex API 2.5 source code].
+#:**Unzip file and copy .swc file from /ArcGIS_Flex/libs to Flex Viewer libs folder.
+#:***Windows Default: C:\users\<nowiki><</nowiki>name>\Adobe Flash Builder 4.6\FlexViewer\libs.
+#:**In Flex Builder go to Project-->Properties.
+#:**In Properties windows go to Flex Build Path and click Add SWC.
+#:**Browse to .swc from previous step and click ''OK''.
+#:***Optional: Change Output Folder and Output Folder URL to the directory and URL for your Web server.
+#Add Search Widget for Flex to Flex Viewer.
+#:**Go to [http://geoportal.svn.sourceforge.net/viewvc/geoportal/components/flex/extension/trunk/ Search Widget source code page].
+#:**Click ''Download GNU tarball''.
+#:**Extract geoportal-trunk.tar.gz and subsequent geoportal-trunk.tar files using 7-Zip or another similar program.
+#:**From the /geoportal-trunk/trunk/geoportal folder, copy the three folders below to the Flex Viewer folder (Windows Default: C:\users\<nowiki><</nowiki>name>\Adobe Flash Builder 4.6\FlexViewer).
+#:***etc
+#:***locale
+#:***src
+#:**Yes to merge folders, but No to replace files.
+#:**In Flex Builder, return to Project-->Properties and go to Flex Modules.
+#:**Click ''Add'' and browse to FlexViewer-->src-->widgets-->Find Data, select ''FindDataWidget.mxml'', and click ''OK''.
+#Update config.xml file.
+#:**From /FlexViewer/etc folder, copy the config-eclipse.xml file to the /FlexViewer/src folder.
+#:**Rename ''config.xml'' to ''config_bak.xml''.
+#:**Rename ''config-eclipse.xml'' to ''config.xml''.
+#Compile Flex Viewer with Flex Widget.
+#:**In Flex Builder click ''Run''.
+#Test the Geoportal Search Widget for Flex integration using the information below on how to use the tool.
 
 Special Thanks to Christopher Close of [http://www.esri.ca Esri Canada] for his assistance with this section.
 
