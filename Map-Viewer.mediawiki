@@ -7,7 +7,7 @@ By adding this map viewer link into the ''gpt.xml'' file it will expose an '''Ad
 #If you want to adjust the width, height, or additional file formats and you are using the FlexMapViewer class, then update the following attributes.
 #:*'''width''': width of the map viewer application (particular to the FlexMapViewer class)
 #:*'''height''': height of the map viewer application (particular to the FlexMapViewer class)
-#:*'''regexCanConsumeUrl''': regular expression to enable the '''Add to Map''' link for other file formats (particular to the FlexMapViewer class). Additional formats would require some customization. 
+#:*'''regexCanConsumeUrl''': regular expression to enable the '''Add to Map''' link for other file formats (particular to the FlexMapViewer class). Additional formats would require some customization. See '''Example 2''' below.
 #Save the ''gpt.xml'' file.
 #Restart the geoportal web application.
 
@@ -23,7 +23,7 @@ By adding this map viewer link into the ''gpt.xml'' file it will expose an '''Ad
   </instance>
 </mapViewer>
 ```
-
+<br></br>
 '''Example 2''' shows how to complete the regular expression section for regexCanConsumeUrl if you want to customize additional format:
 
 ```
