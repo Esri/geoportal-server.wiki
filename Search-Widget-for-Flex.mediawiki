@@ -30,9 +30,9 @@ Prerequisite: The following tools are required for project compilation and testi
 ##Click ''Download GNU tarball''.
 ##Extract geoportal-trunk.tar.gz and subsequent geoportal-trunk.tar files using 7-Zip or another similar program.
 ##From the /geoportal-trunk/trunk/geoportal folder, copy the three folders below to the Flex Viewer folder (Windows Default: C:\users\<nowiki><</nowiki>name>\Adobe Flash Builder 4.6\FlexViewer).
-#:*etc
-#:*locale
-#:*src
+##:*etc
+##:*locale
+##:*src
 ##Yes to merge folders, but No to replace files.
 ##In Flex Builder, return to Project-->Properties and go to Flex Modules.
 ##Click ''Add'' and browse to FlexViewer-->src-->widgets-->Find Data, select ''FindDataWidget.mxml'', and click ''OK''.
