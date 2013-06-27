@@ -23,7 +23,7 @@ Prerequisite: The following tools are required for project compilation and testi
 ##In Flex Builder go to Project-->Properties.
 ##In Properties windows go to Flex Build Path and click Add SWC.
 ##Browse to .swc from previous step and click ''OK''.
-#:*Optional: Change Output Folder and Output Folder URL to the directory and URL for your Web server.
+##Optional: Change Output Folder and Output Folder URL to the directory and URL for your Web server.
 
 #Add Search Widget for Flex to Flex Viewer.
 ##Go to [http://geoportal.svn.sourceforge.net/viewvc/geoportal/components/flex/extension/trunk/ Search Widget source code page].
