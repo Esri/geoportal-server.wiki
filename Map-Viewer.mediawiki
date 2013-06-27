@@ -32,6 +32,6 @@ By adding this map viewer link into the ''gpt.xml'' file it will expose an '''Ad
 ```
 <parameter key="regexCanConsumeUrl" value="*.zip|*.rar"/>
 ```
-
+#:
 #Save the ''gpt.xml'' file.
 #Restart the geoportal web application.
