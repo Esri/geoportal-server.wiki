@@ -42,8 +42,7 @@ If you would like to add the Geoportal Search Widget to a Flex Viewer applicatio
 ##Rename ''config.xml'' to ''config_bak.xml''.
 ##Rename ''config-eclipse.xml'' to ''config.xml''.
 
-#Compile Flex Viewer with Flex Widget.
-##In Flex Builder click ''Run''.
+#In Flex Builder click ''Run'' to compile Flex Viewer with Flex Widget.
 
 #Test the Geoportal Search Widget for Flex integration using the information below on how to use the tool.
 
