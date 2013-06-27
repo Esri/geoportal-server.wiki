@@ -9,10 +9,10 @@ Prerequisite: The following tools are required for project compilation and testi
 *Flex Builder 4.x IDE
 *[http://www.adobe.com/devnet/flex/flex-sdk-download.html Flex 4.x SDK]
 *[http://help.arcgis.com/en/webapi/flex/index.html ArcGIS Flex API 2.x]
-*[http://help.arcgis.com/en/webapps/flexviewer/index.html ArcGIS Viewer for Flex 2.x]
+*[http://help.arcgis.com/en/webapps/flexviewer/index.html ArcGIS Viewer for Flex 2.x](For Geoportal Server Release 1.2.4 or higher, please download https://github.com/Esri/arcgis-viewer-flex ArcGIS Viewer for Flex 3.x] )
 
 #Import Flex Viewer source code into Flex Builder.
-##Download [http://help.arcgis.com/en/webapps/flexviewer/ ArcGIS Viewer for Flex 2.x] (For Geoportal Server Release 1.2.4 or higher, please download Flex Viewer 3.3 or higher [https://github.com/Esri/arcgis-viewer-flex ArcGIS Viewer for Flex 3.x] ).
+##Download [http://help.arcgis.com/en/webapps/flexviewer/ ArcGIS Viewer for Flex 2.x] (For Geoportal Server Release 1.2.4 or higher, please download https://github.com/Esri/arcgis-viewer-flex ArcGIS Viewer for Flex 3.x] ).
 ##File-->Import Flash Builder Project.
 ##Click "Browse" and navigate to Flex Viewer source code .zip file.
 
