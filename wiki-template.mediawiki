@@ -1,5 +1,4 @@
 [[Home]] | [[What is the Esri Geoportal Server|Introduction]] | [[Using a Geoportal]] | [[Installation]] | [[Development Topics|Configuration]] | [[Communities and Live Examples|Communities]] | [[Esri Geoportal Server LiveDVD Demo|LiveDVD Demo]]
-
 <img align="right" src="http://d3w50ib5d2uy0g.cloudfront.net/cdn/2592/images/logo-pod.jpg"/>
 __NOTOC__
 =Welcome=
