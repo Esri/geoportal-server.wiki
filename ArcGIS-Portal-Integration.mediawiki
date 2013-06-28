@@ -1,0 +1,8 @@
+It is possible to integrate many of the Geoportal Server functionalities with Portal for ArcGIS,   including the following:
+
+* Edit metadata within Portal for ArcGIS using the Geoportal GXE editor, using either an existing Geoportal Server instance or an standalone Geoportal GXE editor.
+* Use the geoportal to harvest/synchronize items between two Portal for ArcGIS instances, click here for details
+* Federated search within ArcGIS Portal instances. Search Geoportal metadata repository within Portal for ArcGIS interface and present the results.
+* Connect Portal for ArcGIS viewer to "Add to Map" as a Map Viewer.
+
+If you are interested in these capabilities, please contact portal(at)esri.com. 
