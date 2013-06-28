@@ -26,7 +26,7 @@ If you would like to add the Geoportal Search Widget to a Flex Viewer applicatio
 ##Optional: Change Output Folder and Output Folder URL to the directory and URL for your Web server.
 
 #Add Search Widget for Flex to Flex Viewer.
-##Go to [http://geoportal.svn.sourceforge.net/viewvc/geoportal/components/flex/extension/trunk/ Search Widget source code page].
+##Go to [https://github.com/Esri/geoportal-server/tree/master/components/flex/extension/trunk Search Widget source code page].
 ##Click ''Download GNU tarball''.
 ##Extract geoportal-trunk.tar.gz and subsequent geoportal-trunk.tar files using 7-Zip or another similar program.
 ##From the /geoportal-trunk/trunk/geoportal folder, copy the three folders below to the Flex Viewer folder (Windows Default: ''C:\users\<nowiki><</nowiki>name>\Adobe Flash Builder 4.6\FlexViewer)''.
