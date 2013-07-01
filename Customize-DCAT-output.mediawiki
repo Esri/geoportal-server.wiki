@@ -3,9 +3,9 @@ Geoportal Server (1.2.4) now support DCAT (Data Catalog Vocabulary) outputs. The
 === Enable/disable DCAT support ===
 * Open gpt.xml in geoportal/WEB-INF/classes/gpt/config
 * Uncomment/comment the following section to enable/disable DCAT response
-<code>
-:: <parameter key="dcat.mappings" value="gpt/metadata/dcat-mappings.xml"/>
-</code>      
+```
+<parameter key="dcat.mappings" value="gpt/metadata/dcat-mappings.xml"/>
+```
 
 * Save gpt.xml and retart the geoportal application
 
@@ -14,14 +14,14 @@ Geoportal Server (1.2.4) now support DCAT (Data Catalog Vocabulary) outputs. The
 ** Within dcat-mapping.xml, there is a section for fgdc, iso, and other by default, the fgdc section handled the fgdc metadata, iso section processes iso format metadata, and all other formats are handled by the others section.
 ** Within each section, there are field mapping for the DCAT response for the specified metadata format, where name attribute is the name of the field in DCAT response, and index attribute is the equivalent field name in gpt\metadata\property-meanings.xml for the metadata.
 ** Following is a segment of dcat-mappings.xml:
-<code>
-:: ...<br/><fields schema="others">
+```
+<fields schema="others">
  	   <field name="title"          index="title" /> 
  	   <field name="abstract"       index="abstract" />
  	   <field name="keyword"        index="keywords,dataTheme,apisoTopicCategory" />
  	   <field name="modified"       index="dateModified" isDate="true" />
  	   ...
-</code>
+```
 
 * If you would like to add/remove/modify mapping for a field
 ** Find the section for the metadata format in dcat-mappings.xml
@@ -32,7 +32,7 @@ Geoportal Server (1.2.4) now support DCAT (Data Catalog Vocabulary) outputs. The
 ** Save dcat-mappings.xml and restart the geoportal application
 * If you would like to add DCAT support for an metadata format that is not yet in dcat-mappings.xml
 ** Copy and paste an existing section
-** Find the schema name for the matadata format and modify the value of schema attribute in <code><fields schema="xxx"></code>
+** Find the schema name for the matadata format and modify the value of schema attribute in <code><fields schema="schemaname"></code>
 ** Add/modify/delete the mapping entry for the fields as necessary
 ** Save dcat-mappings.xml and restart geoportal application
 
