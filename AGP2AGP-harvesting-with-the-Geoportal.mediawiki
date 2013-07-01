@@ -1,0 +1,48 @@
+AGP-TO-AGP harvesting enable an administrator uses geoportal server as to harvest/transfer items from one Portal for ArcGIS instance to another Portal for ArcGIS instance. For example, you can use it to transfer items that belong to an particular user or user group from one to the other. 
+
+'''Note:''' The harvested records go directly to the destination Portal for ArcGIS instance, they are not stored in the Geoportal Server repository.
+
+=== Enable AGP-TO-AGP harvesting===
+* Open gpt.xml in geoportal/WEB-INF/classes/gpt/config
+* Uncomment the following section
+<code>
+      <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpProtocolFactory"
+               resourceKey="catalog.harvest.manage.edit.protocol.agp2agp"/>  
+</code>          
+* Save gpt.xml and retart the geoportal application
+=== Register a AGP-TO-AGP harvesting service ===
+
+* Login to your geoportal as an administrator and click on the Administration tab
+* Click on Add > Select Register resource on the network > click Proceed.
+* Select AGP-TO-AGP option as the protocol type
+* Enter information for the source ArcGIS portal
+** Host - host name for the source portal
+** User Name - user name with the source portal
+** Password - password for the user with the source Portal
+** Query - query text for items to be harvested from the source portal
+*** The query is used for query the content that are in the source portal, the query text follow the same search text syntax  in Portal for ArcGIS, usually it is not a random keyword but rather for getting specific records from a user or a group,  following are some examples:<br/>
+:::: <code>owner:"ownername" <br/>
+:::: group:"1652a410f59c4d8f98fb87b25e0a2669"</code>
+***Test Query button - click on the button to test if geoportal can successfully communicate with the source portal instance.
+** Max Items - maximum number of items to be harvested from the source portal, '''Note:''' if there are more items matching the search criteria than the maximum items defined, it is possible that the records harvested each time are different, thus you should either narrow down the query criteria or increase the max items count to ensure harvesting works consistently. 
+*Enter information for the destination ArcGIS Portal
+** Host - host name for the target portal, 
+** User Name - user name with the target portal 
+** Password - password for the user with the target portal
+*** Test Client - click on the button to test if geoportal can successfully communicate with the target portal instance.
+** Owner - owner of the harvested records on the target portal, for regular user on the target portal, the owner will be itself, for administrative user on the target portal, click on the search owners to retrieve a list of owners, then select the designated owner.
+** Folder ID - It is the id of the folder for keeping the harvested records, user will need to first create a folder id on the target portal, then click on the Search folders button in geoportal to retrieve list of folders and select the one folder to be used for holding the harvested records.
+* Select other options
+** uncheck the following two options as the AGP-TO-AGP item is not designed to be found in geoportal search results.
+*** Allow this resource to be found when searching for metadata
+*** Include this endpoint on the federated search list
+* Click on Create/Create and Close to save the entry
+
+=== Harvest from one Portal for ArcGIS instance to another Portal for ArcGIS instance ===
+* Click Manage at the top of the Administration tab
+* Find the registered AGP-TO-AGP item
+* Approve the item
+* Click on the Synchronize Content icon and wait a few moments for the harvesting process finish
+** The Synchronize Content icon will be grayed out while the harvesting process still in progress
+* After the harvest process if complete, click on the harvest history icon to verify records are harvested correctly
+* Login to the destination Portal for ArcGIS instance and verify the items from the source Portal for ArcGIS instance are harvested successfully. 
