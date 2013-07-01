@@ -5,10 +5,10 @@ AGP-TO-AGP harvesting enable an administrator uses geoportal server as to harves
 === Enable AGP-TO-AGP harvesting===
 * Open gpt.xml in geoportal/WEB-INF/classes/gpt/config
 * Uncomment the following section
-<code>
+```
       <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpProtocolFactory"
                resourceKey="catalog.harvest.manage.edit.protocol.agp2agp"/>  
-</code>          
+```
 * Save gpt.xml and retart the geoportal application
 === Register a AGP-TO-AGP harvesting service ===
 
@@ -20,9 +20,9 @@ AGP-TO-AGP harvesting enable an administrator uses geoportal server as to harves
 ** User Name - user name with the source portal
 ** Password - password for the user with the source Portal
 ** Query - query text for items to be harvested from the source portal
-*** The query is used for query the content that are in the source portal, the query text follow the same search text syntax  in Portal for ArcGIS, usually it is not a random keyword but rather for getting specific records from a user or a group,  following are some examples:<br/>
-:::: <code>owner:"ownername" <br/>
-:::: group:"1652a410f59c4d8f98fb87b25e0a2669"</code>
+*** The query is used for query the content that are in the source portal, the query text follow the same search text syntax  in Portal for ArcGIS, usually it is not a random keyword but rather for getting specific records from a user or a group,  following are some examples:
+:::::: <code>owner:"ownername"</code>
+:::::: <code>group:"1652a410f59c4d8f98fb87b25e0a2669"</code>
 ***Test Query button - click on the button to test if geoportal can successfully communicate with the source portal instance.
 ** Max Items - maximum number of items to be harvested from the source portal, '''Note:''' if there are more items matching the search criteria than the maximum items defined, it is possible that the records harvested each time are different, thus you should either narrow down the query criteria or increase the max items count to ensure harvesting works consistently. 
 *Enter information for the destination ArcGIS Portal
