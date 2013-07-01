@@ -1,4 +1,4 @@
-Geoportal Server 1.2.4 now support DCAT (Data Catalog Vocabulary) outputs. The DCAT output is in json format and is available through url pattern http://servername:port/geoportal/rest/find/document?f=dcat, it is possible to add additional parameters to the url as well, please refer to [[REST API Syntax]] for additional parameters.
+Geoportal Server (1.2.4) now support DCAT (Data Catalog Vocabulary) outputs. The DCAT output is in json format and is available through url pattern http://servername:port/geoportal/rest/find/document?f=dcat, it is possible to add additional parameters to the url as well, please refer to [[REST API Syntax]] for additional parameters.
 
 === Enable/disable DCAT support ===
 * Open gpt.xml in geoportal/WEB-INF/classes/gpt/config
