@@ -24,6 +24,7 @@ IMPORTANT: When you make changes to the geoportal configuration or jsp files, yo
 * [[Enable Search Using an Ontology Service]]
 * [[Configure Searching of YouTube]]
 * [[Create Relationships between Resources]]
+* [[Customize DCAT output|Customize-DCAT-output]]
 
 ==Integration with other components==
 * [[User Management Interface|Enable the Geoportal User Management Interface]]
