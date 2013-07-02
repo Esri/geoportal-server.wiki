@@ -12,7 +12,7 @@ Make sure the following software has been installed and working properly prior t
 ;The geoportal database
 :per the [http://sourceforge.net/projects/geoportal/files/Documents/Geoportal/1.2.2/GeoportalServer_InstallationGuide.pdf/download geoportal installation guide]. If you have not created the geoportal database by running the database scripts, you should do that before proceeding. Recommendation is to create a new clean geoportal database for your dev environment so there are no conflicts with the GPT_USERS table and this simple user authentication example.
 ;JDBC driver for development database
-:'''Example''': Postgres jdbc driver: http://jdbc.postgresql.org/download.html-http://jdbc.postgresql.org/download.html
+:'''Example''': Postgres jdbc driver: http://jdbc.postgresql.org/download.html
 :(The jdbc driver .jar file will be used later while configuring the geoportal application)
 
 == 3.0 Create the Geoportal Project within Eclipse IDE ==
