@@ -54,4 +54,4 @@ The Geoportal Server supports using parentheses to group clauses to form sub que
 ==Field Grouping==
 The Geoportal Server supports using parentheses to group multiple clauses to a single field. For example: ''title:(air OR water)'' finds items that contain the words ''air'' or ''water'' in the title.
 
-Fore more information on how to specifically leverage Lucene search syntax for powerful searching in your geoportal, please see the [http://lucene.apache.org/java/2_3_2/queryparsersyntax.html  Lucene website].
+Fore more information on how to specifically leverage Lucene search syntax for powerful searching in your geoportal, please see the [http://lucene.apache.org/java/3_6_2/queryparsersyntax.html  Lucene website].
