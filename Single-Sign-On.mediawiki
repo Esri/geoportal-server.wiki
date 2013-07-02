@@ -35,7 +35,7 @@ This single sign-on configuration is tested against Tomcat 5.5.17, and assumes t
 
 *Save the file.
 
-===Modify the geoportal ''gpt.xml'' file===
+===Update the geoportal ''gpt.xml'' file===
 *Activate single sign-on in the ''gpt.xml'' file:
 *#Navigate to the ''<nowiki><</nowiki>TOMCAT>\webapps\geoportal\WEB-INF\classes\gpt\config'' folder and open ''gpt.xml'' in a text editor.
 *#Find the '''<nowiki><</nowiki>singleSignOn>''' element
