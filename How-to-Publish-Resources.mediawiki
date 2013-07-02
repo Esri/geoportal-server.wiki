@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 The success of a geoportal depends on the quality resources it hosts. '''IMPORTANT: A resource must be published to the geoportal and approved before it can be discovered through the geoportal search.''' There are several ways to publish a resource. These are discussed in the sections below.
 
 '''Note:''' Publishing privileges are only available to users who are registered in the geoportal organization's LDAP. To become a publisher, first [[Create a user account]], and then send a message requesting to be made a publisher to the geoportal administrator (you can do this through the geoportal's [[Feedback]] link). Once the geoportal administrator has worked with his/her security administrator to grant your login Publisher status, you will be able to login to the geoportal as a Publisher.
@@ -22,7 +21,7 @@ By registering a resource on the network, you provide connection information to 
 #*'''ESRI MS''': ESRI Metadata Server service / ArcIMS metadata service
 #*'''OAI''': Open Archive Initiative service
 #*'''WAF''': URL to a web-accessible folder (HTTP/FTP)
-#*'''CSW''': the GetCapabilities URL to a Catalog Service for the Web endpoint. For more about leveraging the Geoportal's default deployed CSW endpoint, see the [[Catalog Service]] topic. For a Geoportal extension 10 and Geoportal Server 1.0 and up, the CSW endpoint will look something like this: <code>http://yourServerName/geoportal/csw?Request=GetCapabilities&Version=2.0.2&Service=CSW</code>. If you want the CSW endpoint to available from the Geoportal Search page, see the [[#Register an endpoint for federated search]] section below.
+#*'''CSW''': the GetCapabilities URL to a Catalog Service for the Web endpoint. For more about leveraging the Geoportal's default deployed CSW endpoint, see the [[Catalog Service]] topic. For a Geoportal extension 10 and Geoportal Server 1.0 and up, the CSW endpoint will look something like this: <code>http://yourServerName/geoportal/csw?Request=GetCapabilities&Version=2.0.2&Service=CSW</code>. If you want the CSW endpoint to available from the Geoportal Search page, see the [[https://github.com/Esri/geoportal-server/wiki/How-to-Publish-Resources#wiki-Register_an_endpoint_for_federated_search]] section below.
 #*'''THREDDS''': [http://www.unidata.ucar.edu/publications/factsheets/2010sheets/thredds_factsheet.pdf THREDDS] data server catalog .xml endpoint. Geoportal can iterate through subfolders for harvest. 
 #*'''ATOM''': ATOM Feeds. 
 #*'''AGP-TO-AGP''': harvest/move items from one Portal for ArcGIS instance to another Portal for ArcGIS instance, click [[AGP-TO-AGP Harvesting with the Geoportal]] for details.
@@ -75,7 +74,7 @@ After you have chosen the protocol, fields that correspond to that protocol will
 #After you have filled out the additional fields related to the '''Protocol Type''', specify who will own the resources retrieved from the registered resources by choosing a user from the '''Resource ownership''' dropdown.
 #After defining the resource ownership, check the appropriate options in the '''Purpose of the registration''' section. Each option is described below:
 #*'''Allow this resource to be found when searching for metadata''': Checking this option means that the resource you are registering on the form will be discoverable when a user searches for resources on the search page.
-#*'''Include this endpoint on the federated search list''': This option is only available when the Protocol Type is CSW. Checking this option allows the resource to be listed as a remote catalog in the federated search on the Search page. See [[#Register an endpoint for federated search]] for more details.
+#*'''Include this endpoint on the federated search list''': This option is only available when the Protocol Type is CSW. Checking this option allows the resource to be listed as a remote catalog in the federated search on the Search page. See [[https://github.com/Esri/geoportal-server/wiki/How-to-Publish-Resources#wiki-Register_an_endpoint_for_federated_search]] for more details.
 #*'''Allow this resource to be synchronized at an interval''': Checking this option indicates that this resource should be synchronized at a specified time interval, which is defined further down in the form. If you uncheck this option, then the next set of options are automatically disabled and you can proceed to the bottom of the form.
 #After checking the Purpose options, move to the '''Choose actions to be performed during synchronization''' section and check the appropriate options. Each is described below:
 #*'''Update this resource description''': This option means that when the resource is synchronized, the metadata describing the resource itself will be updated if the source endpoint has been updated. For example, if you register a CS-W catalog GetCapabilities endpoint, and between synchronization intervals the GetCapabilities information is updated, the resource's metadata will be also updated the next time the resource is synchronized.
@@ -154,5 +153,4 @@ The success of a geoportal depends on the quality resources it hosts. '''IMPORTA
 '''Note:''' Publishing privileges are only available to users who are registered in the geoportal organization's LDAP. To become a publisher, first [[Create a user account]], and then send a message requesting to be made a publisher to the geoportal administrator (you can do this through the geoportal's [[Feedback]] link). Once the geoportal administrator has worked with his/her security administrator to grant your login Publisher status, you will be able to login to the geoportal as a Publisher.
 
 ----
->>>>>>> 50e54b3... Add AGP2AGP entry
 Back to [[Using a Geoportal]]
