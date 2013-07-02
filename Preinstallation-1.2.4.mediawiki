@@ -1,7 +1,4 @@
 '''Important: Page In progress!'''
-=== 1.2.4 specific notes to be added ===
-Geoportal can be run on java 7, although code is not written for java 7
-
 == Begin documentation==
 There are two parts to a Geoportal Server system. The first part is the system hosting the geoportal  endpoint and web application itself. The second part is the end user system made up of the machines that access the deployed geoportal. System requirements differ between the two parts, and are described in the sections below.
 
@@ -35,7 +32,7 @@ The Geoportal Server supports the following databases. The Geoportal Server data
 *MySQL 5.5
 
 === Java ===
-Java JDK 6 (32 or 64 bit) or Java JDK 7 (7 if you're using Tomcat 7.x) is required on the server hosting the geoportal web application.
+Geoportal source code were written based on Java 6, it has been tested to run on Java 7 as well, Java JDK 6 (32 or 64 bit) or Java JDK 7 (7 if you're using Tomcat 7.x) is required on the server hosting the geoportal web application.
 
 === Servlet Container===
 The geoportal web application is based on Java Servlet technology and therefore requires the use of a Servlet container. The following software provide Java Servlet support and have been tested and verified to run the geoportal web application.
@@ -83,13 +80,13 @@ The supported browser and Esri software requirements are recommended for users t
 === Browser Support ===
 The Geoportal Server has been tested for use on the following browsers.
 *Internet Explorer 7.0, 8.0 ('''Note:''' For correct display of the geoportal Search page map and Preview maps, verify that you are running Internet Explorer 8 in Compatibility Mode. See http://support.microsoft.com/kb/956197 for details), and 9.0
-*Mozilla Firefox 3.0 and 3.5
+*Mozilla Firefox 3.0, 3.5 and above
 *Google Chrome
 *Apple Safari
 '''Note:''' Chrome and Safari browsers parse out the XML tags when viewing raw XML. This will affect the ability to view the raw metadata in the geoportal, as users only see text and not the associated metadata parameter tags. This behavior is a Web Browser behavior not geoportal behavior. The workaround to view raw metadata XML is to view the metadata XML page's source, or install appropriate plugins available for the browsers for viewing XML.
 
 === ArcGIS Desktop ===
-ArcGIS Desktop 10 or 10.1 is required for using the Geoportal Clients for ArcGIS Desktop. The Geoportal Clients are offered in versions specific to your ArcGIS environment; i.e., use the 10.1 Geoportal Clients with ArcGIS 10.1, and the 10 Geoportal Clients with ArcGIS 10. The Geoportal Clients allow users to connect to the geoportal from within ArcGIS Desktop to publish and search.
+ArcGIS Desktop 10, 10.1 or 10.2 is required for using the Geoportal Clients for ArcGIS Desktop. The Geoportal Clients are offered in versions specific to your ArcGIS environment; i.e., use the 10.1 Geoportal Clients with ArcGIS 10.1, and the 10 Geoportal Clients with ArcGIS 10. The Geoportal Clients allow users to connect to the geoportal from within ArcGIS Desktop to publish and search.
 '''Caution:''' The ArcGIS Desktop .NET Framework option must be enabled during installation of ArcGIS Desktop on any machine that will be using the Geoportal Clients.
 
 '''[[Installation|Return to Installation]]'''
