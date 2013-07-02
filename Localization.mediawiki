@@ -51,7 +51,7 @@ The Geoportal Server comes with the Apache Lucene search engine configured for E
 *In that directory, copy the lucene-analyzers-3.0.3.jar and paste it into the \\geoportal\WEB-INF\lib directory.
 *Navigate to the \\geoportal\WEB-INF\classes\gpt\config directory, and open the <tt>gpt.xml</tt> file in a text editor.
 *Find the '''<lucene>''' element.
-*Change the attribute for '''analyzerClassName''' to reference the analyzer class that corresponds to the analyzer you want to use. Javadoc for pre-configured analyzer classes are described at http://lucene.apache.org/java/3_0_3/api/contrib-analyzers/index.html. In the example below, a French analyzer is referenced:
+*Change the attribute for '''analyzerClassName''' to reference the analyzer class that corresponds to the analyzer you want to use. Javadoc for pre-configured analyzer classes can be found at [http://lucene.apache.org/core/3_6_2/api/core/index.html]. In the example below, a French analyzer is referenced:
 
  analyzerClassName="org.apache.lucene.analysis.fr.FrenchAnalyzer
 
