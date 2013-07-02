@@ -34,7 +34,7 @@ IMPORTANT: When you make changes to the geoportal configuration or jsp files, yo
 * [[Map LDAP Attributes on the Registration Page]]
 * [[DataDownload Tab]]
 * [[Integrate with the con-terra Security Solution]]
-* [[ArcGIS Portal Integration]]
+* [[Portal for ArcGIS Integration]]
 
 ==Customize Metadata==
 In addition to the popular metadata standards and profiles supported out-of-the-box, the Geoportal Server supports the ability to publish most metadata XML standards or profiles through customization. The topics below discuss metadata-related customizations.
