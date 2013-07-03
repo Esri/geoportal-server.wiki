@@ -7,17 +7,41 @@ Your geoportal may or may not have a user interface that supports querying of ti
 The index in the geoportal that can be used for querying time period is called "timeperiod".  Datetime strings are ISO 8601. If a time zone is not supplied, the JVM default for the web server is used (this applies to documents that are indexed as well). 
 
 ===Operations: 'intersects' and 'within'===
-Regular brace characters - e.g., ```'''[''' and ''']```''' are used for an "intersecting" timeframe. A document intersects when any of its intervals intersect the query interval. For example, if you want to discover data resources that cover a specific period of time, but its acceptable that the time period is overlapping. The period of a data source could start in 2001 and end in 2005, but your search criteria may be from the year 2002 through 2004 - the record would be returned.
+Bracket characters - are used for an "intersecting" timeframe. A document intersects when any of its intervals intersect the query interval. For example, if you want to discover data resources that cover a specific period of time, but its acceptable that the time period is overlapping. The period of a data source could start in 2001 and end in 2005, but your search criteria may be from the year 2002 through 2004 - the record would be returned.
 
-Curly brace characters - e.g., '''{''' and '''}''' are used for a "fully within" timeframe. A document is fully within when the document's minimum lower boundary and maximum upper boundary are within the query interval. For example, if you want to discover data resources that cover a specific period of time, and all resources must have taken place fully within the time period. The period of a data source could start in 2007 and end in 2011, and if your search criteria is from 2006 through 2009, the record won't be returned because it is not fully within the 2006-2009 timeframe.
+Curly brace characters are used for a "fully within" timeframe. A document is fully within when the document's minimum lower boundary and maximum upper boundary are within the query interval. For example, if you want to discover data resources that cover a specific period of time, and all resources must have taken place fully within the time period. The period of a data source could start in 2007 and end in 2011, and if your search criteria is from 2006 through 2009, the record won't be returned because it is not fully within the 2006-2009 timeframe.
 
 ''Example queries:''
-*'''timeperiod:[2008Z TO 2012Z]''' - This query is an intersecting timeframe, from the first millisecond of 2008 to the last millisecond of 2012, as no specific days/months are defined. Also, the '''Z''' is for Zulu time.
-*'''timeperiod:[2008-06 TO 2012-07]''' - This query is intersecting, from the first millisecond of June 2008 to the last millisecond of July 2012.
-*'''timeperiod:[2008 TO *]''' - This query is intersecting, from the first millisecond of 2008 to the present moment.
-*'''timeperiod:[* TO 2012]''' - This query is intersecting, with no specific beginning time period but ending the last millisecond of 2012. 
-*'''timeperiod:[2008 TO 2012-07-01T01:00:00-08:00]''' - This query is intersecting, from the first millisecond of 2008 to a very specific millisecond on July 1, 2012.
-*'''timeperiod:{2000 TO 2012}''' - This query is for records that are fully within the first millisecond of the year 2000 to the last millisecond of the year 2012.
+
+This query is an intersecting timeframe, from the first millisecond of 2008 to the last millisecond of 2012, as no specific days/months are defined. Also, the '''Z''' is for Zulu time:
+```
+timeperiod:[2008Z TO 2012Z]
+```
+
+This query is intersecting, from the first millisecond of June 2008 to the last millisecond of July 2012:
+```
+timeperiod:[2008-06 TO 2012-07]
+```
+
+This query is intersecting, from the first millisecond of 2008 to the present moment:
+```
+timeperiod:[2008 TO *]
+```
+
+This query is intersecting, with no specific beginning time period but ending the last millisecond of 2012:
+```
+timeperiod:[* TO 2012]
+```
+
+This query is intersecting, from the first millisecond of 2008 to a very specific millisecond on July 1, 2012:
+```
+timeperiod:[2008 TO 2012-07-01T01:00:00-08:00]
+```
+
+This query is for records that are fully within the first millisecond of the year 2000 to the last millisecond of the year 2012:
+```
+timeperiod:{2000 TO 2012}
+```
 
 Two additional property names can be used to explicitly choose an operation: 
 '''timeperiod.intersects''' and '''timeperiod.within'''. Note, there is no REST field with this name, but instead the '.intersects' and '.within' extends the timeperiod to be specific. This is especially useful in CS-W, for example:
@@ -44,20 +68,39 @@ Several additional fields are also indexed:
 *timeperiod.meta - summary metadata 
 *timeperiod.num - the number of intervals for the document (NumericField) 
 
-timeperiod.meta can contain the following values (‘indeterminate’ is the ‘now’, ‘after’ ‘before’) (‘isDeterminate’ means its all valid with no indeterminates): 
-isDeterminate is1Determinate isIndeterminate is1Indeterminate isUnknown 
-hasDeterminate hasUnknown hasNow hasLowerNow hasUpperNow wasInvalid wasEmpty 
+''timeperiod.meta'' can contain the following values: 
+*isDeterminate 
+*is1Determinate
+*isIndeterminate
+*is1Indeterminate
+*isUnknown 
+*hasDeterminate
+*hasUnknown
+*hasNow
+*hasLowerNow
+*hasUpperNow
+*wasInvalid
+*wasEmpty 
 
-Some additional queries: 
-timeperiod.num:[2 TO *] - all documents that have 2 or more intervals 
-timeperiod.meta:isDeterminate - all documents that have fully determinate intervals 
+'''Note''', the phrase ‘indeterminate’ pertains to the words ‘now’, ‘after’ ‘before’, as can appear in the metadata. The phrase ‘isDeterminate’ means all values are valid with no indeterminates.
+
+''Some additional queries:''
+Return all documents that have 2 or more intervals:
+```
+timeperiod.num:[2 TO *]
+```
+
+Return all documents that have fully determinate intervals:
+```
+timeperiod.meta:isDeterminate
+```
 
 ===Document Analysis During Indexing===
 During the process of indexing a document, values associated with the property '''timeperiod.analyze''' will be analyzed to determine the time period intervals for the document. The values for analysis are expected to follow a specific format. 
 
 ''For FGDC documents:''
-*'''tp.position.date.fgdctime.time'''
-*'''tp.begin.date.fgdctime.time.end.date.fgdctime.time'''
+*tp.position.'''date'''.fgdctime.'''time'''
+*tp.begin.'''date'''.fgdctime.'''time'''.end.'''date'''.fgdctime.'''time'''
 
 ''Example (see fgdc-indexables.xml):''
 ```
@@ -67,8 +110,8 @@ During the process of indexing a document, values associated with the property '
 </property> 
 ```
 ''For ISO documents:''
-*'''tp.position.datetime.indeterminate.value'''
-*'''tp.begin.datetime.indeterminate.value.end.datetime.indeterminate.value'''
+*tp.position.'''datetime'''.indeterminate.'''value'''
+*tp.begin.'''datetime'''.indeterminate.'''value'''.end.'''datetime'''.indeterminate.'''value'''
 
 ''Example (see apiso-indexables.xml):'' 
 ```
@@ -93,22 +136,19 @@ Recognized indeterminates are the following words when put in metadata time elem
 
 ==Configuration Parameters==
 
-The following parameters can be configured within gpt.xml 
-allowAfterAndBefore - if true then accept dates associated with these indeterminates (default=false) 
-allowOpenEndedRange - if true then treat an open ended range (empty or 'unknown') as a single date (default=true) 
-timeperiod.maxIntervalsPerDocument - the maximum number of intervals to index per document, documents that exceed the maximum will not have their time periods indexed (default=50) 
+The following parameters can be configured within ''gpt.xml''
+*'''allowAfterAndBefore''' - if true then accept dates associated with these indeterminates (default=false) 
+*'''allowOpenEndedRange''' - if true then treat an open ended range (empty or 'unknown') as a single date (default=true) 
+*'''timeperiod.maxIntervalsPerDocument''' - the maximum number of intervals to index per document, documents that exceed the maximum will not have their time periods indexed (default=50) 
 ```
 <parameter key="timeperiod.allowAfterAndBefore" value="false"/> 
 <parameter key="timeperiod.allowOpenEndedRange" value="true"/> 
 <parameter key="timeperiod.maxIntervalsPerDocument" value="50"/> 
 ```
+The geoportal will use the indexables files to build what’s indexed; when a query is submitted, this is transformed and submitted to the index to return results.
+===REST Queries===
+Example REST URL:
+```
 http://your_server/geoportal/rest/find/document?f=xjson&searchText=timeperiod.imeta%3Adeterminate.0
 ```
-        "index.timeperiod.l.0" : ["1136102400000"],
-        "index.timeperiod.l.1" : ["1136102400000"],
-        "index.timeperiod.meta" : ["meta-terms"],
-        "index.timeperiod.num" : ["1"],
-        "index.timeperiod.u.0" : ["1167638399999"],
-        "index.timeperiod.u.1" : ["1167638399999"],
-```
-Java piece takes from indexables and builds what’s indexed. Another piece takes the query and submits to the index to get results.
+
