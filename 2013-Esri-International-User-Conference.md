@@ -11,10 +11,18 @@ Meet with implementers of Spatial Data Infrastructures at organizational, nation
 
 ### Open Data Discussion
 
+What are the implications for SDI and Geoportals specifically of the new open data initiatives?
+
 ### Implementations Update
+
+Hear about some SDI updates from around the world.
 
 ### Geoportal Server Update
 
+Quick update on the latest release of Geoportal Server. Can't wait? fork the repo now as we're building it on github directly.
+
 ### Roadmap Discussion
+
+What's next? What should be next?
 
 ### Recap and Closing Comments
