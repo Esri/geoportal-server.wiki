@@ -7,6 +7,9 @@ Meet with implementers of Spatial Data Infrastructures at organizational, nation
 * Room 12, San Diego Convention Center, San Diego, CA
 
 ## Agenda
+
+Well... for now this is the plan. Add your topics, ideas and thoughts by editing this wiki page!
+
 ### Introduction
 
 ### Open Data Discussion
