@@ -1,3 +1,5 @@
+## Geoportal SIG
+
 Meet with implementers of Spatial Data Infrastructures at organizational, national, or international scales and exchange experiences. Esri will provide a brief technology update, we’ll discuss the evolving relation between SDI and the ArcGIS Platform and will have some of the users share their stories.
 
 ## Where and When
