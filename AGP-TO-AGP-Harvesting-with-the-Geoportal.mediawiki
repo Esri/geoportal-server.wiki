@@ -4,12 +4,16 @@ AGP-TO-AGP harvesting enable an administrator uses geoportal server as to harves
 
 === Enable AGP-TO-AGP harvesting===
 * Open gpt.xml in geoportal/WEB-INF/classes/gpt/config
-* Uncomment the following section
+* Uncomment partion of the following section
 ```
       <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpProtocolFactory"
                resourceKey="catalog.harvest.manage.edit.protocol.agp2agp"/>  
+      <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpRelaxedProtocolFactory"
+               resourceKey="catalog.harvest.manage.edit.protocol.agp2agp"/>                 
 ```
-* Save gpt.xml and retart the geoportal application
+:: Agp2AgpProtocolFactory option - harvesting will stop when it run into an exception.
+:: Agp2AgpRelaxedProtocolFactory option - harvesting will log the exception and continue when it run into an exception  
+* Save gpt.xml and retart the geoportal application.
 === Register a AGP-TO-AGP harvesting service ===
 
 * Login to your geoportal as an administrator and click on the Administration tab
