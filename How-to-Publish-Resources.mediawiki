@@ -23,12 +23,12 @@ By registering a resource on the network, you provide connection information to 
 #*'''WAF''': URL to a web-accessible folder (HTTP/FTP)
 #*'''CSW''': the GetCapabilities URL to a Catalog Service for the Web endpoint. For more about leveraging the Geoportal's default deployed CSW endpoint, see the [[Catalog Service]] topic. For a Geoportal extension 10 and Geoportal Server 1.0 and up, the CSW endpoint will look something like this: <code>http://yourServerName/geoportal/csw?Request=GetCapabilities&Version=2.0.2&Service=CSW</code>. If you want the CSW endpoint to available from the Geoportal Search page, see the [[https://github.com/Esri/geoportal-server/wiki/How-to-Publish-Resources#wiki-Register_an_endpoint_for_federated_search]] section below.
 #*'''THREDDS''': [http://www.unidata.ucar.edu/publications/factsheets/2010sheets/thredds_factsheet.pdf THREDDS] data server catalog .xml endpoint. Geoportal can iterate through subfolders for harvest. 
-#*'''ATOM''': ATOM Feeds. 
+#*'''ATOM''': ATOM Feeds compliant with ATOM 1.0 can be provided here. Each 'entry' will be harvested as one record. 
 #*'''AGP-TO-AGP''': harvest/move items from one Portal for ArcGIS instance to another Portal for ArcGIS instance, click [[AGP-TO-AGP Harvesting with the Geoportal]] for details.
 '''Note:''' ArcIMS Image services, ArcIMS Feature services, and Z39.50 connections are not supported through the Register a network service feature.
 
 '''Step 2: Fill out info that corresponds to the chosen protocol'''
-After you have chosen the protocol, fields that correspond to that protocol will display. Enter information in the fields. The table below describes what each field means.
+After you have chosen the protocol, fields that correspond to that protocol will display. Enter information in the fields. The table below describes what each field means - note, only applies to protocols with additional fields.
 
 {|style="border-collapse: collapse; border-width: 1px;"
 |-
