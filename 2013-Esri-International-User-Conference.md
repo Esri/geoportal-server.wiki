@@ -34,5 +34,7 @@ What's next? What should be next?
 * Better exploit relations between catalog items
 * Linked data
 * Make-over for the user interface.
+* Index documents
+* Harvest from any source into Portal for ArcGIS/ArcGIS Online.
 
 ### Recap and Closing Comments
