@@ -18,5 +18,5 @@ For a successful Geoportal Server 1.2.4 installation, follow the steps below.
 
 The Geoportal Server uses some third-party technology in certain components. The [[Open Source Acknowledgements]] topic includes acknowledgments for these third-parties.
 
----
+----
 Next to [[Post Deployment Actions]]
