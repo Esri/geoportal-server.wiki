@@ -2,7 +2,7 @@ For a successful Geoportal Server 1.2.4 installation, follow the steps below.
 ==Step 1: System Requirements==
 First check that your system meets the requirements specified in the [[Preinstallation 1.2.4|Preinstallation]] topic.
 ==Step 2: Installation & Configuration==
-Next, follow all of the steps and guidelines in [https://github.com/Esri/geoportal-server/wiki/GeoportalServer_InstallationGuide_1_2_4.pdf the Geoportal 1.2.4 Installation Guide]. '''Note''': The installation guide is written from a '''Windows''' operating system and Tomcat servlet perspective; for other environments, additional documentation is listed below.
+Next, follow all of the steps and guidelines in [https://github.com/Esri/geoportal-server/wiki/GeoportalServer_InstallationGuide_1_2_4.pdf the Geoportal 1.2.4 Installation Guide]. '''Note''': The installation guide is written from a Windows operating system and Tomcat servlet perspective; for other environments, additional documentation is listed below.
 ===Linux===
 For organizations who plan to deploy the geoportal web application in a Linux environment, use the following resources:
 *[[How to Set Up an Esri Geoportal Server on Linux]]
