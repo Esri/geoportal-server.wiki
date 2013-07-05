@@ -26,6 +26,8 @@ Hear about some SDI updates from around the world.
 
 Quick update on the latest release of Geoportal Server. Can't wait? fork the repo now as we're building it on github directly.
 
+Geoportal 1.2.4 [Release Notes](Version-1.2.4) are available.
+
 ### Roadmap Discussion
 
 What's next? What should be next? 
