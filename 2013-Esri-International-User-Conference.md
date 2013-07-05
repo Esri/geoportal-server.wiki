@@ -32,6 +32,7 @@ What's next? What should be next?
 * From [Esri's Ideas site](http://ideas.esri.com): Enhance ISO editor with component-based editing, a la NOAA NGDC's [Docucomp](http://ideas.arcgis.com/ideaView?id=087E00000004aljIAA).
 * Along the same lines: support metadata templates
 * Better exploit relations between catalog items
+* Linked data
 * Make-over for the user interface.
 
 ### Recap and Closing Comments
