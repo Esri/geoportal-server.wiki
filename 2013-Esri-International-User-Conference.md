@@ -19,6 +19,8 @@ What are the implications for SDI and Geoportals specifically of the new open da
 ### Implementations Update
 
 Hear about some SDI updates from around the world.
+* GeoSUR
+* [Geoportal Genie](http://geoportalgenie.com/)
 
 ### Geoportal Server Update
 
@@ -26,6 +28,10 @@ Quick update on the latest release of Geoportal Server. Can't wait? fork the rep
 
 ### Roadmap Discussion
 
-What's next? What should be next?
+What's next? What should be next? 
+* From [Esri's Ideas site](http://ideas.esri.com): Enhance ISO editor with component-based editing, a la NOAA NGDC's [Docucomp](http://ideas.arcgis.com/ideaView?id=087E00000004aljIAA).
+* Along the same lines: support metadata templates
+* Better exploit relations between catalog items
+* Make-over for the user interface.
 
 ### Recap and Closing Comments
