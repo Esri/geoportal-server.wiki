@@ -1,4 +1,4 @@
-<img align="right" src="http://d3w50ib5d2uy0g.cloudfront.net/cdn/2592/images/logo-pod.jpg"/>{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 !style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/zipball/master" target="_blank">Download ZIP File</a>
 !style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/tarball/master" target="_blank">Download TAR Ball</a>
