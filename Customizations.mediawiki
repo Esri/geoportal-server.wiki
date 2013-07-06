@@ -55,6 +55,7 @@ In addition to the popular metadata standards and profiles supported out-of-the-
 * [[Extending the Web Harvester|Support to Harvest Additional Protocols]]
 * [[Online form editing for all publication methods]]
 * [[Collections|Enable Collections]]
+* [[Scheduled Tasks|Configure Scheduled Tasks]]
 
 ==Architecture-Related==
 * [[High Availability and Large Number of Records]]
