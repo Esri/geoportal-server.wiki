@@ -1,4 +1,3 @@
-'''Important: Page In progress!'''
 The list below includes enhancements and bug fixes in version 1.2.4.
 ==Enhancements==
 ===System Environment===
@@ -36,6 +35,7 @@ It is now possible to integrate many of the Geoportal Server functionalities wit
 * Update Desktop Clients to support ArcGIS 10.2
 * Fixed issues in Linux database scripts
 * Fixed Cross-Site Scripting issue 
+* Provide general exception message and hide details of exception containing system information when registering a LDAP user  
 * Fixed displaying issue for non-English characters
 * Move the geoportal code to github
 ==Known Issues==
