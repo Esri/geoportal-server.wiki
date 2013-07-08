@@ -12,4 +12,4 @@ Geoportal Server 1.2.4 adds the following major features and improvements (see [
 * '''Predefined filter on search page through URL:''' Enables passing search terms as a search filter in the URL,''search.page?filter=searchdata''. Users can narrow the search further by entering additional search text and specify more search criteria. See [[Url filter customization]].
 * '''Improved robustness of harvest engine''' to improve harvesting efficiency and better handle network and database connection issues during harvesting
 ----
-Back to [[Main Page]]
+Back to [[Home]]
