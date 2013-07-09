@@ -32,7 +32,7 @@ It is now possible to integrate many of the Geoportal Server functionalities wit
 * Connect Portal for ArcGIS viewer to "Add to Map" in geoportal as a Map Viewer
 ===Miscellaneous===
 * Geoportal context-sensitive Help launches Github Geoportal Server media wiki page by default
-* Update Desktop Clients to support ArcGIS 10.2
+* Update to Desktop Clients
 * Fixed issues in Linux database scripts
 * Fixed Cross-Site Scripting issue 
 * Provide general exception message and hide details of exception containing system information when registering a LDAP user  
