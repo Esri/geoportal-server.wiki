@@ -6,6 +6,10 @@ Meet with implementers of Spatial Data Infrastructures at organizational, nation
 * Tuesday, July 9, 5:30 PM - 7:00 PM (Pacific)
 * Room 12, San Diego Convention Center, San Diego, CA
 
+```UPDATE: ``` Webcast will be available:
+* picture: http://esri.adobeconnect.com/mhogeweg
+* sound:   +1 (800) 207-6717, secret code: 688614#
+
 ## Agenda
 
 Well... for now this is the plan. Add your topics, ideas and thoughts by editing this wiki page!
