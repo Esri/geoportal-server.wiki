@@ -44,10 +44,10 @@ The  changes are in 2 sections:
 ```
 *Save the schema.xml file, and then restart the solr service
 
-===Step Four: Deploy and configure the gc.war file===
-Deploy the included gc.war file to Tomcat or GlassFish. You can deploy it into the same Tomcat or GlassFish as your geoportal web application.
+===Step Four: Deploy and configure the GcService.war file===
+Deploy the included GcService.war file to Tomcat or GlassFish. You can deploy it into the same Tomcat or GlassFish as your geoportal web application.
 
-After the gc web application is deployed, open the ''//[gc webapp]/WEB-INF/classes/gc-config/gptdb2solr.xml'' file. You will now configure this file to auto-copy your Geoportal documents to solr from your geoportal database. This copy process runs just after making the change and restarting Tomcat, and then will run again once every 24 hours.
+After the GcService web application is deployed, open the ''//[GcService webapp]/WEB-INF/classes/gc-config/gptdb2solr.xml'' file. You will now configure this file to auto-copy your Geoportal documents to solr from your geoportal database. This copy process runs just after making the change and restarting Tomcat, and then will run again once every 24 hours.
 
 Update the following section in ''gptdb2solr.xml'' as described in the table below - note, this is information about your geoportal database, so use the geoportal's database JDBC configuration (e.g, Tomcat\conf\Catalina\localhost\geoportal.xml file) for values as described :
 ```
@@ -121,7 +121,7 @@ jdbc:mysql://serverName:3306/geoportal
 After configuring this section, save the file. '''Do not restart Tomcat yet, there is one more change'''.
 
 ===Step Five: Update the HTML sample page===
-Open the ''//[gc webapp]/g.html'' file, and find this section:
+Open the ''//[GcService webapp]/g.html'' file, and find this section:
 ```
 <div data-dojo-id="solrClient" data-dojo-type="g/solr/base/SolrClient"
    	  data-dojo-props='
@@ -132,10 +132,10 @@ Open the ''//[gc webapp]/g.html'' file, and find this section:
 
 Update the '''collectionUrl''' to match the URL to your solr collection. Then save the ''g.html'' file.
 
-===Step Six: Start the gc web application===
-After configuring the html file, restart Tomcat or whatever servlet application software is hosting your gc web application.  
+===Step Six: Start the GcService web application===
+After configuring the html file, restart Tomcat or whatever servlet application software is hosting your GcService web application.  
 
-'''Note:''' The time it takes for your solr index to be updated with the geoportal records will depend on the number of records you have in your geoportal database.  When you launch the Geoportal Facets Customization user interface, it may be slow at first because the user interface is showing an index that is growing by the minute initially. You can view and interact with the index by launching the html page, e.g., http://yourserver:8080/gc/g.html
+'''Note:''' The time it takes for your solr index to be updated with the geoportal records will depend on the number of records you have in your geoportal database.  When you launch the Geoportal Facets Customization user interface, it may be slow at first because the user interface is showing an index that is growing by the minute initially. You can view and interact with the index by launching the html page, e.g., http://yourserver:8080/GcService/g.html
 
 ==How to Use the Sample User Interface==
 The sample user interface provides a view into the solr index.   When you first deploy the sample user interface, you will see something like the following (note, you will have to click on the Map filter to show the map):
@@ -197,16 +197,16 @@ For more about how the facet options work, see the solr documentation available 
 ==Changing the GFC Configurations (optional)==
 ===Change how terms are indexed===
 This initial version of the GFC supports the following metadata schemas for parsing into the solr index: ISO 19115, ISO 19115-2, FGDC CSDGM, and Dublin Core.  Which xpaths are associated with which index is defined in the requisite metadata schema’s xslt:
-*ISO 19115 and ISO 19115-2: \\gc\WEB-INF\classes\gc-config\xmltypes\iso19115-base-toSolr.xslt 
-*FGDC CSDGM: \\gc\WEB-INF\classes\gc-config\xmltypes\fgdc-base-toSolr.xslt
-*Dublin Core: \\gc\WEB-INF\classes\gc-config\xmltypes\dc-base-toSolr.xslt
+*ISO 19115 and ISO 19115-2: \\GcService\WEB-INF\classes\gc-config\xmltypes\iso19115-base-toSolr.xslt 
+*FGDC CSDGM: \\GcService\WEB-INF\classes\gc-config\xmltypes\fgdc-base-toSolr.xslt
+*Dublin Core: \\GcService\WEB-INF\classes\gc-config\xmltypes\dc-base-toSolr.xslt
 
 You can modify the xpaths for indexed terms by changing the xpaths in these xslt files. After you change any of the indexing configurations, save the files, and then reindex your content so the new configurations are applied to your content.
 
 ===Show additional indices on the Facet user interface===
 These instructions are for adding a simple facet – e.g., one that facets on text.  Configuring a facet on numbers, dates, or mixed content is not yet documented.
 
-To show additional indices on the facet user interface page, you will add content to the ''\\gc\g.html'' page. Open the ''g.html'' file and find the section below:
+To show additional indices on the facet user interface page, you will add content to the ''\\GcService\g.html'' page. Open the ''g.html'' file and find the section below:
 ```
 <div data-dojo-type="dijit/layout/ContentPane" data-dojo-props="splitter:true, region:'leading'" class="gPanel gLeadingContentPane">
 ```
