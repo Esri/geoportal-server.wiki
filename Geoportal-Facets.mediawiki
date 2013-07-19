@@ -118,9 +118,12 @@ jdbc:mysql://serverName:3306/geoportal
 |style="border-style: solid; border-width: 1px"| user's password
 |}
 
-After configuring this section, save the file. '''Do not restart Tomcat yet, there is one more change'''.
+After configuring this section, save the file. '''Do not restart Tomcat yet, there are two more changes, Step 5 & 6'''.
 
-===Step Five: Update the HTML sample page===
+===Step Five: Update the GcService web.xml===
+The ''\\GcService\WEB-INF\web.xml'' file should be updated to point to your solr location. Open the ''\\GcService\WEB-INF\web.xml'' file, and find the ''param-name'' element with the value of '''targetUri'''. In the ''param-value'' element below it, enter the URL to your solr instance, e.g.,  '''http://test.esri.com:8983/solr/collection1'''. Then save the file. '''Do not restart Tomcat yet, there is one more change, Step 6'''.
+
+===Step Six: Update the HTML sample page===
 Open the ''//[GcService webapp]/g.html'' file, and find this section:
 ```
 <div data-dojo-id="solrClient" data-dojo-type="g/solr/base/SolrClient"
@@ -132,8 +135,8 @@ Open the ''//[GcService webapp]/g.html'' file, and find this section:
 
 Update the '''collectionUrl''' to match the URL to your solr collection. Then save the ''g.html'' file.
 
-===Step Six: Start the GcService web application===
-After configuring the html file, restart Tomcat or whatever servlet application software is hosting your GcService web application.  
+===Step Seven: Start the GcService web application===
+After configuring the g.html file, restart Tomcat or whatever servlet application software is hosting your GcService web application.  
 
 '''Note:''' The time it takes for your solr index to be updated with the geoportal records will depend on the number of records you have in your geoportal database.  When you launch the Geoportal Facets Customization user interface, it may be slow at first because the user interface is showing an index that is growing by the minute initially. You can view and interact with the index by launching the html page, e.g., http://yourserver:8080/GcService/g.html
 
