@@ -8,6 +8,7 @@ IMPORTANT: When you make changes to the geoportal configuration or jsp files, yo
 ** [[Theme Library|New! Theme Library]]
 * [[Add Another Tab to the Geoportal Interface]]
 * [[Localization]]
+* [[Geoportal Genie]]
 
 ==Search-related Customizations== 
 * [[Search Map]] changes
