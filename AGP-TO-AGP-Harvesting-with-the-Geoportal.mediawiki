@@ -1,41 +1,38 @@
-AGP-TO-AGP harvesting enable an administrator uses geoportal server as to harvest/transfer items from one Portal for ArcGIS instance to another Portal for ArcGIS instance. For example, you can use it to transfer items that belong to an particular user or user group from one to the other. 
+AGP-TO-AGP harvesting enables an administrator to use the Geoportal as a broker to harvest/transfer items from one Portal for ArcGIS instance to another Portal for ArcGIS instance. For example, you can use it to transfer items that belong to a particular user or group to another. 
 
-'''Note:''' The harvested records go directly to the destination Portal for ArcGIS instance, they are not stored in the Geoportal Server repository.
+The harvested records go directly to the destination Portal for ArcGIS instance; they are not stored in the Geoportal Server repository.
 
 === Enable AGP-TO-AGP harvesting===
-* Open gpt.xml in geoportal/WEB-INF/classes/gpt/config
-* Uncomment partion of the following section
+* Open  the \\geoportal\WEB-INF\classes\gpt\config\gpt.xml file
+* Uncomment one of the following two ''protocol'' sections - Note, the ''Agp2AgpProtocolFactory'' option will stop the harvest if it runs into an exception; the ''Agp2AgpRelaxedProtocolFactory'' option will log the exception but continue harvesting if it runs into an exception.
 ```
       <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpProtocolFactory"
                resourceKey="catalog.harvest.manage.edit.protocol.agp2agp"/>  
       <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpRelaxedProtocolFactory"
                resourceKey="catalog.harvest.manage.edit.protocol.agp2agp"/>                 
 ```
-:: Agp2AgpProtocolFactory option - harvesting will stop when it run into an exception.
-:: Agp2AgpRelaxedProtocolFactory option - harvesting will log the exception and continue when it run into an exception  
-* Save gpt.xml and retart the geoportal application.
-=== Register a AGP-TO-AGP harvesting service ===
-
-* Login to your geoportal as an administrator and click on the Administration tab
-* Click on Add > Select Register resource on the network > click Proceed.
-* Select AGP-TO-AGP option as the protocol type
-* Enter information for the source ArcGIS portal
-** Host - host name for the source portal
-** User Name - user name with the source portal
-** Password - password for the user with the source Portal
-** Query - query text for items to be harvested from the source portal
-*** The query is used for query the content that are in the source portal, the query text follow the same search text syntax  in Portal for ArcGIS, usually it is not a random keyword but rather for getting specific records from a user or a group,  following are some examples:
+* Save the gpt.xml and restart the geoportal web application.
+=== Register an AGP-TO-AGP harvesting service ===
+* Login to your geoportal as an administrator and click on the ''Administration'' tab
+* Click on the ''Add'' link, then select the ''Register resource on the network'' radio and click ''Proceed''.
+* Select the ''AGP-TO-AGP'' option as the protocol type
+* Enter information for the source ArcGIS Portal
+** ''Host'' - host name for the source portal
+** ''User Name'' - user name with the source portal
+** ''Password'' - password for the user with the source Portal
+** ''Query'' - query text for items to be harvested from the source portal
+*** The query is used for querying the content in the source portal. The query text follows the same search  syntax as used in Portal for ArcGIS except in this case it is for getting specific records from a user or a group. The following are examples:
 :::::: <code>owner:"ownername"</code>
 :::::: <code>group:"1652a410f59c4d8f98fb87b25e0a2669"</code>
-***Test Query button - click on the button to test if geoportal can successfully communicate with the source portal instance.
-** Max Items - maximum number of items to be harvested from the source portal, '''Note:''' if there are more items matching the search criteria than the maximum items defined, it is possible that the records harvested each time are different, thus you should either narrow down the query criteria or increase the max items count to ensure harvesting works consistently. 
+***''Test Query'' button - click to test if the geoportal can successfully communicate with the source portal instance.
+** ''Max Items'' - maximum number of items to be harvested from the source portal. '''Note:''' if there are more items matching the search criteria than the maximum items defined, it is possible that the records harvested each time will be a different set. Thus, it is recommended that you either narrow down the query criteria or increase the max items count to ensure the harvest set is consistent. 
 *Enter information for the destination ArcGIS Portal
-** Host - host name for the target portal, 
-** User Name - user name with the target portal 
-** Password - password for the user with the target portal
-*** Test Client - click on the button to test if geoportal can successfully communicate with the target portal instance.
-** Owner - owner of the harvested records on the target portal, for regular user on the target portal, the owner will be itself, for administrative user on the target portal, click on the search owners to retrieve a list of owners, then select the designated owner.
-** Folder ID - It is the id of the folder for keeping the harvested records, user will need to first create a folder id on the target portal, then click on the Search folders button in geoportal to retrieve list of folders and select the one folder to be used for holding the harvested records.
+** ''Host'' - host name for the target portal, 
+** ''User Name'' - user name with the target portal 
+** ''Password'' - password for the user with the target portal
+*** ''Test Client'' - click to test if the geoportal can successfully communicate with the target portal instance.
+** ''Owner'' - owner of the harvested records on the target portal. If you've designated a regular user on the target portal, the owner will be that regular user's name; if you've designated an administrative user on the target portal, click on ''search owners'' to retrieve a list of owners, then select the designated owner.
+** ''Folder ID'' - the id of the folder for keeping the harvested records. The user will need to first create a folder id on the target portal, then click on the ''Search folders'' button in geoportal to retrieve a list of folders and select the one folder to be used for holding the harvested records.
 * Select other options
 ** uncheck the following two options as the AGP-TO-AGP item is not designed to be found in geoportal search results.
 *** Allow this resource to be found when searching for metadata
@@ -43,10 +40,9 @@ AGP-TO-AGP harvesting enable an administrator uses geoportal server as to harves
 * Click on Create/Create and Close to save the entry
 
 === Harvest from one Portal for ArcGIS instance to another Portal for ArcGIS instance ===
-* Click Manage at the top of the Administration tab
+* Click ''Manage'' at the top of the geoportal ''Administration'' page
 * Find the registered AGP-TO-AGP item
 * Approve the item
-* Click on the Synchronize Content icon and wait a few moments for the harvesting process finish
-** The Synchronize Content icon will be grayed out while the harvesting process still in progress
+* Click on the Synchronize Content icon. You will be asked if you'd like to proceed with harvesting - click OK. Then wait for the harvesting process to be carried out - the Synchronize Content icon will be grayed out while the harvesting process still in progress.
 * After the harvest process if complete, click on the harvest history icon to verify records are harvested correctly
 * Login to the destination Portal for ArcGIS instance and verify the items from the source Portal for ArcGIS instance are harvested successfully. 
