@@ -1,14 +1,14 @@
 '''Geoportal 1.2.4 Released'''
 ''July 8, 2013''
-* [[Geoportal Server v 1.2.4 What's New]]
-* [[Version-1.2.4 | Geoportal 1.2.4 Release Notes]]
+* [[Geoportal Server v 1.2.4 What's New |Geoportal Server 1.2.4 What's New ]]
+* [[Version-1.2.4 | Geoportal Server 1.2.4 Release Notes]]
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |- 
 !style="border-style: solid; border-width: 1px"| <a href="http://esri.github.io/geoportal-server/distribution/1.2.4/geoportal-1.2.4.zip" target="_blank">Download Geoportal 1.2.4 Binary Distribution</a>
 !style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/zipball/master" target="_blank">Download Master Codebase - ZIP File</a>
 !style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/tarball/master" target="_blank">Download Master Codebase - TAR Ball</a>
 |}
-[[Home]] | [[What is the Esri Geoportal Server|Introduction]] | [[Using a Geoportal]] | [[Installation]] | [[Development Topics|Configuration]] | [[Communities and Live Examples|Communities]] | [[Esri Geoportal Server LiveDVD Demo|LiveDVD Demo]]
+[[Home]] | [[What is the Esri Geoportal Server|Introduction]] | [[Using a Geoportal]] | [[Installation]] | [[Development Topics|Configuration]] | [[Communities and Live Examples|Communities]] | [[Esri Geoportal Server LiveDVD Demo|LiveDVD Demo]] | [[Geoportal Server Downloads|Download]]
 __NOTOC__
 Geoportal Server is a standards-based, open source product that enables discovery and use of geospatial resources including data and services. Check out [[What's New]] in the latest version!
 
