@@ -1,5 +1,6 @@
 == Download==
-* [http://sourceforge.net/projects/geoportal/files/Applications/CSWClients/v1.0/CSWClients-1.0.zip/download Latest CSW Client for ArcGIS Desktop 10.0]
+* Go to [[Geoportal Server Downloads]] page for latest clients
+* [http://sourceforge.net/projects/geoportal/files/Applications/CSWClients/v1.0/CSWClients-1.0.zip/download CSW Client for ArcGIS Desktop 10.0]
 ==Introduction==
 The CSW Clients bring geoportal discovery functionality into your ArcMap and ArcGIS Explorer applications. They enable searching [http://www.opengeospatial.org/standards/cat OGC Catalog Service for the Web] (CS-W) catalogs directly through ArcMap and ArcGIS Explorer. Once resources are returned, they can be viewed or downloaded. Additionally, if the resources are live services they can be added to the ArcMap document or ArcGIS Explorer Globe. In ArcMap, there are additional functionalities that allow users to preview the resource's spatial extent. To learn more about how the Geoportal Server uses CS-W, please see Geoportal [[Catalog Service]]. Information on installing, using, and customizing the CSW Clients is found in the sections below.
 
