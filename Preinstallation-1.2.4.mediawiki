@@ -1,5 +1,3 @@
-'''Important: Page In progress!'''
-== Begin documentation==
 There are two parts to a Geoportal Server system. The first part is the system hosting the geoportal  endpoint and web application itself. The second part is the end user system made up of the machines that access the deployed geoportal. System requirements differ between the two parts, and are described in the sections below.
 
 == Geoportal host system requirements ==
