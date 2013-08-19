@@ -1,5 +1,6 @@
 == Download==
-* [http://sourceforge.net/projects/geoportal/files/Applications/PublishingClient/v1.2/PublishClient-1.2.zip/download Latest Publish Client for ArcGIS Desktop 10.0]
+* Go to [[Geoportal Server Downloads]] page for latest publish clients
+* [http://sourceforge.net/projects/geoportal/files/Applications/PublishingClient/v1.2/PublishClient-1.2.zip/download Publish Client for ArcGIS Desktop 10.0]
 ==Introduction==
 The Publish Client is used to publish metadata documents to a geoportal directly. The Publish Client will examine the folder in ArcGIS Desktop's ArcCatalog that a user specifies, find the metadata documents in that folder, and publish those documents to the geoportal that is indicated in the interface. The [http://sourceforge.net/projects/geoportal/files/Applications/PublishingClient/v1.2/PublishClient-1.2.zip/download latest version] of the Publish Client also will transform metadata that has been upgraded to the ArcGIS format in ArcGIS Desktop 10 to the default standard specified in the ''Customize>ArcCatalog Options>Metadata'' tab. Here, you should set the standard to which you want your metadata to be transformed before using the Publish Client. If the metadata has not been upgraded - e.g., it is in a non-ArcGIS format - it will be published as-is to the geoportal.  If the target geoportal does not support that standard, the Publish Client will provide a message telling you so.
 

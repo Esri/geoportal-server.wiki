@@ -1,5 +1,6 @@
 == Download==
-* [http://sourceforge.net/projects/geoportal/files/Applications/WMCClient/v1.0/WMCOpener-1.0.zip/download Latest WMC Client for ArcGIS Desktop 10.0]
+* Go to [[Geoportal Server Downloads]] page for latest WMC clients
+* [http://sourceforge.net/projects/geoportal/files/Applications/WMCClient/v1.0/WMCOpener-1.0.zip/download WMC Client for ArcGIS Desktop 10.0]
 ==Introduction==
 The WMC Client allows for a Web Map Context (WMC) file to be opened directly in ArcMap. WMC files adhere to the Open Geospatial Consortium (OGC) specification and have the extension ".cml", "wmc", or "xml". WMC files provide pointers to remote accessible data, specifically Live Data and Map resources. Please note that OGC Web Feature Services (WFS) are only available in ArcMap when the ESRI Data Interoperability extension is installed and enabled. For example, if there are WFS layers in the saved WMC document, the display of these layers will be dependent on the Data Interoperability extension.
 ==Install WMC Client==
