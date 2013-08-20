@@ -2,7 +2,7 @@ The Geoportal Server is a fully functioning web site with a set of application c
 
 *[[Geoportal User Interface Components]]
 *[[Geoportal Web Application File Organization]]
-*[[Identity Components: LDAP and Single Sign-On]]
+*[[Identity Components  LDAP and Single Sign-On|Identity Components: LDAP and Single Sign-On]]
 *[[Geoportal XML Editor]]
 *[[Publication Components]]
 *[[Database Tables]]
