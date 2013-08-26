@@ -17,7 +17,7 @@ The salient features of the editor are:
 == Overview ==
 
 The figure below shows at a high level how the GXE components interact.
-[[Gxe_overview.png|800px]]
+[[800px-Gxe_overview.png]]
 
 
 === Client ===
