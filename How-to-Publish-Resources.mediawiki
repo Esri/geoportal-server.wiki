@@ -81,11 +81,19 @@ After you have chosen the protocol, fields that correspond to that protocol will
 #*'''Copy the entire contents of this remote catalog into the local catalog''': Checking this option means that when synchronization occurs, all child resources within the registered resource will be harvested into the local geoportal catalog. For example, a CS-W endpoint containing 1000 records would harvest all 1000 records into the geoportal catalog each time synchronization occurs, if this option is checked.
 #*'''Automatically approve newly acquired resources''': Checking this option means that all harvested child resources from the registered resource will be automatically approved after they are synchronized and published to the geoportal. 
 #After checking the synchronization options, indicate '''How often do you want this resource so be synchronized''' by selecting one of the radios.
-#Next, indicate if you prefer to receive a notification email that provides the results of the synchronization activity. You can update your email information by clicking the '''My Profile''' link at the top right of the geoportal interface.
+#*'''Periodically''': This option let you define how frequent the resource is synchronized, select one of the options to define the frequency or select Manual synchronization only if you only wnat manual shychronization.  
+#*'''At the specified time''': This option let you schedule synchronization to start at a specific time, such as at 1:00 am of the day/everyday, or at 3:00 am for every Friday or every 3rd day of the month. Click the "Add time" button to add a specific time to the scuhedule.
 #Click the '''Create''' or '''Create and Close''' button at the bottom of the form. This publishes a metadata document that describes the resource. The resource will be added to the list of resources in the geoportal on the '''Administration > Manage''' page.
 
 '''Step 4: Get Approval for your registered endpoint to be harvested'''
 * Even for registered endpoints, a geoportal Administrator must approve your endpoint before it can be scheduled for synchronization. See [[How to Manage and Edit Resources]] for more information on managing registered resources.
+
+'''Step 5: View harvesting statistics'''
+* An administrator can check status of harvesting jobs in geoportal through the harvesting statistics page, this feature is very useful for an administrator to know if a harvesting job has run successfully, for example, if the harvesting statistics indicate too many pending jobs in last 24 hours and not much completed could be an issue an administrator need to investigate.
+**To show harvesting summary 
+***http://servername/geoportal/rest/usage/harvester/summary 
+**To show detailed harvesting statistics
+***http://servername/geoportal/rest/usage/harvester?uuids=&start-date=yyyy-mm-dd&end-date=yyyy-mm-dd&metrics=database,engine,config&dimensions=history,pending,completed 
 
 ==Register an endpoint for federated search==
 Federated search allows users to search a remote endpoint - such as a CSW endpoint, ArcGIS.com, YouTube, etc. - from the Geoportal search interface. The records returned from a federated search are not stored in the geoportal database, but at their respective endpoints. Out of the box, your geoportal is configured to search its own catalog and ArcGIS.com.  You can see this when you go to the geoportal Search page, and expand the "Records shown from:" box to reveal a list of supported search endpoints (see 'federated search' in the table for the Geoportal Search topic - [[How-to-Search-for-Resources]].
