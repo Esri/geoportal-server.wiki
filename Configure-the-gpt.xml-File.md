@@ -1,13 +1,13 @@
-'''IMPORTANT:''' This topic pertains to the [[Installation Tutorials|https://github.com/Esri/geoportal-server/wiki/Installation#installation-tutorials-for-test-instances]] for quickly setting up a Geoportal Server test instance.  Please see the [[Installation]] topic for thorough information about configuring the gpt.xml file.
+**IMPORTANT:** This topic pertains to the [[Installation Tutorials|https://github.com/Esri/geoportal-server/wiki/Installation#installation-tutorials-for-test-instances]] for quickly setting up a Geoportal Server test instance.  Please see the [[Installation]] topic for thorough information about configuring the gpt.xml file.
 
-===Instructions===
+### Instructions
 Change to the <code>/usr/local/tomcat6/webapps/geoportal/WEB-INF/classes/gpt/config</code> directory to find the <code>gpt.xml</code> file.
 
 Open the <code>gpt.xml</code> file in vi and make the edits shown in the table below.
 
-[[128px-Geoportal_Code_GPT.png|thumb]]
+![geoportal_code_gpt](https://f.cloud.github.com/assets/2165042/1035982/0b6f9400-0f34-11e3-83aa-4604ac41d8a3.png)
 
-'''Note:''' Be sure to pay attention to indentation when commenting out sections.
+**Note:** Be sure to pay attention to indentation when commenting out sections.
 
 
 ----
