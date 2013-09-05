@@ -1,4 +1,4 @@
-GXE is intended to support metadata profiles or additional metadata schemas.This section describes how to configure GXE for this as well as how to alter the behavior of the editor for existing metadata schemas. For general introduction and additional topics, see [[Geoportal_XML_Editor|Geoportal XML Editor]].
+GXE is intended to support metadata profiles or additional metadata schemas. This section describes how to configure GXE for this as well as how to alter the behavior of the editor for existing metadata schemas. For general introduction and additional topics, see [[Geoportal XML Editor]]. After reading this topic, you can work through the [[GXE Crash Course]] to become familiar with customizing the GXE Editor.
 
 == Core Geoportal XML Editor Definition Structure == 
 
