@@ -120,9 +120,9 @@ Carefully craft an interrogation that counts the presence of a mandatory element
 
 ===Hints for users filling out the form===
 You may want to provide descriptions for the input fields that appear on the metadata editor interface for your profile. These descriptions - hints - help users know what information is expected at that field in the form. They are defined in the '''hintMode''' attribute in the '''<input>''' tag within the '''<parameter>'''. Hint text is referenced by a bean in the ''gpt.properties'' file, and in a '''hintResourceKey''' attribute for the parameter's input. There are three different ways to define hints, each described below. '''Note:''' In these examples, the input type is ''text'', but hints can be provided for any type of input.
-*'''inline''': displays the hint as text to the right of the input field. Example: <code>           <input type="text" hintResourceKey="catalog.general.sample.hint1" hintMode="inline"/></code>
-*'''tip''': displays the hint as text that appears when the user hovers the mouse over the input field. Example: <code><input type="text" hintResourceKey="catalog.general.sample.hint2" hintMode="tip"/></code>
-*'''toggle''': displays an icon (called "hint.gif" in the ''\\geoportal\catalog\images'' directory) to the right of the input field. When the icon is clicked, the hint text appears. Clicking the icon a second time hides the hint text. Example: <code><input type="text" hintResourceKey="catalog.general.sample.hint3" hintMode="toggle"/></code>
+*'''inline''': displays the hint as text to the right of the input field. Example: '''<input type="text" hintResourceKey="catalog.general.sample.hint1" hintMode="inline"/>'''
+*'''tip''': displays the hint as text that appears when the user hovers the mouse over the input field. Example: '''<input type="text" hintResourceKey="catalog.general.sample.hint2" hintMode="tip"/>'''
+*'''toggle''': displays an icon (called "hint.gif" in the ''\\geoportal\catalog\images'' directory) to the right of the input field. When the icon is clicked, the hint text appears. Clicking the icon a second time hides the hint text. Example: '''<input type="text" hintResourceKey="catalog.general.sample.hint3" hintMode="toggle"/>'''
 
 Some of your new parameters and hints will need strings that are not available out-of-the-box with the geoportal. We will define the new strings in the next step, but for now just keep a list of the new strings you need to add, and where they are located in the ''definition.xml'' file.
 
