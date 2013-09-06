@@ -2,9 +2,7 @@ This customization assumes familiarity with two topics:
 *[[How to Use Search Page Results | How to Use Search Page Results]]
 *[[Add a Custom Profile | Update the definition.xml file]]
 
-'''Note:''' As of version 1.2, the UK Gemini profile and the INSPIRE profile use an xslt to render the Details page by default.
-
-When a user clicks the "Details" link for a resource in the geoportal, the geoportal displays the resource's metadata in a human readable format, typically defined by the parameters in the corresponding definition.xml file. For example, if the metadata document adheres to the FGDC metadata standard, the geoportal will use the fgdc-definition.xml file from the ''\\geoportal\WEB-INF\classes\gpt\metadata\fgdc'' directory to render what the user sees on the Details page.  Any <parameter> defined in the definition file that also occurs in the raw metadata XML will be displayed on the Details page.  If a metadata element is present in the XML but not defined by a <parameter> in the definition file, then it will not be displayed.
+When a user clicks the "Details" link for a resource in the geoportal, the geoportal displays the resource's metadata in a human readable format, typically defined by the parameters in the corresponding definition.xml file. For example, if the metadata document adheres to the FGDC metadata standard, the geoportal will use the fgdc-definition.xml file from the ''\\geoportal\WEB-INF\classes\gpt\metadata\fgdc'' directory to render what the user sees on the Details page.  Any 'parameter' defined in the definition file that also occurs in the raw metadata XML will be displayed on the Details page.  If a metadata element is present in the XML but not defined by a 'parameter' in the definition file, then it will not be displayed.
 
 Another way to render the Details page is to use a custom xsl or xslt.  The benefit of using an xslt is that all of the information present in the metadata document can be displayed in the Details page without having foreknowledge of what elements will be included in the metadata.
 
