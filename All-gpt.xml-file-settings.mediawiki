@@ -7,91 +7,74 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 !style="border-style: solid; border-width: 1px"| attribute name
 !style="border-style: solid; border-width: 1px"| meaning
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/databaseReference
+|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/databaseReference (part of geoportal database connection configuration)
 |style="border-style: solid; border-width: 1px"| name
-|style="border-style: solid; border-width: 1px"| x
+|style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default
 |-
 |style="border-style: solid; border-width: 1px"| jndiName
-|style="border-style: solid; border-width: 1px"| x
-|-
-|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/mail
+|style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
+|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/mail (configures mail server information for feedback form and harvest emails)
 |style="border-style: solid; border-width: 1px"| smtpHost
 |style="border-style: solid; border-width: 1px"| mail server SMTP host
 |-
 |style="border-style: solid; border-width: 1px"| smtpPort
-|style="border-style: solid; border-width: 1px"|mail server SMPT port (optional)
+|style="border-style: solid; border-width: 1px"|mail server SMPT port (optional - only use if your organization's mail server requires a port number
 |-
 |style="border-style: solid; border-width: 1px"| siteEmailAddress
 |style="border-style: solid; border-width: 1px"| portal contact E-Mail address
 |-
 |style="border-style: solid; border-width: 1px"| emailAddressRegexp
-|style="border-style: solid; border-width: 1px"| a regular expression for validating input E-Mail addresses 
+|style="border-style: solid; border-width: 1px"| a regular expression for validating input E-Mail addresses; leave as default unless you are familiar with regular expressions and want to change this 
 |-
-|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/mail/smtpAuth
+|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/mail/smtpAuth (configuration for a mail server requiring authentication credentials - optional if no credentials are required)
 |style="border-style: solid; border-width: 1px"| username
-|style="border-style: solid; border-width: 1px"| x
+|style="border-style: solid; border-width: 1px"| the username credential
 |-
 |style="border-style: solid; border-width: 1px"| password
-|style="border-style: solid; border-width: 1px"| x
+|style="border-style: solid; border-width: 1px"| the password credential
 |-
 |style="border-style: solid; border-width: 1px"| encrypted
-|style="border-style: solid; border-width: 1px"| x
+|style="border-style: solid; border-width: 1px"| "true" or "false" (indicates if this password is encrypted)
+|-
+|rowspan="7" style="border-style: solid; border-width: 1px"| /gptConfig/interactiveMap (Base map configuration - used in search page, preview, details page, metadata editor) - see [url:https://github.com/Esri/geoportal-server/wiki/Search-Map#wiki-Changing_the_Search_Map_Service] for more info
+|style="border-style: solid; border-width: 1px"| jsapiUrl
+|style="border-style: solid; border-width: 1px"| URL to the JavaScript API - leave as default if your geoportal has access to the world wide web; if you are using an internal JavaScript API deployment, update this to reference the URL to your internal JavaScript API location
+|-
+|style="border-style: solid; border-width: 1px"| mapServiceUrl
+|style="border-style: solid; border-width: 1px"| URL for a map service. Types supported are ArcGIS REST, WMS, and WMTS services. Leave this attribute empty for if using OpenStreetMap for basemap
+|-
+|style="border-style: solid; border-width: 1px"| mapServiceType
+|style="border-style: solid; border-width: 1px"| A type of map service. Choose the appropriate value:  'dynamic', 'tiled', 'wms', 'wmts', or 'openstreet'. Note, ArcGIS for Server services should always use ''dynamic'' even if they are tiled. 
+|-
+|style="border-style: solid; border-width: 1px"| mapVisibleLayers
+|style="border-style: solid; border-width: 1px"| An array of visible WMS layer names. This parameter should be defined when WMS is used as a map service, from the ''name'' element of the WMS GetCapabilities XML, for example: "['name1','name2','name3','name4']"
+|-
+|style="border-style: solid; border-width: 1px"| geometryServiceUrl
+|style="border-style: solid; border-width: 1px"| REST URL to an ArcGIS Server GeometryServer service
+|-
+|style="border-style: solid; border-width: 1px"| locatorUrl
+|style="border-style: solid; border-width: 1px"| REST URL to an ArcGIS Server GeocodeServer service, should have a format like "http://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Locators/ESRI_Geocode_USA/GeocodeServer"
+|-
+|style="border-style: solid; border-width: 1px"| locatorSingleFieldParameter
+|style="border-style: solid; border-width: 1px"| field for the GeocodeServer service upon which locations can be searched
+|-
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog
+|style="border-style: solid; border-width: 1px"| gptTablePrefix
+|style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
+|-
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog
+|style="border-style: solid; border-width: 1px"| gptTablePrefix
+|style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
+|-
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene
+|style="border-style: solid; border-width: 1px"| gptTablePrefix
+|style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
 |-
 
-
-
-|style="border-style: solid; border-width: 1px"| smtpHost
-|style="border-style: solid; border-width: 1px"| x
-|-
-|style="border-style: solid; border-width: 1px"| smtpHost
-|style="border-style: solid; border-width: 1px"| x
+|style="border-style: solid; border-width: 1px"| mapServiceUrl
+|style="border-style: solid; border-width: 1px"| URL for a map service. Types supported are ArcGIS REST, WMS, and WMTS services. Leave this attribute empty for if using OpenStreetMap for basemap
 |-
 
-
-    
-    <!-- Mail server configuration.
-        - smtpHost: mail server SMTP host
-        - smtpPort: 
-        - siteEmailAddress: 
-        - emailAddressRegexp:    
-        - smptAuth: configuration for a mail server requiring authentication credentials
-        - username: the username credential
-        - password: the password credential
-        - encrypted: "true" or "false" (indicates if this password is encrypted) -->
-    <mail
-        smtpHost="mail_server_smtp_host"  
-        smtpPort="" 
-        siteEmailAddress="portal_contact_email_address"
-        emailAddressRegexp="^[a-zA-Z0-9,!#\$%&amp;'\*\+/=\?\^_`\{\|}~-]+(\.[a-zA-Z0-9,!#\$%&amp;'\*\+/=\?\^_`\{\|}~-]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*$">
-        <smtpAuth
-            username=""
-            password=""
-            encrypted="false"/>
-    </mail>
-
-   <!-- Base map configuration. (used in search page, preview, details page, editor)
-        - jsapiUrl: URL to the JavaScript API
-        - mapServiceUrl: URL for a map service 
-           Types: ArcGIS REST, WMS, WMTS. (This can be empty for openstreet map).
-        - mapServiceType: A type of map service 
-           Values: dynamic | tiled | wms | wmts | openstreet
-        - mapVisibleLayers: An array of visible WMS layer names. 
-           This parameter should be defined when WMS is used as a map service. 
-           (from <name> element of WMS GetCapabilities xml)  
-           Example: "['name1','name2','name3','name4']"
-        - geometryServiceUrl: REST URL to an ArcGIS Server GeometryServer service.
-        - locatorUrl: REST URL to an ArcGIS Server GeocodeServer service, e.g. locatorUrl="http://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Locators/ESRI_Geocode_USA/GeocodeServer"
-        - locatorSingleFieldParameter: field for the GeocodeServer service upon which locations can be searched 
-    -->
-    
-    <interactiveMap
-        jsapiUrl="http://serverapi.arcgisonline.com/jsapi/arcgis/?v=2.5"
-        mapServiceUrl="http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_Imagery_World_2D/MapServer"
-        mapServiceType="dynamic" 
-        geometryServiceUrl="http://sampleserver3.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer"
-        locatorUrl=""
-        locatorSingleFieldParameter = "city"/>
-  
     <catalog gptTablePrefix="GPT_">       
     <!-- Lucene configuration.
         - indexLocation: path to the folder that will hold indexed documents 
