@@ -1,4 +1,4 @@
-''*Note: Page in progress!''
+'''Note: Page in progress!'''
 The gpt.xml file is the most important configuration file in the Esri Geoportal Server. It is found in the \\geoportal\\WEB-INF\\classes\\gpt\\config directory. Here we describe in detail the settings for this file, even the optional and hidden settings. If you need only a quick guide for the mandatory settings, see the [[Configure the gpt.xml File]] topic.
 
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
