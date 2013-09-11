@@ -186,12 +186,23 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 |style="border-style: solid; border-width: 1px"| allowExternalSiteSearch
 |style="border-style: solid; border-width: 1px"| Flag enabling federated search
 |-
-
-		
-		
-		
-		
-		
-		
-
-
+|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/repositories			
+|style="border-style: solid; border-width: 1px"| key
+|style="border-style: solid; border-width: 1px"| regular expression, can be used to identify the rid for the repository. Configure additional repositories to show up in search list by following documentation at [[Add an OpenSearch endpoint for Federated Search]]
+|-
+|style="border-style: solid; border-width: 1px"| class
+|style="border-style: solid; border-width: 1px"| search engine instance, a Java class that will process the search request
+|-
+|style="border-style: solid; border-width: 1px"| labelResourceKey
+|style="border-style: solid; border-width: 1px"| text that appears in the federated search list. If no key is given, the repository will not be visible in the federated search list
+|-
+|style="border-style: solid; border-width: 1px"| abstractResourceKey
+|style="border-style: solid; border-width: 1px"| text that appears on the REST distributed search, describing the repository
+|-
+|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/searchResultFormat			
+|style="border-style: solid; border-width: 1px"| regexFormat
+|style="border-style: solid; border-width: 1px"| output format name that is used in REST search URL.               Example: if output format value is csv, the REST URL will be http://geoportal/rest/find/document?f=csv       
+|-
+|style="border-style: solid; border-width: 1px"| class
+|style="border-style: solid; border-width: 1px"| location of the custom class to generate the output format
+|-
