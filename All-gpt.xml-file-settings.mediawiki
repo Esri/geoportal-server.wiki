@@ -1,5 +1,5 @@
 '''Note: Page in progress!'''
-The gpt.xml file is the most important configuration file in the Esri Geoportal Server. It is found in the \\geoportal\\WEB-INF\\classes\\gpt\\config directory. Here we describe in detail the settings for this file, even the optional and hidden settings. If you need only a quick guide for the mandatory settings, see the [[Configure the gpt.xml File]] topic.
+The gpt.xml file is the most important configuration file in the Esri Geoportal Server. It is found in the \geoportal\WEB-INF\classes\gpt\config directory. Here we describe in detail the settings for this file, even the optional and hidden settings. If you need only a quick guide for the mandatory settings, see the [[Configure the gpt.xml File]] topic.
 
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
@@ -152,4 +152,46 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
 |style="border-style: solid; border-width: 1px"| assertion.index.allowNonLocalResourceIds
 |style="border-style: solid; border-width: 1px"| if true, comments and ratings can be made about resources that do not exist in the local catalog
-|}
+|-
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer			
+|style="border-style: solid; border-width: 1px"| ''
+|style="border-style: solid; border-width: 1px"| Optional configuration for integrating a map viewer with your geoportal. Uncomment the mapViewer section and configure as described in [[Map Viewer]]
+|-
+|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer/instance/			
+|style="border-style: solid; border-width: 1px"| url
+|style="border-style: solid; border-width: 1px"| Url of the Map Viewer. Update the 'contextPath' parameter with the application server contextpath 
+|-
+|style="border-style: solid; border-width: 1px"| className
+|style="border-style: solid; border-width: 1px"| class name of the map viewer instance, e.g., for Flex example is com.esri.gpt.catalog.search.MapViewerFlex, for ArcGIS Online or Portal for ArcGIS viewer, use com.esri.gpt.catalog.search.MapViewerAgsPortal. 
+|-
+|rowspan="7" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search			
+|style="border-style: solid; border-width: 1px"| searchTimeoutMillisecs
+|style="border-style: solid; border-width: 1px"| length of time allotted to a search attempt before a timeout error occurs
+|-
+|style="border-style: solid; border-width: 1px"| distributedSearchTimeoutMillisecs
+|style="border-style: solid; border-width: 1px"| length of time allotted to a federated search attempt before a timeout error occurs
+|-
+|style="border-style: solid; border-width: 1px"| distributedSearchMaxSelectedSites
+|style="border-style: solid; border-width: 1px"| maximum number of sites allowed to be searched in one federated search attempt
+|-
+|style="border-style: solid; border-width: 1px"| searchResultsPerPage
+|style="border-style: solid; border-width: 1px"| number of results to show on a page.  If more results are returned than this value, page navigation will be visible
+|-
+|style="border-style: solid; border-width: 1px"| searchResultsReviewsShown
+|style="border-style: solid; border-width: 1px"| How should the reviews be shown on the results page  Options are "none", "only-reviewed" or "all"
+|-
+|style="border-style: solid; border-width: 1px"| maxSavedSearches
+|style="border-style: solid; border-width: 1px"| maximum number of allowed searches in storage, per user
+|-
+|style="border-style: solid; border-width: 1px"| allowExternalSiteSearch
+|style="border-style: solid; border-width: 1px"| Flag enabling federated search
+|-
+
+		
+		
+		
+		
+		
+		
+
+
