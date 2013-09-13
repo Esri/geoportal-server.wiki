@@ -7,7 +7,7 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 !style="border-style: solid; border-width: 1px"| Attribute Name
 !style="border-style: solid; border-width: 1px"| Meaning
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| <b>Database reference configuration </b> <br />This section defines the database reference geoportal server uses.
+|colspan="3" style="border-style: solid; border-width: 1px"| '''Database reference configuration''' <br />This section defines the database reference geoportal server uses.
 |-
 |rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/databaseReference 
 |style="border-style: solid; border-width: 1px"| name
@@ -16,7 +16,7 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 |style="border-style: solid; border-width: 1px"| jndiName
 |style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| <b>Mail server configuration </b> <br />This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
+|colspan="3" style="border-style: solid; border-width: 1px"| '''Mail server configuration''' <br />This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
 |-
 |-
 |rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/mail 
@@ -46,9 +46,10 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| "true" or "false" (indicates if this password is encrypted)
 |-
 |-
-|rowspan="7" style="border-style: solid; border-width: 1px"| /gptConfig/interactiveMap 
-|colspan="2" style="border-style: solid; border-width: 1px"| Base map configuration - used in search page, preview, details page, metadata editor - see [url:https://github.com/Esri/geoportal-server/wiki/Search-Map#wiki-Changing_the_Search_Map_Service] for more info
 |-
+|colspan="3" style="border-style: solid; border-width: 1px"| '''Interactive map configuration''' <br />Base map configuration - used in search page, preview, details page, metadata editor - see [url:https://github.com/Esri/geoportal-server/wiki/Search-Map#wiki-Changing_the_Search_Map_Service] for more info.
+|-
+|rowspan="7" style="border-style: solid; border-width: 1px"| /gptConfig/interactiveMap 
 |style="border-style: solid; border-width: 1px"| jsapiUrl
 |style="border-style: solid; border-width: 1px"| URL to the JavaScript API - leave as default if your geoportal has access to the world wide web; if you are using an internal JavaScript API deployment, update this to reference the URL to your internal JavaScript API location
 |-
@@ -74,14 +75,10 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| gptTablePrefix
 |style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog
-|style="border-style: solid; border-width: 1px"| gptTablePrefix
-|style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
 |-
-|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene (lucene configuration)
-|style="border-style: solid; border-width: 1px"| gptTablePrefix
-|style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
+|colspan="3" style="border-style: solid; border-width: 1px"| '''Lucene configuration''' <br />.
 |-
+|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene
 |style="border-style: solid; border-width: 1px"| indexLocation
 |style="border-style: solid; border-width: 1px"| path to the folder that will hold the index documents (e.g. c:/geoportal/lucene-index/catalog1)
 |-
@@ -94,14 +91,18 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| analyzerClassName
 |style="border-style: solid; border-width: 1px"| the class name for the Lucene analyzer. If localizing your geoportal, you may consider using a different analyzer than the default (see [url:https://github.com/Esri/geoportal-server/wiki/Localization#wiki-Localize_the_geoportals_lucene_search_engine])
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor (parameters that define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]])
+|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor 
+|colspan="2" style="border-style: solid; border-width: 1px"| parameters that define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
+|-
 |style="border-style: solid; border-width: 1px"| name
 |style="border-style: solid; border-width: 1px"| prefix to the bar character used to denote that the Ontology Service should be used 
 |-
 |style="border-style: solid; border-width: 1px"| className
 |style="border-style: solid; border-width: 1px"| name of the class used for the Adaptor; typically, leave as default
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor/attribute (define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]])
+|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor/attribute 
+|colspan="2" style="border-style: solid; border-width: 1px"| define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
+|-
 |style="border-style: solid; border-width: 1px"| key
 |style="border-style: solid; border-width: 1px"| baseUrl (leave as default)
 |-
@@ -164,6 +165,8 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| assertion.index.allowNonLocalResourceIds
 |style="border-style: solid; border-width: 1px"| if true, comments and ratings can be made about resources that do not exist in the local catalog
 |-
+|colspan="3" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration''' <br />.
+|-
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer			
 |style="border-style: solid; border-width: 1px"| ''
 |style="border-style: solid; border-width: 1px"| Optional configuration for integrating a map viewer with your geoportal. Uncomment the mapViewer section and configure as described in [[Map Viewer]]
@@ -174,6 +177,8 @@ receive feedback user submitted, and is the email address from whom email is sen
 |-
 |style="border-style: solid; border-width: 1px"| className
 |style="border-style: solid; border-width: 1px"| class name of the map viewer instance, e.g., for Flex example is com.esri.gpt.catalog.search.MapViewerFlex, for ArcGIS Online or Portal for ArcGIS viewer, use com.esri.gpt.catalog.search.MapViewerAgsPortal. 
+|-
+|colspan="3" style="border-style: solid; border-width: 1px"| '''Search configuration''' <br />.
 |-
 |rowspan="7" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search			
 |style="border-style: solid; border-width: 1px"| searchTimeoutMillisecs
