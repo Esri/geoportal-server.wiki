@@ -3,18 +3,23 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
-!style="border-style: solid; border-width: 1px"| element xpath
-!style="border-style: solid; border-width: 1px"| attribute name
-!style="border-style: solid; border-width: 1px"| meaning
+!style="border-style: solid; border-width: 1px"| Element xpath
+!style="border-style: solid; border-width: 1px"| Attribute name
+!style="border-style: solid; border-width: 1px"| Meaning
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/databaseReference (part of geoportal database connection configuration)
+|colspan="3" style="border-style: solid; border-width: 1px"| <b>Database reference configuration </b> <br />This section defines the database reference geoportal server uses.
+|-
+|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/databaseReference 
 |style="border-style: solid; border-width: 1px"| name
 |style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default
 |-
 |style="border-style: solid; border-width: 1px"| jndiName
 |style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
 |-
-|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/mail (configures mail server information for feedback form and harvest emails)
+|colspan="3" style="border-style: solid; border-width: 1px"| <b>Mail server configuration </b> <br />This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
+|-
+|-
+|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/mail 
 |style="border-style: solid; border-width: 1px"| smtpHost
 |style="border-style: solid; border-width: 1px"| mail server SMTP host
 |-
