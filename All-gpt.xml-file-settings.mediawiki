@@ -221,4 +221,18 @@ receive feedback user submitted, and is the email address from whom email is sen
 |-
 |style="border-style: solid; border-width: 1px"| class
 |style="border-style: solid; border-width: 1px"| location of the custom class to generate the output format
+|-
+|-
+|colspan="3" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy configuration''' <br />.
+|-
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy			
+|style="border-style: solid; border-width: 1px"| type
+|style="border-style: solid; border-width: 1px"| '''To do'''
+|-
+|colspan="3" style="border-style: solid; border-width: 1px"| '''Site Map configuration''' <br />.
+|-
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
+|style="border-style: solid; border-width: 1px"| sitemap.baseUrl
+|style="border-style: solid; border-width: 1px"| '''To be continued'''
+|-
 |}
