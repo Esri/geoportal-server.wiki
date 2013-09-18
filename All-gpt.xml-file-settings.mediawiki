@@ -3,843 +3,830 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
-!style="border-style: solid; border-width: 1px"| Element Xpath
-!style="border-style: solid; border-width: 1px"| Attribute Name
-!style="border-style: solid; border-width: 1px"| Meaning
+!style="border-style: solid; border-width: 1px"| Element Xpath and Attribute Name
+!style="border-style: solid; border-width: 1px"| Description
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Database reference configuration''' <br />This section defines the database reference geoportal server uses.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Database reference configuration'''
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/databaseReference 
-|style="border-style: solid; border-width: 1px"| name
+|colspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/databaseReference 
+|style="border-style: solid; border-width: 1px"| This section defines the database reference geoportal server uses.
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| name
 |style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default
 |-
-|style="border-style: solid; border-width: 1px"| jndiName
+|style="border-style: solid; border-width: 1px;text-align: right"| jndiName
 |style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Mail server configuration''' <br />This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Mail server configuration''' 
 |-
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/mail 
+|style="border-style: solid; border-width: 1px"| This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
 |-
-|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/mail 
-|style="border-style: solid; border-width: 1px"| smtpHost
+|style="border-style: solid; border-width: 1px;text-align: right"| smtpHost
 |style="border-style: solid; border-width: 1px"| mail server SMTP host name
 |-
-|style="border-style: solid; border-width: 1px"| smtpPort
+|style="border-style: solid; border-width: 1px;text-align: right"| smtpPort
 |style="border-style: solid; border-width: 1px"|mail server SMPT port (optional - only use if your organization's mail server requires a port number
 |-
-|style="border-style: solid; border-width: 1px"| siteEmailAddress
+|style="border-style: solid; border-width: 1px;text-align: right"| siteEmailAddress
 |style="border-style: solid; border-width: 1px"| portal contact E-Mail address. The email address of the person who is to
 receive feedback user submitted, and is the email address from whom email is sent out from the geoportal.
 |-
-|style="border-style: solid; border-width: 1px"| emailAddressRegexp
+|style="border-style: solid; border-width: 1px;text-align: right"| emailAddressRegexp
 |style="border-style: solid; border-width: 1px"| a regular expression for validating input E-Mail addresses; leave as default unless you are familiar with regular expressions and want to change this 
 |-
-|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/mail/smtpAuth 
-|colspan="2" style="border-style: solid; border-width: 1px"| Configuration for a mail server requiring authentication credentials - optional if no credentials are required. the username credential
-|-
-|style="border-style: solid; border-width: 1px"| username
+|style="border-style: solid; border-width: 1px"| /gptConfig/mail/smtpAuth 
 |style="border-style: solid; border-width: 1px"| Configuration for a mail server requiring authentication credentials - optional if no credentials are required. the username credential
 |-
-|style="border-style: solid; border-width: 1px"| password
+|style="border-style: solid; border-width: 1px; text-align: right"| username
+|style="border-style: solid; border-width: 1px"| Configuration for a mail server requiring authentication credentials - optional if no credentials are required. the username credential
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| password
 |style="border-style: solid; border-width: 1px"| the password credential
 |-
-|style="border-style: solid; border-width: 1px"| encrypted
+|style="border-style: solid; border-width: 1px; text-align: right"| encrypted
 |style="border-style: solid; border-width: 1px"| "true" or "false" (indicates if this password is encrypted)
 |-
+|style="border-style: solid; border-width: 1px"| '''Interactive map configuration'''
+|style="border-style: solid; border-width: 1px"|Base map configuration - used in search page, preview, details page, metadata editor - see [url:https://github.com/Esri/geoportal-server/wiki/Search-Map#wiki-Changing_the_Search_Map_Service] for more info.
 |-
+|style="border-style: solid; border-width: 1px"| /gptConfig/interactiveMap 
+|style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Interactive map configuration''' <br />Base map configuration - used in search page, preview, details page, metadata editor - see [url:https://github.com/Esri/geoportal-server/wiki/Search-Map#wiki-Changing_the_Search_Map_Service] for more info.
-|-
-|rowspan="7" style="border-style: solid; border-width: 1px"| /gptConfig/interactiveMap 
-|style="border-style: solid; border-width: 1px"| jsapiUrl
+|style="border-style: solid; border-width: 1px; text-align: right"| jsapiUrl
 |style="border-style: solid; border-width: 1px"| URL to the JavaScript API - leave as default if your geoportal has access to the world wide web; if you are using an internal JavaScript API deployment, update this to reference the URL to your internal JavaScript API location
 |-
-|style="border-style: solid; border-width: 1px"| mapServiceUrl
+|style="border-style: solid; border-width: 1px; text-align: right"| mapServiceUrl
 |style="border-style: solid; border-width: 1px"| URL for a map service. Types supported are ArcGIS REST, WMS, and WMTS services. Leave this attribute empty for if using OpenStreetMap for basemap
 |-
-|style="border-style: solid; border-width: 1px"| mapServiceType
+|style="border-style: solid; border-width: 1px; text-align: right"| mapServiceType
 |style="border-style: solid; border-width: 1px"| A type of map service. Choose the appropriate value:  'dynamic', 'tiled', 'wms', 'wmts', or 'openstreet'. Note, ArcGIS for Server services should always use ''dynamic'' even if they are tiled. 
 |-
-|style="border-style: solid; border-width: 1px"| mapVisibleLayers
+|style="border-style: solid; border-width: 1px; text-align: right"| mapVisibleLayers
 |style="border-style: solid; border-width: 1px"| An array of visible WMS layer names. This parameter should be defined when WMS is used as a map service, from the ''name'' element of the WMS GetCapabilities XML, for example: "['name1','name2','name3','name4']"
 |-
-|style="border-style: solid; border-width: 1px"| geometryServiceUrl
+|style="border-style: solid; border-width: 1px; text-align: right"| geometryServiceUrl
 |style="border-style: solid; border-width: 1px"| REST URL to an ArcGIS Server GeometryServer service
 |-
-|style="border-style: solid; border-width: 1px"| locatorUrl
+|style="border-style: solid; border-width: 1px; text-align: right"| locatorUrl
 |style="border-style: solid; border-width: 1px"| REST URL to an ArcGIS Server GeocodeServer service, should have a format like "http://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Locators/ESRI_Geocode_USA/GeocodeServer"
 |-
-|style="border-style: solid; border-width: 1px"| locatorSingleFieldParameter
+|style="border-style: solid; border-width: 1px; text-align: right"| locatorSingleFieldParameter
 |style="border-style: solid; border-width: 1px"| field for the GeocodeServer service upon which locations can be searched
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog
-|style="border-style: solid; border-width: 1px"| gptTablePrefix
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| gptTablePrefix
 |style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
 |-
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Lucene configuration''' <br />.
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Lucene configuration''' <br />.
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene
 |-
-|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene
-|style="border-style: solid; border-width: 1px"| indexLocation
+|style="border-style: solid; border-width: 1px; text-align: right"| indexLocation
 |style="border-style: solid; border-width: 1px"| path to the folder that will hold the index documents (e.g. c:/geoportal/lucene-index/catalog1)
 |-
-|style="border-style: solid; border-width: 1px"| writeLockTimeout
+|style="border-style: solid; border-width: 1px; text-align: right"| writeLockTimeout
 |style="border-style: solid; border-width: 1px"| the wait time in milli-seconds for acquiring a 'write.lock' The 'write.lock' is used to keep processes from concurrently attempting to modify an index. See Apache Lucene documentation for more details.
 |-
-|style="border-style: solid; border-width: 1px"| useNativeFSLockFactory
+|style="border-style: solid; border-width: 1px; text-align: right"| useNativeFSLockFactory
 |style="border-style: solid; border-width: 1px"| if true a NativeFSLockFactory is used; otherwise a SimpleFSLockFactory is used. See Apache Lucene documentation for more details.
 |-
-|style="border-style: solid; border-width: 1px"| analyzerClassName
+|style="border-style: solid; border-width: 1px; text-align: right"| analyzerClassName
 |style="border-style: solid; border-width: 1px"| the class name for the Lucene analyzer. If localizing your geoportal, you may consider using a different analyzer than the default (see [url:https://github.com/Esri/geoportal-server/wiki/Localization#wiki-Localize_the_geoportals_lucene_search_engine])
 |-
-|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor 
-|colspan="2" style="border-style: solid; border-width: 1px"| parameters that define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor 
+|style="border-style: solid; border-width: 1px"| parameters that define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
 |-
-|style="border-style: solid; border-width: 1px"| name
+|style="border-style: solid; border-width: 1px; text-align: right"| name
 |style="border-style: solid; border-width: 1px"| prefix to the bar character used to denote that the Ontology Service should be used 
 |-
-|style="border-style: solid; border-width: 1px"| className
+|style="border-style: solid; border-width: 1px; text-align: right"| className
 |style="border-style: solid; border-width: 1px"| name of the class used for the Adaptor; typically, leave as default
 |-
-|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor/attribute 
-|colspan="2" style="border-style: solid; border-width: 1px"| define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor/attribute 
+|style="border-style: solid; border-width: 1px"| define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
 |-
-|style="border-style: solid; border-width: 1px"| key
+|style="border-style: solid; border-width: 1px; text-align: right"| key
 |style="border-style: solid; border-width: 1px"| baseUrl (leave as default)
 |-
-|style="border-style: solid; border-width: 1px"| value
+|style="border-style: solid; border-width: 1px; text-align: right"| value
 |style="border-style: solid; border-width: 1px"| URL to the configured ontology service that contains the query. Note in the example, the threshold is set to 0.25; this can be made higher or lower depending on how you want users to expand results. A setting of 1.0 is the term itself (e.g., no Ontology Service is applied). Remove the threshold attribute in the URL if all related terms should be used. Example: "http://serverName/OntologyService/query?threshold=0.25&amp;term="
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| lucene.alwaysStoreXmlInIndex
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog<br /> <code><parameter key="lucene.alwaysStoreXmlInIndex" value="false"/></code>
 |style="border-style: solid; border-width: 1px"| true if the full document xml should be store within the index
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| lucene.force.isPartOf 
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> lucene.force.isPartOf 
 |style="border-style: solid; border-width: 1px"| force all Lucene queries to have an isPartOf field equal to the supplied value
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| lucene.useSingleSearcher
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.useSingleSearcher
 |style="border-style: solid; border-width: 1px"| true if a single Lucene searcher is preferred across all threads
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| lucene.useSingleWriter
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.useSingleWriter
 |style="border-style: solid; border-width: 1px"| true if a single Lucene writer is preferred across all threads
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| lucene.useLocalWriter
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.useLocalWriter
 |style="border-style: solid; border-width: 1px"| '''TODO'''
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| lucene.useRemoteWriter
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.useRemoteWriter
 |style="border-style: solid; border-width: 1px"| true if documents should be indexed remotely
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| lucene.remoteWriterUrl
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.remoteWriterUrl
 |style="border-style: solid; border-width: 1px"| the URL to be used when indexing documents remotely
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| assertion.index.enabled
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.index.enabled
 |style="border-style: solid; border-width: 1px"| indicates if ratings and comments should be enabled, per [[Ratings and Comments for Search Results]]
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| assertion.index.location
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.index.location
 |style="border-style: solid; border-width: 1px"| path to the folder that will hold the indexed comments and ratings. NOTE: This assertion.index.location should not be the same location as the lucene\indexLocation value. These indexes should not be deleted and should be on a file backup/restore plan. Example: c:/geoportal/lucene_assertion_index_location/catalog1
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| assertion.index.allowNonLocalResourceIds
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.index.allowNonLocalResourceIds
 |style="border-style: solid; border-width: 1px"| if true, comments and ratings can be made about resources that do not exist in the local catalog
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| assertion.rating.enabled
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.rating.enabled
 |style="border-style: solid; border-width: 1px"| allow users to rate resources
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| assertion.comment.enabled
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.comment.enabled
 |style="border-style: solid; border-width: 1px"| allow users to leave comments for resources
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| assertion.comment.maxLength
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.comment.maxLength
 |style="border-style: solid; border-width: 1px"| maximum characters allowed for one comment
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| assertion.index.allowNonLocalResourceIds
-|style="border-style: solid; border-width: 1px"| if true, comments and ratings can be made about resources that do not exist in the local catalog
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> assertion.index.allowNonLocalResourceIds
+|style="border-style: solid; border-width: 1px"| if true, comments and ratings can be made about resources that do not exist in the local catalog	
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration''' <br />.
 |-
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer			
-|style="border-style: solid; border-width: 1px"| ''
 |style="border-style: solid; border-width: 1px"| Optional configuration for integrating a map viewer with your geoportal. Uncomment the mapViewer section and configure as described in [[Map Viewer]]
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer/instance/			
-|style="border-style: solid; border-width: 1px"| url
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer/instance/	
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| url
 |style="border-style: solid; border-width: 1px"| Url of the Map Viewer. Update the 'contextPath' parameter with the application server contextpath 
 |-
-|style="border-style: solid; border-width: 1px"| className
+|style="border-style: solid; border-width: 1px; text-align: right"| className
 |style="border-style: solid; border-width: 1px"| class name of the map viewer instance, e.g., for Flex example is com.esri.gpt.catalog.search.MapViewerFlex, for ArcGIS Online or Portal for ArcGIS viewer, use com.esri.gpt.catalog.search.MapViewerAgsPortal. 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Search configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Search configuration''' <br />.
 |-
-|rowspan="7" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search			
-|style="border-style: solid; border-width: 1px"| searchTimeoutMillisecs
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search	
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| searchTimeoutMillisecs
 |style="border-style: solid; border-width: 1px"| length of time allotted to a search attempt before a timeout error occurs
 |-
-|style="border-style: solid; border-width: 1px"| distributedSearchTimeoutMillisecs
+|style="border-style: solid; border-width: 1px; text-align: right"| distributedSearchTimeoutMillisecs
 |style="border-style: solid; border-width: 1px"| length of time allotted to a federated search attempt before a timeout error occurs
 |-
-|style="border-style: solid; border-width: 1px"| distributedSearchMaxSelectedSites
+|style="border-style: solid; border-width: 1px; text-align: right"| distributedSearchMaxSelectedSites
 |style="border-style: solid; border-width: 1px"| maximum number of sites allowed to be searched in one federated search attempt
 |-
-|style="border-style: solid; border-width: 1px"| searchResultsPerPage
+|style="border-style: solid; border-width: 1px; text-align: right"| searchResultsPerPage
 |style="border-style: solid; border-width: 1px"| number of results to show on a page.  If more results are returned than this value, page navigation will be visible
 |-
-|style="border-style: solid; border-width: 1px"| searchResultsReviewsShown
+|style="border-style: solid; border-width: 1px; text-align: right"| searchResultsReviewsShown
 |style="border-style: solid; border-width: 1px"| How should the reviews be shown on the results page  Options are "none", "only-reviewed" or "all"
 |-
-|style="border-style: solid; border-width: 1px"| maxSavedSearches
+|style="border-style: solid; border-width: 1px; text-align: right"| maxSavedSearches
 |style="border-style: solid; border-width: 1px"| maximum number of allowed searches in storage, per user
 |-
-|style="border-style: solid; border-width: 1px"| allowExternalSiteSearch
+|style="border-style: solid; border-width: 1px; text-align: right"| allowExternalSiteSearch
 |style="border-style: solid; border-width: 1px"| Flag enabling federated search
 |-
-|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/repositories			
-|style="border-style: solid; border-width: 1px"| key
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/repositories
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key
 |style="border-style: solid; border-width: 1px"| regular expression, can be used to identify the rid for the repository. Configure additional repositories to show up in search list by following documentation at [[Add an OpenSearch endpoint for Federated Search]]
 |-
-|style="border-style: solid; border-width: 1px"| class
+|style="border-style: solid; border-width: 1px; text-align: right"| class
 |style="border-style: solid; border-width: 1px"| search engine instance, a Java class that will process the search request
 |-
-|style="border-style: solid; border-width: 1px"| labelResourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| labelResourceKey
 |style="border-style: solid; border-width: 1px"| text that appears in the federated search list. If no key is given, the repository will not be visible in the federated search list
 |-
-|style="border-style: solid; border-width: 1px"| abstractResourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| abstractResourceKey
 |style="border-style: solid; border-width: 1px"| text that appears on the REST distributed search, describing the repository
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/searchResultFormat			
-|style="border-style: solid; border-width: 1px"| regexFormat
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/searchResultFormat
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| regexFormat
 |style="border-style: solid; border-width: 1px"| output format name that is used in REST search URL.               Example: if output format value is csv, the REST URL will be http://geoportal/rest/find/document?f=csv       
 |-
-|style="border-style: solid; border-width: 1px"| class
+|style="border-style: solid; border-width: 1px; text-align: right"| class
 |style="border-style: solid; border-width: 1px"| location of the custom class to generate the output format
 |-
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy configuration''' <br />.
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy configuration''' <br />.
-|-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy			
-|style="border-style: solid; border-width: 1px"| type
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy	
+|-		
+|style="border-style: solid; border-width: 1px; text-align: right"| type
 |style="border-style: solid; border-width: 1px"| '''To do'''
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Site Map configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map configuration''' <br />.
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.baseUrl
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br />	 sitemap.baseUrl
 |style="border-style: solid; border-width: 1px"| the base URL for sitemap files, default = auto-generated, e.g. http://host:port/[contextPath]/sitemap
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.documentUrlPattern
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.documentUrlPattern
 |style="border-style: solid; border-width: 1px"| The default URL pattern referencing documents within a sitemap, {0} will be replaced with the document's UUID, default = /sitemap/document/{0}?f=html
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.documentUrlPattern.html
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.documentUrlPattern.html
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.documentUrlPattern.htmlfragment
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.documentUrlPattern.htmlfragment
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.documentUrlPattern.xml
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.documentUrlPattern.xml
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.documentUrlPattern.kml
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.documentUrlPattern.kml
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.urlsPerIndexFile
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.urlsPerIndexFile
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.urlsPerSitemapFile
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.urlsPerSitemapFile
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.namespaceUri
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.namespaceUri
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.changefreq
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.changefreq
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| sitemap.priority
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.priority
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Web harvester configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Web harvester configuration''' <br />.
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.active
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.active
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.queueEnabled
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.queueEnabled
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.poolsize
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.poolsize
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.autoSelectFrequency
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.autoSelectFrequency
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.watchDogFrequency
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.watchDogFrequency
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.baseContextPath
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.baseContextPath
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.maxRepRecords
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.maxRepRecords
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.maxRepErrors
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.maxRepErrors
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.resource.autoApprove
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.resource.autoApprove
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.updateindex
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.updateindex
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.cleanup
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.cleanup
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.policy.class
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.policy.class
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.policy.simple.frequency
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.policy.simple.frequency
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| webharvester.agp2agp.maxItems
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.agp2agp.maxItems
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Additional configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Additional configuration''' <br />.
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| catalog.enableEditForAllPubMethods
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> catalog.enableEditForAllPubMethods
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| catalog.admin.allowApplyToAll
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> catalog.admin.allowApplyToAll
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| catalog.useCollections
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> catalog.useCollections
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| database.isCaseSensitive
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> database.isCaseSensitive
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| publicationRequest.autoApprove
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> publicationRequest.autoApprove
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| spatialRelevance.ranking.maxDoc
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> spatialRelevance.ranking.maxDoc
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| rssProviderUrl
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> rssProviderUrl
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| reverseProxy.baseContextPath
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> reverseProxy.baseContextPath
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| RestServlet.printXml.stripStyleSheets
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> RestServlet.printXml.stripStyleSheets
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| Administration.viewMetadata.stripStyleSheets
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> Administration.viewMetadata.stripStyleSheets
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| httpClientRequest.connectionTimeout
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> httpClientRequest.connectionTimeout
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| httpClientRequest.responseTimeout
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> httpClientRequest.responseTimeout
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| httpClient.alwaysClose
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> httpClient.alwaysClose
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| resourceLinkBuilder.preview.filter
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> resourceLinkBuilder.preview.filter
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''LDAP configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''LDAP configuration''' <br />.
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| ldap.identity.manage.userRoleEnabled
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> ldap.identity.manage.userRoleEnabled
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| ldap.identity.restrictToConfiguredRoles
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> ldap.identity.restrictToConfiguredRoles
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| ldap.identity.search.maxResults
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> ldap.identity.search.maxResults
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Service checker configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Service checker configuration''' <br />.
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| servicechecker.enabled
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> servicechecker.enabled
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| servicechecker.token
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> servicechecker.token
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| servicechecker.checkUrl
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> servicechecker.checkUrl
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| servicechecker.infoUrl
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> servicechecker.infoUrl
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Cart configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Cart configuration''' <br />.
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| catalog.cart.enabled
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> catalog.cart.enabled
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| catalog.cart.maxItems
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> catalog.cart.maxItems
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| catalog.cart.processor
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> catalog.cart.processor
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''DCAT configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''DCAT configuration''' <br />.
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			
-|style="border-style: solid; border-width: 1px"| dcat.mappings
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> dcat.mappings
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Data download configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Data download configuration''' <br />.
 |-
-|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/downloadData		
-|style="border-style: solid; border-width: 1px"| taskUrl
+|style="border-style: solid; border-width: 1px"| /gptConfig/downloadData	
+|-	
+|style="border-style: solid; border-width: 1px; text-align: right"| taskUrl
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| mapServiceUrl
+|style="border-style: solid; border-width: 1px; text-align: right"| mapServiceUrl
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| mapServiceType
+|style="border-style: solid; border-width: 1px; text-align: right"| mapServiceType
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/features/feature	
-|style="border-style: solid; border-width: 1px"| key
+|style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/features/feature	
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| alias
+|style="border-style: solid; border-width: 1px; text-align: right"| alias
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resKey
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/rasters/raster	
 |-
-|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/rasters/raster	
-|style="border-style: solid; border-width: 1px"| key
+|style="border-style: solid; border-width: 1px; text-align: right"| key
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| alias
+|style="border-style: solid; border-width: 1px; text-align: right"| alias
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/projections/projection	
-|style="border-style: solid; border-width: 1px"| key
+|style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/projections/projection	
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| alias
+|style="border-style: solid; border-width: 1px; text-align: right"| alias
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/formats/format	
-|style="border-style: solid; border-width: 1px"| key
+|style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/formats/format	
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| alias
+|style="border-style: solid; border-width: 1px; text-align: right"| alias
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resKey
 |style="border-style: solid; border-width: 1px"| 
+|-
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Identity management configuration''' <br />.
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Identity management configuration''' <br />.
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity
-
-|style="border-style: solid; border-width: 1px"| encKey
+|style="border-style: solid; border-width: 1px; text-align: right"| encKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| realm
+|style="border-style: solid; border-width: 1px; text-align: right"| realm
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/account
-|style="border-style: solid; border-width: 1px"| username
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/account
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| username
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| password
+|style="border-style: solid; border-width: 1px; text-align: right"| password
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| encrypted
+|style="border-style: solid; border-width: 1px; text-align: right"| encrypted
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/roles/role
-|style="border-style: solid; border-width: 1px"| key
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/roles/role
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties
 |-
-|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties
-|style="border-style: solid; border-width: 1px"| providerURL
+|style="border-style: solid; border-width: 1px; text-align: right"| providerURL
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| initialContextFactoryName
+|style="border-style: solid; border-width: 1px; text-align: right"| initialContextFactoryName
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| securityAuthentication
+|style="border-style: solid; border-width: 1px; text-align: right"| securityAuthentication
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| securityProtocol
+|style="border-style: solid; border-width: 1px; text-align: right"| securityProtocol
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="3" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties/ldapServiceAccount
-|style="border-style: solid; border-width: 1px"| securityPrincipal
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties/ldapServiceAccount
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| securityPrincipal
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| securityCredentials
+|style="border-style: solid; border-width: 1px; text-align: right"| securityCredentials
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| encrypted
+|style="border-style: solid; border-width: 1px; text-align: right"| encrypted
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/singleSignOn
-|style="border-style: solid; border-width: 1px"| active
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/singleSignOn
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| active
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| credentialLocation
+|style="border-style: solid; border-width: 1px; text-align: right"| credentialLocation
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| anonymousValue
+|style="border-style: solid; border-width: 1px; text-align: right"| anonymousValue
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| logoutOutcome
+|style="border-style: solid; border-width: 1px; text-align: right"| logoutOutcome
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/selfCareSupport
 |-
-|rowspan="6" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/selfCareSupport
-|style="border-style: solid; border-width: 1px"| supportsLogin
+|style="border-style: solid; border-width: 1px; text-align: right"| supportsLogin
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| supportsLogout
+|style="border-style: solid; border-width: 1px; text-align: right"| supportsLogout
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| supportsUserRegistration
+|style="border-style: solid; border-width: 1px; text-align: right"| supportsUserRegistration
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| supportsUserProfileManagement
+|style="border-style: solid; border-width: 1px; text-align: right"| supportsUserProfileManagement
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| supportsPasswordChange
+|style="border-style: solid; border-width: 1px; text-align: right"| supportsPasswordChange
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| supportsPasswordRecovery
+|style="border-style: solid; border-width: 1px; text-align: right"| supportsPasswordRecovery
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles
-|style="border-style: solid; border-width: 1px"| authenticatedUserRequiresRole
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| authenticatedUserRequiresRole
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles/role
 |-
-|rowspan="6" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles/role
-|style="border-style: solid; border-width: 1px"| key
+|style="border-style: solid; border-width: 1px; text-align: right"| key
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| inherits
+|style="border-style: solid; border-width: 1px; text-align: right"| inherits
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| manage
+|style="border-style: solid; border-width: 1px; text-align: right"| manage
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| forbidden
+|style="border-style: solid; border-width: 1px; text-align: right"| forbidden
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| groupDN
+|style="border-style: solid; border-width: 1px; text-align: right"| groupDN
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="5" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
-|style="border-style: solid; border-width: 1px"| displayNameAttribute
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| displayNameAttribute
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| passwordEncryptionAlgorithm
+|style="border-style: solid; border-width: 1px; text-align: right"| passwordEncryptionAlgorithm
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| newUserDNPattern
+|style="border-style: solid; border-width: 1px; text-align: right"| newUserDNPattern
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| usernameSearchPattern
+|style="border-style: solid; border-width: 1px; text-align: right"| usernameSearchPattern
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| searchDIT
+|style="border-style: solid; border-width: 1px; text-align: right"| searchDIT
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="4" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/requiredObjectClasses/objectClass@name
-|style="border-style: solid; border-width: 1px"| top
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/requiredObjectClasses/objectClass@name
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| top
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| person
+|style="border-style: solid; border-width: 1px; text-align: right"| person
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| organizationalPerson
+|style="border-style: solid; border-width: 1px; text-align: right"| organizationalPerson
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| inetOrgPerson
+|style="border-style: solid; border-width: 1px; text-align: right"| inetOrgPerson
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="username"
+|style="border-style: solid; border-width: 1px; text-align: right"| key="username"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="uid"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="uid"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="password"
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key="password"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="userPassword"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="userPassword"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="email"
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key="email"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="mail"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="mail"
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="firstName"
+|style="border-style: solid; border-width: 1px; text-align: right"| key="firstName"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="givenName"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="givenName"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="lastName"
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key="lastName"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="sn"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="sn"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="displayName"
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key="displayName"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="displayName"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="displayName"
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="organization"
+|style="border-style: solid; border-width: 1px; text-align: right"| key="organization"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="o"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="o"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="affiliation"
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key="affiliation"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="businessCategory"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="businessCategory"
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="street"
+|style="border-style: solid; border-width: 1px; text-align: right"| key="street"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="street"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="street"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="city"
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key="city"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="l"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="l"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="stateOrProv"
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key="stateOrProv"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="st"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="st"
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="postalCode"
+|style="border-style: solid; border-width: 1px; text-align: right"| key="postalCode"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName="postalCode"
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName="postalCode"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="country"
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key="country"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| ldapName=""
+|style="border-style: solid; border-width: 1px; text-align: right"| ldapName=""
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|style="border-style: solid; border-width: 1px"| key="phone"
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| key="phone"
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| "telephoneNumber"
+|style="border-style: solid; border-width: 1px; text-align: right"| "telephoneNumber"
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups
 |-
-|rowspan="6" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups
-|style="border-style: solid; border-width: 1px"| displayNameAttribute
+|style="border-style: solid; border-width: 1px; text-align: right"| displayNameAttribute
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| dynamicMemberOfGroupsAttribute
+|style="border-style: solid; border-width: 1px; text-align: right"| dynamicMemberOfGroupsAttribute
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| dynamicMembersAttribute
+|style="border-style: solid; border-width: 1px; text-align: right"| dynamicMembersAttribute
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| memberAttribute
+|style="border-style: solid; border-width: 1px; text-align: right"| memberAttribute
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| memberSearchPattern
+|style="border-style: solid; border-width: 1px; text-align: right"| memberSearchPattern
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| searchDIT
+|style="border-style: solid; border-width: 1px; text-align: right"| searchDIT
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups/metadataManagementGroup
-|style="border-style: solid; border-width: 1px"| name
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups/metadataManagementGroup
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| name
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| groupDN
+|style="border-style: solid; border-width: 1px; text-align: right"| groupDN
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''index optimization scheduling configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''index optimization scheduling configuration''' <br />.
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/scheduler
-|style="border-style: solid; border-width: 1px"| active
+|style="border-style: solid; border-width: 1px"| /gptConfig/scheduler
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| active
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| corePoolSize
+|style="border-style: solid; border-width: 1px; text-align: right"| corePoolSize
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/scheduler/thread
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/scheduler/thread
-|style="border-style: solid; border-width: 1px"| class
+|style="border-style: solid; border-width: 1px; text-align: right"| class
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| at
+|style="border-style: solid; border-width: 1px; text-align: right"| at
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="3" style="border-style: solid; border-width: 1px"| '''Harvesting protocols configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Harvesting protocols configuration''' <br />.
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/protocols
-|style="border-style: solid; border-width: 1px"| default
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| default
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|style="border-style: solid; border-width: 1px"| factoryClass
+|style="border-style: solid; border-width: 1px; text-align: right"| factoryClass
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resourceKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|style="border-style: solid; border-width: 1px"| factoryClass
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| factoryClass
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resourceKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|style="border-style: solid; border-width: 1px"| factoryClass
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| factoryClass
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resourceKey
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|style="border-style: solid; border-width: 1px"| factoryClass
+|style="border-style: solid; border-width: 1px; text-align: right"| factoryClass
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resourceKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|style="border-style: solid; border-width: 1px"| factoryClass
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| factoryClass
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resourceKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|style="border-style: solid; border-width: 1px"| factoryClass
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| factoryClass
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resourceKey
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|style="border-style: solid; border-width: 1px"| factoryClass
+|style="border-style: solid; border-width: 1px; text-align: right"| factoryClass
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resourceKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|style="border-style: solid; border-width: 1px"| factoryClass
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| factoryClass
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resourceKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|style="border-style: solid; border-width: 1px"| factoryClass
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
+|-
+|style="border-style: solid; border-width: 1px; text-align: right"| factoryClass
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resourceKey
 |style="border-style: solid; border-width: 1px"| 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
 |-
-|rowspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|style="border-style: solid; border-width: 1px"| factoryClass
+|style="border-style: solid; border-width: 1px; text-align: right"| factoryClass
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| resourceKey
+|style="border-style: solid; border-width: 1px; text-align: right"| resourceKey
 |style="border-style: solid; border-width: 1px"| 
 |-
 |}
