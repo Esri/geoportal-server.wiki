@@ -222,9 +222,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| type
 |style="border-style: solid; border-width: 1px"| '''To do'''
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map configuration'''
-|-
-|colspan="2" style="border-style: solid; border-width: 1px"| The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google™.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site’s indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file’s inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map configuration''' <br /> The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google™.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site’s indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file’s inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	
 |-
