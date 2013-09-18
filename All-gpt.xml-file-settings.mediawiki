@@ -215,47 +215,51 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| class
 |style="border-style: solid; border-width: 1px"| location of the custom class to generate the output format
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy configuration'''
 |-
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy	
 |-		
 |align="right"| type
 |style="border-style: solid; border-width: 1px"| '''To do'''
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map configuration'''
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br />	 sitemap.baseUrl
+|colspan="2" style="border-style: solid; border-width: 1px"| The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google™.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site’s indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file’s inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	
+|-
+|align="right"| sitemap.baseUrl
 |style="border-style: solid; border-width: 1px"| the base URL for sitemap files, default = auto-generated, e.g. http://host:port/[contextPath]/sitemap
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.documentUrlPattern
+|align="right"| sitemap.documentUrlPattern
 |style="border-style: solid; border-width: 1px"| The default URL pattern referencing documents within a sitemap, {0} will be replaced with the document's UUID, default = /sitemap/document/{0}?f=html
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.documentUrlPattern.html
-|style="border-style: solid; border-width: 1px"| 
+|align="right"| sitemap.documentUrlPattern.html 
+|style="border-style: solid; border-width: 1px"| The URL pattern referencing html within a sitemap
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.documentUrlPattern.htmlfragment
-|style="border-style: solid; border-width: 1px"| 
+|align="right"| sitemap.documentUrlPattern.htmlfragment
+|style="border-style: solid; border-width: 1px"| The URL pattern referencing html fragmemnt within a sitemap
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.documentUrlPattern.xml
-|style="border-style: solid; border-width: 1px"| 
+|align="right"| sitemap.documentUrlPattern.xml
+|style="border-style: solid; border-width: 1px"| The URL pattern referencing xml within a sitemap
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.documentUrlPattern.kml
-|style="border-style: solid; border-width: 1px"| 
+|align="right"| sitemap.documentUrlPattern.kml
+|style="border-style: solid; border-width: 1px"| The URL pattern referencing kml within a sitemap
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.urlsPerIndexFile
-|style="border-style: solid; border-width: 1px"| 
+|align="right"| sitemap.urlsPerIndexFile
+|style="border-style: solid; border-width: 1px"| the maximum number of sitemap files to be referenced within the sitemap index file (should not exceed 1000), default = 1000
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.urlsPerSitemapFile
-|style="border-style: solid; border-width: 1px"| 
+|align="right"| sitemap.urlsPerSitemapFile
+|style="border-style: solid; border-width: 1px"| the maximum number of documents to be referenced within an individual sitemap file (should not exceed 50000), default = 1000
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.namespaceUri
-|style="border-style: solid; border-width: 1px"| 
+|align="right"| sitemap.namespaceUri
+|style="border-style: solid; border-width: 1px"| the sitemap namespace URI, default = http://www.sitemaps.org/schemas/sitemap/0.9
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.changefreq
-|style="border-style: solid; border-width: 1px"| 
+|align="right"| sitemap.changefreq
+|style="border-style: solid; border-width: 1px"| the change frequency to be listed per document reference, hourly daily weekly monthly yearly , default = weekly
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> sitemap.priority
-|style="border-style: solid; border-width: 1px"| 
+|align="right"| sitemap.priority
+|style="border-style: solid; border-width: 1px"| the priority to be listed per document reference, 0.0 -> 1.0, default = none   
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Web harvester configuration''' <br />.
 |-
