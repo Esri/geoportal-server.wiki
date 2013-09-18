@@ -226,37 +226,37 @@ receive feedback user submitted, and is the email address from whom email is sen
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	
 |-
-|align="right"| sitemap.baseUrl
+|style="border-style: solid; border-width: 1px"|:: sitemap.baseUrl
 |style="border-style: solid; border-width: 1px"| the base URL for sitemap files, default = auto-generated, e.g. http://host:port/[contextPath]/sitemap
 |-
-|align="right"| sitemap.documentUrlPattern
+|style="border-style: solid; border-width: 1px"|:: sitemap.documentUrlPattern
 |style="border-style: solid; border-width: 1px"| The default URL pattern referencing documents within a sitemap, {0} will be replaced with the document's UUID, default = /sitemap/document/{0}?f=html
 |-
-|align="right"| sitemap.documentUrlPattern.html 
+|style="border-style: solid; border-width: 1px"|:: sitemap.documentUrlPattern.html 
 |style="border-style: solid; border-width: 1px"| The URL pattern referencing html within a sitemap
 |-
-|align="right"| sitemap.documentUrlPattern.htmlfragment
+|style="border-style: solid; border-width: 1px"|:: sitemap.documentUrlPattern.htmlfragment
 |style="border-style: solid; border-width: 1px"| The URL pattern referencing html fragmemnt within a sitemap
 |-
-|align="right"| sitemap.documentUrlPattern.xml
+|style="border-style: solid; border-width: 1px"|:: sitemap.documentUrlPattern.xml
 |style="border-style: solid; border-width: 1px"| The URL pattern referencing xml within a sitemap
 |-
-|align="right"| sitemap.documentUrlPattern.kml
+|style="border-style: solid; border-width: 1px"|:: sitemap.documentUrlPattern.kml
 |style="border-style: solid; border-width: 1px"| The URL pattern referencing kml within a sitemap
 |-
-|align="right"| sitemap.urlsPerIndexFile
+|style="border-style: solid; border-width: 1px"|:: sitemap.urlsPerIndexFile
 |style="border-style: solid; border-width: 1px"| the maximum number of sitemap files to be referenced within the sitemap index file (should not exceed 1000), default = 1000
 |-
-|align="right"| sitemap.urlsPerSitemapFile
+|style="border-style: solid; border-width: 1px"|:: sitemap.urlsPerSitemapFile
 |style="border-style: solid; border-width: 1px"| the maximum number of documents to be referenced within an individual sitemap file (should not exceed 50000), default = 1000
 |-
-|align="right"| sitemap.namespaceUri
+|style="border-style: solid; border-width: 1px"|:: sitemap.namespaceUri
 |style="border-style: solid; border-width: 1px"| the sitemap namespace URI, default = http://www.sitemaps.org/schemas/sitemap/0.9
 |-
-|align="right"| sitemap.changefreq
+|style="border-style: solid; border-width: 1px"|:: sitemap.changefreq
 |style="border-style: solid; border-width: 1px"| the change frequency to be listed per document reference, hourly daily weekly monthly yearly , default = weekly
 |-
-|align="right"| sitemap.priority
+|style="border-style: solid; border-width: 1px"|:: sitemap.priority
 |style="border-style: solid; border-width: 1px"| the priority to be listed per document reference, 0.0 -> 1.0, default = none   
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Web harvester configuration''' <br />.
