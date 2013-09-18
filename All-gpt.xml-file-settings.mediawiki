@@ -14,7 +14,7 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 |align="right"| name
 |style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default
 |-
-|style="border-style: solid; border-width: 1px;text-align: right"| jndiName
+|align="right"| jndiName
 |style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Mail server configuration''' 
@@ -22,17 +22,17 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/mail 
 |style="border-style: solid; border-width: 1px"| This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
 |-
-|style="border-style: solid; border-width: 1px;text-align: right"| smtpHost
+|align="right"| smtpHost
 |style="border-style: solid; border-width: 1px"| mail server SMTP host name
 |-
-|style="border-style: solid; border-width: 1px;text-align: right"| smtpPort
+|align="right"| smtpPort
 |style="border-style: solid; border-width: 1px"|mail server SMPT port (optional - only use if your organization's mail server requires a port number
 |-
-|style="border-style: solid; border-width: 1px;text-align: right"| siteEmailAddress
+|align="right"| siteEmailAddress
 |style="border-style: solid; border-width: 1px"| portal contact E-Mail address. The email address of the person who is to
 receive feedback user submitted, and is the email address from whom email is sent out from the geoportal.
 |-
-|style="border-style: solid; border-width: 1px;text-align: right"| emailAddressRegexp
+|align="right"| emailAddressRegexp
 |style="border-style: solid; border-width: 1px"| a regular expression for validating input E-Mail addresses; leave as default unless you are familiar with regular expressions and want to change this 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/mail/smtpAuth 
@@ -116,7 +116,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog<br /> <code><parameter key="lucene.alwaysStoreXmlInIndex" value="false"/></code>
 |style="border-style: solid; border-width: 1px"| true if the full document xml should be store within the index
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> lucene.force.isPartOf 
+|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> <parameter key="lucene.force.isPartOf" value=""/> 
 |style="border-style: solid; border-width: 1px"| force all Lucene queries to have an isPartOf field equal to the supplied value
 |-
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.useSingleSearcher
