@@ -224,7 +224,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map configuration''' <br /> The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google™.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site’s indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file’s inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	
 |-
 |style="border-style: solid; border-width: 1px"|:: sitemap.baseUrl
 |style="border-style: solid; border-width: 1px"| the base URL for sitemap files, default = auto-generated, e.g. http://host:port/[contextPath]/sitemap
@@ -259,49 +259,52 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"|:: sitemap.priority
 |style="border-style: solid; border-width: 1px"| the priority to be listed per document reference, 0.0 -> 1.0, default = none   
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Web harvester configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Web harvester configuration''' <br />The Web Harvester parameters settings are optional settings that define how synchronization is handled in the geoportal. Synchronization is the processes by which registered network resources are revisited by the geoportal to update the geoportal catalog with new resources, propagate updates to existing resources, and delete resources no longer found at the registered network source.  For more information, see the section on synchronization [[How to Publish Resourcess]]. Synchronization is configured to run automatically by default without further configuration required.  The synchronization parameters in the gpt.xml are optional configurations. If you do not change these settings, synchronization will automatically run when you deploy your geoportal, and no additional configuration is required.  The Web Harvester parameter settings are described in the table below.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.active
-|style="border-style: solid; border-width: 1px"| 
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
+|-		
+|style="border-style: solid; border-width: 1px"|:: webharvester.active
+|style="border-style: solid; border-width: 1px"| flag for if synchronization is active at startup. Default: true. A value of ‘false’ will disable synchronization in the geoportal
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.queueEnabled
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.queueEnabled
+|style="border-style: solid; border-width: 1px"|* flag to enable task queue. Default: current webharvester.active value. Note! its is not possible to set this flag to false if webharvester.active is true.
+* Allows users to queue a resource for synchronization even if the synchronization is not activated for the geoportal (webharvester.active =“false”). This allows for a segmented geoportal architecture where a separate geoportal instance manages all synchronization, and that geoportal synchronizes with the main geoportal instance.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.poolsize
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.poolsize
+|style="border-style: solid; border-width: 1px"| pool size of the Threads. Default: 4
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.autoSelectFrequency
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.autoSelectFrequency
+|style="border-style: solid; border-width: 1px"| Resources auto-selection frequency. Default: 1[HOUR]
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.watchDogFrequency
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.watchDogFrequency
+|style="border-style: solid; border-width: 1px"| Watch-dog activation frequency. Default: 1[MINUTE]
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.baseContextPath
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.baseContextPath
+|style="border-style: solid; border-width: 1px"| Base context path used inside email notifications. Default: none (no report link in the notification)
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.maxRepRecords
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.maxRepRecords
+|style="border-style: solid; border-width: 1px"| Maximum number of records to report. Default: 10000. -1 to remove limit.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.maxRepErrors
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.maxRepErrors
+|style="border-style: solid; border-width: 1px"| Maximum number of errors to report. Default: 5000. -1 to remove limit
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.resource.autoApprove
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.resource.autoApprove
+|style="border-style: solid; border-width: 1px"| Autoapprove newly registered resources. Default: false
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.updateindex
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.updateindex
+|style="border-style: solid; border-width: 1px"| Update the Lucene index following document publication. Default: true
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.cleanup
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.cleanup
+|style="border-style: solid; border-width: 1px"| Delete documents that no longer exist on the remote server. Default: true
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.policy.class
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.policy.class
+|style="border-style: solid; border-width: 1px"| Manages policy of the harvester; currently only manages how frequently enforce 'full harvest'. Default: com.esri.gpt.control.webharvest.engine.DefaultHarvestPolicy
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.policy.simple.frequency
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.policy.simple.frequency
+|style="border-style: solid; border-width: 1px"| frequency how often 'full harvest' should be enforced. For example, if the value is 3, every third harvest for a site will be a full harvest.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> webharvester.agp2agp.maxItems
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: webharvester.agp2agp.maxItems
+|style="border-style: solid; border-width: 1px"| maximum number of items to harvest through Agp2Agp protocol.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Additional configuration''' <br />.
 |-
