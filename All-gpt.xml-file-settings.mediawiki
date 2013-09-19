@@ -118,7 +118,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| lucene.alwaysStoreXmlInIndex
 |style="border-style: solid; border-width: 1px"| true if the full document xml should be store within the index
 |-
-|align="right"| lucene.force.isPartOf" value=""/> 
+|align="right"| lucene.force.isPartOf
 |style="border-style: solid; border-width: 1px"| force all Lucene queries to have an isPartOf field equal to the supplied value
 |-
 |align="right"| lucene.useSingleSearcher
