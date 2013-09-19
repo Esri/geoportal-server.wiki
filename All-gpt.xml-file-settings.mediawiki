@@ -509,7 +509,8 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| Roles assigned to the user, possible values are gptRegisteredUser, gptPublisher, gptAdministrator.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter <br />
+/ldapConnectionProperties
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter
 |style="border-style: solid; border-width: 1px"| The ldapConnectionProperties settings determine the connection to the Directory Server.  If you chose to use LDAP authentication with your geoportal instance, set the properties according to the table below.  For properties not mentioned, leave the defaults already set in the file. IMPORTANT: Default values below are for an implementation using Apache Directory Server, OpenDS, or 389.  If you are using a different Directory Server provider, this section may need to be adjusted with values corresponding to your Directory Server software. For guidance with Microsoft Windows Active Directory, Oracle Internet Directory, or IBM Tivoli Directory Server, see [[Connecting-to-a-User-Directory]]. If you enabled the ldapAdapter, you will need to disable the simpleAdapter by commenting out the simpleAdapter section.
@@ -526,11 +527,11 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |align="right"| securityProtocol
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties/ldapServiceAccount
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter <br />
+/ldapConnectionProperties/ldapServiceAccount
 |-
 |align="right"| securityPrincipal
 |style="border-style: solid; border-width: 1px"| Username with which to connect to the Directory Server. Its a LDAP distinguished name.  Same value that was used to connect to the Directory Server, example:  “uid=admin,ou=system”
- i
 |-
 |align="right"| securityCredentials
 |style="border-style: solid; border-width: 1px"| Password with which to connect to the Directory Server, it is a string representing a password.  Same value that was used to connect to the Directory Server. Apache Directory Server default: “secret”
@@ -622,37 +623,37 @@ Default: “SHA”
 |align="right"| searchDIT
 |style="border-style: solid; border-width: 1px"| The path in the Directory Information Tree to search for users. LDAP DN representing the “Users” organizational unit entry. Example: ou=users,ou=system
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users <br />
+/requiredObjectClasses
 |-
 |style="border-style: solid; border-width: 1px"|
 ```
-	<requiredObjectClasses>
-		<objectClass name="top"/>
-		<objectClass name="person"/>
-		<objectClass name="organizationalPerson"/>
-		<objectClass name="inetOrgPerson"/>
-	</requiredObjectClasses>
+<objectClass name="top"/>
+<objectClass name="person"/>
+<objectClass name="organizationalPerson"/>
+<objectClass name="inetOrgPerson"/>
 ```
 |style="border-style: solid; border-width: 1px"| Each <objectClass> child tag represents a mandatory class that must be part of a new entry when creating new users in the Directory Server.  You may add to, modify or delete from this list as needed.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter <br />
+/users/userAttributeMap/attribute
 |-
 |style="border-style: solid; border-width: 1px"|
 ```
-<attribute key="username"     ldapName="uid"/>
-<attribute key="password"     ldapName="userPassword"/>
-<attribute key="email"        ldapName="mail"/>
-<attribute key="firstName"    ldapName="givenName"/>
-<attribute key="lastName"     ldapName="sn"/>
-<attribute key="displayName"  ldapName="displayName"/>
-<attribute key="organization" ldapName="o"/>
-<attribute key="affiliation"  ldapName="businessCategory"/>
-<attribute key="street"       ldapName="street"/>
-<attribute key="city"         ldapName="l"/>
-<attribute key="stateOrProv"  ldapName="st"/>
-<attribute key="postalCode"   ldapName="postalCode"/>
-<attribute key="country"      ldapName=""/>
-<attribute key="phone"        ldapName="telephoneNumber"/>
+key="username"     ldapName="uid"
+key="password"     ldapName="userPassword"
+key="email"        ldapName="mail"
+key="firstName"    ldapName="givenName"
+key="lastName"     ldapName="sn"
+key="displayName"  ldapName="displayName"
+key="organization" ldapName="o"
+key="affiliation"  ldapName="businessCategory"
+key="street"       ldapName="street"
+key="city"         ldapName="l"
+key="stateOrProv"  ldapName="st"
+key="postalCode"   ldapName="postalCode"
+key="country"      ldapName=""
+key="phone"        ldapName="telephoneNumber"
 ```
 |style="border-style: solid; border-width: 1px"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
