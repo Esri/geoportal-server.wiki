@@ -581,185 +581,101 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles/role
 |-
 |align="right"| key
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| The name key of the role, e.g. gptRegisteredUser, gptPublisher, gptAdministrator
 |-
 |align="right"| inherits
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Comma-delimited string representing (a) role name(s) whose properties will be inherited by the role, e.g. publisher role can inherit properties of gptRegisteredUser, administrator role can inherit properties of publisher.
 |-
 |align="right"| resKey
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| A resource key to the label displayed for the corresponding role on the user role management page.
 |-
 |align="right"| manage
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Used to configure role to be managed on the user role management page.	If the value is true, the users having the role are managed on the user role management page. Default is true.
 |-
 |align="right"| forbidden
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Used to configure role to prevent users with this role from logging in to geoportal, If the value is true, the users having the role will not be allowed to login.
 |-
 |align="right"| groupDN
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|* Name of the Directory Server group that will be mapped to the named role, for example: 
+* for registered user’s role, the LDAP Distinguished Name can be “cn=gpt_registeredUsers,ou=groups,ou=system”
+* for publiser role, the LDAP Distinguished Name can be “cn=gpt_publishers,ou=groups,ou=system”
+* for administrator role, the LDAP Distinguished Name can be “cn=gpt_administrators,ou=groups,ou=system”
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
+|style="border-style: solid; border-width: 1px"| The users settings determine properties of user accounts.
+|-
+|align="right"| displayNameAttribute
+|style="border-style: solid; border-width: 1px"| The user entry attribute that is used for displaying the user’s name in the geoportal interface, it is a string representing a user entry attribute name.  Default: uid
+|-
+|align="right"| passwordEncryptionAlgorithm
+|style="border-style: solid; border-width: 1px"| The algorithm used for encrypting passwords sent from the geoportal to the Directory Server, accepted values are “MD5” or “SHA” 
+Default: “SHA”
+|-
+|align="right"| newUserDNPattern
+|style="border-style: solid; border-width: 1px"| The pattern of the distinguished name for new users. String value representing a DN pattern, pointing to the users node. Example:  cn={0},ou=users,ou=system
+|-
+|align="right"| usernameSearchPattern
+|style="border-style: solid; border-width: 1px"| The search pattern for the Directory Server to use when looking for users. String value representing a user entry pattern. Leave as default.
+|-
+|align="right"| searchDIT
+|style="border-style: solid; border-width: 1px"| The path in the Directory Information Tree to search for users. LDAP DN representing the “Users” organizational unit entry. Example: ou=users,ou=system
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
 |-
-|align="right"| displayNameAttribute
-|style="border-style: solid; border-width: 1px"| 
+|align="right"|
+```
+<requiredObjectClasses>
+	<objectClass name="top"/>
+	<objectClass name="person"/>
+	<objectClass name="organizationalPerson"/>
+	<objectClass name="inetOrgPerson"/>
+</requiredObjectClasses>
+```
+|style="border-style: solid; border-width: 1px"| Each <objectClass> child tag represents a mandatory class that must be part of a new entry when creating new users in the Directory Server.  You may add to, modify or delete from this list as needed.
 |-
-|align="right"| passwordEncryptionAlgorithm
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
 |-
-|align="right"| newUserDNPattern
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| usernameSearchPattern
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| searchDIT
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/requiredObjectClasses/objectClass@name
-|-
-|align="right"| top
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| person
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| organizationalPerson
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| inetOrgPerson
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="username"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="uid"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="password"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="userPassword"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="email"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="mail"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="firstName"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="givenName"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="lastName"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="sn"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="displayName"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="displayName"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="organization"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="o"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="affiliation"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="businessCategory"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="street"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="street"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="city"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="l"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="stateOrProv"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="st"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="postalCode"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName="postalCode"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="country"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| ldapName=""
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
-|-
-|align="right"| key="phone"
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| "telephoneNumber"
-|style="border-style: solid; border-width: 1px"| 
+|align="right"|
+```
+<userAttributeMap>
+	<attribute key="username"     ldapName="uid"/>
+	<attribute key="password"     ldapName="userPassword"/>
+	<attribute key="email"        ldapName="mail"/>
+	<attribute key="firstName"    ldapName="givenName"/>
+	<attribute key="lastName"     ldapName="sn"/>
+	<attribute key="displayName"  ldapName="displayName"/>
+	<attribute key="organization" ldapName="o"/>
+	<attribute key="affiliation"  ldapName="businessCategory"/>
+	<attribute key="street"       ldapName="street"/>
+	<attribute key="city"         ldapName="l"/>
+	<attribute key="stateOrProv"  ldapName="st"/>
+	<attribute key="postalCode"   ldapName="postalCode"/>
+	<attribute key="country"      ldapName=""/>
+	<attribute key="phone"        ldapName="telephoneNumber"/>
+</userAttributeMap>
+```                
+|style="border-style: solid; border-width: 1px"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups
+|style="border-style: solid; border-width: 1px"|The groups settings determine the properties of the Directory Server groups, set up to map to Geoportal user roles. 
 |-
 |align="right"| displayNameAttribute
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|The group entry attribute to use for displaying the group’s name.  Currently not used in the geoportal interface. It is a string representing a group entry attribute name. Default: cn 
 |-
 |align="right"| dynamicMemberOfGroupsAttribute
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| A vendor specific attribute that can be used to determine all the groups to which a user belongs, it is a string representing a group entry attribute name. Default: “”
 |-
 |align="right"| dynamicMembersAttribute
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| A vendor specific attribute that can be used to determine all the members of a group. It is a string representing a group entry attribute name.  Default: “”
 |-
 |align="right"| memberAttribute
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| The group entry attribute that is used to determine which users belong to the group, it is a string representing a group entry attribute name.  Default: uniquemember
 |-
 |align="right"| memberSearchPattern
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| The search pattern for the Directory Server to use when looking for groups. it is a string value representing a group entry pattern.
 |-
 |align="right"| searchDIT
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|The Directory Information Tree path to search for groups. It is LDAP DN representing the “Groups” organizational unit. Example: “ou=groups,ou=system”
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups/metadataManagementGroup
 |style="border-style: solid; border-width: 1px"| Metadata management groups are special group entries within the Directory Server in which all member users share metadata document editor access.  All users belonging to a metadata management group have access to each other’s metadata.   Each <metadataManagementGroup> tag specifies the details about an existing metadata management group.  You may add to, modify or delete from this list as needed.  For each group definition, you can set the following properties:
@@ -785,7 +701,7 @@ The scheduler settings define the properties for Catalog synchronization and the
 |style="border-style: solid; border-width: 1px"|Catalog synchronization is a process that ensures that the Lucene indexing is synchronized with the resources’ metadata stored in the geoportal database.  The synchronizer will trigger the indexing of all approved or reviewed documents where indexes don’t exist. The <thread> element for the catalog synchronizer has a class value of "com.Esri.gpt.catalog.context.CatalogSynchronizer", which should not be changed. However, the ‘at’ value can be updated, as specified below. 
 |-
 |align="right"| class
-|style="border-style: solid; border-width: 1px"| Catalog synchronization (sync Lucene index with the database), value: com.esri.gpt.catalog.context.CatalogSynchronizer
+|style="border-style: solid; border-width: 1px"| Catalog synchronization (sync Lucene index with the database) class: com.esri.gpt.catalog.context.CatalogSynchronizer
 |-
 |align="right"| at
 |style="border-style: solid; border-width: 1px"| Specifies the start time for the lucene synchronizer to reindex approved documents from the geoportal database.
@@ -794,11 +710,12 @@ The scheduler settings define the properties for Catalog synchronization and the
 |style="border-style: solid; border-width: 1px"|The Index optimization is a process that rewrites the lucene index so searches can be performed faster.  If the lucene index is never optimized, then performance will deteriorate over time. The amount of time required to synchronize the lucene index and the catalog is related to the size of your metadata database. For example, if the catalog contains 3,000 records, it will synchronize much faster than if it contains 300,000 records. The <thread> element of the index optimizer has a class value of "com.Esri.gpt.catalog.lucene.LuceneIndexOptimizer", which should not be changed. However, the ‘at’ value can be updated, as specified below. 
 |-
 |align="right"| class
-|style="border-style: solid; border-width: 1px"| Index optimization, value: com.esri.gpt.catalog.lucene.LuceneIndexOptimizer
+|style="border-style: solid; border-width: 1px"| Index optimization class: com.esri.gpt.catalog.lucene.LuceneIndexOptimizer
 |-
 |align="right"| at
 |style="border-style: solid; border-width: 1px"| Specifies the start time for the optimizer to run.
-|-|colspan="2" style="border-style: solid; border-width: 1px"| '''Harvesting Protocols Settings'''
+|-
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Harvesting Protocols Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/protocols
 |-
