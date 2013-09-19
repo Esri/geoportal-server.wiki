@@ -113,46 +113,48 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| value
 |style="border-style: solid; border-width: 1px"| URL to the configured ontology service that contains the query. Note in the example, the threshold is set to 0.25; this can be made higher or lower depending on how you want users to expand results. A setting of 1.0 is the term itself (e.g., no Ontology Service is applied). Remove the threshold attribute in the URL if all related terms should be used. Example: "http://serverName/OntologyService/query?threshold=0.25&amp;term="
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog<br /> <code><parameter key="lucene.alwaysStoreXmlInIndex" value="false"/></code>
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter@key
+|-
+|align="right"| lucene.alwaysStoreXmlInIndex
 |style="border-style: solid; border-width: 1px"| true if the full document xml should be store within the index
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> <parameter key="lucene.force.isPartOf" value=""/> 
+|align="right"| lucene.force.isPartOf" value=""/> 
 |style="border-style: solid; border-width: 1px"| force all Lucene queries to have an isPartOf field equal to the supplied value
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.useSingleSearcher
+|align="right"| lucene.useSingleSearcher
 |style="border-style: solid; border-width: 1px"| true if a single Lucene searcher is preferred across all threads
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.useSingleWriter
+|align="right"| lucene.useSingleWriter
 |style="border-style: solid; border-width: 1px"| true if a single Lucene writer is preferred across all threads
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.useLocalWriter
+|align="right"| lucene.useLocalWriter
 |style="border-style: solid; border-width: 1px"| '''TODO'''
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.useRemoteWriter
+|align="right"| lucene.useRemoteWriter
 |style="border-style: solid; border-width: 1px"| true if documents should be indexed remotely
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> lucene.remoteWriterUrl
+|align="right"| lucene.remoteWriterUrl
 |style="border-style: solid; border-width: 1px"| the URL to be used when indexing documents remotely
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.index.enabled
+|align="right"| assertion.index.enabled
 |style="border-style: solid; border-width: 1px"| indicates if ratings and comments should be enabled, per [[Ratings and Comments for Search Results]]
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.index.location
+|align="right"| assertion.index.location
 |style="border-style: solid; border-width: 1px"| path to the folder that will hold the indexed comments and ratings. NOTE: This assertion.index.location should not be the same location as the lucene\indexLocation value. These indexes should not be deleted and should be on a file backup/restore plan. Example: c:/geoportal/lucene_assertion_index_location/catalog1
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.index.allowNonLocalResourceIds
+|align="right"| assertion.index.allowNonLocalResourceIds
 |style="border-style: solid; border-width: 1px"| if true, comments and ratings can be made about resources that do not exist in the local catalog
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.rating.enabled
+|align="right"| assertion.rating.enabled
 |style="border-style: solid; border-width: 1px"| allow users to rate resources
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.comment.enabled
+|align="right"| assertion.comment.enabled
 |style="border-style: solid; border-width: 1px"| allow users to leave comments for resources
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key			<br /> assertion.comment.maxLength
+|align="right"| assertion.comment.maxLength
 |style="border-style: solid; border-width: 1px"| maximum characters allowed for one comment
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> assertion.index.allowNonLocalResourceIds
+|align="right"| assertion.index.allowNonLocalResourceIds
 |style="border-style: solid; border-width: 1px"| if true, comments and ratings can be made about resources that do not exist in the local catalog	
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration'''
@@ -633,26 +635,24 @@ Default: “SHA”
 ```
 |style="border-style: solid; border-width: 1px"| Each <objectClass> child tag represents a mandatory class that must be part of a new entry when creating new users in the Directory Server.  You may add to, modify or delete from this list as needed.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap
 |-
 |style="border-style: solid; border-width: 1px"|
 ```
-<userAttributeMap>
-  <attribute key="username"     ldapName="uid"/>
-  <attribute key="password"     ldapName="userPassword"/>
-  <attribute key="email"        ldapName="mail"/>
-  <attribute key="firstName"    ldapName="givenName"/>
-  <attribute key="lastName"     ldapName="sn"/>
-  <attribute key="displayName"  ldapName="displayName"/>
-  <attribute key="organization" ldapName="o"/>
-  <attribute key="affiliation"  ldapName="businessCategory"/>
-  <attribute key="street"       ldapName="street"/>
-  <attribute key="city"         ldapName="l"/>
-  <attribute key="stateOrProv"  ldapName="st"/>
-  <attribute key="postalCode"   ldapName="postalCode"/>
-  <attribute key="country"      ldapName=""/>
-  <attribute key="phone"        ldapName="telephoneNumber"/>
-</userAttributeMap>
+<attribute key="username"     ldapName="uid"/>
+<attribute key="password"     ldapName="userPassword"/>
+<attribute key="email"        ldapName="mail"/>
+<attribute key="firstName"    ldapName="givenName"/>
+<attribute key="lastName"     ldapName="sn"/>
+<attribute key="displayName"  ldapName="displayName"/>
+<attribute key="organization" ldapName="o"/>
+<attribute key="affiliation"  ldapName="businessCategory"/>
+<attribute key="street"       ldapName="street"/>
+<attribute key="city"         ldapName="l"/>
+<attribute key="stateOrProv"  ldapName="st"/>
+<attribute key="postalCode"   ldapName="postalCode"/>
+<attribute key="country"      ldapName=""/>
+<attribute key="phone"        ldapName="telephoneNumber"/>
 ```
 |style="border-style: solid; border-width: 1px"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
@@ -721,86 +721,34 @@ The scheduler settings define the properties for Catalog synchronization and the
 |style="border-style: solid; border-width: 1px"| /gptConfig/protocols
 |-
 |align="right"| default
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| if true, the default configuration will be loaded first
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
 |-
 |align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|canonical name of the factory class for various protocols
+* URL: com.esri.gpt.control.webharvest.protocol.factories.ResourceProtocolFactory
+* ArcGIS: com.esri.gpt.control.webharvest.protocol.factories.ArcGISProtocolFactory
+* ArcIMS: com.esri.gpt.control.webharvest.protocol.factories.ArcImsProtocolFactory
+* OAI: com.esri.gpt.control.webharvest.protocol.factories.OaiProtocolFactory
+* WAF: com.esri.gpt.control.webharvest.protocol.factories.WafProtocolFactory
+* CSW: com.esri.gpt.control.webharvest.protocol.factories.CswProtocolFactory
+* THREDDS: com.esri.gpt.control.webharvest.protocol.factories.ThreddsProtocolFactory
+* ATOM: com.esri.gpt.control.webharvest.protocol.factories.AtomProtocolFactory
+* AGP2AGP: com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpProtocolFactory
+* AGP2AGP relaxed: com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpRelaxedProtocolFactory
 |-
 |align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|-
-|align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|-
-|align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|-
-|align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|-
-|align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|-
-|align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|-
-|align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|-
-|align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|-
-|align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
-|-
-|align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| resource key for various protocols in gpt.properties
+* URL: catalog.harvest.manage.edit.protocol.resource
+* ArcGIS: catalog.harvest.manage.edit.protocol.arcgis
+* ArcIMS: catalog.harvest.manage.edit.protocol.arcims
+* OAI: catalog.harvest.manage.edit.protocol.oai
+* WAF: catalog.harvest.manage.edit.protocol.waf
+* CSW: catalog.harvest.manage.edit.protocol.csw
+* THREDDS: catalog.harvest.manage.edit.protocol.thredds
+* ATOM: catalog.harvest.manage.edit.protocol.atom
+* AGP2AGP: catalog.harvest.manage.edit.protocol.agp2agp
+* AGP2AGP relaxed: catalog.harvest.manage.edit.protocol.agp2agp
 |-
 |}
