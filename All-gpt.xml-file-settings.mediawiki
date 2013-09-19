@@ -215,12 +215,17 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| class
 |style="border-style: solid; border-width: 1px"| location of the custom class to generate the output format
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy Settings'''
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy Settings''' <br />
+The metadataAccessPolicy settings specify information about what method to use for restricting access to metadata documents. For a description on the available policies, see [[How-to-Restrict-Access-to-Resources]]. Once you have decided which policy configuration you want for your geoportal instance, set the metadataAccessPolicy setting as below:
+
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy	
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy	
 |-		
 |align="right"| type
-|style="border-style: solid; border-width: 1px"| '''To do'''
+|style="border-style: solid; border-width: 1px"| The type of metadata access policy to employ in the geoportal, One of three:1.	Unrestricted, 2.	Public-protected, 3.	Restricted
+|-
+|align="right"| protectedGroupDN
+|style="border-style: solid; border-width: 1px"| Specifies the single LDAP group that can have “restricted” documents assigned to it.  This property is required if the type parameter as above is set to “public-protected”, It is a valid DN of an LDAP group.  Example: “cn=gpt_administrators,ou=groups,ou=system”
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map Settings''' <br /> The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google™.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site’s indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file’s inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
 |-
@@ -484,18 +489,18 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |style="border-style: solid; border-width: 1px"| Displayed during publisher login for editing a metadata record in an external XML editor
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter
-|style="border-style: solid; border-width: 1px"| If this section is enabled, 
+|style="border-style: solid; border-width: 1px"| The simpleAdapter settings specify the user account details for a single administrative user.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/account
 |-
 |align="right"| username
-|style="border-style: solid; border-width: 1px"| user name of the single user
+|style="border-style: solid; border-width: 1px"| The username for the single account.
 |-
 |align="right"| password
-|style="border-style: solid; border-width: 1px"| passowrd for the user
+|style="border-style: solid; border-width: 1px"| The password for the single account.
 |-
 |align="right"| encrypted
-|style="border-style: solid; border-width: 1px"| if the password are encrypted
+|style="border-style: solid; border-width: 1px"|Specifies whether the password value set in the password parameter is encrypted or not.  For instructions on encrypting your password, refer to [[Security-Concepts]] 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/roles/role
 |-
@@ -504,8 +509,11 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties
 |-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter
+|style="border-style: solid; border-width: 1px"| The ldapConnectionProperties settings determine the connection to the Directory Server.  If you chose to use LDAP authentication with your geoportal instance, set the properties according to the table below.  For properties not mentioned, leave the defaults already set in the file. IMPORTANT: Default values below are for an implementation using Apache Directory Server, OpenDS, or 389.  If you are using a different Directory Server provider, this section may need to be adjusted with values corresponding to your Directory Server software. For guidance with Microsoft Windows Active Directory, Oracle Internet Directory, or IBM Tivoli Directory Server, see [[Connecting-to-a-User-Directory]]. If you enabled the ldapAdapter, you will need to disable the simpleAdapter by commenting out the simpleAdapter section.
+|-
 |align="right"| providerURL
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| URL to the server on which the directory server management resides, and will include the port used for the LDAP connection. It can be any valid LDAP URL. i.e. ldap://machine:port. Common port numbers are 10389 or 19389 for Apache Directory Server, or 389 for Windows Active Directory.
 |-
 |align="right"| initialContextFactoryName
 |style="border-style: solid; border-width: 1px"| 
@@ -519,52 +527,56 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties/ldapServiceAccount
 |-
 |align="right"| securityPrincipal
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Username with which to connect to the Directory Server. Its a LDAP distinguished name.  Same value that was used to connect to the Directory Server, example:  “uid=admin,ou=system”
+ i
 |-
 |align="right"| securityCredentials
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Password with which to connect to the Directory Server, it is a string representing a password.  Same value that was used to connect to the Directory Server. Apache Directory Server default: “secret”
 |-
 |align="right"| encrypted
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Specifies whether the password value set in the securityCredentials parameter is encrypted or not.  For instructions on encrypting your password, refer to [[Security-Concepts]]
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/singleSignOn
+|style="border-style: solid; border-width: 1px"| The singleSignOn settings determine how the geoportal is to function when configured with single sign-on with other applications.  For more information about single sign-on for the geoportal, see  [[Single-Sign-On]] .
 |-
 |align="right"| active
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Whether single sign-on is enabled or not.
 |-
 |align="right"| credentialLocation
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| The mechanism for providing credentials, either “userPrincipal” which is a default Java mechanism.  Or a vendor specific value that comes in the http header (header.variablename)
 |-
 |align="right"| anonymousValue
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| The value that represents an anonymous user
 |-
 |align="right"| logoutOutcome
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| URL specifying where to redirect to on logout.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/selfCareSupport
+|style="border-style: solid; border-width: 1px"| The selfCareSupport settings contain information about the behaviors and functionalities of the geoportal with respects to user account.  Usually these settings are either all set to false, or all set to true:
 |-
 |align="right"| supportsLogin
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Allows a user to login to the geoportal. If False, no login link will be displayed.
 |-
 |align="right"| supportsLogout
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Allows a user to logout of the geoportal. If supportsLogin is true, it is recommended leaving supportsLogout set to true as well.
 |-
 |align="right"| supportsUserRegistration
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Whether users can register for accounts in the geoportal interface. If you don’t want users to be able to create new entries in your directory structure through the geoportal interface, then set this to False. This will disable the “Register” link in the geoportal interface.
 |-
 |align="right"| supportsUserProfileManagement
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Whether users can modify their profile information in the geoportal interface. If you don’t want users to be able to change their user information as managed by the directory server (such as email, name, phone number, etc.) through the geoportal interface, set this to False.
 |-
 |align="right"| supportsPasswordChange
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Whether users can modify their password in the geoportal interface.
 |-
 |align="right"| supportsPasswordRecovery
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Whether the “Forgot Password” functionality is active.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles
+|style="border-style: solid; border-width: 1px"|The roles settings establish the mapping between Directory Server groups, and the default Geoportal user roles.  
 |-
 |align="right"| authenticatedUserRequiresRole
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Whether each user of the geoportal has to be assigned to at least one role.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles/role
 |-
@@ -750,14 +762,16 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |style="border-style: solid; border-width: 1px"| 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups/metadataManagementGroup
+|style="border-style: solid; border-width: 1px"| Metadata management groups are special group entries within the Directory Server in which all member users share metadata document editor access.  All users belonging to a metadata management group have access to each other’s metadata.   Each <metadataManagementGroup> tag specifies the details about an existing metadata management group.  You may add to, modify or delete from this list as needed.  For each group definition, you can set the following properties:
 |-
 |align="right"| name
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| The name of the metadata management group, as it exists in the Directory Server
 |-
 |align="right"| groupDN
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Distinguished name of the metadata management group.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Index Optimization Schedule Settings'''
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Scheduler Settings''' <br />
+The scheduler settings define the properties for Catalog synchronization and the Index optimization.  It is important to consider your CatalogSynchronizer and LuceneIndexOptimizer thread time attributes. Make sure that these are not configured to start at the same time. 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/scheduler
 |-
@@ -768,14 +782,23 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |style="border-style: solid; border-width: 1px"| 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/scheduler/thread
+|style="border-style: solid; border-width: 1px"|Catalog synchronization is a process that ensures that the Lucene indexing is synchronized with the resources’ metadata stored in the geoportal database.  The synchronizer will trigger the indexing of all approved or reviewed documents where indexes don’t exist. The <thread> element for the catalog synchronizer has a class value of "com.Esri.gpt.catalog.context.CatalogSynchronizer", which should not be changed. However, the ‘at’ value can be updated, as specified below. 
 |-
 |align="right"| class
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Catalog synchronization (sync Lucene index with the database), value: com.esri.gpt.catalog.context.CatalogSynchronizer
 |-
 |align="right"| at
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Specifies the start time for the lucene synchronizer to reindex approved documents from the geoportal database.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Harvesting Protocols Settings'''
+|style="border-style: solid; border-width: 1px"| /gptConfig/scheduler/thread
+|style="border-style: solid; border-width: 1px"|The Index optimization is a process that rewrites the lucene index so searches can be performed faster.  If the lucene index is never optimized, then performance will deteriorate over time. The amount of time required to synchronize the lucene index and the catalog is related to the size of your metadata database. For example, if the catalog contains 3,000 records, it will synchronize much faster than if it contains 300,000 records. The <thread> element of the index optimizer has a class value of "com.Esri.gpt.catalog.lucene.LuceneIndexOptimizer", which should not be changed. However, the ‘at’ value can be updated, as specified below. 
+|-
+|align="right"| class
+|style="border-style: solid; border-width: 1px"| Index optimization, value: com.esri.gpt.catalog.lucene.LuceneIndexOptimizer
+|-
+|align="right"| at
+|style="border-style: solid; border-width: 1px"| Specifies the start time for the optimizer to run.
+|-|colspan="2" style="border-style: solid; border-width: 1px"| '''Harvesting Protocols Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/protocols
 |-
