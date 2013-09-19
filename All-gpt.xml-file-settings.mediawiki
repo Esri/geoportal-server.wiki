@@ -267,41 +267,45 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| flag for if synchronization is active at startup. Default: true. A value of ‘false’ will disable synchronization in the geoportal
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.queueEnabled
-|style="border-style: solid; border-width: 1px"|* flag to enable task queue. Default: current webharvester.active value. Note! its is not possible to set this flag to false if webharvester.active is true.
+|style="border-style: solid; border-width: 1px"|* flag to enable task queue. Default: current webharvester.active value. Note! it is not possible to set this flag to false if webharvester.active is true.
 * Allows users to queue a resource for synchronization even if the synchronization is not activated for the geoportal (webharvester.active =“false”). This allows for a segmented geoportal architecture where a separate geoportal instance manages all synchronization, and that geoportal synchronizes with the main geoportal instance.
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.poolsize
-|style="border-style: solid; border-width: 1px"| pool size of the Threads. Default: 4
+|style="border-style: solid; border-width: 1px"|* pool size of the Threads. Default: 4
+* The number of working threads that can run for synchronization.  Each thread will be a different synchronization process running concurrently.  Example:  if four threads are available and three registered resources are set to be synchronized at the same time, three threads will be used and one will be idle. If two more resources are registered for synchronizing while those three threads are running, one of the newly registered resources will begin to be synchronized while the other will be queued to synchronize as soon as a thread is available.  There is not a known limit to the number of threads the geoportal can accept and no cost if threads are sitting unused, but there is a limit to how many java can sustain.  The default number of threads is four.
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.autoSelectFrequency
-|style="border-style: solid; border-width: 1px"| Resources auto-selection frequency. Default: 1[HOUR]
+|style="border-style: solid; border-width: 1px"|* Resources auto-selection frequency. Default: 1[HOUR]
+* Autoselect is a background thread responsible for checking if there is anything eligible to synchronize, and tracks when the next time to synchronize should be.  The check is also activated if there is activity on the geoportal’s “Register resource on the network” interface. 
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.watchDogFrequency
-|style="border-style: solid; border-width: 1px"| Watch-dog activation frequency. Default: 1[MINUTE]
+|style="border-style: solid; border-width: 1px"|* Watch-dog activation frequency. Default: 1[MINUTE]
+* Similar to autoselect, except used in a load balancing scenario.  Checks if anything is cancelled while processing. 
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.baseContextPath
-|style="border-style: solid; border-width: 1px"| Base context path used inside email notifications. Default: none (no report link in the notification)
+|style="border-style: solid; border-width: 1px"|* Base context path used inside email notifications. Default: none (no report link in the notification)
+* The basecontextpath is most used in a load balanced scenario as an access URL so users can access the synchronization reports in a load balanced situation behind the firewall. 
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.maxRepRecords
-|style="border-style: solid; border-width: 1px"| Maximum number of records to report. Default: 10000. -1 to remove limit.
+|style="border-style: solid; border-width: 1px"| Maximum number of records to report in harvesting report. Default: 10000. -1 to remove limit.
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.maxRepErrors
-|style="border-style: solid; border-width: 1px"| Maximum number of errors to report. Default: 5000. -1 to remove limit
+|style="border-style: solid; border-width: 1px"| Maximum number of errors to report in harvesting report. Default: 5000. -1 to remove limit
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.resource.autoApprove
 |style="border-style: solid; border-width: 1px"| Autoapprove newly registered resources. Default: false
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.updateindex
-|style="border-style: solid; border-width: 1px"| Update the Lucene index following document publication. Default: true
+|style="border-style: solid; border-width: 1px"| Indicates if the Lucene index should be updated following document publication. Default: true
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.cleanup
-|style="border-style: solid; border-width: 1px"| Delete documents that no longer exist on the remote server. Default: true
+|style="border-style: solid; border-width: 1px"| Indicates if documents that no longer exist on the remote server should be deleted. Default: true
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.policy.class
 |style="border-style: solid; border-width: 1px"| Manages policy of the harvester; currently only manages how frequently enforce 'full harvest'. Default: com.esri.gpt.control.webharvest.engine.DefaultHarvestPolicy
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.policy.simple.frequency
-|style="border-style: solid; border-width: 1px"| frequency how often 'full harvest' should be enforced. For example, if the value is 3, every third harvest for a site will be a full harvest.
+|style="border-style: solid; border-width: 1px"| Frequency how often a 'full harvest' should be enforced. This means that deletes for ArcGIS Server services will happen only at Full Harvest. So if set to 3, those deletes will only happen at every third harvest of that ArcGIS Server repository.
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.agp2agp.maxItems
 |style="border-style: solid; border-width: 1px"| maximum number of items to harvest through Agp2Agp protocol.
