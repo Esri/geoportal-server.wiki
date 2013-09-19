@@ -653,7 +653,7 @@ Default: “SHA”
 		<attribute key="country"      ldapName=""/>
 		<attribute key="phone"        ldapName="telephoneNumber"/>
 	</userAttributeMap>
-```                
+```
 |style="border-style: solid; border-width: 1px"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups
