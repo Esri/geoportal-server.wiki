@@ -233,137 +233,137 @@ The metadataAccessPolicy settings specify information about what method to use f
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.baseUrl
+|align="right"|sitemap.baseUrl
 |style="border-style: solid; border-width: 1px"| the base URL for sitemap files, default = auto-generated, e.g. http://host:port/[contextPath]/sitemap
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.documentUrlPattern
+|align="right"|sitemap.documentUrlPattern
 |style="border-style: solid; border-width: 1px"| The default URL pattern referencing documents within a sitemap, {0} will be replaced with the document's UUID, default = /sitemap/document/{0}?f=html
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.documentUrlPattern.html 
+|align="right"|sitemap.documentUrlPattern.html 
 |style="border-style: solid; border-width: 1px"| The URL pattern referencing html within a sitemap
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.documentUrlPattern.htmlfragment
+|align="right"|sitemap.documentUrlPattern.htmlfragment
 |style="border-style: solid; border-width: 1px"| The URL pattern referencing html fragmemnt within a sitemap
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.documentUrlPattern.xml
+|align="right"|sitemap.documentUrlPattern.xml
 |style="border-style: solid; border-width: 1px"| The URL pattern referencing xml within a sitemap
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.documentUrlPattern.kml
+|align="right"|sitemap.documentUrlPattern.kml
 |style="border-style: solid; border-width: 1px"| The URL pattern referencing kml within a sitemap
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.urlsPerIndexFile
+|align="right"|sitemap.urlsPerIndexFile
 |style="border-style: solid; border-width: 1px"| the maximum number of sitemap files to be referenced within the sitemap index file (should not exceed 1000), default = 1000
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.urlsPerSitemapFile
+|align="right"|sitemap.urlsPerSitemapFile
 |style="border-style: solid; border-width: 1px"| the maximum number of documents to be referenced within an individual sitemap file (should not exceed 50000), default = 1000
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.namespaceUri
+|align="right"|sitemap.namespaceUri
 |style="border-style: solid; border-width: 1px"| the sitemap namespace URI, default = http://www.sitemaps.org/schemas/sitemap/0.9
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.changefreq
+|align="right"|sitemap.changefreq
 |style="border-style: solid; border-width: 1px"| the change frequency to be listed per document reference, hourly daily weekly monthly yearly , default = weekly
 |-
-|style="border-style: solid; border-width: 1px"|:: sitemap.priority
+|align="right"|sitemap.priority
 |style="border-style: solid; border-width: 1px"| the priority to be listed per document reference, 0.0 -> 1.0, default = none   
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Web Harvester Settings''' <br />The Web Harvester parameters settings are optional settings that define how synchronization is handled in the geoportal. Synchronization is the processes by which registered network resources are revisited by the geoportal to update the geoportal catalog with new resources, propagate updates to existing resources, and delete resources no longer found at the registered network source.  For more information, see the section on synchronization [[How to Publish Resources]]. Synchronization is configured to run automatically by default without further configuration required.  The synchronization parameters in the gpt.xml are optional configurations. If you do not change these settings, synchronization will automatically run when you deploy your geoportal, and no additional configuration is required.  The Web Harvester parameter settings are described in the table below.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-		
-|style="border-style: solid; border-width: 1px"|:: webharvester.active
+|align="right"|webharvester.active
 |style="border-style: solid; border-width: 1px"| flag for if synchronization is active at startup. Default: true. A value of ‘false’ will disable synchronization in the geoportal
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.queueEnabled
+|align="right"|webharvester.queueEnabled
 |style="border-style: solid; border-width: 1px"|* flag to enable task queue. Default: current webharvester.active value. Note! it is not possible to set this flag to false if webharvester.active is true.
 * Allows users to queue a resource for synchronization even if the synchronization is not activated for the geoportal (webharvester.active =“false”). This allows for a segmented geoportal architecture where a separate geoportal instance manages all synchronization, and that geoportal synchronizes with the main geoportal instance.
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.poolsize
+|align="right"|webharvester.poolsize
 |style="border-style: solid; border-width: 1px"|* pool size of the Threads. Default: 4
 * The number of working threads that can run for synchronization.  Each thread will be a different synchronization process running concurrently.  Example:  if four threads are available and three registered resources are set to be synchronized at the same time, three threads will be used and one will be idle. If two more resources are registered for synchronizing while those three threads are running, one of the newly registered resources will begin to be synchronized while the other will be queued to synchronize as soon as a thread is available.  There is not a known limit to the number of threads the geoportal can accept and no cost if threads are sitting unused, but there is a limit to how many java can sustain.  The default number of threads is four.
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.autoSelectFrequency
+|align="right"|webharvester.autoSelectFrequency
 |style="border-style: solid; border-width: 1px"|* Resources auto-selection frequency. Default: 1[HOUR]
 * Autoselect is a background thread responsible for checking if there is anything eligible to synchronize, and tracks when the next time to synchronize should be.  The check is also activated if there is activity on the geoportal’s “Register resource on the network” interface. 
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.watchDogFrequency
+|align="right"|webharvester.watchDogFrequency
 |style="border-style: solid; border-width: 1px"|* Watch-dog activation frequency. Default: 1[MINUTE]
 * Similar to autoselect, except used in a load balancing scenario.  Checks if anything is cancelled while processing. 
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.baseContextPath
+|align="right"|webharvester.baseContextPath
 |style="border-style: solid; border-width: 1px"|* Base context path used inside email notifications. Default: none (no report link in the notification)
 * The basecontextpath is most used in a load balanced scenario as an access URL so users can access the synchronization reports in a load balanced situation behind the firewall. 
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.maxRepRecords
+|align="right"|webharvester.maxRepRecords
 |style="border-style: solid; border-width: 1px"|Maximum number of records to report in harvesting report. Default: 10000. -1 to remove limit.
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.maxRepErrors
+|align="right"|webharvester.maxRepErrors
 |style="border-style: solid; border-width: 1px"|Maximum number of errors to report in harvesting report. Default: 5000. -1 to remove limit
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.resource.autoApprove
+|align="right"|webharvester.resource.autoApprove
 |style="border-style: solid; border-width: 1px"|Autoapprove newly registered resources. Default: false
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.updateindex
+|align="right"|webharvester.updateindex
 |style="border-style: solid; border-width: 1px"|Indicates if the Lucene index should be updated following document publication. Default: true
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.cleanup
+|align="right"|webharvester.cleanup
 |style="border-style: solid; border-width: 1px"|Indicates if documents that no longer exist on the remote server should be deleted. Default: true
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.policy.class
+|align="right"|webharvester.policy.class
 |style="border-style: solid; border-width: 1px"|Manages policy of the harvester; currently only manages how frequently enforce 'full harvest'. Default: com.esri.gpt.control.webharvest.engine.DefaultHarvestPolicy
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.policy.simple.frequency
+|align="right"|webharvester.policy.simple.frequency
 |style="border-style: solid; border-width: 1px"|Frequency how often a 'full harvest' should be enforced. This means that deletes for ArcGIS Server services will happen only at Full Harvest. So if set to 3, those deletes will only happen at every third harvest of that ArcGIS Server repository.
 |-
-|style="border-style: solid; border-width: 1px"|:: webharvester.agp2agp.maxItems
+|align="right"|webharvester.agp2agp.maxItems
 |style="border-style: solid; border-width: 1px"|Maximum number of items to harvest through Agp2Agp protocol.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Additional Settings'''
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
-|style="border-style: solid; border-width: 1px"|:: catalog.enableEditForAllPubMethods
+|align="right"|catalog.enableEditForAllPubMethods
 |style="border-style: solid; border-width: 1px"|True if document editing should be enabled for all publication methods, false if only documents created by the editor should be editable. See [[Online form editing for all publication methods]] for details.
 |-
-|style="border-style: solid; border-width: 1px"|:: catalog.admin.allowApplyToAll
+|align="right"|catalog.admin.allowApplyToAll
 |style="border-style: solid; border-width: 1px"|Indicates if an administrator should be able to apply an action to all matching records.
 |-
-|style="border-style: solid; border-width: 1px"|:: catalog.useCollections
+|align="right"|catalog.useCollections
 |style="border-style: solid; border-width: 1px"|Enables collections, see [[Collections]] 
 |-
-|style="border-style: solid; border-width: 1px"|:: database.isCaseSensitive
+|align="right"|database.isCaseSensitive
 |style="border-style: solid; border-width: 1px"|True if the database is case sensitive (set this to false for MySQL). 
 |-
-|style="border-style: solid; border-width: 1px"|:: publicationRequest.autoApprove
+|align="right"|publicationRequest.autoApprove
 |style="border-style: solid; border-width: 1px"|True if newly published documents should be approved by default.
 |-
-|style="border-style: solid; border-width: 1px"|:: spatialRelevance.ranking.maxDoc
+|align="right"|spatialRelevance.ranking.maxDoc
 |style="border-style: solid; border-width: 1px"|Turn spatial relevance ranking off when the catalog exceeds the supplied  maximum document number. 
 |-
-|style="border-style: solid; border-width: 1px"|:: rssProviderUrl
+|align="right"|rssProviderUrl
 |style="border-style: solid; border-width: 1px"|URL to include as the provider within RSS responses.	
 |-
-|style="border-style: solid; border-width: 1px"|:: reverseProxy.baseContextPath
+|align="right"|reverseProxy.baseContextPath
 |style="border-style: solid; border-width: 1px"|The URL prefix to use when the application is deployed behind a   reverse proxy (e.g., http://somehost/geoportal), generating full callback URLs.
 |-
-|style="border-style: solid; border-width: 1px"|:: RestServlet.printXml.stripStyleSheets
+|align="right"|RestServlet.printXml.stripStyleSheets
 |style="border-style: solid; border-width: 1px"|True if references to XSLs and DOCTYPEs should be stripped from document XMLs when requesting the full XML from the REST end-point. 
 |-
-|style="border-style: solid; border-width: 1px"|:: Administration.viewMetadata.stripStyleSheets
+|align="right"|Administration.viewMetadata.stripStyleSheets
 |style="border-style: solid; border-width: 1px"|True if references to XSLs and DOCTYPEs should be stripped from document XMLs when requesting a full XML view from the administration page. 
 |-
-|style="border-style: solid; border-width: 1px"|:: httpClientRequest.connectionTimeout
+|align="right"|httpClientRequest.connectionTimeout
 |style="border-style: solid; border-width: 1px"|* Response timeout for HTTP requests to the remote endpoints using Apache HTTP client. If no value is provided, the default value is infinitive.
 * Possible values:  If no unit is given, number of milliseconds, SECOND] – number of seconds, [MINUTE] – number of minutes, [HOUR] – number of hours
 |-
-|style="border-style: solid; border-width: 1px"|:: httpClientRequest.responseTimeout
+|align="right"|httpClientRequest.responseTimeout
 |style="border-style: solid; border-width: 1px"|* Response timeout for HTTP requests to the remote endpoints using Apache HTTP client. If no value is provided, the default value is infinitive.
 * Possible values (if no unit is given, number of milliseconds), [SECOND] – number of seconds, [MINUTE] – number of minutes, [HOUR] – number of hours
 * Default value=2[MINUTE]
 |-
-|style="border-style: solid; border-width: 1px"|:: httpClient.alwaysClose
+|align="right"|httpClient.alwaysClose
 |style="border-style: solid; border-width: 1px"|Forces to always close socket connection for requests to the remote endpoints using Apache HTTP client.	Default: false.       
 |-
-|style="border-style: solid; border-width: 1px"|:: resourceLinkBuilder.preview.filter
+|align="right"|resourceLinkBuilder.preview.filter
 |style="border-style: solid; border-width: 1px"|* regular expression disabling ‘preview’ link on search result for all records having resource URL matching template, see [[Configure-Previewable-Filetypes]]. 
 * Default: do not show preview for ftp, ftps, zip, e00, lpk, pkinfo, gz, tgz, tar, rar, shp dbf, xls, dwg, dxf, dgn, mxd, lyr, nmf, f=lyr, f=nmf, globeserver, gpserver, geocodeserver, geometryserver, networkserver, geodataserver, service=wfs, wfsserver, service=wcs, wcsserver, service=csw, cswserver URLs
 |-
@@ -371,13 +371,13 @@ The metadataAccessPolicy settings specify information about what method to use f
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
-|style="border-style: solid; border-width: 1px"|:: ldap.identity.manage.userRoleEnabled
+|align="right"|ldap.identity.manage.userRoleEnabled
 |style="border-style: solid; border-width: 1px"|Used to enable managing LDAP user roles using the geoportal ‘User’ option in the Administrative interface, see [[User Management Interface]]. Default: true, indicating that yes you want to enable the management of users roles through the geoportal interface. 
 |-
-|style="border-style: solid; border-width: 1px"|:: ldap.identity.restrictToConfiguredRoles
+|align="right"|ldap.identity.restrictToConfiguredRoles
 |style="border-style: solid; border-width: 1px"|Restricts managing user roles to roles configured in geoportal. Default: true, indicating that only roles configured in the <ldapAdapter> <groups> settings in gpt.xml will be available for administering through the geoportal interface.
 |-
-|style="border-style: solid; border-width: 1px"|:: ldap.identity.search.maxResults
+|align="right"|ldap.identity.search.maxResults
 |style="border-style: solid; border-width: 1px"|Restricts the number of matches for a group when the geoportal queries an LDAP structure for users. Integer value. Default: 1000
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Service Checker Settings''' <br />
@@ -385,16 +385,16 @@ These settings connect FGDC Service Checker services to monitor registered live 
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
-|style="border-style: solid; border-width: 1px"|:: servicechecker.enabled
+|align="right"|servicechecker.enabled
 |style="border-style: solid; border-width: 1px"| enables or disables service checker functionality. Default: false
 |-
-|style="border-style: solid; border-width: 1px"|:: servicechecker.token
+|align="right"|servicechecker.token
 |style="border-style: solid; border-width: 1px"| service checker token. Contact FGDC.GOV to obtain token for your specific deployment.
 |-
-|style="border-style: solid; border-width: 1px"|:: servicechecker.checkUrl
+|align="right"|servicechecker.checkUrl
 |style="border-style: solid; border-width: 1px"| service checker URL
 |-
-|style="border-style: solid; border-width: 1px"|:: servicechecker.infoUrl
+|align="right"|servicechecker.infoUrl
 |style="border-style: solid; border-width: 1px"| service info URL
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Cart Settings''' <br />
@@ -402,20 +402,20 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
-|style="border-style: solid; border-width: 1px"|:: catalog.cart.enabled
+|align="right"|catalog.cart.enabled
 |style="border-style: solid; border-width: 1px"|Enables or disables the cart. Default: false
 |-
-|style="border-style: solid; border-width: 1px"|:: catalog.cart.maxItems
+|align="right"|catalog.cart.maxItems
 |style="border-style: solid; border-width: 1px"|Maximum number of items in the cart. Integer value. Default: 10
 |-
-|style="border-style: solid; border-width: 1px"|:: catalog.cart.processor
+|align="right"|catalog.cart.processor
 |style="border-style: solid; border-width: 1px"|The Java class used to process items.  Default: none, but can use com.esri.gpt.control.cart.ZipXmls per sample.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''DCAT Settings'''
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
-|style="border-style: solid; border-width: 1px"|:: dcat.mappings
+|align="right"|dcat.mappings
 |style="border-style: solid; border-width: 1px"|Mapping file to map dcat fields to lucene index fields
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Data Download Settings''' <br />
@@ -509,8 +509,7 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| Roles assigned to the user, possible values are gptRegisteredUser, gptPublisher, gptAdministrator.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter <br />
-/ldapConnectionProperties
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter
 |style="border-style: solid; border-width: 1px"| The ldapConnectionProperties settings determine the connection to the Directory Server.  If you chose to use LDAP authentication with your geoportal instance, set the properties according to the table below.  For properties not mentioned, leave the defaults already set in the file. IMPORTANT: Default values below are for an implementation using Apache Directory Server, OpenDS, or 389.  If you are using a different Directory Server provider, this section may need to be adjusted with values corresponding to your Directory Server software. For guidance with Microsoft Windows Active Directory, Oracle Internet Directory, or IBM Tivoli Directory Server, see [[Connecting-to-a-User-Directory]]. If you enabled the ldapAdapter, you will need to disable the simpleAdapter by commenting out the simpleAdapter section.
@@ -527,8 +526,7 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |align="right"| securityProtocol
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter <br />
-/ldapConnectionProperties/ldapServiceAccount
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties/ldapServiceAccount
 |-
 |align="right"| securityPrincipal
 |style="border-style: solid; border-width: 1px"| Username with which to connect to the Directory Server. Its a LDAP distinguished name.  Same value that was used to connect to the Directory Server, example:  “uid=admin,ou=system”
@@ -623,8 +621,7 @@ Default: “SHA”
 |align="right"| searchDIT
 |style="border-style: solid; border-width: 1px"| The path in the Directory Information Tree to search for users. LDAP DN representing the “Users” organizational unit entry. Example: ou=users,ou=system
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users <br />
-/requiredObjectClasses
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/requiredObjectClasses
 |-
 |style="border-style: solid; border-width: 1px"|
 ```
@@ -635,8 +632,7 @@ Default: “SHA”
 ```
 |style="border-style: solid; border-width: 1px"| Each <objectClass> child tag represents a mandatory class that must be part of a new entry when creating new users in the Directory Server.  You may add to, modify or delete from this list as needed.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter <br />
-/users/userAttributeMap/attribute
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
 |-
 |style="border-style: solid; border-width: 1px"|
 ```
