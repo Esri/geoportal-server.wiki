@@ -6,7 +6,7 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 !style="border-style: solid; border-width: 1px"| Element Xpath and Attribute Name
 !style="border-style: solid; border-width: 1px"| Description
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Database reference configuration'''
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Database Reference Settings'''
 |-
 |colspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/databaseReference 
 |style="border-style: solid; border-width: 1px"| This section defines the database reference geoportal server uses.
@@ -17,7 +17,7 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 |align="right"| jndiName
 |style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Mail server configuration''' 
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Mail Server Settings''' 
 |-
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/mail 
 |style="border-style: solid; border-width: 1px"| This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
@@ -47,7 +47,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| encrypted
 |style="border-style: solid; border-width: 1px"| "true" or "false" (indicates if this password is encrypted)
 |-
-|style="border-style: solid; border-width: 1px"| '''Interactive map configuration'''
+|style="border-style: solid; border-width: 1px"| '''Interactive Map Settings'''
 |style="border-style: solid; border-width: 1px"|Base map configuration - used in search page, preview, details page, metadata editor - see [url:https://github.com/Esri/geoportal-server/wiki/Search-Map#wiki-Changing_the_Search_Map_Service] for more info.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/interactiveMap 
@@ -79,7 +79,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| gptTablePrefix
 |style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Lucene configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Lucene Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene
 |-
@@ -155,7 +155,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> assertion.index.allowNonLocalResourceIds
 |style="border-style: solid; border-width: 1px"| if true, comments and ratings can be made about resources that do not exist in the local catalog	
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration'''
 |-
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer			
 |style="border-style: solid; border-width: 1px"| Optional configuration for integrating a map viewer with your geoportal. Uncomment the mapViewer section and configure as described in [[Map Viewer]]
@@ -168,7 +168,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| className
 |style="border-style: solid; border-width: 1px"| class name of the map viewer instance, e.g., for Flex example is com.esri.gpt.catalog.search.MapViewerFlex, for ArcGIS Online or Portal for ArcGIS viewer, use com.esri.gpt.catalog.search.MapViewerAgsPortal. 
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Search configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Search Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search	
 |-
@@ -215,14 +215,14 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| class
 |style="border-style: solid; border-width: 1px"| location of the custom class to generate the output format
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy configuration'''
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy Settings'''
 |-
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy	
 |-		
 |align="right"| type
 |style="border-style: solid; border-width: 1px"| '''To do'''
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map configuration''' <br /> The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google™.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site’s indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file’s inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map Settings''' <br /> The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google™.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site’s indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file’s inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	
 |-
@@ -259,7 +259,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"|:: sitemap.priority
 |style="border-style: solid; border-width: 1px"| the priority to be listed per document reference, 0.0 -> 1.0, default = none   
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Web harvester configuration''' <br />The Web Harvester parameters settings are optional settings that define how synchronization is handled in the geoportal. Synchronization is the processes by which registered network resources are revisited by the geoportal to update the geoportal catalog with new resources, propagate updates to existing resources, and delete resources no longer found at the registered network source.  For more information, see the section on synchronization [[How to Publish Resources]]. Synchronization is configured to run automatically by default without further configuration required.  The synchronization parameters in the gpt.xml are optional configurations. If you do not change these settings, synchronization will automatically run when you deploy your geoportal, and no additional configuration is required.  The Web Harvester parameter settings are described in the table below.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Web Harvester Settings''' <br />The Web Harvester parameters settings are optional settings that define how synchronization is handled in the geoportal. Synchronization is the processes by which registered network resources are revisited by the geoportal to update the geoportal catalog with new resources, propagate updates to existing resources, and delete resources no longer found at the registered network source.  For more information, see the section on synchronization [[How to Publish Resources]]. Synchronization is configured to run automatically by default without further configuration required.  The synchronization parameters in the gpt.xml are optional configurations. If you do not change these settings, synchronization will automatically run when you deploy your geoportal, and no additional configuration is required.  The Web Harvester parameter settings are described in the table below.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-		
@@ -310,7 +310,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"|:: webharvester.agp2agp.maxItems
 |style="border-style: solid; border-width: 1px"|Maximum number of items to harvest through Agp2Agp protocol.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Additional configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Additional Settings'''
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
@@ -357,21 +357,23 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"|Forces to always close socket connection for requests to the remote endpoints using Apache HTTP client.	Default: false.       
 |-
 |style="border-style: solid; border-width: 1px"|:: resourceLinkBuilder.preview.filter
-|style="border-style: solid; border-width: 1px"|* regular expression disabling ‘preview’ link on search result for all records having resource URL matching template. 
+|style="border-style: solid; border-width: 1px"|* regular expression disabling ‘preview’ link on search result for all records having resource URL matching template, see [[Configure-Previewable-Filetypes]]. 
 * Default: do not show preview for ftp, ftps, zip, e00, lpk, pkinfo, gz, tgz, tar, rar, shp dbf, xls, dwg, dxf, dgn, mxd, lyr, nmf, f=lyr, f=nmf, globeserver, gpserver, geocodeserver, geometryserver, networkserver, geodataserver, service=wfs, wfsserver, service=wcs, wcsserver, service=csw, cswserver URLs
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''LDAP configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''User Role Settings'''
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> ldap.identity.manage.userRoleEnabled
-|style="border-style: solid; border-width: 1px"| 
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> ldap.identity.restrictToConfiguredRoles
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: ldap.identity.manage.userRoleEnabled
+|style="border-style: solid; border-width: 1px"|Used to enable managing LDAP user roles using the geoportal ‘User’ option in the Administrative interface, see [[User Management Interface]]. Default: true, indicating that yes you want to enable the management of users roles through the geoportal interface. 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> ldap.identity.search.maxResults
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: ldap.identity.restrictToConfiguredRoles
+|style="border-style: solid; border-width: 1px"|Restricts managing user roles to roles configured in geoportal. Default: true, indicating that only roles configured in the <ldapAdapter> <groups> settings in gpt.xml will be available for administering through the geoportal interface.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Service checker configuration''' <br />.
+|style="border-style: solid; border-width: 1px"|:: ldap.identity.search.maxResults
+|style="border-style: solid; border-width: 1px"|Restricts the number of matches for a group when the geoportal queries an LDAP structure for users. Integer value. Default: 1000
+|-
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Service Checker Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> servicechecker.enabled
 |style="border-style: solid; border-width: 1px"| 
@@ -385,7 +387,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> servicechecker.infoUrl
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Cart configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Cart Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> catalog.cart.enabled
 |style="border-style: solid; border-width: 1px"| 
@@ -396,12 +398,12 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> catalog.cart.processor
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''DCAT configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''DCAT Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> dcat.mappings
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Data download configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Data Download Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData	
 |-	
@@ -458,7 +460,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| resKey
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Identity management configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Identity Management Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity
 |-
@@ -739,7 +741,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| groupDN
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''index optimization scheduling configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Index Optimization Schedule Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/scheduler
 |-
@@ -757,7 +759,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| at
 |style="border-style: solid; border-width: 1px"| 
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Harvesting protocols configuration''' <br />.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Harvesting Protocols Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/protocols
 |-
