@@ -312,46 +312,48 @@ receive feedback user submitted, and is the email address from whom email is sen
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Additional configuration''' <br />.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> catalog.enableEditForAllPubMethods
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
+|-
+|style="border-style: solid; border-width: 1px"|:: catalog.enableEditForAllPubMethods
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> catalog.admin.allowApplyToAll
+|style="border-style: solid; border-width: 1px"|:: catalog.admin.allowApplyToAll
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> catalog.useCollections
+|style="border-style: solid; border-width: 1px"|:: catalog.useCollections
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> database.isCaseSensitive
+|style="border-style: solid; border-width: 1px"|:: database.isCaseSensitive
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> publicationRequest.autoApprove
+|style="border-style: solid; border-width: 1px"|:: publicationRequest.autoApprove
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> spatialRelevance.ranking.maxDoc
+|style="border-style: solid; border-width: 1px"|:: spatialRelevance.ranking.maxDoc
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> rssProviderUrl
+|style="border-style: solid; border-width: 1px"|:: rssProviderUrl
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> reverseProxy.baseContextPath
+|style="border-style: solid; border-width: 1px"|:: reverseProxy.baseContextPath
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> RestServlet.printXml.stripStyleSheets
+|style="border-style: solid; border-width: 1px"|:: RestServlet.printXml.stripStyleSheets
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> Administration.viewMetadata.stripStyleSheets
+|style="border-style: solid; border-width: 1px"|:: Administration.viewMetadata.stripStyleSheets
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> httpClientRequest.connectionTimeout
+|style="border-style: solid; border-width: 1px"|:: httpClientRequest.connectionTimeout
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> httpClientRequest.responseTimeout
+|style="border-style: solid; border-width: 1px"|:: httpClientRequest.responseTimeout
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> httpClient.alwaysClose
+|style="border-style: solid; border-width: 1px"|:: httpClient.alwaysClose
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> resourceLinkBuilder.preview.filter
+|style="border-style: solid; border-width: 1px"|:: resourceLinkBuilder.preview.filter
 |style="border-style: solid; border-width: 1px"| 
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''LDAP configuration''' <br />.
