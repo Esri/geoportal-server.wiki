@@ -287,74 +287,78 @@ receive feedback user submitted, and is the email address from whom email is sen
 * The basecontextpath is most used in a load balanced scenario as an access URL so users can access the synchronization reports in a load balanced situation behind the firewall. 
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.maxRepRecords
-|style="border-style: solid; border-width: 1px"| Maximum number of records to report in harvesting report. Default: 10000. -1 to remove limit.
+|style="border-style: solid; border-width: 1px"|Maximum number of records to report in harvesting report. Default: 10000. -1 to remove limit.
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.maxRepErrors
-|style="border-style: solid; border-width: 1px"| Maximum number of errors to report in harvesting report. Default: 5000. -1 to remove limit
+|style="border-style: solid; border-width: 1px"|Maximum number of errors to report in harvesting report. Default: 5000. -1 to remove limit
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.resource.autoApprove
-|style="border-style: solid; border-width: 1px"| Autoapprove newly registered resources. Default: false
+|style="border-style: solid; border-width: 1px"|Autoapprove newly registered resources. Default: false
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.updateindex
-|style="border-style: solid; border-width: 1px"| Indicates if the Lucene index should be updated following document publication. Default: true
+|style="border-style: solid; border-width: 1px"|Indicates if the Lucene index should be updated following document publication. Default: true
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.cleanup
-|style="border-style: solid; border-width: 1px"| Indicates if documents that no longer exist on the remote server should be deleted. Default: true
+|style="border-style: solid; border-width: 1px"|Indicates if documents that no longer exist on the remote server should be deleted. Default: true
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.policy.class
-|style="border-style: solid; border-width: 1px"| Manages policy of the harvester; currently only manages how frequently enforce 'full harvest'. Default: com.esri.gpt.control.webharvest.engine.DefaultHarvestPolicy
+|style="border-style: solid; border-width: 1px"|Manages policy of the harvester; currently only manages how frequently enforce 'full harvest'. Default: com.esri.gpt.control.webharvest.engine.DefaultHarvestPolicy
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.policy.simple.frequency
-|style="border-style: solid; border-width: 1px"| Frequency how often a 'full harvest' should be enforced. This means that deletes for ArcGIS Server services will happen only at Full Harvest. So if set to 3, those deletes will only happen at every third harvest of that ArcGIS Server repository.
+|style="border-style: solid; border-width: 1px"|Frequency how often a 'full harvest' should be enforced. This means that deletes for ArcGIS Server services will happen only at Full Harvest. So if set to 3, those deletes will only happen at every third harvest of that ArcGIS Server repository.
 |-
 |style="border-style: solid; border-width: 1px"|:: webharvester.agp2agp.maxItems
-|style="border-style: solid; border-width: 1px"| maximum number of items to harvest through Agp2Agp protocol.
+|style="border-style: solid; border-width: 1px"|Maximum number of items to harvest through Agp2Agp protocol.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Additional configuration''' <br />.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
 |style="border-style: solid; border-width: 1px"|:: catalog.enableEditForAllPubMethods
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|True if document editing should be enabled for all publication methods, false if only documents created by the editor should be editable. See [[Online form editing for all publication methods]] for details.
 |-
 |style="border-style: solid; border-width: 1px"|:: catalog.admin.allowApplyToAll
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|Indicates if an administrator should be able to apply an action to all matching records.
 |-
 |style="border-style: solid; border-width: 1px"|:: catalog.useCollections
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|Enables collections, see [[Collections]] 
 |-
 |style="border-style: solid; border-width: 1px"|:: database.isCaseSensitive
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|True if the database is case sensitive (set this to false for MySQL). 
 |-
 |style="border-style: solid; border-width: 1px"|:: publicationRequest.autoApprove
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|True if newly published documents should be approved by default.
 |-
 |style="border-style: solid; border-width: 1px"|:: spatialRelevance.ranking.maxDoc
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|Turn spatial relevance ranking off when the catalog exceeds the supplied  maximum document number. 
 |-
 |style="border-style: solid; border-width: 1px"|:: rssProviderUrl
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|URL to include as the provider within RSS responses.	
 |-
 |style="border-style: solid; border-width: 1px"|:: reverseProxy.baseContextPath
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|The URL prefix to use when the application is deployed behind a   reverse proxy (e.g., http://somehost/geoportal), generating full callback URLs.
 |-
 |style="border-style: solid; border-width: 1px"|:: RestServlet.printXml.stripStyleSheets
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|True if references to XSLs and DOCTYPEs should be stripped from document XMLs when requesting the full XML from the REST end-point. 
 |-
 |style="border-style: solid; border-width: 1px"|:: Administration.viewMetadata.stripStyleSheets
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|True if references to XSLs and DOCTYPEs should be stripped from document XMLs when requesting a full XML view from the administration page. 
 |-
 |style="border-style: solid; border-width: 1px"|:: httpClientRequest.connectionTimeout
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|* Response timeout for HTTP requests to the remote endpoints using Apache HTTP client. If no value is provided, the default value is infinitive.
+* Possible values:  If no unit is given, number of milliseconds, SECOND] – number of seconds, [MINUTE] – number of minutes, [HOUR] – number of hours
 |-
 |style="border-style: solid; border-width: 1px"|:: httpClientRequest.responseTimeout
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|* Response timeout for HTTP requests to the remote endpoints using Apache HTTP client. If no value is provided, the default value is infinitive.
+* Possible values (if no unit is given, number of milliseconds), [SECOND] – number of seconds, [MINUTE] – number of minutes, [HOUR] – number of hours
+* Default value=2[MINUTE]
 |-
 |style="border-style: solid; border-width: 1px"|:: httpClient.alwaysClose
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|Forces to always close socket connection for requests to the remote endpoints using Apache HTTP client.	Default: false.       
 |-
 |style="border-style: solid; border-width: 1px"|:: resourceLinkBuilder.preview.filter
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|* regular expression disabling ‘preview’ link on search result for all records having resource URL matching template. 
+* Default: do not show preview for ftp, ftps, zip, e00, lpk, pkinfo, gz, tgz, tar, rar, shp dbf, xls, dwg, dxf, dgn, mxd, lyr, nmf, f=lyr, f=nmf, globeserver, gpserver, geocodeserver, geometryserver, networkserver, geodataserver, service=wfs, wfsserver, service=wcs, wcsserver, service=csw, cswserver URLs
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''LDAP configuration''' <br />.
 |-
