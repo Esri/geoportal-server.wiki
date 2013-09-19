@@ -637,22 +637,22 @@ Default: “SHA”
 |-
 |style="border-style: solid; border-width: 1px"|
 ```
-	<userAttributeMap>
-		<attribute key="username"     ldapName="uid"/>
-		<attribute key="password"     ldapName="userPassword"/>
-		<attribute key="email"        ldapName="mail"/>
-		<attribute key="firstName"    ldapName="givenName"/>
-		<attribute key="lastName"     ldapName="sn"/>
-		<attribute key="displayName"  ldapName="displayName"/>
-		<attribute key="organization" ldapName="o"/>
-		<attribute key="affiliation"  ldapName="businessCategory"/>
-		<attribute key="street"       ldapName="street"/>
-		<attribute key="city"         ldapName="l"/>
-		<attribute key="stateOrProv"  ldapName="st"/>
-		<attribute key="postalCode"   ldapName="postalCode"/>
-		<attribute key="country"      ldapName=""/>
-		<attribute key="phone"        ldapName="telephoneNumber"/>
-	</userAttributeMap>
+<userAttributeMap>
+	<attribute key="username"     ldapName="uid"/>
+	<attribute key="password"     ldapName="userPassword"/>
+	<attribute key="email"        ldapName="mail"/>
+	<attribute key="firstName"    ldapName="givenName"/>
+	<attribute key="lastName"     ldapName="sn"/>
+	<attribute key="displayName"  ldapName="displayName"/>
+	<attribute key="organization" ldapName="o"/>
+	<attribute key="affiliation"  ldapName="businessCategory"/>
+	<attribute key="street"       ldapName="street"/>
+	<attribute key="city"         ldapName="l"/>
+	<attribute key="stateOrProv"  ldapName="st"/>
+	<attribute key="postalCode"   ldapName="postalCode"/>
+	<attribute key="country"      ldapName=""/>
+	<attribute key="phone"        ldapName="telephoneNumber"/>
+</userAttributeMap>
 ```
 |style="border-style: solid; border-width: 1px"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
