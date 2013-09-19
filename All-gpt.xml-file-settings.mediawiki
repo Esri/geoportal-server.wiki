@@ -411,7 +411,7 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 |style="border-style: solid; border-width: 1px"|:: dcat.mappings
 |style="border-style: solid; border-width: 1px"|Mapping file to map dcat fields to lucene index fields
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Data Download Settings''' </br />
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Data Download Settings''' <br />
 The downloadData settings specify information about the default map service and its corresponding geoprocessing service that is used by the Data Download functionality.  Configuring Data Download is a customization and is not required for the functioning of the geoportal. For information on how to configure the Data Download function, see [[DataDownload-Tab]].  By default, the taskURL and mapServiceURL are left blank and the download tab will not appear in the geoportal interface.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData	
