@@ -373,30 +373,36 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"|:: ldap.identity.search.maxResults
 |style="border-style: solid; border-width: 1px"|Restricts the number of matches for a group when the geoportal queries an LDAP structure for users. Integer value. Default: 1000
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Service Checker Settings'''
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Service Checker Settings''' <br />
+These settings connect FGDC Service Checker services to monitor registered live services in the geoportal site.  To enable this feature, it is required to get an API key from the FGDC Service Checker site. To obtain an API key, visit http://registry.gsdi.org/statuschecker and sign up for your Geoportal Server site. For more details about this functionality, see [[FGDC-Service-Checker-Integration]].
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> servicechecker.enabled
-|style="border-style: solid; border-width: 1px"| 
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> servicechecker.token
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: servicechecker.enabled
+|style="border-style: solid; border-width: 1px"| enables or disables service checker functionality. Default: false
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> servicechecker.checkUrl
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: servicechecker.token
+|style="border-style: solid; border-width: 1px"| service checker token. Contact FGDC.GOV to obtain token for your specific deployment.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> servicechecker.infoUrl
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: servicechecker.checkUrl
+|style="border-style: solid; border-width: 1px"| service checker URL
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Cart Settings'''
+|style="border-style: solid; border-width: 1px"|:: servicechecker.infoUrl
+|style="border-style: solid; border-width: 1px"| service info URL
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key		<br /> catalog.cart.enabled
-|style="border-style: solid; border-width: 1px"| 
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Cart Settings''' <br />
+These settings enable and configure the Geoportal Cart functionality. Note, this is a sample processor; a specific processor can be created based upon the use case. For more details see [[Cart-Processor]].
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> catalog.cart.maxItems
-|style="border-style: solid; border-width: 1px"| 
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> catalog.cart.processor
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"|:: catalog.cart.enabled
+|style="border-style: solid; border-width: 1px"|Enables or disables the cart. Default: false
+|-
+|style="border-style: solid; border-width: 1px"|:: catalog.cart.maxItems
+|style="border-style: solid; border-width: 1px"|Maximum number of items in the cart. Integer value. Default: 10
+|-
+|style="border-style: solid; border-width: 1px"|:: catalog.cart.processor
+|style="border-style: solid; border-width: 1px"|The Java class used to process items.  Default: none, but can use com.esri.gpt.control.cart.ZipXmls per sample.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''DCAT Settings'''
 |-
