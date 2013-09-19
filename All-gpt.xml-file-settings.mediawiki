@@ -622,37 +622,37 @@ Default: “SHA”
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
 |-
-|align="right"|
+|style="border-style: solid; border-width: 1px"|
 ```
-<requiredObjectClasses>
-	<objectClass name="top"/>
-	<objectClass name="person"/>
-	<objectClass name="organizationalPerson"/>
-	<objectClass name="inetOrgPerson"/>
-</requiredObjectClasses>
+	<requiredObjectClasses>
+		<objectClass name="top"/>
+		<objectClass name="person"/>
+		<objectClass name="organizationalPerson"/>
+		<objectClass name="inetOrgPerson"/>
+	</requiredObjectClasses>
 ```
 |style="border-style: solid; border-width: 1px"| Each <objectClass> child tag represents a mandatory class that must be part of a new entry when creating new users in the Directory Server.  You may add to, modify or delete from this list as needed.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
 |-
-|align="right"|
+|style="border-style: solid; border-width: 1px"|
 ```
-<userAttributeMap>
-	<attribute key="username"     ldapName="uid"/>
-	<attribute key="password"     ldapName="userPassword"/>
-	<attribute key="email"        ldapName="mail"/>
-	<attribute key="firstName"    ldapName="givenName"/>
-	<attribute key="lastName"     ldapName="sn"/>
-	<attribute key="displayName"  ldapName="displayName"/>
-	<attribute key="organization" ldapName="o"/>
-	<attribute key="affiliation"  ldapName="businessCategory"/>
-	<attribute key="street"       ldapName="street"/>
-	<attribute key="city"         ldapName="l"/>
-	<attribute key="stateOrProv"  ldapName="st"/>
-	<attribute key="postalCode"   ldapName="postalCode"/>
-	<attribute key="country"      ldapName=""/>
-	<attribute key="phone"        ldapName="telephoneNumber"/>
-</userAttributeMap>
+	<userAttributeMap>
+		<attribute key="username"     ldapName="uid"/>
+		<attribute key="password"     ldapName="userPassword"/>
+		<attribute key="email"        ldapName="mail"/>
+		<attribute key="firstName"    ldapName="givenName"/>
+		<attribute key="lastName"     ldapName="sn"/>
+		<attribute key="displayName"  ldapName="displayName"/>
+		<attribute key="organization" ldapName="o"/>
+		<attribute key="affiliation"  ldapName="businessCategory"/>
+		<attribute key="street"       ldapName="street"/>
+		<attribute key="city"         ldapName="l"/>
+		<attribute key="stateOrProv"  ldapName="st"/>
+		<attribute key="postalCode"   ldapName="postalCode"/>
+		<attribute key="country"      ldapName=""/>
+		<attribute key="phone"        ldapName="telephoneNumber"/>
+	</userAttributeMap>
 ```                
 |style="border-style: solid; border-width: 1px"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
@@ -677,7 +677,8 @@ Default: “SHA”
 |align="right"| searchDIT
 |style="border-style: solid; border-width: 1px"|The Directory Information Tree path to search for groups. It is LDAP DN representing the “Groups” organizational unit. Example: “ou=groups,ou=system”
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups/metadataManagementGroup
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ <br />
+groups/metadataManagementGroup
 |style="border-style: solid; border-width: 1px"| Metadata management groups are special group entries within the Directory Server in which all member users share metadata document editor access.  All users belonging to a metadata management group have access to each other’s metadata.   Each <metadataManagementGroup> tag specifies the details about an existing metadata management group.  You may add to, modify or delete from this list as needed.  For each group definition, you can set the following properties:
 |-
 |align="right"| name
