@@ -406,45 +406,49 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''DCAT Settings'''
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	<br /> dcat.mappings
-|style="border-style: solid; border-width: 1px"| 
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Data Download Settings'''
+|style="border-style: solid; border-width: 1px"|:: dcat.mappings
+|style="border-style: solid; border-width: 1px"|Mapping file to map dcat fields to lucene index fields
+|-
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Data Download Settings''' </br />
+The downloadData settings specify information about the default map service and its corresponding geoprocessing service that is used by the Data Download functionality.  Configuring Data Download is a customization and is not required for the functioning of the geoportal. For information on how to configure the Data Download function, see [[DataDownload-Tab]].  By default, the taskURL and mapServiceURL are left blank and the download tab will not appear in the geoportal interface.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData	
 |-	
 |align="right"| taskUrl
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| geoprocessing task URL
 |-
 |align="right"| mapServiceUrl
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| map service URL used by geoprocessing task
 |-
 |align="right"| mapServiceType
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| The caching scheme for the map service. The value can be "dynamic" or "tiled"  
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/features/feature	
 |-
 |align="right"| key
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| The key is in the format of  "{Format Identifier} - ({typical file extension})", In the ArcInfo example, it should be E00 - (.e00), Format Identifier and typical file extension can be find at http://www.safe.com/fme/format-search/#!
 |-
 |align="right"| alias
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| optional - repeat the file extension.
 |-
 |align="right"| resKey
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique. In this example, resKey is catalog.download.feature.e00
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/rasters/raster	
 |-
 |align="right"| key
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| similar to setting for features above, the key is in the format of  "{Format Identifier} - ({typical file extension})", In the ArcInfo example, it should be E00 - (.e00), Format Identifier and typical file extension can be find at http://www.safe.com/fme/format-search/#!
 |-
 |align="right"| alias
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| optional - repeat the file extension.
 |-
 |align="right"| resKey
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/projections/projection	
+|style="border-style: solid; border-width: 1px"|To support backward compatibility for the Geoportal 9.3.x data download customizations, these projections and format sections are provided. These are not used in the Geoportal 10 data download customization.
 |-
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| 
@@ -453,9 +457,10 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 |style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| resKey
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/formats/format	
+|style="border-style: solid; border-width: 1px"| To support backward compatibility for the Geoportal 9.3.x data download customizations, these projections and format sections are provided. These are not used in the Geoportal 10 data download customization.
 |-
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| 
@@ -464,33 +469,38 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 |style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| resKey
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Identity Management Settings'''
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Identity Management Settings''' <br />
+The identity section defines the settings for the geoportal authentication. The opening tag “identity” has an encKey attribute which is used to specify an encryption key.  This key is used in conjunction with a two-way encryption algorithm to encode/decode user names and passwords that are stored in the database, for example, in the information for a metadata repository.  The default value of the key is PtkEsri, which is case-sensitive. The identity element also has a realm attribute, which is referenced when a publisher user updates a metadata record by using an external XML editor, such as Altova XMLSpy®. The realm is sometimes - but not always, depending on the XML editor software or system setup - displayed by the client prompting for credentials. The realm value helps users better understand that they are about to log into an editing session for a record from the geoportal.  IMPORTANT:  If the value of encKey is changed at any point, any data already stored in the database that was encrypted with the “old” encKey will become invalid and will have to be re-generated and re-stored in the database to correspond to the new encKey value.
+There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpater configures geoportal with one administrative user. ldapAdapter configures geoportal to connect to LDAP user directory store. only one of them should be active at any moment.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity
 |-
 |align="right"| encKey
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Encryption key for encrypted values stored in the database. Default: PtkEsri
 |-
 |align="right"| realm
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Displayed during publisher login for editing a metadata record in an external XML editor
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter
+|style="border-style: solid; border-width: 1px"| If this section is enabled, 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/account
 |-
 |align="right"| username
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| user name of the single user
 |-
 |align="right"| password
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| passowrd for the user
 |-
 |align="right"| encrypted
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| if the password are encrypted
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/roles/role
 |-
 |align="right"| key
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| Roles assigned to the user, possible values are gptRegisteredUser, gptPublisher, gptAdministrator.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties
 |-
