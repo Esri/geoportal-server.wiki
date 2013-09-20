@@ -49,7 +49,6 @@ receive feedback user submitted, and is the email address from whom email is sen
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Interactive Map Settings''' <br />
 Base map configuration - used in search page, preview, details page, metadata editor - see [[Search-Map#wiki-Changing_the_Search_Map_Service]] for more info.
-|style="border-style: solid; border-width: 1px"|
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/interactiveMap 
 |style="border-style: solid; border-width: 1px"| 
