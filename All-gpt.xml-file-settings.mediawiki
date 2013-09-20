@@ -6,13 +6,11 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 !style="border-style: solid; border-width: 1px"| Element Xpath and Attribute Name
 !style="border-style: solid; border-width: 1px"| Description
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Database Reference Settings'''
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Database Reference Settings''' <br />
+This section defines the database reference geoportal server uses.
 ```
 <databaseReference name="gpt" jndiName="jdbc/gpt"/>
 ```
-|-
-|colspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/databaseReference 
-|style="border-style: solid; border-width: 1px"| This section defines the database reference geoportal server uses.
 |-
 |align="right"| name
 |style="border-style: solid; border-width: 1px"| Used for the JDBC connection; leave as default
@@ -75,9 +73,6 @@ Base map configuration - used in search page, preview, details page, metadata ed
     locatorSingleFieldParameter = "city"/>
 ```
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/interactiveMap 
-|style="border-style: solid; border-width: 1px"| 
-|-
 |align="right"| jsapiUrl
 |style="border-style: solid; border-width: 1px"| URL to the JavaScript API - leave as default if your geoportal has access to the world wide web; if you are using an internal JavaScript API deployment, update this to reference the URL to your internal JavaScript API location
 |-
@@ -104,10 +99,7 @@ Base map configuration - used in search page, preview, details page, metadata ed
 <catalog gptTablePrefix="GPT_">
 ```
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| gptTablePrefix
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog@gptTablePrefix
 |style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Lucene Settings'''
@@ -214,7 +206,8 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |align="right"| assertion.index.allowNonLocalResourceIds
 |style="border-style: solid; border-width: 1px"| If true, comments and ratings can be made about resources that do not exist in the local catalog	
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration'''
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration''' <br />
+Optional configuration for integrating a map viewer with your geoportal. Uncomment the mapViewer section and configure as described in [[Map Viewer]]
 ```
 <mapViewer>
     <instance 
@@ -236,9 +229,6 @@ Base map configuration - used in search page, preview, details page, metadata ed
     </instance>
 </mapViewer>
 ```
-|-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer			
-|style="border-style: solid; border-width: 1px"| Optional configuration for integrating a map viewer with your geoportal. Uncomment the mapViewer section and configure as described in [[Map Viewer]]
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer/instance/	
 |style="border-style: solid; border-width: 1px"| 
@@ -357,14 +347,10 @@ Base map configuration - used in search page, preview, details page, metadata ed
 The metadataAccessPolicy settings specify information about what method to use for restricting access to metadata documents. For a description on the available policies, see [[How-to-Restrict-Access-to-Resources]]. Once you have decided which policy configuration you want for your geoportal instance, set the metadataAccessPolicy setting as below:
 ```
 <metadataAccessPolicy type="unrestricted"/>
-<metadataAccessPolicy type="public-protected" protectedGroupDN="distinguishedName
-		(E.g. cn=gpt_administrators,ou=groups,ou=system)"/>
+<metadataAccessPolicy type="public-protected" protectedGroupDN="(E.g. cn=gpt_administrators,ou=groups,ou=system)"/>
 <metadataAccessPolicy type="restricted"/>
 ```
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy
-|style="border-style: solid; border-width: 1px"| 	
-|-		
+|-	
 |align="right"| type
 |style="border-style: solid; border-width: 1px"| The type of metadata access policy to employ in the geoportal, One of three:1.	Unrestricted, 2.	Public-protected, 3.	Restricted
 |-
@@ -735,6 +721,27 @@ The identity section defines the settings for the geoportal authentication. The 
 There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpater configures geoportal with one administrative user. ldapAdapter configures geoportal to connect to LDAP user directory store. only one of them should be active at any moment.
 ```
     <identity encKey="PtkESRI" realm="Geoportal">  
+
+
+        
+
+      
+
+        </ldapAdapter>
+    </identity>
+```
+|-
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity
+|-
+|align="right"| encKey
+|style="border-style: solid; border-width: 1px"| Encryption key for encrypted values stored in the database. Default: PtkEsri
+|-
+|align="right"| realm
+|style="border-style: solid; border-width: 1px"| Displayed during publisher login for editing a metadata record in an external XML editor
+|-
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter <br />
+The simpleAdapter settings specify the user account details for a single administrative user.
+```
         <simpleAdapter>
             <account username="gptaccount" password="gpt.account" encrypted="false"/>
             <roles>
@@ -743,6 +750,30 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
                 <role key="gptAdministrator"/>
             </roles>
         </simpleAdapter>
+```
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/account
+|style="border-style: solid; border-width: 1px"| 
+|-
+|align="right"| username
+|style="border-style: solid; border-width: 1px"| The username for the single account.
+|-
+|align="right"| password
+|style="border-style: solid; border-width: 1px"| The password for the single account.
+|-
+|align="right"| encrypted
+|style="border-style: solid; border-width: 1px"|Specifies whether the password value set in the password parameter is encrypted or not.  For instructions on encrypting your password, refer to [[Security-Concepts]] 
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/roles/role
+|style="border-style: solid; border-width: 1px"| 
+|-
+|align="right"| key
+|style="border-style: solid; border-width: 1px"| Roles assigned to the user, possible values are gptRegisteredUser, gptPublisher, gptAdministrator.
+|-
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter <br />
+The ldapConnectionProperties settings determine the connection to the Directory Server.  If you chose to use LDAP authentication with your geoportal instance, set the properties according to the table below.  For properties not mentioned, leave the defaults already set in the file. IMPORTANT: Default values below are for an implementation using Apache Directory Server, OpenDS, or 389.  If you are using a different Directory Server provider, this section may need to be adjusted with values corresponding to your Directory Server software. For guidance with Microsoft Windows Active Directory, Oracle Internet Directory, or IBM Tivoli Directory Server, see [[Connecting-to-a-User-Directory]]. If you enabled the ldapAdapter, you will need to disable the simpleAdapter by commenting out the simpleAdapter section.
+```
+		...
         <ldapAdapter>
             <ldapConnectionProperties
                 providerURL="ldap://ldap_host_name:ldap_port"
@@ -754,44 +785,142 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
                     securityCredentials="ldap_admin_password"
                     encrypted="false"/>
             </ldapConnectionProperties>
-        
-            <singleSignOn
-                active="false"
-                credentialLocation="userPrincipal"
-                anonymousValue=""
-                logoutOutcome=""/>
-            
-            <selfCareSupport
-                supportsLogin="true"
-                supportsLogout="true"
-                supportsUserRegistration="true"
-                supportsUserProfileManagement="true"
-                supportsPasswordChange="true"
-                supportsPasswordRecovery="true"/>
-
-            <roles authenticatedUserRequiresRole="true">
-                <role
-                    key="gptRegisteredUser"
-                    resKey="catalog.role.gptRegisteredUser"
-				    manage="true"
-				    forbidden="false"
-                    groupDN="group_distinguished_name_for_registered_user"/>
-                <role
-                    key="gptPublisher"
-                    inherits="gptRegisteredUser"
-                    resKey="catalog.role.gptPublisher"
-				    manage="true"
-				    forbidden="false"
-                    groupDN="group_distinguished_name_for_publisher"/>
-              <role
-                    key="gptAdministrator"
-                    inherits="gptPublisher"
-                    resKey="catalog.role.gptAdministrator"
-				    manage="true"
-				    forbidden="false"
-                    groupDN="group_distinguished_name_for_administrator"/>
-            </roles>
-        
+        ...
+```
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties
+|style="border-style: solid; border-width: 1px"| 
+|-
+|align="right"| providerURL
+|style="border-style: solid; border-width: 1px"| URL to the server on which the directory server management resides, and will include the port used for the LDAP connection. It can be any valid LDAP URL. i.e. ldap://machine:port. Common port numbers are 10389 or 19389 for Apache Directory Server, or 389 for Windows Active Directory.
+|-
+|align="right"| initialContextFactoryName
+|style="border-style: solid; border-width: 1px"| 
+|-
+|align="right"| securityAuthentication
+|style="border-style: solid; border-width: 1px"| 
+|-
+|align="right"| securityProtocol
+|style="border-style: solid; border-width: 1px"| 
+|-
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties/ldapServiceAccount
+|-
+|align="right"| securityPrincipal
+|style="border-style: solid; border-width: 1px"| Username with which to connect to the Directory Server. Its a LDAP distinguished name.  Same value that was used to connect to the Directory Server, example:  “uid=admin,ou=system”
+|-
+|align="right"| securityCredentials
+|style="border-style: solid; border-width: 1px"| Password with which to connect to the Directory Server, it is a string representing a password.  Same value that was used to connect to the Directory Server. Apache Directory Server default: “secret”
+|-
+|align="right"| encrypted
+|style="border-style: solid; border-width: 1px"| Specifies whether the password value set in the securityCredentials parameter is encrypted or not.  For instructions on encrypting your password, refer to [[Security-Concepts]]
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/singleSignOn <br />
+The singleSignOn settings determine how the geoportal is to function when configured with single sign-on with other applications.  For more information about single sign-on for the geoportal, see  [[Single-Sign-On]] .
+```
+<singleSignOn
+   active="false"
+   credentialLocation="userPrincipal"
+   anonymousValue=""
+   logoutOutcome=""/>
+```|-
+|align="right"| active
+|style="border-style: solid; border-width: 1px"| Whether single sign-on is enabled or not.
+|-
+|align="right"| credentialLocation
+|style="border-style: solid; border-width: 1px"| The mechanism for providing credentials, either “userPrincipal” which is a default Java mechanism.  Or a vendor specific value that comes in the http header (header.variablename)
+|-
+|align="right"| anonymousValue
+|style="border-style: solid; border-width: 1px"| The value that represents an anonymous user
+|-
+|align="right"| logoutOutcome
+|style="border-style: solid; border-width: 1px"| URL specifying where to redirect to on logout.
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/selfCareSupport <br />
+The selfCareSupport settings contain information about the behaviors and functionalities of the geoportal with respects to user account.  Usually these settings are either all set to false, or all set to true:
+```
+<selfCareSupport
+    supportsLogin="true"
+    supportsLogout="true"
+    supportsUserRegistration="true"
+    supportsUserProfileManagement="true"
+    supportsPasswordChange="true"
+    supportsPasswordRecovery="true"/>
+```
+|-
+|align="right"| supportsLogin
+|style="border-style: solid; border-width: 1px"| Allows a user to login to the geoportal. If False, no login link will be displayed.
+|-
+|align="right"| supportsLogout
+|style="border-style: solid; border-width: 1px"| Allows a user to logout of the geoportal. If supportsLogin is true, it is recommended leaving supportsLogout set to true as well.
+|-
+|align="right"| supportsUserRegistration
+|style="border-style: solid; border-width: 1px"| Whether users can register for accounts in the geoportal interface. If you don’t want users to be able to create new entries in your directory structure through the geoportal interface, then set this to False. This will disable the “Register” link in the geoportal interface.
+|-
+|align="right"| supportsUserProfileManagement
+|style="border-style: solid; border-width: 1px"| Whether users can modify their profile information in the geoportal interface. If you don’t want users to be able to change their user information as managed by the directory server (such as email, name, phone number, etc.) through the geoportal interface, set this to False.
+|-
+|align="right"| supportsPasswordChange
+|style="border-style: solid; border-width: 1px"| Whether users can modify their password in the geoportal interface.
+|-
+|align="right"| supportsPasswordRecovery
+|style="border-style: solid; border-width: 1px"| Whether the “Forgot Password” functionality is active.
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles <br />
+The roles settings establish the mapping between Directory Server groups, and the default Geoportal user roles.  
+```
+<roles authenticatedUserRequiresRole="true">
+    <role
+        key="gptRegisteredUser"
+        resKey="catalog.role.gptRegisteredUser"
+	    manage="true"
+		forbidden="false"
+        groupDN="group_distinguished_name_for_registered_user"/>
+    <role
+        key="gptPublisher"
+        inherits="gptRegisteredUser"
+        resKey="catalog.role.gptPublisher"
+		manage="true"
+		forbidden="false"
+        groupDN="group_distinguished_name_for_publisher"/>
+    <role
+        key="gptAdministrator"
+        inherits="gptPublisher"
+        resKey="catalog.role.gptAdministrator"
+		manage="true"
+		forbidden="false"
+        groupDN="group_distinguished_name_for_administrator"/>
+</roles>
+```|-
+|align="right"| authenticatedUserRequiresRole
+|style="border-style: solid; border-width: 1px"| Whether each user of the geoportal has to be assigned to at least one role.
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles/role
+|style="border-style: solid; border-width: 1px"| 
+|-
+|align="right"| key
+|style="border-style: solid; border-width: 1px"| The name key of the role, e.g. gptRegisteredUser, gptPublisher, gptAdministrator
+|-
+|align="right"| inherits
+|style="border-style: solid; border-width: 1px"| Comma-delimited string representing (a) role name(s) whose properties will be inherited by the role, e.g. publisher role can inherit properties of gptRegisteredUser, administrator role can inherit properties of publisher.
+|-
+|align="right"| resKey
+|style="border-style: solid; border-width: 1px"| A resource key to the label displayed for the corresponding role on the user role management page.
+|-
+|align="right"| manage
+|style="border-style: solid; border-width: 1px"| Used to configure role to be managed on the user role management page.	If the value is true, the users having the role are managed on the user role management page. Default is true.
+|-
+|align="right"| forbidden
+|style="border-style: solid; border-width: 1px"| Used to configure role to prevent users with this role from logging in to geoportal, If the value is true, the users having the role will not be allowed to login.
+|-
+|align="right"| groupDN
+|style="border-style: solid; border-width: 1px"|* Name of the Directory Server group that will be mapped to the named role, for example: 
+* For registered user’s role, the LDAP Distinguished Name can be “cn=gpt_registeredUsers,ou=groups,ou=system”
+* For publiser role, the LDAP Distinguished Name can be “cn=gpt_publishers,ou=groups,ou=system”
+* For administrator role, the LDAP Distinguished Name can be “cn=gpt_administrators,ou=groups,ou=system”
+|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users <br />
+The users settings determine properties of user accounts.
+```
             <users
                 displayNameAttribute="uid"
                 passwordEncryptionAlgorithm="SHA"
@@ -821,151 +950,7 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
                     <attribute key="phone"        ldapName="telephoneNumber"/>
                 </userAttributeMap>
             </users>
-      
-            <groups
-                displayNameAttribute="cn"
-                dynamicMemberOfGroupsAttribute=""
-                dynamicMembersAttribute=""
-                memberAttribute="uniquemember"
-                memberSearchPattern="(&amp;(objectclass=groupOfUniqueNames)(uniquemember={0}))"
-                searchDIT="Groups_Node_DN">
-     
-                <metadataManagementGroup
-                    name="Region 1"
-                    groupDN="group_distinguished_name"/>
-                <metadataManagementGroup
-                    name="Region 2"
-                    groupDN="group_distinguished_name"/>
-            </groups>
-        </ldapAdapter>
-    </identity>
 ```
-|-
-|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity
-|-
-|align="right"| encKey
-|style="border-style: solid; border-width: 1px"| Encryption key for encrypted values stored in the database. Default: PtkEsri
-|-
-|align="right"| realm
-|style="border-style: solid; border-width: 1px"| Displayed during publisher login for editing a metadata record in an external XML editor
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter
-|style="border-style: solid; border-width: 1px"| The simpleAdapter settings specify the user account details for a single administrative user.
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/account
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| username
-|style="border-style: solid; border-width: 1px"| The username for the single account.
-|-
-|align="right"| password
-|style="border-style: solid; border-width: 1px"| The password for the single account.
-|-
-|align="right"| encrypted
-|style="border-style: solid; border-width: 1px"|Specifies whether the password value set in the password parameter is encrypted or not.  For instructions on encrypting your password, refer to [[Security-Concepts]] 
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/roles/role
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| key
-|style="border-style: solid; border-width: 1px"| Roles assigned to the user, possible values are gptRegisteredUser, gptPublisher, gptAdministrator.
-|-
-|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter
-|style="border-style: solid; border-width: 1px"| The ldapConnectionProperties settings determine the connection to the Directory Server.  If you chose to use LDAP authentication with your geoportal instance, set the properties according to the table below.  For properties not mentioned, leave the defaults already set in the file. IMPORTANT: Default values below are for an implementation using Apache Directory Server, OpenDS, or 389.  If you are using a different Directory Server provider, this section may need to be adjusted with values corresponding to your Directory Server software. For guidance with Microsoft Windows Active Directory, Oracle Internet Directory, or IBM Tivoli Directory Server, see [[Connecting-to-a-User-Directory]]. If you enabled the ldapAdapter, you will need to disable the simpleAdapter by commenting out the simpleAdapter section.
-|-
-|align="right"| providerURL
-|style="border-style: solid; border-width: 1px"| URL to the server on which the directory server management resides, and will include the port used for the LDAP connection. It can be any valid LDAP URL. i.e. ldap://machine:port. Common port numbers are 10389 or 19389 for Apache Directory Server, or 389 for Windows Active Directory.
-|-
-|align="right"| initialContextFactoryName
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| securityAuthentication
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| securityProtocol
-|style="border-style: solid; border-width: 1px"| 
-|-
-|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties/ldapServiceAccount
-|-
-|align="right"| securityPrincipal
-|style="border-style: solid; border-width: 1px"| Username with which to connect to the Directory Server. Its a LDAP distinguished name.  Same value that was used to connect to the Directory Server, example:  “uid=admin,ou=system”
-|-
-|align="right"| securityCredentials
-|style="border-style: solid; border-width: 1px"| Password with which to connect to the Directory Server, it is a string representing a password.  Same value that was used to connect to the Directory Server. Apache Directory Server default: “secret”
-|-
-|align="right"| encrypted
-|style="border-style: solid; border-width: 1px"| Specifies whether the password value set in the securityCredentials parameter is encrypted or not.  For instructions on encrypting your password, refer to [[Security-Concepts]]
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/singleSignOn
-|style="border-style: solid; border-width: 1px"| The singleSignOn settings determine how the geoportal is to function when configured with single sign-on with other applications.  For more information about single sign-on for the geoportal, see  [[Single-Sign-On]] .
-|-
-|align="right"| active
-|style="border-style: solid; border-width: 1px"| Whether single sign-on is enabled or not.
-|-
-|align="right"| credentialLocation
-|style="border-style: solid; border-width: 1px"| The mechanism for providing credentials, either “userPrincipal” which is a default Java mechanism.  Or a vendor specific value that comes in the http header (header.variablename)
-|-
-|align="right"| anonymousValue
-|style="border-style: solid; border-width: 1px"| The value that represents an anonymous user
-|-
-|align="right"| logoutOutcome
-|style="border-style: solid; border-width: 1px"| URL specifying where to redirect to on logout.
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/selfCareSupport
-|style="border-style: solid; border-width: 1px"| The selfCareSupport settings contain information about the behaviors and functionalities of the geoportal with respects to user account.  Usually these settings are either all set to false, or all set to true:
-|-
-|align="right"| supportsLogin
-|style="border-style: solid; border-width: 1px"| Allows a user to login to the geoportal. If False, no login link will be displayed.
-|-
-|align="right"| supportsLogout
-|style="border-style: solid; border-width: 1px"| Allows a user to logout of the geoportal. If supportsLogin is true, it is recommended leaving supportsLogout set to true as well.
-|-
-|align="right"| supportsUserRegistration
-|style="border-style: solid; border-width: 1px"| Whether users can register for accounts in the geoportal interface. If you don’t want users to be able to create new entries in your directory structure through the geoportal interface, then set this to False. This will disable the “Register” link in the geoportal interface.
-|-
-|align="right"| supportsUserProfileManagement
-|style="border-style: solid; border-width: 1px"| Whether users can modify their profile information in the geoportal interface. If you don’t want users to be able to change their user information as managed by the directory server (such as email, name, phone number, etc.) through the geoportal interface, set this to False.
-|-
-|align="right"| supportsPasswordChange
-|style="border-style: solid; border-width: 1px"| Whether users can modify their password in the geoportal interface.
-|-
-|align="right"| supportsPasswordRecovery
-|style="border-style: solid; border-width: 1px"| Whether the “Forgot Password” functionality is active.
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles
-|style="border-style: solid; border-width: 1px"|The roles settings establish the mapping between Directory Server groups, and the default Geoportal user roles.  
-|-
-|align="right"| authenticatedUserRequiresRole
-|style="border-style: solid; border-width: 1px"| Whether each user of the geoportal has to be assigned to at least one role.
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles/role
-|style="border-style: solid; border-width: 1px"| 
-|-
-|align="right"| key
-|style="border-style: solid; border-width: 1px"| The name key of the role, e.g. gptRegisteredUser, gptPublisher, gptAdministrator
-|-
-|align="right"| inherits
-|style="border-style: solid; border-width: 1px"| Comma-delimited string representing (a) role name(s) whose properties will be inherited by the role, e.g. publisher role can inherit properties of gptRegisteredUser, administrator role can inherit properties of publisher.
-|-
-|align="right"| resKey
-|style="border-style: solid; border-width: 1px"| A resource key to the label displayed for the corresponding role on the user role management page.
-|-
-|align="right"| manage
-|style="border-style: solid; border-width: 1px"| Used to configure role to be managed on the user role management page.	If the value is true, the users having the role are managed on the user role management page. Default is true.
-|-
-|align="right"| forbidden
-|style="border-style: solid; border-width: 1px"| Used to configure role to prevent users with this role from logging in to geoportal, If the value is true, the users having the role will not be allowed to login.
-|-
-|align="right"| groupDN
-|style="border-style: solid; border-width: 1px"|* Name of the Directory Server group that will be mapped to the named role, for example: 
-* For registered user’s role, the LDAP Distinguished Name can be “cn=gpt_registeredUsers,ou=groups,ou=system”
-* For publiser role, the LDAP Distinguished Name can be “cn=gpt_publishers,ou=groups,ou=system”
-* For administrator role, the LDAP Distinguished Name can be “cn=gpt_administrators,ou=groups,ou=system”
-|-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
-|style="border-style: solid; border-width: 1px"| The users settings determine properties of user accounts.
 |-
 |align="right"| displayNameAttribute
 |style="border-style: solid; border-width: 1px"| The user entry attribute that is used for displaying the user’s name in the geoportal interface, it is a string representing a user entry attribute name.  Default: uid
@@ -1011,9 +996,25 @@ country <br />
 phone
 |valign="top"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups
-|style="border-style: solid; border-width: 1px"|The groups settings determine the properties of the Directory Server groups, set up to map to Geoportal user roles. 
-|-
+|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups <br />
+The groups settings determine the properties of the Directory Server groups, set up to map to Geoportal user roles. 
+```
+            <groups
+                displayNameAttribute="cn"
+                dynamicMemberOfGroupsAttribute=""
+                dynamicMembersAttribute=""
+                memberAttribute="uniquemember"
+                memberSearchPattern="(&amp;(objectclass=groupOfUniqueNames)(uniquemember={0}))"
+                searchDIT="Groups_Node_DN">
+     
+                <metadataManagementGroup
+                    name="Region 1"
+                    groupDN="group_distinguished_name"/>
+                <metadataManagementGroup
+                    name="Region 2"
+                    groupDN="group_distinguished_name"/>
+            </groups>
+```|-
 |align="right"| displayNameAttribute
 |style="border-style: solid; border-width: 1px"|The group entry attribute to use for displaying the group’s name.  Currently not used in the geoportal interface. It is a string representing a group entry attribute name. Default: cn 
 |-
