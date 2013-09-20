@@ -174,6 +174,7 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| Class name of the map viewer instance, e.g., for Flex example is com.esri.gpt.catalog.search.MapViewerFlex, for ArcGIS Online or Portal for ArcGIS viewer, use com.esri.gpt.catalog.search.MapViewerAgsPortal. 
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer/instance/parameter@key
+|-
 |align="right"| width
 |style="border-style: solid; border-width: 1px"| Width of the map for flex viewer
 |-
