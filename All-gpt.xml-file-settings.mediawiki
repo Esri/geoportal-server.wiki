@@ -806,7 +806,7 @@ The ldapConnectionProperties settings determine the connection to the Directory 
 |align="right"| encrypted
 |style="border-style: solid; border-width: 1px"| Specifies whether the password value set in the securityCredentials parameter is encrypted or not.  For instructions on encrypting your password, refer to [[Security-Concepts]]
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/singleSignOn <br />
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/singleSignOn <br />
 The singleSignOn settings determine how the geoportal is to function when configured with single sign-on with other applications.  For more information about single sign-on for the geoportal, see  [[Single-Sign-On]] .
 ```
 <singleSignOn
@@ -828,7 +828,7 @@ The singleSignOn settings determine how the geoportal is to function when config
 |align="right"| logoutOutcome
 |style="border-style: solid; border-width: 1px"| URL specifying where to redirect to on logout.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/selfCareSupport <br />
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/selfCareSupport <br />
 The selfCareSupport settings contain information about the behaviors and functionalities of the geoportal with respects to user account.  Usually these settings are either all set to false, or all set to true:
 ```
 <selfCareSupport
@@ -858,7 +858,7 @@ The selfCareSupport settings contain information about the behaviors and functio
 |align="right"| supportsPasswordRecovery
 |style="border-style: solid; border-width: 1px"| Whether the “Forgot Password” functionality is active.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles <br />
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles <br />
 The roles settings establish the mapping between Directory Server groups, and the default Geoportal user roles.  
 ```
 <roles authenticatedUserRequiresRole="true">
@@ -912,7 +912,7 @@ The roles settings establish the mapping between Directory Server groups, and th
 * For publiser role, the LDAP Distinguished Name can be “cn=gpt_publishers,ou=groups,ou=system”
 * For administrator role, the LDAP Distinguished Name can be “cn=gpt_administrators,ou=groups,ou=system”
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users <br />
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users <br />
 The users settings determine properties of user accounts.
 ```
             <users
@@ -990,7 +990,7 @@ country <br />
 phone
 |valign="top"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups <br />
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups <br />
 The groups settings determine the properties of the Directory Server groups, set up to map to Geoportal user roles. 
 ```
             <groups
