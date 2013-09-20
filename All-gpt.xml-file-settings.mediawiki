@@ -12,10 +12,10 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 |style="border-style: solid; border-width: 1px"| This section defines the database reference geoportal server uses.
 |-
 |align="right"| name
-|style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default
+|style="border-style: solid; border-width: 1px"| Used for the JDBC connection; leave as default
 |-
 |align="right"| jndiName
-|style="border-style: solid; border-width: 1px"| used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
+|style="border-style: solid; border-width: 1px"| Used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Mail Server Settings''' 
 |-
@@ -23,17 +23,17 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 |style="border-style: solid; border-width: 1px"| This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
 |-
 |align="right"| smtpHost
-|style="border-style: solid; border-width: 1px"| mail server SMTP host name
+|style="border-style: solid; border-width: 1px"| Mail server SMTP host name
 |-
 |align="right"| smtpPort
-|style="border-style: solid; border-width: 1px"|mail server SMPT port (optional - only use if your organization's mail server requires a port number
+|style="border-style: solid; border-width: 1px"|Mail server SMPT port (optional - only use if your organization's mail server requires a port number
 |-
 |align="right"| siteEmailAddress
-|style="border-style: solid; border-width: 1px"| portal contact E-Mail address. The email address of the person who is to
+|style="border-style: solid; border-width: 1px"| Portal contact E-Mail address. The email address of the person who is to
 receive feedback user submitted, and is the email address from whom email is sent out from the geoportal.
 |-
 |align="right"| emailAddressRegexp
-|style="border-style: solid; border-width: 1px"| a regular expression for validating input E-Mail addresses; leave as default unless you are familiar with regular expressions and want to change this 
+|style="border-style: solid; border-width: 1px"| A regular expression for validating input E-Mail addresses; leave as default unless you are familiar with regular expressions and want to change this 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/mail/smtpAuth 
 |style="border-style: solid; border-width: 1px"| Configuration for a mail server requiring authentication credentials - optional if no credentials are required. the username credential
@@ -42,7 +42,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| Configuration for a mail server requiring authentication credentials - optional if no credentials are required. the username credential
 |-
 |align="right"| password
-|style="border-style: solid; border-width: 1px"| the password credential
+|style="border-style: solid; border-width: 1px"| The password credential
 |-
 |align="right"| encrypted
 |style="border-style: solid; border-width: 1px"| "true" or "false" (indicates if this password is encrypted)
@@ -72,7 +72,7 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| REST URL to an ArcGIS Server GeocodeServer service, should have a format like "http://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Locators/ESRI_Geocode_USA/GeocodeServer"
 |-
 |align="right"| locatorSingleFieldParameter
-|style="border-style: solid; border-width: 1px"| field for the GeocodeServer service upon which locations can be searched
+|style="border-style: solid; border-width: 1px"| Field for the GeocodeServer service upon which locations can be searched
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog
 |style="border-style: solid; border-width: 1px"| 
@@ -86,28 +86,28 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| indexLocation
-|style="border-style: solid; border-width: 1px"| path to the folder that will hold the index documents (e.g. c:/geoportal/lucene-index/catalog1)
+|style="border-style: solid; border-width: 1px"| Path to the folder that will hold the index documents (e.g. c:/geoportal/lucene-index/catalog1)
 |-
 |align="right"| writeLockTimeout
-|style="border-style: solid; border-width: 1px"| the wait time in milli-seconds for acquiring a 'write.lock' The 'write.lock' is used to keep processes from concurrently attempting to modify an index. See Apache Lucene documentation for more details.
+|style="border-style: solid; border-width: 1px"| The wait time in milli-seconds for acquiring a 'write.lock' The 'write.lock' is used to keep processes from concurrently attempting to modify an index. See Apache Lucene documentation for more details.
 |-
 |align="right"| useNativeFSLockFactory
-|style="border-style: solid; border-width: 1px"| if true a NativeFSLockFactory is used; otherwise a SimpleFSLockFactory is used. See Apache Lucene documentation for more details.
+|style="border-style: solid; border-width: 1px"| If true a NativeFSLockFactory is used; otherwise a SimpleFSLockFactory is used. See Apache Lucene documentation for more details.
 |-
 |align="right"| analyzerClassName
-|style="border-style: solid; border-width: 1px"| the class name for the Lucene analyzer. If localizing your geoportal, you may consider using a different analyzer than the default (see [url:https://github.com/Esri/geoportal-server/wiki/Localization#wiki-Localize_the_geoportals_lucene_search_engine])
+|style="border-style: solid; border-width: 1px"| The class name for the Lucene analyzer. If localizing your geoportal, you may consider using a different analyzer than the default (see [url:https://github.com/Esri/geoportal-server/wiki/Localization#wiki-Localize_the_geoportals_lucene_search_engine])
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor 
-|style="border-style: solid; border-width: 1px"| parameters that define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
+|style="border-style: solid; border-width: 1px"| Parameters that define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
 |-
 |align="right"| name
-|style="border-style: solid; border-width: 1px"| prefix to the bar character used to denote that the Ontology Service should be used 
+|style="border-style: solid; border-width: 1px"| Prefix to the bar character used to denote that the Ontology Service should be used 
 |-
 |align="right"| className
-|style="border-style: solid; border-width: 1px"| name of the class used for the Adaptor; typically, leave as default
+|style="border-style: solid; border-width: 1px"| Name of the class used for the Adaptor; typically, leave as default
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor/attribute 
-|style="border-style: solid; border-width: 1px"| define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
+|style="border-style: solid; border-width: 1px"| Define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
 |-
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| baseUrl (leave as default)
@@ -121,7 +121,7 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| true if the full document xml should be store within the index
 |-
 |align="right"| lucene.force.isPartOf
-|style="border-style: solid; border-width: 1px"| force all Lucene queries to have an isPartOf field equal to the supplied value
+|style="border-style: solid; border-width: 1px"| Force all Lucene queries to have an isPartOf field equal to the supplied value
 |-
 |align="right"| lucene.useSingleSearcher
 |style="border-style: solid; border-width: 1px"| true if a single Lucene searcher is preferred across all threads
@@ -130,34 +130,34 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| true if a single Lucene writer is preferred across all threads
 |-
 |align="right"| lucene.useLocalWriter
-|style="border-style: solid; border-width: 1px"|  Indicates if a local Lucene writer is preferred across all threads.
+|style="border-style: solid; border-width: 1px"| Indicates if a local Lucene writer is preferred across all threads.
 |-
 |align="right"| lucene.useRemoteWriter
 |style="border-style: solid; border-width: 1px"| true if documents should be indexed remotely
 |-
 |align="right"| lucene.remoteWriterUrl
-|style="border-style: solid; border-width: 1px"| the URL to be used when indexing documents remotely
+|style="border-style: solid; border-width: 1px"| The URL to be used when indexing documents remotely
 |-
 |align="right"| assertion.index.enabled
-|style="border-style: solid; border-width: 1px"| indicates if ratings and comments should be enabled, per [[Ratings and Comments for Search Results]]
+|style="border-style: solid; border-width: 1px"| Indicates if ratings and comments should be enabled, per [[Ratings and Comments for Search Results]]
 |-
 |align="right"| assertion.index.location
-|style="border-style: solid; border-width: 1px"| path to the folder that will hold the indexed comments and ratings. NOTE: This assertion.index.location should not be the same location as the lucene\indexLocation value. These indexes should not be deleted and should be on a file backup/restore plan. Example: c:/geoportal/lucene_assertion_index_location/catalog1
+|style="border-style: solid; border-width: 1px"| Path to the folder that will hold the indexed comments and ratings. NOTE: This assertion.index.location should not be the same location as the lucene\indexLocation value. These indexes should not be deleted and should be on a file backup/restore plan. Example: c:/geoportal/lucene_assertion_index_location/catalog1
 |-
 |align="right"| assertion.index.allowNonLocalResourceIds
-|style="border-style: solid; border-width: 1px"| if true, comments and ratings can be made about resources that do not exist in the local catalog
+|style="border-style: solid; border-width: 1px"| If true, comments and ratings can be made about resources that do not exist in the local catalog
 |-
 |align="right"| assertion.rating.enabled
-|style="border-style: solid; border-width: 1px"| allow users to rate resources
+|style="border-style: solid; border-width: 1px"| Allow users to rate resources
 |-
 |align="right"| assertion.comment.enabled
-|style="border-style: solid; border-width: 1px"| allow users to leave comments for resources
+|style="border-style: solid; border-width: 1px"| Allow users to leave comments for resources
 |-
 |align="right"| assertion.comment.maxLength
-|style="border-style: solid; border-width: 1px"| maximum characters allowed for one comment
+|style="border-style: solid; border-width: 1px"| Maximum characters allowed for one comment
 |-
 |align="right"| assertion.index.allowNonLocalResourceIds
-|style="border-style: solid; border-width: 1px"| if true, comments and ratings can be made about resources that do not exist in the local catalog	
+|style="border-style: solid; border-width: 1px"| If true, comments and ratings can be made about resources that do not exist in the local catalog	
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration'''
 |-
@@ -171,30 +171,43 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| Url of the Map Viewer. Update the 'contextPath' parameter with the application server contextpath 
 |-
 |align="right"| className
-|style="border-style: solid; border-width: 1px"| class name of the map viewer instance, e.g., for Flex example is com.esri.gpt.catalog.search.MapViewerFlex, for ArcGIS Online or Portal for ArcGIS viewer, use com.esri.gpt.catalog.search.MapViewerAgsPortal. 
+|style="border-style: solid; border-width: 1px"| Class name of the map viewer instance, e.g., for Flex example is com.esri.gpt.catalog.search.MapViewerFlex, for ArcGIS Online or Portal for ArcGIS viewer, use com.esri.gpt.catalog.search.MapViewerAgsPortal. 
 |-
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer/instance/parameter@key
+|align="right"| width
+|style="border-style: solid; border-width: 1px"| Width of the map for flex viewer
+|-
+|align="right"| height
+|style="border-style: solid; border-width: 1px"| Height of the map for flex viewer
+|-
+|align="right"| regexCanConsumeUrl
+|style="border-style: solid; border-width: 1px"| 
+|-			
+|align="right"| wmsBaseMapUrl
+|style="border-style: solid; border-width: 1px"| If using Portal for ArcGIS map viewer, it is the basemap url of WMS service, e.g. http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_StreetMap_World_2D/MapServer
+|-	
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Search Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search	
 |style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| searchTimeoutMillisecs
-|style="border-style: solid; border-width: 1px"| length of time allotted to a search attempt before a timeout error occurs
+|style="border-style: solid; border-width: 1px"| Length of time allotted to a search attempt before a timeout error occurs
 |-
 |align="right"| distributedSearchTimeoutMillisecs
-|style="border-style: solid; border-width: 1px"| length of time allotted to a federated search attempt before a timeout error occurs
+|style="border-style: solid; border-width: 1px"| Length of time allotted to a federated search attempt before a timeout error occurs
 |-
 |align="right"| distributedSearchMaxSelectedSites
-|style="border-style: solid; border-width: 1px"| maximum number of sites allowed to be searched in one federated search attempt
+|style="border-style: solid; border-width: 1px"| Maximum number of sites allowed to be searched in one federated search attempt
 |-
 |align="right"| searchResultsPerPage
-|style="border-style: solid; border-width: 1px"| number of results to show on a page.  If more results are returned than this value, page navigation will be visible
+|style="border-style: solid; border-width: 1px"| Number of results to show on a page.  If more results are returned than this value, page navigation will be visible
 |-
 |align="right"| searchResultsReviewsShown
 |style="border-style: solid; border-width: 1px"| How should the reviews be shown on the results page  Options are "none", "only-reviewed" or "all"
 |-
 |align="right"| maxSavedSearches
-|style="border-style: solid; border-width: 1px"| maximum number of allowed searches in storage, per user
+|style="border-style: solid; border-width: 1px"| Maximum number of allowed searches in storage, per user
 |-
 |align="right"| allowExternalSiteSearch
 |style="border-style: solid; border-width: 1px"| Flag enabling federated search
@@ -203,24 +216,24 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| key
-|style="border-style: solid; border-width: 1px"| regular expression, can be used to identify the rid for the repository. Configure additional repositories to show up in search list by following documentation at [[Add an OpenSearch endpoint for Federated Search]]
+|style="border-style: solid; border-width: 1px"| Regular expression, can be used to identify the rid for the repository. Configure additional repositories to show up in search list by following documentation at [[Add an OpenSearch endpoint for Federated Search]]
 |-
 |align="right"| class
-|style="border-style: solid; border-width: 1px"| search engine instance, a Java class that will process the search request
+|style="border-style: solid; border-width: 1px"| Search engine instance, a Java class that will process the search request
 |-
 |align="right"| labelResourceKey
-|style="border-style: solid; border-width: 1px"| text that appears in the federated search list. If no key is given, the repository will not be visible in the federated search list
+|style="border-style: solid; border-width: 1px"| Text that appears in the federated search list. If no key is given, the repository will not be visible in the federated search list
 |-
 |align="right"| abstractResourceKey
-|style="border-style: solid; border-width: 1px"| text that appears on the REST distributed search, describing the repository
+|style="border-style: solid; border-width: 1px"| Text that appears on the REST distributed search, describing the repository
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/searchResultFormat
 |-
 |align="right"| regexFormat
-|style="border-style: solid; border-width: 1px"| output format name that is used in REST search URL.               Example: if output format value is csv, the REST URL will be http://geoportal/rest/find/document?f=csv       
+|style="border-style: solid; border-width: 1px"| Output format name that is used in REST search URL.               Example: if output format value is csv, the REST URL will be http://geoportal/rest/find/document?f=csv       
 |-
 |align="right"| class
-|style="border-style: solid; border-width: 1px"| location of the custom class to generate the output format
+|style="border-style: solid; border-width: 1px"| Location of the custom class to generate the output format
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy Settings''' <br />
 The metadataAccessPolicy settings specify information about what method to use for restricting access to metadata documents. For a description on the available policies, see [[How-to-Restrict-Access-to-Resources]]. Once you have decided which policy configuration you want for your geoportal instance, set the metadataAccessPolicy setting as below:
@@ -240,7 +253,7 @@ The metadataAccessPolicy settings specify information about what method to use f
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	
 |-
 |align="right"|sitemap.baseUrl
-|style="border-style: solid; border-width: 1px"| the base URL for sitemap files, default = auto-generated, e.g. http://host:port/[contextPath]/sitemap
+|style="border-style: solid; border-width: 1px"| The base URL for sitemap files, default = auto-generated, e.g. http://host:port/[contextPath]/sitemap
 |-
 |align="right"|sitemap.documentUrlPattern
 |style="border-style: solid; border-width: 1px"| The default URL pattern referencing documents within a sitemap, {0} will be replaced with the document's UUID, default = /sitemap/document/{0}?f=html
@@ -258,33 +271,33 @@ The metadataAccessPolicy settings specify information about what method to use f
 |style="border-style: solid; border-width: 1px"| The URL pattern referencing kml within a sitemap
 |-
 |align="right"|sitemap.urlsPerIndexFile
-|style="border-style: solid; border-width: 1px"| the maximum number of sitemap files to be referenced within the sitemap index file (should not exceed 1000), default = 1000
+|style="border-style: solid; border-width: 1px"| The maximum number of sitemap files to be referenced within the sitemap index file (should not exceed 1000), default = 1000
 |-
 |align="right"|sitemap.urlsPerSitemapFile
-|style="border-style: solid; border-width: 1px"| the maximum number of documents to be referenced within an individual sitemap file (should not exceed 50000), default = 1000
+|style="border-style: solid; border-width: 1px"| The maximum number of documents to be referenced within an individual sitemap file (should not exceed 50000), default = 1000
 |-
 |align="right"|sitemap.namespaceUri
-|style="border-style: solid; border-width: 1px"| the sitemap namespace URI, default = http://www.sitemaps.org/schemas/sitemap/0.9
+|style="border-style: solid; border-width: 1px"| The sitemap namespace URI, default = http://www.sitemaps.org/schemas/sitemap/0.9
 |-
 |align="right"|sitemap.changefreq
-|style="border-style: solid; border-width: 1px"| the change frequency to be listed per document reference, hourly daily weekly monthly yearly , default = weekly
+|style="border-style: solid; border-width: 1px"| The change frequency to be listed per document reference, hourly daily weekly monthly yearly , default = weekly
 |-
 |align="right"|sitemap.priority
-|style="border-style: solid; border-width: 1px"| the priority to be listed per document reference, 0.0 -> 1.0, default = none   
+|style="border-style: solid; border-width: 1px"| The priority to be listed per document reference, 0.0 -> 1.0, default = none   
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Web Harvester Settings''' <br />The Web Harvester parameters settings are optional settings that define how synchronization is handled in the geoportal. Synchronization is the processes by which registered network resources are revisited by the geoportal to update the geoportal catalog with new resources, propagate updates to existing resources, and delete resources no longer found at the registered network source.  For more information, see the section on synchronization [[How to Publish Resources]]. Synchronization is configured to run automatically by default without further configuration required.  The synchronization parameters in the gpt.xml are optional configurations. If you do not change these settings, synchronization will automatically run when you deploy your geoportal, and no additional configuration is required.  The Web Harvester parameter settings are described in the table below.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-		
 |align="right"|webharvester.active
-|style="border-style: solid; border-width: 1px"| flag for if synchronization is active at startup. Default: true. A value of ‘false’ will disable synchronization in the geoportal
+|style="border-style: solid; border-width: 1px"| Flag for if synchronization is active at startup. Default: true. A value of ‘false’ will disable synchronization in the geoportal
 |-
 |align="right"|webharvester.queueEnabled
-|style="border-style: solid; border-width: 1px"|* flag to enable task queue. Default: current webharvester.active value. Note! it is not possible to set this flag to false if webharvester.active is true.
+|style="border-style: solid; border-width: 1px"|* Flag to enable task queue. Default: current webharvester.active value. Note! it is not possible to set this flag to false if webharvester.active is true.
 * Allows users to queue a resource for synchronization even if the synchronization is not activated for the geoportal (webharvester.active =“false”). This allows for a segmented geoportal architecture where a separate geoportal instance manages all synchronization, and that geoportal synchronizes with the main geoportal instance.
 |-
 |align="right"|webharvester.poolsize
-|style="border-style: solid; border-width: 1px"|* pool size of the Threads. Default: 4
+|style="border-style: solid; border-width: 1px"|* Pool size of the Threads. Default: 4
 * The number of working threads that can run for synchronization.  Each thread will be a different synchronization process running concurrently.  Example:  if four threads are available and three registered resources are set to be synchronized at the same time, three threads will be used and one will be idle. If two more resources are registered for synchronizing while those three threads are running, one of the newly registered resources will begin to be synchronized while the other will be queued to synchronize as soon as a thread is available.  There is not a known limit to the number of threads the geoportal can accept and no cost if threads are sitting unused, but there is a limit to how many java can sustain.  The default number of threads is four.
 |-
 |align="right"|webharvester.autoSelectFrequency
@@ -370,7 +383,7 @@ The metadataAccessPolicy settings specify information about what method to use f
 |style="border-style: solid; border-width: 1px"|Forces to always close socket connection for requests to the remote endpoints using Apache HTTP client.	Default: false.       
 |-
 |align="right"|resourceLinkBuilder.preview.filter
-|style="border-style: solid; border-width: 1px"|* regular expression disabling ‘preview’ link on search result for all records having resource URL matching template, see [[Configure-Previewable-Filetypes]]. 
+|style="border-style: solid; border-width: 1px"|* Regular expression disabling ‘preview’ link on search result for all records having resource URL matching template, see [[Configure-Previewable-Filetypes]]. 
 * Default: do not show preview for ftp, ftps, zip, e00, lpk, pkinfo, gz, tgz, tar, rar, shp dbf, xls, dwg, dxf, dgn, mxd, lyr, nmf, f=lyr, f=nmf, globeserver, gpserver, geocodeserver, geometryserver, networkserver, geodataserver, service=wfs, wfsserver, service=wcs, wcsserver, service=csw, cswserver URLs
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''User Role Settings'''
@@ -392,16 +405,16 @@ These settings connect FGDC Service Checker services to monitor registered live 
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
 |align="right"|servicechecker.enabled
-|style="border-style: solid; border-width: 1px"| enables or disables service checker functionality. Default: false
+|style="border-style: solid; border-width: 1px"| Enables or disables service checker functionality. Default: false
 |-
 |align="right"|servicechecker.token
-|style="border-style: solid; border-width: 1px"| service checker token. Contact FGDC.GOV to obtain token for your specific deployment.
+|style="border-style: solid; border-width: 1px"| Service checker token. Contact FGDC.GOV to obtain token for your specific deployment.
 |-
 |align="right"|servicechecker.checkUrl
-|style="border-style: solid; border-width: 1px"| service checker URL
+|style="border-style: solid; border-width: 1px"| Service checker URL
 |-
 |align="right"|servicechecker.infoUrl
-|style="border-style: solid; border-width: 1px"| service info URL
+|style="border-style: solid; border-width: 1px"| Service info URL
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Cart Settings''' <br />
 These settings enable and configure the Geoportal Cart functionality. Note, this is a sample processor; a specific processor can be created based upon the use case. For more details see [[Cart-Processor]].
@@ -431,10 +444,10 @@ The downloadData settings specify information about the default map service and 
 |style="border-style: solid; border-width: 1px"| 
 |-	
 |align="right"| taskUrl
-|style="border-style: solid; border-width: 1px"| geoprocessing task URL
+|style="border-style: solid; border-width: 1px"| Geoprocessing task URL
 |-
 |align="right"| mapServiceUrl
-|style="border-style: solid; border-width: 1px"| map service URL used by geoprocessing task
+|style="border-style: solid; border-width: 1px"| Map service URL used by geoprocessing task
 |-
 |align="right"| mapServiceType
 |style="border-style: solid; border-width: 1px"| The caching scheme for the map service. The value can be "dynamic" or "tiled"  
@@ -446,22 +459,22 @@ The downloadData settings specify information about the default map service and 
 |style="border-style: solid; border-width: 1px"| The key is in the format of  "{Format Identifier} - ({typical file extension})", In the ArcInfo example, it should be E00 - (.e00), Format Identifier and typical file extension can be find at http://www.safe.com/fme/format-search/#!
 |-
 |align="right"| alias
-|style="border-style: solid; border-width: 1px"| optional - repeat the file extension.
+|style="border-style: solid; border-width: 1px"| Optional - repeat the file extension.
 |-
 |align="right"| resKey
-|style="border-style: solid; border-width: 1px"| assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique. In this example, resKey is catalog.download.feature.e00
+|style="border-style: solid; border-width: 1px"| Assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique. In this example, resKey is catalog.download.feature.e00
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/rasters/raster	
 |style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| key
-|style="border-style: solid; border-width: 1px"| similar to setting for features above, the key is in the format of  "{Format Identifier} - ({typical file extension})", In the ArcInfo example, it should be E00 - (.e00), Format Identifier and typical file extension can be find at http://www.safe.com/fme/format-search/#!
+|style="border-style: solid; border-width: 1px"| Similar to setting for features above, the key is in the format of  "{Format Identifier} - ({typical file extension})", In the ArcInfo example, it should be E00 - (.e00), Format Identifier and typical file extension can be find at http://www.safe.com/fme/format-search/#!
 |-
 |align="right"| alias
-|style="border-style: solid; border-width: 1px"| optional - repeat the file extension.
+|style="border-style: solid; border-width: 1px"| Optional - repeat the file extension.
 |-
 |align="right"| resKey
-|style="border-style: solid; border-width: 1px"| assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
+|style="border-style: solid; border-width: 1px"| Assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/projections/projection	
 |style="border-style: solid; border-width: 1px"|To support backward compatibility for the Geoportal 9.3.x data download customizations, these projections and format sections are provided. These are not used in the Geoportal 10 data download customization.
@@ -473,7 +486,7 @@ The downloadData settings specify information about the default map service and 
 |style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| resKey
-|style="border-style: solid; border-width: 1px"| assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
+|style="border-style: solid; border-width: 1px"| Assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/formats/format	
 |style="border-style: solid; border-width: 1px"| To support backward compatibility for the Geoportal 9.3.x data download customizations, these projections and format sections are provided. These are not used in the Geoportal 10 data download customization.
@@ -485,7 +498,7 @@ The downloadData settings specify information about the default map service and 
 |style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| resKey
-|style="border-style: solid; border-width: 1px"| assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
+|style="border-style: solid; border-width: 1px"| Assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Identity Management Settings''' <br />
 The identity section defines the settings for the geoportal authentication. The opening tag “identity” has an encKey attribute which is used to specify an encryption key.  This key is used in conjunction with a two-way encryption algorithm to encode/decode user names and passwords that are stored in the database, for example, in the information for a metadata repository.  The default value of the key is PtkEsri, which is case-sensitive. The identity element also has a realm attribute, which is referenced when a publisher user updates a metadata record by using an external XML editor, such as Altova XMLSpy®. The realm is sometimes - but not always, depending on the XML editor software or system setup - displayed by the client prompting for credentials. The realm value helps users better understand that they are about to log into an editing session for a record from the geoportal.  IMPORTANT:  If the value of encKey is changed at any point, any data already stored in the database that was encrypted with the “old” encKey will become invalid and will have to be re-generated and re-stored in the database to correspond to the new encKey value.
@@ -610,9 +623,9 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |-
 |align="right"| groupDN
 |style="border-style: solid; border-width: 1px"|* Name of the Directory Server group that will be mapped to the named role, for example: 
-* for registered user’s role, the LDAP Distinguished Name can be “cn=gpt_registeredUsers,ou=groups,ou=system”
-* for publiser role, the LDAP Distinguished Name can be “cn=gpt_publishers,ou=groups,ou=system”
-* for administrator role, the LDAP Distinguished Name can be “cn=gpt_administrators,ou=groups,ou=system”
+* For registered user’s role, the LDAP Distinguished Name can be “cn=gpt_registeredUsers,ou=groups,ou=system”
+* For publiser role, the LDAP Distinguished Name can be “cn=gpt_publishers,ou=groups,ou=system”
+* For administrator role, the LDAP Distinguished Name can be “cn=gpt_administrators,ou=groups,ou=system”
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users
 |style="border-style: solid; border-width: 1px"| The users settings determine properties of user accounts.
@@ -728,12 +741,12 @@ The scheduler settings define the properties for Catalog synchronization and the
 |style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| default
-|style="border-style: solid; border-width: 1px"| if true, the default configuration will be loaded first
+|style="border-style: solid; border-width: 1px"| If true, the default configuration will be loaded first
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
 |-
 |align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"|canonical name of the factory class for various protocols: <br />
+|style="border-style: solid; border-width: 1px"| Canonical name of the factory class for various protocols: <br />
 URL: com.esri.gpt.control.webharvest.protocol.factories.ResourceProtocolFactory <br />
 ArcGIS: com.esri.gpt.control.webharvest.protocol.factories.ArcGISProtocolFactory <br />
 ArcIMS: com.esri.gpt.control.webharvest.protocol.factories.ArcImsProtocolFactory <br />
@@ -746,7 +759,7 @@ AGP2AGP: com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpProtocolFacto
 AGP2AGP relaxed: com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpRelaxedProtocolFactory <br />
 |-
 |align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| resource key for various protocols in gpt.properties: <br />
+|style="border-style: solid; border-width: 1px"| Resource key for various protocols in gpt.properties: <br />
 URL: catalog.harvest.manage.edit.protocol.resource <br />
 ArcGIS: catalog.harvest.manage.edit.protocol.arcgis <br />
 ArcIMS: catalog.harvest.manage.edit.protocol.arcims <br />
