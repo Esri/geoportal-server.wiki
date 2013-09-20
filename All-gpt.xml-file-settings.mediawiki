@@ -440,6 +440,47 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Data Download Settings''' <br />
 The downloadData settings specify information about the default map service and its corresponding geoprocessing service that is used by the Data Download functionality.  Configuring Data Download is a customization and is not required for the functioning of the geoportal. For information on how to configure the Data Download function, see [[DataDownload-Tab]].  By default, the taskURL and mapServiceURL are left blank and the download tab will not appear in the geoportal interface.
+```
+<downloadData
+    taskUrl=""
+    mapServiceUrl=""
+    mapServiceType="">
+
+    <features>
+        <feature key="File Geodatabase - GDB - .gdb" alias="gdb" resKey="catalog.download.feature.gdb"/>
+        <feature key="Shapefile - SHP - .shp" alias="shp" resKey="catalog.download.feature.shp"/>
+        <feature key="Autodesk AutoCAD - ACAD - .dxf" alias="dxf" resKey="catalog.download.feature.dxf"/>
+        <feature key="Autodesk AutoCAD - ACAD - .dwg" alias="dwg"  resKey="catalog.download.feature.dwg"/>
+        <feature key="Bentley Microstation Design (V8) - DGN_V8 - .dgn" alias="dgn"  resKey="catalog.download.feature.dgn"/>
+    </features>
+
+    <rasters>
+        <raster key="ESRI GRID - GRID" alias="grd" resKey="catalog.download.raster.grd"/>
+        <raster key="File Geodatabase - GDB - .gdb" alias="gdb" resKey="catalog.download.raster.gdb"/>
+        <raster key="ERDAS IMAGINE - IMG - .img" alias="img"  resKey="catalog.download.raster.img"/>
+        <raster key="Tagged Image File Format - TIFF - .tif" alias="tif"  resKey="catalog.download.raster.tif"/>
+        <raster key="Graphic Interchange Format - GIF - .gif" alias="gif"  resKey="catalog.download.raster.gif"/>
+        <raster key="Joint Photographics Experts Group - JPEG - .jpg" alias="jpg"  resKey="catalog.download.raster.jpg"/>
+        <raster key="Joint Photographics Experts Group - JPEG 2000 - .jp2" alias="jp2"  resKey="catalog.download.raster.jp2"/>
+        <raster key="Bitmap - BMP - .bmp" alias="bmp"  resKey="catalog.download.raster.bmp"/>
+        <raster key="Portable Network Graphics - PNG - .png" alias="png"  resKey="catalog.download.raster.png"/>
+    </rasters>
+        
+    <projections>
+        <projection key="Mercator (world)" alias="54004" resKey="catalog.download.projection.54004"/>
+        <projection key="WGS 1984 UTM Zone 10N" alias="32610" resKey="catalog.download.projection.32610"/>
+        <projection key="WGS 1984 Web Mercator" alias="102113" resKey="catalog.download.projection.102113"/>
+        <projection key="WGS 1984" alias="4326" resKey="catalog.download.projection.4326"/>
+    </projections> 
+    <formats>
+        <format key="GML - (.gml)" alias="gml" resKey="catalog.download.outputFormat.gml"/>
+        <format key="GMLSF - (.gmlsf)" alias="gmlsf" resKey="catalog.download.outputFormat.gmlsf"/>
+        <format key="MIF - (.mif)" alias="mif" resKey="catalog.download.outputFormat.mif"/>
+        <format key="ACAD - (.dwg)" alias="dwg" resKey="catalog.download.outputFormat.acad"/>
+        <format key="IGDS - (.dgn)" alias="dgn" resKey="catalog.download.outputFormat.igds"/>
+    </formats>      
+</downloadData>
+```
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData	
 |style="border-style: solid; border-width: 1px"| 
@@ -504,6 +545,113 @@ The downloadData settings specify information about the default map service and 
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Identity Management Settings''' <br />
 The identity section defines the settings for the geoportal authentication. The opening tag “identity” has an encKey attribute which is used to specify an encryption key.  This key is used in conjunction with a two-way encryption algorithm to encode/decode user names and passwords that are stored in the database, for example, in the information for a metadata repository.  The default value of the key is PtkEsri, which is case-sensitive. The identity element also has a realm attribute, which is referenced when a publisher user updates a metadata record by using an external XML editor, such as Altova XMLSpy®. The realm is sometimes - but not always, depending on the XML editor software or system setup - displayed by the client prompting for credentials. The realm value helps users better understand that they are about to log into an editing session for a record from the geoportal.  IMPORTANT:  If the value of encKey is changed at any point, any data already stored in the database that was encrypted with the “old” encKey will become invalid and will have to be re-generated and re-stored in the database to correspond to the new encKey value.
 There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpater configures geoportal with one administrative user. ldapAdapter configures geoportal to connect to LDAP user directory store. only one of them should be active at any moment.
+```
+    <identity encKey="PtkESRI" realm="Geoportal">  
+        <simpleAdapter>
+            <account username="gptaccount" password="gpt.account" encrypted="false"/>
+            <roles>
+                <role key="gptRegisteredUser"/>
+                <role key="gptPublisher"/>
+                <role key="gptAdministrator"/>
+            </roles>
+        </simpleAdapter>
+        <ldapAdapter>
+            <ldapConnectionProperties
+                providerURL="ldap://ldap_host_name:ldap_port"
+                initialContextFactoryName="com.sun.jndi.ldap.LdapCtxFactory"
+                securityAuthentication="simple"
+                securityProtocol="">
+                <ldapServiceAccount
+                    securityPrincipal="ldap_admin_user"
+                    securityCredentials="ldap_admin_password"
+                    encrypted="false"/>
+            </ldapConnectionProperties>
+        
+            <singleSignOn
+                active="false"
+                credentialLocation="userPrincipal"
+                anonymousValue=""
+                logoutOutcome=""/>
+            
+            <selfCareSupport
+                supportsLogin="true"
+                supportsLogout="true"
+                supportsUserRegistration="true"
+                supportsUserProfileManagement="true"
+                supportsPasswordChange="true"
+                supportsPasswordRecovery="true"/>
+
+            <roles authenticatedUserRequiresRole="true">
+                <role
+                    key="gptRegisteredUser"
+                    resKey="catalog.role.gptRegisteredUser"
+				    manage="true"
+				    forbidden="false"
+                    groupDN="group_distinguished_name_for_registered_user"/>
+                <role
+                    key="gptPublisher"
+                    inherits="gptRegisteredUser"
+                    resKey="catalog.role.gptPublisher"
+				    manage="true"
+				    forbidden="false"
+                    groupDN="group_distinguished_name_for_publisher"/>
+              <role
+                    key="gptAdministrator"
+                    inherits="gptPublisher"
+                    resKey="catalog.role.gptAdministrator"
+				    manage="true"
+				    forbidden="false"
+                    groupDN="group_distinguished_name_for_administrator"/>
+            </roles>
+        
+            <users
+                displayNameAttribute="uid"
+                passwordEncryptionAlgorithm="SHA"
+                newUserDNPattern="cn={0},Users_Node_DN"
+                usernameSearchPattern="(&amp;(objectclass=person)(uid={0}))"
+                searchDIT="Users_Node_DN">
+                <requiredObjectClasses>
+                    <objectClass name="top"/>
+                    <objectClass name="person"/>
+                    <objectClass name="organizationalPerson"/>
+                    <objectClass name="inetOrgPerson"/>
+                </requiredObjectClasses>
+                <userAttributeMap>
+                    <attribute key="username"     ldapName="uid"/>
+                    <attribute key="password"     ldapName="userPassword"/>
+                    <attribute key="email"        ldapName="mail"/>
+                    <attribute key="firstName"    ldapName="givenName"/>
+                    <attribute key="lastName"     ldapName="sn"/>
+                    <attribute key="displayName"  ldapName="displayName"/>
+                    <attribute key="organization" ldapName="o"/>
+                    <attribute key="affiliation"  ldapName="businessCategory"/>
+                    <attribute key="street"       ldapName="street"/>
+                    <attribute key="city"         ldapName="l"/>
+                    <attribute key="stateOrProv"  ldapName="st"/>
+                    <attribute key="postalCode"   ldapName="postalCode"/>
+                    <attribute key="country"      ldapName=""/>
+                    <attribute key="phone"        ldapName="telephoneNumber"/>
+                </userAttributeMap>
+            </users>
+      
+            <groups
+                displayNameAttribute="cn"
+                dynamicMemberOfGroupsAttribute=""
+                dynamicMembersAttribute=""
+                memberAttribute="uniquemember"
+                memberSearchPattern="(&amp;(objectclass=groupOfUniqueNames)(uniquemember={0}))"
+                searchDIT="Groups_Node_DN">
+     
+                <metadataManagementGroup
+                    name="Region 1"
+                    groupDN="group_distinguished_name"/>
+                <metadataManagementGroup
+                    name="Region 2"
+                    groupDN="group_distinguished_name"/>
+            </groups>
+        </ldapAdapter>
+    </identity>
+```
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity
 |-
