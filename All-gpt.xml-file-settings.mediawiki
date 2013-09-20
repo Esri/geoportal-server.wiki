@@ -209,7 +209,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| abstractResourceKey
 |style="border-style: solid; border-width: 1px"| text that appears on the REST distributed search, describing the repository
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/searchResultFormat
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/searchResultFormat
 |-
 |align="right"| regexFormat
 |style="border-style: solid; border-width: 1px"| output format name that is used in REST search URL.               Example: if output format value is csv, the REST URL will be http://geoportal/rest/find/document?f=csv       
@@ -628,7 +628,7 @@ top <br />
 person <br />
 organizationalPerson <br />
 inetOrgPerson
-|style="border-style: solid; border-width: 1px"| Each <objectClass> child tag represents a mandatory class that must be part of a new entry when creating new users in the Directory Server.  You may add to, modify or delete from this list as needed.
+|valign="top"| Each <objectClass> child tag represents a mandatory class that must be part of a new entry when creating new users in the Directory Server.  You may add to, modify or delete from this list as needed.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute@key
 |-
@@ -647,7 +647,7 @@ stateOrProv <br />
 postalCode <br />
 country <br />
 phone
-|style="border-style: solid; border-width: 1px"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
+|valign="top"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups
 |style="border-style: solid; border-width: 1px"|The groups settings determine the properties of the Directory Server groups, set up to map to Geoportal user roles. 
@@ -719,29 +719,29 @@ The scheduler settings define the properties for Catalog synchronization and the
 |style="border-style: solid; border-width: 1px"| /gptConfig/protocols/protocol
 |-
 |align="right"| factoryClass
-|style="border-style: solid; border-width: 1px"|canonical name of the factory class for various protocols
-* URL: com.esri.gpt.control.webharvest.protocol.factories.ResourceProtocolFactory
-* ArcGIS: com.esri.gpt.control.webharvest.protocol.factories.ArcGISProtocolFactory
-* ArcIMS: com.esri.gpt.control.webharvest.protocol.factories.ArcImsProtocolFactory
-* OAI: com.esri.gpt.control.webharvest.protocol.factories.OaiProtocolFactory
-* WAF: com.esri.gpt.control.webharvest.protocol.factories.WafProtocolFactory
-* CSW: com.esri.gpt.control.webharvest.protocol.factories.CswProtocolFactory
-* THREDDS: com.esri.gpt.control.webharvest.protocol.factories.ThreddsProtocolFactory
-* ATOM: com.esri.gpt.control.webharvest.protocol.factories.AtomProtocolFactory
-* AGP2AGP: com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpProtocolFactory
-* AGP2AGP relaxed: com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpRelaxedProtocolFactory
+|style="border-style: solid; border-width: 1px"|canonical name of the factory class for various protocols: <br />
+URL: com.esri.gpt.control.webharvest.protocol.factories.ResourceProtocolFactory <br />
+ArcGIS: com.esri.gpt.control.webharvest.protocol.factories.ArcGISProtocolFactory <br />
+ArcIMS: com.esri.gpt.control.webharvest.protocol.factories.ArcImsProtocolFactory <br />
+OAI: com.esri.gpt.control.webharvest.protocol.factories.OaiProtocolFactory <br />
+WAF: com.esri.gpt.control.webharvest.protocol.factories.WafProtocolFactory <br />
+CSW: com.esri.gpt.control.webharvest.protocol.factories.CswProtocolFactory <br />
+THREDDS: com.esri.gpt.control.webharvest.protocol.factories.ThreddsProtocolFactory <br />
+ATOM: com.esri.gpt.control.webharvest.protocol.factories.AtomProtocolFactory <br />
+AGP2AGP: com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpProtocolFactory <br />
+AGP2AGP relaxed: com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpRelaxedProtocolFactory <br />
 |-
 |align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| resource key for various protocols in gpt.properties
-* URL: catalog.harvest.manage.edit.protocol.resource
-* ArcGIS: catalog.harvest.manage.edit.protocol.arcgis
-* ArcIMS: catalog.harvest.manage.edit.protocol.arcims
-* OAI: catalog.harvest.manage.edit.protocol.oai
-* WAF: catalog.harvest.manage.edit.protocol.waf
-* CSW: catalog.harvest.manage.edit.protocol.csw
-* THREDDS: catalog.harvest.manage.edit.protocol.thredds
-* ATOM: catalog.harvest.manage.edit.protocol.atom
-* AGP2AGP: catalog.harvest.manage.edit.protocol.agp2agp
-* AGP2AGP relaxed: catalog.harvest.manage.edit.protocol.agp2agp
+|style="border-style: solid; border-width: 1px"| resource key for various protocols in gpt.properties:
+URL: catalog.harvest.manage.edit.protocol.resource <br />
+ArcGIS: catalog.harvest.manage.edit.protocol.arcgis <br />
+ArcIMS: catalog.harvest.manage.edit.protocol.arcims <br />
+OAI: catalog.harvest.manage.edit.protocol.oai <br />
+WAF: catalog.harvest.manage.edit.protocol.waf <br />
+CSW: catalog.harvest.manage.edit.protocol.csw <br />
+THREDDS: catalog.harvest.manage.edit.protocol.thredds <br />
+ATOM: catalog.harvest.manage.edit.protocol.atom <br />
+AGP2AGP: catalog.harvest.manage.edit.protocol.agp2agp <br />
+AGP2AGP relaxed: catalog.harvest.manage.edit.protocol.agp2agp <br />
 |-
 |}
