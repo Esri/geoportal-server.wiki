@@ -47,8 +47,9 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| encrypted
 |style="border-style: solid; border-width: 1px"| "true" or "false" (indicates if this password is encrypted)
 |-
-|style="border-style: solid; border-width: 1px"| '''Interactive Map Settings'''
-|style="border-style: solid; border-width: 1px"|Base map configuration - used in search page, preview, details page, metadata editor - see [url:https://github.com/Esri/geoportal-server/wiki/Search-Map#wiki-Changing_the_Search_Map_Service] for more info.
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Interactive Map Settings''' <br />
+Base map configuration - used in search page, preview, details page, metadata editor - see [[Search-Map#wiki-Changing_the_Search_Map_Service]] for more info.
+|style="border-style: solid; border-width: 1px"|
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/interactiveMap 
 |style="border-style: solid; border-width: 1px"| 
@@ -75,6 +76,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| field for the GeocodeServer service upon which locations can be searched
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| gptTablePrefix
 |style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
@@ -82,6 +84,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Lucene Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| indexLocation
 |style="border-style: solid; border-width: 1px"| path to the folder that will hold the index documents (e.g. c:/geoportal/lucene-index/catalog1)
@@ -163,6 +166,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| Optional configuration for integrating a map viewer with your geoportal. Uncomment the mapViewer section and configure as described in [[Map Viewer]]
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer/instance/	
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| url
 |style="border-style: solid; border-width: 1px"| Url of the Map Viewer. Update the 'contextPath' parameter with the application server contextpath 
@@ -173,6 +177,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Search Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search	
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| searchTimeoutMillisecs
 |style="border-style: solid; border-width: 1px"| length of time allotted to a search attempt before a timeout error occurs
@@ -196,6 +201,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |style="border-style: solid; border-width: 1px"| Flag enabling federated search
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/repositories
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| regular expression, can be used to identify the rid for the repository. Configure additional repositories to show up in search list by following documentation at [[Add an OpenSearch endpoint for Federated Search]]
@@ -221,7 +227,8 @@ receive feedback user submitted, and is the email address from whom email is sen
 The metadataAccessPolicy settings specify information about what method to use for restricting access to metadata documents. For a description on the available policies, see [[How-to-Restrict-Access-to-Resources]]. Once you have decided which policy configuration you want for your geoportal instance, set the metadataAccessPolicy setting as below:
 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy	
+|style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy
+|style="border-style: solid; border-width: 1px"| 	
 |-		
 |align="right"| type
 |style="border-style: solid; border-width: 1px"| The type of metadata access policy to employ in the geoportal, One of three:1.	Unrestricted, 2.	Public-protected, 3.	Restricted
@@ -422,6 +429,7 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 The downloadData settings specify information about the default map service and its corresponding geoprocessing service that is used by the Data Download functionality.  Configuring Data Download is a customization and is not required for the functioning of the geoportal. For information on how to configure the Data Download function, see [[DataDownload-Tab]].  By default, the taskURL and mapServiceURL are left blank and the download tab will not appear in the geoportal interface.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData	
+|style="border-style: solid; border-width: 1px"| 
 |-	
 |align="right"| taskUrl
 |style="border-style: solid; border-width: 1px"| geoprocessing task URL
@@ -433,6 +441,7 @@ The downloadData settings specify information about the default map service and 
 |style="border-style: solid; border-width: 1px"| The caching scheme for the map service. The value can be "dynamic" or "tiled"  
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/features/feature	
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| The key is in the format of  "{Format Identifier} - ({typical file extension})", In the ArcInfo example, it should be E00 - (.e00), Format Identifier and typical file extension can be find at http://www.safe.com/fme/format-search/#!
@@ -444,6 +453,7 @@ The downloadData settings specify information about the default map service and 
 |style="border-style: solid; border-width: 1px"| assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique. In this example, resKey is catalog.download.feature.e00
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData/rasters/raster	
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| similar to setting for features above, the key is in the format of  "{Format Identifier} - ({typical file extension})", In the ArcInfo example, it should be E00 - (.e00), Format Identifier and typical file extension can be find at http://www.safe.com/fme/format-search/#!
@@ -494,6 +504,7 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |style="border-style: solid; border-width: 1px"| The simpleAdapter settings specify the user account details for a single administrative user.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/account
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| username
 |style="border-style: solid; border-width: 1px"| The username for the single account.
@@ -505,6 +516,7 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |style="border-style: solid; border-width: 1px"|Specifies whether the password value set in the password parameter is encrypted or not.  For instructions on encrypting your password, refer to [[Security-Concepts]] 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/simpleAdapter/roles/role
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| Roles assigned to the user, possible values are gptRegisteredUser, gptPublisher, gptAdministrator.
@@ -580,6 +592,7 @@ There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpat
 |style="border-style: solid; border-width: 1px"| Whether each user of the geoportal has to be assigned to at least one role.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles/role
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| The name key of the role, e.g. gptRegisteredUser, gptPublisher, gptAdministrator
@@ -684,6 +697,7 @@ groups/metadataManagementGroup
 The scheduler settings define the properties for Catalog synchronization and the Index optimization.  It is important to consider your CatalogSynchronizer and LuceneIndexOptimizer thread time attributes. Make sure that these are not configured to start at the same time. 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/scheduler
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| active
 |style="border-style: solid; border-width: 1px"| 
@@ -712,6 +726,7 @@ The scheduler settings define the properties for Catalog synchronization and the
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Harvesting Protocols Settings'''
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/protocols
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| default
 |style="border-style: solid; border-width: 1px"| if true, the default configuration will be loaded first
@@ -732,7 +747,7 @@ AGP2AGP: com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpProtocolFacto
 AGP2AGP relaxed: com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpRelaxedProtocolFactory <br />
 |-
 |align="right"| resourceKey
-|style="border-style: solid; border-width: 1px"| resource key for various protocols in gpt.properties:
+|style="border-style: solid; border-width: 1px"| resource key for various protocols in gpt.properties: <br />
 URL: catalog.harvest.manage.edit.protocol.resource <br />
 ArcGIS: catalog.harvest.manage.edit.protocol.arcgis <br />
 ArcIMS: catalog.harvest.manage.edit.protocol.arcims <br />
