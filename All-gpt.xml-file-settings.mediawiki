@@ -624,32 +624,29 @@ Default: “SHA”
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/requiredObjectClasses/objectClass@name
 |-
 |style="border-style: solid; border-width: 1px"|
-```
-top
-person
-organizationalPerson
-inetOrgPerson
-```
+top <br />
+person <br />
+organizationalPerson <br />
+inetOrgPerson <br />
 |style="border-style: solid; border-width: 1px"| Each <objectClass> child tag represents a mandatory class that must be part of a new entry when creating new users in the Directory Server.  You may add to, modify or delete from this list as needed.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute@key
 |-
 |style="border-style: solid; border-width: 1px"|
-```
-username
-password
-email
-firstName
-lastName
-displayName
-organization
-affiliation
-street
-city
-stateOrProv
-postalCode
-country
-phone
+username <br />
+password <br />
+email <br />
+firstName <br />
+lastName <br />
+displayName <br />
+organization <br />
+affiliation <br />
+street <br />
+city <br />
+stateOrProv <br />
+postalCode <br />
+country <br />
+phone <br />
 ```
 |style="border-style: solid; border-width: 1px"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
