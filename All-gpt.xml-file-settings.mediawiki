@@ -338,6 +338,26 @@ The metadataAccessPolicy settings specify information about what method to use f
 |style="border-style: solid; border-width: 1px"|Maximum number of items to harvest through Agp2Agp protocol.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Additional Settings'''
+```
+<parameter key="catalog.enableEditForAllPubMethods" value="false"/>
+<parameter key="catalog.admin.allowApplyToAll" value="true"/>
+<parameter key="catalog.useCollections" value="false"/>
+<parameter key="database.isCaseSensitive" value="true"/>
+<parameter key="publicationRequest.autoApprove" value="false"/>
+<parameter key="spatialRelevance.ranking.maxDoc" value="1000000"/>
+<parameter key="rssProviderUrl" value=""/>
+<parameter key="reverseProxy.baseContextPath" value=""/>
+<parameter key="RestServlet.printXml.stripStyleSheets" value="true"/>
+<parameter key="Administration.viewMetadata.stripStyleSheets" value="true"/>
+<parameter key="httpClientRequest.connectionTimeout" value="2[MINUTE]"/>
+<parameter key="httpClientRequest.responseTimeout" value="2[MINUTE]"/>
+<parameter key="httpClient.alwaysClose" value="false"/>
+<parameter key="resourceLinkBuilder.preview.filter" value="^ftp://.*|^ftps://.*|.*\.zip$|
+.*\.e00$|.*\.lpk$|.*\.pkinfo$|.*\.gz$|.*\.tgz$|.*\.tar$|.*\.rar$|.*\.shp$|.*\.dbf$|.*\.xls$|
+.*\.dwg$|.*\.dxf$|.*\.dgn$|.*\.mxd$|.*\.lyr$|.*\.nmf$|.*f=lyr.*|.*f=nmf.*|.*/globeserver.*|
+.*/gpserver.*|.*/geocodeserver.*|.*/geometryserver.*|.*/networkserver.*|.*/geodataserver.*|
+.*service=wfs.*|.*wfsserver.*|.*service=wcs.*|.*wcsserver.*|.*service=csw.*|.*cswserver.*|.*mobileserver.*|.*naserver.*"/>
+```
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
@@ -388,6 +408,11 @@ The metadataAccessPolicy settings specify information about what method to use f
 * Default: do not show preview for ftp, ftps, zip, e00, lpk, pkinfo, gz, tgz, tar, rar, shp dbf, xls, dwg, dxf, dgn, mxd, lyr, nmf, f=lyr, f=nmf, globeserver, gpserver, geocodeserver, geometryserver, networkserver, geodataserver, service=wfs, wfsserver, service=wcs, wcsserver, service=csw, cswserver URLs
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''User Role Settings'''
+```
+<parameter key="ldap.identity.manage.userRoleEnabled" value="true"/>    
+<parameter key="ldap.identity.restrictToConfiguredRoles" value="true"/>     
+<parameter key="ldap.identity.search.maxResults" value="1000"/> 
+```
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
@@ -402,6 +427,12 @@ The metadataAccessPolicy settings specify information about what method to use f
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Service Checker Settings''' <br />
 These settings connect FGDC Service Checker services to monitor registered live services in the geoportal site.  To enable this feature, it is required to get an API key from the FGDC Service Checker site. To obtain an API key, visit http://registry.gsdi.org/statuschecker and sign up for your Geoportal Server site. For more details about this functionality, see [[FGDC-Service-Checker-Integration]].
+```
+<parameter key="servicechecker.enabled" value="false"/>
+<parameter key="servicechecker.token" value=""/>
+<parameter key="servicechecker.checkUrl" value="http://registry.fgdc.gov/statuschecker/api/v2/results"/>
+<parameter key="servicechecker.infoUrl" value="http://registry.fgdc.gov/statuschecker/ServiceDetail.php"/>
+```
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
@@ -419,6 +450,11 @@ These settings connect FGDC Service Checker services to monitor registered live 
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Cart Settings''' <br />
 These settings enable and configure the Geoportal Cart functionality. Note, this is a sample processor; a specific processor can be created based upon the use case. For more details see [[Cart-Processor]].
+```
+    <parameter key="catalog.cart.enabled" value="false"/>
+    <parameter key="catalog.cart.maxItems" value="100"/>
+    <parameter key="catalog.cart.processor" value="com.esri.gpt.control.cart.ZipXmls"/>
+```
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
@@ -432,6 +468,9 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 |style="border-style: solid; border-width: 1px"|The Java class used to process items.  Default: none, but can use com.esri.gpt.control.cart.ZipXmls per sample.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''DCAT Settings'''
+```
+<parameter key="dcat.mappings" value="gpt/metadata/dcat-mappings.xml"/>
+```
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
@@ -442,43 +481,43 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 The downloadData settings specify information about the default map service and its corresponding geoprocessing service that is used by the Data Download functionality.  Configuring Data Download is a customization and is not required for the functioning of the geoportal. For information on how to configure the Data Download function, see [[DataDownload-Tab]].  By default, the taskURL and mapServiceURL are left blank and the download tab will not appear in the geoportal interface.
 ```
 <downloadData
-    taskUrl=""
-    mapServiceUrl=""
-    mapServiceType="">
+  taskUrl=""
+  mapServiceUrl=""
+  mapServiceType="">
 
-    <features>
-        <feature key="File Geodatabase - GDB - .gdb" alias="gdb" resKey="catalog.download.feature.gdb"/>
-        <feature key="Shapefile - SHP - .shp" alias="shp" resKey="catalog.download.feature.shp"/>
-        <feature key="Autodesk AutoCAD - ACAD - .dxf" alias="dxf" resKey="catalog.download.feature.dxf"/>
-        <feature key="Autodesk AutoCAD - ACAD - .dwg" alias="dwg"  resKey="catalog.download.feature.dwg"/>
-        <feature key="Bentley Microstation Design (V8) - DGN_V8 - .dgn" alias="dgn"  resKey="catalog.download.feature.dgn"/>
-    </features>
+  <features>
+    <feature key="File Geodatabase - GDB - .gdb" alias="gdb" resKey="catalog.download.feature.gdb"/>
+    <feature key="Shapefile - SHP - .shp" alias="shp" resKey="catalog.download.feature.shp"/>
+    <feature key="Autodesk AutoCAD - ACAD - .dxf" alias="dxf" resKey="catalog.download.feature.dxf"/>
+    <feature key="Autodesk AutoCAD - ACAD - .dwg" alias="dwg"  resKey="catalog.download.feature.dwg"/>
+    <feature key="Bentley Microstation Design (V8) - DGN_V8 - .dgn" alias="dgn"  resKey="catalog.download.feature.dgn"/>
+  </features>
 
-    <rasters>
-        <raster key="ESRI GRID - GRID" alias="grd" resKey="catalog.download.raster.grd"/>
-        <raster key="File Geodatabase - GDB - .gdb" alias="gdb" resKey="catalog.download.raster.gdb"/>
-        <raster key="ERDAS IMAGINE - IMG - .img" alias="img"  resKey="catalog.download.raster.img"/>
-        <raster key="Tagged Image File Format - TIFF - .tif" alias="tif"  resKey="catalog.download.raster.tif"/>
-        <raster key="Graphic Interchange Format - GIF - .gif" alias="gif"  resKey="catalog.download.raster.gif"/>
-        <raster key="Joint Photographics Experts Group - JPEG - .jpg" alias="jpg"  resKey="catalog.download.raster.jpg"/>
-        <raster key="Joint Photographics Experts Group - JPEG 2000 - .jp2" alias="jp2"  resKey="catalog.download.raster.jp2"/>
-        <raster key="Bitmap - BMP - .bmp" alias="bmp"  resKey="catalog.download.raster.bmp"/>
-        <raster key="Portable Network Graphics - PNG - .png" alias="png"  resKey="catalog.download.raster.png"/>
-    </rasters>
+  <rasters>
+    <raster key="ESRI GRID - GRID" alias="grd" resKey="catalog.download.raster.grd"/>
+    <raster key="File Geodatabase - GDB - .gdb" alias="gdb" resKey="catalog.download.raster.gdb"/>
+    <raster key="ERDAS IMAGINE - IMG - .img" alias="img"  resKey="catalog.download.raster.img"/>
+    <raster key="Tagged Image File Format - TIFF - .tif" alias="tif"  resKey="catalog.download.raster.tif"/>
+    <raster key="Graphic Interchange Format - GIF - .gif" alias="gif"  resKey="catalog.download.raster.gif"/>
+    <raster key="Joint Photographics Experts Group - JPEG - .jpg" alias="jpg"  resKey="catalog.download.raster.jpg"/>
+    <raster key="Joint Photographics Experts Group - JPEG 2000 - .jp2" alias="jp2"  resKey="catalog.download.raster.jp2"/>
+    <raster key="Bitmap - BMP - .bmp" alias="bmp"  resKey="catalog.download.raster.bmp"/>
+    <raster key="Portable Network Graphics - PNG - .png" alias="png"  resKey="catalog.download.raster.png"/>
+  </rasters>
         
-    <projections>
-        <projection key="Mercator (world)" alias="54004" resKey="catalog.download.projection.54004"/>
-        <projection key="WGS 1984 UTM Zone 10N" alias="32610" resKey="catalog.download.projection.32610"/>
-        <projection key="WGS 1984 Web Mercator" alias="102113" resKey="catalog.download.projection.102113"/>
-        <projection key="WGS 1984" alias="4326" resKey="catalog.download.projection.4326"/>
-    </projections> 
-    <formats>
-        <format key="GML - (.gml)" alias="gml" resKey="catalog.download.outputFormat.gml"/>
-        <format key="GMLSF - (.gmlsf)" alias="gmlsf" resKey="catalog.download.outputFormat.gmlsf"/>
-        <format key="MIF - (.mif)" alias="mif" resKey="catalog.download.outputFormat.mif"/>
-        <format key="ACAD - (.dwg)" alias="dwg" resKey="catalog.download.outputFormat.acad"/>
-        <format key="IGDS - (.dgn)" alias="dgn" resKey="catalog.download.outputFormat.igds"/>
-    </formats>      
+  <projections>
+    <projection key="Mercator (world)" alias="54004" resKey="catalog.download.projection.54004"/>
+    <projection key="WGS 1984 UTM Zone 10N" alias="32610" resKey="catalog.download.projection.32610"/>
+    <projection key="WGS 1984 Web Mercator" alias="102113" resKey="catalog.download.projection.102113"/>
+    <projection key="WGS 1984" alias="4326" resKey="catalog.download.projection.4326"/>
+  </projections> 
+  <formats>
+    <format key="GML - (.gml)" alias="gml" resKey="catalog.download.outputFormat.gml"/>
+    <format key="GMLSF - (.gmlsf)" alias="gmlsf" resKey="catalog.download.outputFormat.gmlsf"/>
+    <format key="MIF - (.mif)" alias="mif" resKey="catalog.download.outputFormat.mif"/>
+    <format key="ACAD - (.dwg)" alias="dwg" resKey="catalog.download.outputFormat.acad"/>
+    <format key="IGDS - (.dgn)" alias="dgn" resKey="catalog.download.outputFormat.igds"/>
+  </formats>      
 </downloadData>
 ```
 |-
