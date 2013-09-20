@@ -621,35 +621,35 @@ Default: “SHA”
 |align="right"| searchDIT
 |style="border-style: solid; border-width: 1px"| The path in the Directory Information Tree to search for users. LDAP DN representing the “Users” organizational unit entry. Example: ou=users,ou=system
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/requiredObjectClasses
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/requiredObjectClasses/objectClass
 |-
 |style="border-style: solid; border-width: 1px"|
 ```
-<objectClass name="top"/>
-<objectClass name="person"/>
-<objectClass name="organizationalPerson"/>
-<objectClass name="inetOrgPerson"/>
+name="top"
+name="person"
+name="organizationalPerson"
+name="inetOrgPerson"
 ```
 |style="border-style: solid; border-width: 1px"| Each <objectClass> child tag represents a mandatory class that must be part of a new entry when creating new users in the Directory Server.  You may add to, modify or delete from this list as needed.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute
+|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/userAttributeMap/attribute@key
 |-
 |style="border-style: solid; border-width: 1px"|
 ```
-key="username"     ldapName="uid"
-key="password"     ldapName="userPassword"
-key="email"        ldapName="mail"
-key="firstName"    ldapName="givenName"
-key="lastName"     ldapName="sn"
-key="displayName"  ldapName="displayName"
-key="organization" ldapName="o"
-key="affiliation"  ldapName="businessCategory"
-key="street"       ldapName="street"
-key="city"         ldapName="l"
-key="stateOrProv"  ldapName="st"
-key="postalCode"   ldapName="postalCode"
-key="country"      ldapName=""
-key="phone"        ldapName="telephoneNumber"
+username     ldapName="uid"
+password     ldapName="userPassword"
+email        ldapName="mail"
+firstName    ldapName="givenName"
+lastName     ldapName="sn"
+displayName  ldapName="displayName"
+organization ldapName="o"
+affiliation  ldapName="businessCategory"
+street       ldapName="street"
+city         ldapName="l"
+stateOrProv  ldapName="st"
+postalCode   ldapName="postalCode"
+country      ldapName=""
+phone        ldapName="telephoneNumber"
 ```
 |style="border-style: solid; border-width: 1px"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
