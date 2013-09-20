@@ -787,8 +787,8 @@ encrypted
 * encrypted: "true" or "false" (indicates if this password is encrypted) <br />
 For a forward proxy, the system properties "http.proxyHost" "http.proxyPort" and "http.nonProxyHosts" are configured at the Java web server level  (e.g. Tomcat - catalina.properties)
 |-
-|style="border-style: solid; border-width: 1px"| gptConfig/catalog/parameter&key
-|style="border-style: solid; border-width: 1px"| Optional catalog parameters
+|colspan="2" style="border-style: solid; border-width: 1px"| gptConfig/catalog/parameter&key <br />
+Optional catalog parameters
 ```
 <parameter key="BaseServlet.autoAuthenticate" value="true"/>
 <parameter key="cacheSchemaDefinitions" value="true"/>
@@ -848,8 +848,8 @@ For a forward proxy, the system properties "http.proxyHost" "http.proxyPort" and
 |align="right"| AGSProcessor.GeoDataServer.expandDescendants
 |style="border-style: solid; border-width: 1px"| Specifies whether or not descendants should be expanded when retrieving data elements from the GeoDataServer. If false, children are expanded (com.Esri.arcgisws.EsriDEExpandType.EsriDEExpandDescendants vs. com.Esri.arcgisws.EsriDEExpandType.EsriDEExpandChildren).
 |-
-|style="border-style: solid; border-width: 1px"| gptConfig/catalog/scheduler/thread
-|style="border-style: solid; border-width: 1px"| Optional parameter configuration for catalog synchronization thread element.
+|colspan="2" style="border-style: solid; border-width: 1px"| gptConfig/catalog/scheduler/thread <br />
+Optional parameter configuration for catalog synchronization thread element.
 ```
 <thread class="com.Esri.gpt.catalog.context.CatalogSynchronizer" period='1[HOUR]' delay="30[SECOND]">
     <parameter key="feedbackSeconds" value="120"/>
