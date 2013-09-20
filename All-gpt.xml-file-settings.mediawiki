@@ -708,6 +708,12 @@ groups/metadataManagementGroup
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Scheduler Settings''' <br />
 The scheduler settings define the properties for Catalog synchronization and the Index optimization.  It is important to consider your CatalogSynchronizer and LuceneIndexOptimizer thread time attributes. Make sure that these are not configured to start at the same time. 
+```
+<scheduler active="true" corePoolSize="0">
+    <thread class="com.esri.gpt.catalog.context.CatalogSynchronizer" at="01:00"/>
+    <thread class="com.esri.gpt.catalog.lucene.LuceneIndexOptimizer" at="03:30"/>
+</scheduler>
+```
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/scheduler
 |style="border-style: solid; border-width: 1px"| 
@@ -737,7 +743,7 @@ The scheduler settings define the properties for Catalog synchronization and the
 |style="border-style: solid; border-width: 1px"| Specifies the start time for the optimizer to run.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Harvesting Protocols Settings''' <br />
-This section configure the type of protocols options that will appears in the register resources page.
+This section configure the type of protocol options that will appears in the geoportal register resources page.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols
 ```
@@ -762,7 +768,6 @@ This section configure the type of protocols options that will appears in the re
       <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpRelaxedProtocolFactory"
                resourceKey="catalog.harvest.manage.edit.protocol.agp2agp"/>  
 ```
-|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| default
 |style="border-style: solid; border-width: 1px"| If true, the default configuration will be loaded first
