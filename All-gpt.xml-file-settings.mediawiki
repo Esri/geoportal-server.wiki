@@ -776,11 +776,11 @@ AGP2AGP relaxed: catalog.harvest.manage.edit.protocol.agp2agp <br />
 The configurations discussed in this section are not included in the out-of-the-box gpt.xml file, and must be added to the correct place in the file if desired. They encompass forward proxy authentication, reverse proxy settings, schema caching, spatial relevance settings, class settings for lucene, identifying resource links, building REST URLs, rendering live data through the Previewer, settings for how ArcGIS Server service endpoints are processed on the Upload page, additional settings for the catalog synchronization thread, and an alternative setting for integrating a map viewer. The table below shows the location in the gpt.xml file where they should be copied, and the text that should be copied which includes descriptions for functionality in comments. These parameters will need to be updated with values that are applicable for your organization.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| gptConfig/forwardProxyAuth <br />
-<forwardProxyAuth username=""  password=""  encrypted="false"/>
+<code><forwardProxyAuth username=""  password=""  encrypted="false"/></code>
 This section is for forward proxy authentication, the following element can be optionally configured if authentication is required by a forward (outbound) proxy.
-    username: the username credential
-    password: the password credential
-    encrypted: "true" or "false" (indicates if this password is encrypted) 
+* username: the username credential
+* password: the password credential
+* encrypted: "true" or "false" (indicates if this password is encrypted) <br />
 For a forward proxy, the system properties "http.proxyHost" "http.proxyPort" and "http.nonProxyHosts" are configured at the Java web server level  (e.g. Tomcat - catalina.properties)
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| gptConfig/catalog/parameter&key <br />
