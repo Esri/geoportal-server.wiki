@@ -7,6 +7,9 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 !style="border-style: solid; border-width: 1px"| Description
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Database Reference Settings'''
+```
+<databaseReference name="gpt" jndiName="jdbc/gpt"/>
+```
 |-
 |colspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/databaseReference 
 |style="border-style: solid; border-width: 1px"| This section defines the database reference geoportal server uses.
@@ -18,6 +21,19 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 |style="border-style: solid; border-width: 1px"| Used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Mail Server Settings''' 
+```
+    <mail
+        smtpHost="mail_server_smtp_host"  
+        smtpPort="" 
+        siteEmailAddress="portal_contact_email_address"
+        emailAddressRegexp="^[a-zA-Z0-9,!#\$%&amp;'\*\+/=\?\^_`\{\|}~-]+(\.[a-zA-Z0-9,!#\$%&amp;'\*\+/=
+        		\?\^_`\{\|}~-]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*$">
+        <smtpAuth
+            username=""
+            password=""
+            encrypted="false"/>
+    </mail>
+```
 |-
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/mail 
 |style="border-style: solid; border-width: 1px"| This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
@@ -49,6 +65,15 @@ receive feedback user submitted, and is the email address from whom email is sen
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Interactive Map Settings''' <br />
 Base map configuration - used in search page, preview, details page, metadata editor - see [[Search-Map#wiki-Changing_the_Search_Map_Service]] for more info.
+```
+<interactiveMap
+    jsapiUrl="http://serverapi.arcgisonline.com/jsapi/arcgis/?v=2.5"
+    mapServiceUrl="http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_Imagery_World_2D/MapServer"
+    mapServiceType="dynamic" 
+    geometryServiceUrl="http://sampleserver3.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer"
+    locatorUrl=""
+    locatorSingleFieldParameter = "city"/>
+```
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/interactiveMap 
 |style="border-style: solid; border-width: 1px"| 
@@ -74,6 +99,11 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |align="right"| locatorSingleFieldParameter
 |style="border-style: solid; border-width: 1px"| Field for the GeocodeServer service upon which locations can be searched
 |-
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Catalog Settings'''
+```
+<catalog gptTablePrefix="GPT_">
+```
+|-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog
 |style="border-style: solid; border-width: 1px"| 
 |-
@@ -81,6 +111,31 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Lucene Settings'''
+```
+<lucene
+    indexLocation=""
+    writeLockTimeout="60000"
+    useNativeFSLockFactory="true"
+    analyzerClassName="org.apache.lucene.analysis.standard.StandardAnalyzer">
+    <adaptor name="like" className="com.esri.gpt.catalog.lucene.StandardNetworkParserAdaptor">
+    <attribute key="baseUrl" value="http://serverName/OntologyService/query?threshold=0.25&amp;term="/>
+    </adaptor>
+</lucene> 
+<parameter key="lucene.alwaysStoreXmlInIndex" value="false"/>
+<parameter key="lucene.force.isPartOf" value=""/>
+<parameter key="lucene.useSingleSearcher" value="true"/>
+<parameter key="lucene.useSingleWriter" value="true"/>
+<parameter key="lucene.useLocalWriter" value="true"/>
+<parameter key="lucene.useRemoteWriter" value="false"/>
+<parameter key="lucene.remoteWriterUrl" value=""/>
+<parameter key="assertion.index.enabled" value="true"/>
+    
+<parameter key="assertion.index.location" value=""/>
+<parameter key="assertion.index.allowNonLocalResourceIds" value="false"/>
+<parameter key="assertion.rating.enabled" value="true"/>
+<parameter key="assertion.comment.enabled" value="true"/>
+<parameter key="assertion.comment.maxLength" value="2048"/>
+```
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene
 |style="border-style: solid; border-width: 1px"| 
@@ -160,6 +215,26 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| If true, comments and ratings can be made about resources that do not exist in the local catalog	
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration'''
+```
+<mapViewer>
+    <instance 
+        url="{contextPath}/viewer/index.jsp" 
+        className="com.esri.gpt.catalog.search.MapViewerFlex_2_4">
+        <parameter key="width" value="1000"/>
+        <parameter key="height" value="700"/>
+        <parameter key="regexCanConsumeUrl" value=""/>
+     </instance>
+</mapViewer>
+      
+<!-- The map viewer configuration for Portal for ArcGIS  
+<mapViewer>
+    <instance 
+        url="[agsportal]/home/webmap/viewer.html" 
+        className="com.esri.gpt.catalog.search.MapViewerAgsPortal">
+        <parameter key="wmsBaseMapUrl" value="http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_StreetMap_World_2D/MapServer"/>
+    </instance>
+</mapViewer>
+```
 |-
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer			
 |style="border-style: solid; border-width: 1px"| Optional configuration for integrating a map viewer with your geoportal. Uncomment the mapViewer section and configure as described in [[Map Viewer]]
@@ -188,6 +263,46 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| If using Portal for ArcGIS map viewer, it is the basemap url of WMS service, e.g. http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_StreetMap_World_2D/MapServer
 |-	
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Search Settings'''
+```
+<search
+    searchTimeoutMillisecs="10000"
+    distributedSearchTimeoutMillisecs="5000"
+    distributedSearchMaxSelectedSites="5"
+    searchResultsPerPage="10"
+    searchResultsReviewsShown="only-reviewed"
+    maxSavedSearches="10"
+    allowExternalSiteSearch="true">
+    <repositories> 
+        <repository 
+            key="local" 
+            class="com.esri.gpt.catalog.search.SearchEngineLocal"
+            labelResourceKey="catalog.search.searchSite.defaultsite"
+            abstractResourceKey="catalog.search.searchSite.defaultsite.abstract"/>   
+        <repository key="^$" 
+            class="com.esri.gpt.catalog.search.SearchEngineLocal"
+            labelResourceKey=""
+            abstractResourceKey=""/> 
+        <repository key="arcgis.com"  
+            class="com.esri.gpt.catalog.search.SearchEngineRest"
+            labelResourceKey="catalog.search.searchSite.agsonline"
+            abstractResourceKey="catalog.search.searchSite.agsonline.abstract">
+            <parameter key="endPointSearchUrl" 
+                value="http://www.arcgis.com/sharing/search?q={searchTerms}&amp;start={startIndex}&amp;num={count}&amp;f=json"/>  
+            <parameter key="defaultParamValues"
+                value="q&#x2714;access:shared || access:public || access:private "/>  
+            <parameter key="profileId" 
+                value="urn:esri:gpt:HTTP:JSON:ESRI:AGSONLINE" /> 
+        </repository>
+        <repository key="*" 
+             class="com.esri.gpt.catalog.search.SearchEngineExternalCsw"/>
+    </repositories>
+       
+    <searchResultFormat>
+        <format regexFormat="csv" class="com.esri.gpt.control.georss.CsvWriter">
+        </format>
+    </searchResultFormat>
+</search>    
+```
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search	
 |style="border-style: solid; border-width: 1px"| 
@@ -238,7 +353,11 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy Settings''' <br />
 The metadataAccessPolicy settings specify information about what method to use for restricting access to metadata documents. For a description on the available policies, see [[How-to-Restrict-Access-to-Resources]]. Once you have decided which policy configuration you want for your geoportal instance, set the metadataAccessPolicy setting as below:
-
+```
+<metadataAccessPolicy type="unrestricted"/>
+<metadataAccessPolicy type="public-protected" protectedGroupDN="distinguishedName(E.g. cn=gpt_administrators,ou=groups,ou=system)"/>
+<metadataAccessPolicy type="restricted"/>
+```
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/metadataAccessPolicy
 |style="border-style: solid; border-width: 1px"| 	
@@ -250,6 +369,19 @@ The metadataAccessPolicy settings specify information about what method to use f
 |style="border-style: solid; border-width: 1px"| Specifies the single LDAP group that can have “restricted” documents assigned to it.  This property is required if the type parameter as above is set to “public-protected”, It is a valid DN of an LDAP group.  Example: “cn=gpt_administrators,ou=groups,ou=system”
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map Settings''' <br /> The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google™.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site’s indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file’s inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
+```
+<parameter key="sitemap.baseUrl" value=""/>
+<parameter key="sitemap.documentUrlPattern" value="/sitemap/document/{0}?f=html"/>
+<parameter key="sitemap.documentUrlPattern.html" value="/sitemap/document/{0}?f=html"/>
+<parameter key="sitemap.documentUrlPattern.htmlfragment" value="/sitemap/document/{0}?f=htmlfragment"/>
+<parameter key="sitemap.documentUrlPattern.xml" value="/sitemap/document/{0}?f=xml"/>
+<parameter key="sitemap.documentUrlPattern.kml" value="/sitemap/document/{0}?f=kml"/>
+<parameter key="sitemap.urlsPerIndexFile" value="1000"/>
+<parameter key="sitemap.urlsPerSitemapFile" value="1000"/>
+<parameter key="sitemap.namespaceUri" value="http://www.sitemaps.org/schemas/sitemap/0.9"/>
+<parameter key="sitemap.changefreq" value="weekly"/>
+<parameter key="sitemap.priority" value=""/>
+```
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	
 |-
@@ -287,6 +419,22 @@ The metadataAccessPolicy settings specify information about what method to use f
 |style="border-style: solid; border-width: 1px"| The priority to be listed per document reference, 0.0 -> 1.0, default = none   
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Web Harvester Settings''' <br />The Web Harvester parameters settings are optional settings that define how synchronization is handled in the geoportal. Synchronization is the processes by which registered network resources are revisited by the geoportal to update the geoportal catalog with new resources, propagate updates to existing resources, and delete resources no longer found at the registered network source.  For more information, see the section on synchronization [[How to Publish Resources]]. Synchronization is configured to run automatically by default without further configuration required.  The synchronization parameters in the gpt.xml are optional configurations. If you do not change these settings, synchronization will automatically run when you deploy your geoportal, and no additional configuration is required.  The Web Harvester parameter settings are described in the table below.
+```
+<parameter key="webharvester.active" value="true"/>
+<parameter key="webharvester.queueEnabled" value=""/>
+<parameter key="webharvester.poolsize" value=""/>
+<parameter key="webharvester.autoSelectFrequency" value=""/>
+<parameter key="webharvester.watchDogFrequency" value=""/>
+<parameter key="webharvester.baseContextPath" value=""/>
+<parameter key="webharvester.maxRepRecords" value="70"/> 
+<parameter key="webharvester.maxRepErrors" value="7"/> 
+<parameter key="webharvester.resource.autoApprove" value=""/>     
+<parameter key="webharvester.updateindex" value="true"/>
+<parameter key="webharvester.cleanup" value="true"/>
+<parameter key="webharvester.policy.class" value="com.esri.gpt.control.webharvest.engine.SimpleHarvestPolicy"/>
+<parameter key="webharvester.policy.simple.frequency" value="1"/>
+<parameter key="webharvester.agp2agp.maxItems" value="2000"/>
+```
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-		
