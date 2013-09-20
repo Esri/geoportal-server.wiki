@@ -842,10 +842,10 @@ Optional catalog parameters
 |align="right"| AGSProcessor.GeoDataServer.recurse
 |style="border-style: solid; border-width: 1px"| Indicates whether or not ArcGIS GeoDataServer endpoints will be recursed, publishing all underlying datasets having metadata, valid values: "true" or "false", default = true.
 |-
-|align="right"| AGSProcessor.GeoDataServer.maxDataElements
+|align="right"| AGSProcessor.GeoDataServer.<br />maxDataElements
 |style="border-style: solid; border-width: 1px"| Specifies an upper threshold for data elements within an ArcGIS GeoDataServer. If the maxDataElements is exceeded, no data elements associated with the GeoDataServer will be published to the Geoportal. A value of -1 indicates no limit, default = 200.
 |-
-|align="right"| AGSProcessor.GeoDataServer.expandDescendants
+|align="right"| AGSProcessor.GeoDataServer.<br />expandDescendants
 |style="border-style: solid; border-width: 1px"| Specifies whether or not descendants should be expanded when retrieving data elements from the GeoDataServer. If false, children are expanded (com.Esri.arcgisws.EsriDEExpandType.EsriDEExpandDescendants vs. com.Esri.arcgisws.EsriDEExpandType.EsriDEExpandChildren).
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| gptConfig/catalog/scheduler/thread <br />
