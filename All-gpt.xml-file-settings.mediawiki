@@ -231,7 +231,8 @@ Base map configuration - used in search page, preview, details page, metadata ed
     <instance 
         url="[agsportal]/home/webmap/viewer.html" 
         className="com.esri.gpt.catalog.search.MapViewerAgsPortal">
-        <parameter key="wmsBaseMapUrl" value="http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_StreetMap_World_2D/MapServer"/>
+        <parameter key="wmsBaseMapUrl" value="http://server.arcgisonline.com/
+        		ArcGIS/rest/services/ESRI_StreetMap_World_2D/MapServer"/>
     </instance>
 </mapViewer>
 ```
@@ -287,7 +288,8 @@ Base map configuration - used in search page, preview, details page, metadata ed
             labelResourceKey="catalog.search.searchSite.agsonline"
             abstractResourceKey="catalog.search.searchSite.agsonline.abstract">
             <parameter key="endPointSearchUrl" 
-                value="http://www.arcgis.com/sharing/search?q={searchTerms}&amp;start={startIndex}&amp;num={count}&amp;f=json"/>  
+                value="http://www.arcgis.com/sharing/search?q={searchTerms}&amp;
+                		start={startIndex}&amp;num={count}&amp;f=json"/>  
             <parameter key="defaultParamValues"
                 value="q&#x2714;access:shared || access:public || access:private "/>  
             <parameter key="profileId" 
@@ -355,7 +357,8 @@ Base map configuration - used in search page, preview, details page, metadata ed
 The metadataAccessPolicy settings specify information about what method to use for restricting access to metadata documents. For a description on the available policies, see [[How-to-Restrict-Access-to-Resources]]. Once you have decided which policy configuration you want for your geoportal instance, set the metadataAccessPolicy setting as below:
 ```
 <metadataAccessPolicy type="unrestricted"/>
-<metadataAccessPolicy type="public-protected" protectedGroupDN="distinguishedName(E.g. cn=gpt_administrators,ou=groups,ou=system)"/>
+<metadataAccessPolicy type="public-protected" protectedGroupDN="distinguishedName
+		(E.g. cn=gpt_administrators,ou=groups,ou=system)"/>
 <metadataAccessPolicy type="restricted"/>
 ```
 |-
@@ -619,8 +622,6 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 ```
 <parameter key="dcat.mappings" value="gpt/metadata/dcat-mappings.xml"/>
 ```
-|-
-|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
 |align="right"|dcat.mappings
 |style="border-style: solid; border-width: 1px"|Mapping file to map dcat fields to lucene index fields
