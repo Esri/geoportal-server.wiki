@@ -778,9 +778,9 @@ The configurations discussed in this section are not included in the out-of-the-
 |colspan="2" style="border-style: solid; border-width: 1px"| gptConfig/forwardProxyAuth
 |-
 |style="border-style: solid; border-width: 1px"| 
-<forwardProxyAuth 
-  username=""  
-  password=""  
+<forwardProxyAuth <br />
+  username=""  <br />
+  password=""  <br />
   encrypted="false"/>
 |style="border-style: solid; border-width: 1px"| 
 This section is for forward proxy authentication, the following element can be optionally configured if authentication is required by a forward (outbound) proxy.
