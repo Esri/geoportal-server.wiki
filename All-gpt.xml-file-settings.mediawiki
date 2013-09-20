@@ -3,9 +3,6 @@ The gpt.xml file is the most important configuration file in the Esri Geoportal 
 
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
-!style="border-style: solid; border-width: 1px"| Element Xpath and Attribute Name
-!style="border-style: solid; border-width: 1px"| Description
-|-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Database Reference Settings''' <br />
 This section defines the database reference geoportal server uses.
 ```
