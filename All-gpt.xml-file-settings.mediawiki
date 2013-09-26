@@ -517,7 +517,7 @@ The metadataAccessPolicy settings specify information about what method to use f
 |style="border-style: solid; border-width: 1px"|URL to include as the provider within RSS responses.	
 |-
 |align="right"|reverseProxy.baseContextPath
-|style="border-style: solid; border-width: 1px"|The URL prefix to use when the application is deployed behind a   reverse proxy (e.g., http://somehost/geoportal), generating full callback URLs.
+|style="border-style: solid; border-width: 1px"|The URL prefix to use when the application is deployed behind a   reverse proxy (e.g., http://somehost/geoportal), generating full callback URLs; should be the user-facing URL. Best practice is to set this even if not using reverse proxy
 |-
 |align="right"|RestServlet.printXml.stripStyleSheets
 |style="border-style: solid; border-width: 1px"|True if references to XSLs and DOCTYPEs should be stripped from document XMLs when requesting the full XML from the REST end-point. 
