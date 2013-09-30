@@ -1,4 +1,13 @@
 '''Note: Page in progress!'''
+
+===Assumptions===
+The following sections assume that:
+* You already have a working database instance, if not please refer to specific database sites to install and configure the database first.
+* You have downloaded and unzipped the Geoportal Server Installation zip files. Files within those zip files are required for the next steps.
+* The geoportal database scripts will create a schema in the default database in your system.  If you would like the geoportal tables to exist in its own database, you will want to create a new database upon which you will run the geoportal database scripts. This is recommended for requirements on backing up or restoring your geoportal database. 
+* You are creating a new geoportal schema by running database scripts. If you run the database scripts on top of an existing geoportal installation, you will overwrite your existing geoportal database.
+* For Linux users, use the Geoportal Server Linux Installation Guide, available from the [[How-to-Set-Up-an-Esri-Geoportal-Server-on-Linux]] page.
+
 ===Set Up Geoportal Database in Oracle===
 In this section you will set up the tablespace and schema that will be used for the geoportal. The geoportal should run in its own tablespace and schema. Creating the geoportal database schema involves running two scripts:
 * A “grants” script that sets the user permissions for creating the geoportal schema.
