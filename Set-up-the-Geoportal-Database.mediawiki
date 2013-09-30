@@ -4,28 +4,27 @@ In this section you will set up the tablespace and schema that will be used for 
 * A “grants” script that sets the user permissions for creating the geoportal schema.
 * A “create schema” script that creates the table structure, procedures and triggers and populates tables in the geoportal schema.
 # Setup the Geoportal tablespace
-Open the command console (Start>Run>cmd)
+## Open the command console (Start>Run>cmd) and run the following commands:
 ```
-Type: sqlplus /nolog
-SQL>connect sys/sys as sysdba; 
-SQL>create tablespace geoportal datafile 'C:\oracle\oradata\geoportal.dbf' size 500M AUTOEXTEND ON;
-SQL>create user geoportal identified by geoportalpwd default tablespace geoportal temporary tablespace temp;
-SQL>commit;
-SQL>quit
+   CMD> sqlplus /nolog
+   SQL> connect sys/sys as sysdba; 
+   SQL> create tablespace geoportal datafile 'C:\oracle\oradata\geoportal.dbf' size 500M AUTOEXTEND ON;
+   SQL> create user geoportal identified by geoportalpwd default tablespace geoportal temporary tablespace temp;
+   SQL> commit;
+   SQL> quit
 ```
 # Set up privileges for geoportal user
 ## Open a command prompt window. Start>Run>cmd
 ## Change directories to point to <Geoportal Dir>\Database Scripts\Oracle.
 ## Run the grants_oracle.cmd file from the command prompt window as described below:
-Usage: grants_oracle [sys username] [sys password] [geoportal username] 
-Where
-[sys username] is the username of the sys user in Oracle
-[sys password] is the password of the sys user in Oracle
-[geoportal username] is the geoportal user you are creating
-
-Sample Input:  grants_oracle sys sys geoportal
+##: Usage: <code>grants_oracle [sys username] [sys password] [geoportal username]</code> 
+##: Where
+##: [sys username] is the username of the sys user in Oracle
+##: [sys password] is the password of the sys user in Oracle
+##: [geoportal username] is the geoportal user you are creating
+##: Sample Input:  <code>grants_oracle sys sys geoportal</code>
 ## When the script finishes executing you will be returned back to the command prompt and a text file (grants.txt) will open.  Check the grants.txt file for error messages. 
-IMPORTANT: You must fix errors appearing in the grants.txt file; do not continue until the script runs without errors.
+##: '''IMPORTANT:''' You must fix errors appearing in the grants.txt file; do not continue until the script runs without errors.
 
 # Create geoportal schema
 ## Open a command window. Start>Run>cmd
