@@ -36,7 +36,7 @@ In this section you will set up the tablespace and schema that will be used for 
 :::* [geoportal password] is the password of the geoportal user.
 :: Sample Input:  create_schema_oracle geoportal geoportalpwd
 
-: When the script finishes executing you will be returned back to the command prompt and a text file (GPT_Schema.txt) will open.  Check the GPT_Schema.txt file for error messages.  Error messages and warnings that state a table or view does not exist can be ignored. It simply means that the script was trying to delete a nonexistent table. Verify the following tables are created:<br/>
+When the script finishes executing you will be returned back to the command prompt and a text file (GPT_Schema.txt) will open.  Check the GPT_Schema.txt file for error messages.  Error messages and warnings that state a table or view does not exist can be ignored. It simply means that the script was trying to delete a nonexistent table. Verify the following tables are created:<br/>
 ::* gpt_collection
 ::* gpt_collection_member
 ::* gpt_harvesting_history
@@ -59,14 +59,12 @@ IMPORTANT PREREQUISITES
 ::* On the Security page, under Server authentication, select the "SQL Server and Windows Authentication Mode" radial if it is not already selected, and then click OK.
 ::* In the SQL Server Management Studio dialog box, click OK to acknowledge the requirement to restart SQL Server.
 
-: 1. Create database schema
-:: To support multi-lingual geoportals, the SQL Server database must be able to support Unicode characters.  If your geoportal will be in a language other than English, you should run the create_schema_mssql_unicode script for this step. If not, then use the create_schema_mssql script as shown below. Input parameters are the same for the Unicode version of the script. 
- 
+1. Create database schema
+: To support multi-lingual geoportals, the SQL Server database must be able to support Unicode characters.  If your geoportal will be in a language other than English, you should run the create_schema_mssql_unicode script for this step. If not, then use the create_schema_mssql script as shown below. Input parameters are the same for the Unicode version of the script. 
 :: 1.1 Open a command window. Start>Run>cmd
 :: 1.2 Change the directory to the <Geoportal Dir>\Database Scripts\SQL Server folder
 :: 1.3 Run the create_schema_mssql script –or the  create_schema_mssql_unicode script  as described above - by typing the following: 
-
-<code>create_schema_mssql [database server machine] [Geoportal database name] [Geoportal database user] [Geoportal database user password]</code> 
+:: <code>create_schema_mssql [database server machine] [Geoportal database name] [Geoportal database user] [Geoportal database user password]</code> 
 
 ::: Where
 :::* [database server machine] is the name of the machine on which SQL Server is installed, or the named SQL Server Instance (e.g. <machineName>\instance) if applicable
@@ -74,7 +72,7 @@ IMPORTANT PREREQUISITES
 :::* [Geoportal database user] is the name of the login and user that will have access to the Geoportal database. This script creates a user if one does not already exist
 :::* [Geoportal database user password] is the password for the login and user of the Geoportal database
 
-:: Sample Input: create_schema_mssql mymachine geoportal geoportal geoportalpwd
+::: Sample Input: <code>create_schema_mssql mymachine geoportal geoportal geoportalpwd</code>
 
 After running the script, verify that a new database and tables were created. If the tables were not created, consult the build_schema.log file for any potential errors.  The log file can be found in the same folder as the scripts that you ran. The file should not contain any errors, except possibly warnings on the ‘maximum key length’; these you can safely ignore.
 
