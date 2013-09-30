@@ -60,9 +60,9 @@ IMPORTANT PREREQUISITES:
 ::* In the SQL Server Management Studio dialog box, click OK to acknowledge the requirement to restart SQL Server.
 
 1. Create database schema
-: 1.1 Open a command window. Start>Run>cmd
-: 1.2 Change the directory to the {Geoportal Dir}\Database Scripts\SQL Server folder
-: 1.3 Run the create_schema_mssql script –or the  create_schema_mssql_unicode script  as described below - by typing the following: 
+: 1.1. Open a command window. Start>Run>cmd
+: 1.2. Change the directory to the {Geoportal Dir}\Database Scripts\SQL Server folder
+: 1.3. Run the create_schema_mssql script –or the  create_schema_mssql_unicode script  as described below - by typing the following: 
 : <source>create_schema_mssql [database server machine] [Geoportal database name] [Geoportal database user] [Geoportal database user password]</source>
 
 :: Where:
@@ -90,9 +90,9 @@ Setting up a PostgreSQL database for the geoportal consists of two steps – setti
 * A “create schema” script that creates the table structure, procedures, and triggers and populates tables in the geoportal schema.
 
 1.	Grants: grants_pg.cmd
-: 1.1 Open a command prompt window. Start>Run>cmd
-: 1.2	Change directories to point to {Geoportal Dir}\Database Scripts\PostgreSQL.
-: 1.3	Run the grants_pg.cmd file from the command prompt window as described below:
+: 1.1. Open a command prompt window. Start>Run>cmd
+: 1.2.	Change directories to point to {Geoportal Dir}\Database Scripts\PostgreSQL.
+: 1.3.	Run the grants_pg.cmd file from the command prompt window as described below:
 :: Usage: <source>grants_pg [host] [port] [database] [geoportal schema] [userToConnect] [geoportalUser]</source>
 :: Where
 ::* [host] is the machine name hosting PostgreSQL
@@ -102,13 +102,13 @@ Setting up a PostgreSQL database for the geoportal consists of two steps – setti
 ::* [userToConnect] is the name of the user to connect to the database as. Default=postgres
 ::* [geoportalUser] is the name for the geoportal schema owner.  Default=geoportal
 :: Sample Input:  grants_proxy_pg localhost 5432 postgres geoportal postgres geoportal
-: 1.4 When prompted with the message “Enter password for new role:”, input the password for the geoportal user.
-: 1.5 When prompted with the message “Enter it again:” input the password for the geoportal user again.
-: 1.6 When the script finishes executing you will be returned back to the command prompt and a text file (grants_pg.txt) will open.  Check the grants_pg.txt file for error messages. 
+: 1.4. When prompted with the message “Enter password for new role:”, input the password for the geoportal user.
+: 1.5. When prompted with the message “Enter it again:” input the password for the geoportal user again.
+: 1.6. When the script finishes executing you will be returned back to the command prompt and a text file (grants_pg.txt) will open.  Check the grants_pg.txt file for error messages. 
 :: '''Important:''' You must fix errors appearing in the grants_pg.txt file; do not continue until the script runs without errors.
 
 2.	Schema: Run create_schema_pg.cmd
-: 2.1 Run the create_schema_pg.cmd file from the command prompt window as described below:
+: 2.1. Run the create_schema_pg.cmd file from the command prompt window as described below:
 :: Usage: <source>create_schema_pg [host] [port] [geoportal database] [geoportal user]</source>
 :: Where:
 :::* [host] is the machine name hosting PostgreSQL
@@ -116,9 +116,9 @@ Setting up a PostgreSQL database for the geoportal consists of two steps – setti
 :::* [geoportal database] is the geoportal database name.  Default = postgres
 :::* [geoportal user] is the name for the geoportal schema owner.  Default = geoportal
 :: Sample Input:  <code>create_schema_pg machineName 5432 postgres geoportal</code>
-: 2.2 When prompted with the message “Enter password for geoportal user:”, input the password for the geoportal user.
-: 2.3 When the script finishes executing you will be returned back to the command prompt and a text file (Geoportal_Schema.txt) will open.  Check the Geoportal_Schema.txt file for error messages. Error messages and warnings which state that Table or view does not exist can be ignored. It simply means that the script was trying to delete a nonexistent table.
-: 2.4 Open the PostgreSQL Administrator tool, and verify that a new schema and following tables were as created.
+: 2.2. When prompted with the message “Enter password for geoportal user:”, input the password for the geoportal user.
+: 2.3. When the script finishes executing you will be returned back to the command prompt and a text file (Geoportal_Schema.txt) will open.  Check the Geoportal_Schema.txt file for error messages. Error messages and warnings which state that Table or view does not exist can be ignored. It simply means that the script was trying to delete a nonexistent table.
+: 2.4. Open the PostgreSQL Administrator tool, and verify that a new schema and following tables were as created.
 ::* gpt_collection
 ::* gpt_collection_member
 ::* gpt_harvesting_history
@@ -133,27 +133,25 @@ Setting up a PostgreSQL database for the geoportal consists of two steps – setti
 Setting up a MySQL database for the geoportal consists of two steps – setting up database permissions, and creating the database schema.  Each of these steps is accomplished by running two scripts, found in the <Geoportal Dir>\Database Scripts\MySQL folder:
 * A “grants” scripts that sets the user permissions for creating the geoportal schema
 * A “create schema” script that creates the table structure, procedures, and triggers and populates tables in the geoportal schema.
-'''IMPORTANT:''' It is assumed that you already have MySQL database software installed and have mapped the MySQL binaries (e.g., <MySQL Install Dir>\bin) to the PATH environment variable before running the geoportal database scripts.<br />
+'''IMPORTANT:''' It is assumed that you already have MySQL database software installed and have mapped the MySQL binaries (e.g., <MySQL Install Dir>\bin) to the PATH environment variable before running the geoportal database scripts.<br /><br />
 1.	Grants: grants_mysql.cmd
 : 1.1. Open a command prompt window. Start>Run>cmd
 : 1.2. Change directories to point to <Geoportal Dir>\Database Scripts\MySQL.
 : 1.3. Run the grants_mysql.cmd file from the command prompt window, as described below.
-:: Usage: <source>grants_mysql [dbserver] [port] [Geoportal database] [sys username] [sys password] [geoportal username] [geoportal server] [geoportal password]</source>
-:: Where
+::: Usage: <source>grants_mysql [dbserver] [port] [Geoportal database] [sys username] [sys password] [geoportal username] [geoportal server] [geoportal password]</source>
+::: Where:
 ::* [dbserver] is the machine hosting MySQL 
 ::* [port] is the port number of MySQL
-::* [Geoportal database] is the name of the database that will be created and contain 
-:: the Geoportal schema
+::* [Geoportal database] is the name of the database that will be created and contain  the Geoportal schema
 ::* [sys username] is the username of the sys user in MySQL
 ::* [sys password] is the password of the sys user in MySQL
-::* [geoportal username] is the geoportal user that will be created and will access the 
-:: geoportal database
+::* [geoportal username] is the geoportal user that will be created and will access the geoportal database
 ::* [geoportal server] is the name of the geoportal web application server machine
 ::* [geoportal password] is the geoportal user password
-:: Sample Input (here, the database and geoportal web app are on machine ‘localhost’):  grants_mysql localhost 3306 geoportal root sys geoportal localhost geoportalpwd
+:: Sample Input (here, the database and geoportal web app are on machine ‘localhost’):  <code>grants_mysql localhost 3306 geoportal root sys geoportal localhost geoportalpwd</code>
 : 1.4. When the script finishes executing you will be returned back to the command prompt and a text file (grants_mysql.txt) will open.
 : '''IMPORTANT:'''  Check the grants_mysql.txt file and the command interface for errors. You must fix these errors and rerun the script before continuing to the next step. Note that if you rerun the script after the user was successfully created, you may receive “ERROR 1396 (HY000): Operation CREAT USER failed…” You can ignore this error - see MySQL documentation for explanation http://bugs.mysql.com/bug.php?id=28331 .
-2	Schema: Run create_schema_mysql.cmd
+2.	Schema: Run create_schema_mysql.cmd
 : 2.1. Run the create_schema_mysql.cmd file from the command prompt window as described below:
 :: Usage : <source>create_schema_mysql.cmd [host] [port] [Geoportal database] [geoportal user] [geoportal password]</source>
 :: Where
