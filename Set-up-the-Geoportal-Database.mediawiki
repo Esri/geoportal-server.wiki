@@ -18,22 +18,22 @@ In this section you will set up the tablespace and schema that will be used for 
 : 2. Change directories to point to <Geoportal Dir>\Database Scripts\Oracle.
 : 3. Run the grants_oracle.cmd file from the command prompt window as described below:
 :: Usage: <code>grants_oracle [sys username] [sys password] [geoportal username]</code> 
-:: Where
-::: [sys username] is the username of the sys user in Oracle
-::: [sys password] is the password of the sys user in Oracle
-::: [geoportal username] is the geoportal user you are creating
+::: Where
+:::* [sys username] is the username of the sys user in Oracle
+:::* [sys password] is the password of the sys user in Oracle
+:::* [geoportal username] is the geoportal user you are creating
 :: Sample Input:  <code>grants_oracle sys sys geoportal</code>
 :: When the script finishes executing you will be returned back to the command prompt and a text file (grants.txt) will open.  Check the grants.txt file for error messages. 
-:: '''Important:''' You must fix errors appearing in the grants.txt file; do not continue until the script runs without errors.
+::: '''Important:''' You must fix errors appearing in the grants.txt file; do not continue until the script runs without errors.
 
 3. Create geoportal schema
 : 1. Open a command window. Start>Run>cmd
-: 2. Change the directory to the <Geoportal Dir>\Database Scripts\Oracle folder
+: 2. Change the directory to the {Geoportal Dir}\Database Scripts\Oracle folder
 : 3. Run the create_schema_oracle.cmd file from the command prompt window as described below:
 :: Usage: create_schema_oracle [geoportal username] [geoportal password]
-:: Where:
-::: [geoportal username] is the geoportal user you created earlier.
-::: [geoportal password] is the password of the geoportal user.
+::: Where:
+:::* [geoportal username] is the geoportal user you created earlier.
+:::* [geoportal password] is the password of the geoportal user.
 :: Sample Input:  create_schema_oracle geoportal geoportalpwd
 
 : When the script finishes executing you will be returned back to the command prompt and a text file (GPT_Schema.txt) will open.  Check the GPT_Schema.txt file for error messages.  Error messages and warnings that state a table or view does not exist can be ignored. It simply means that the script was trying to delete a nonexistent table. Verify the following tables are corrected:<br/>
