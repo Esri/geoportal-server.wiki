@@ -8,10 +8,10 @@ This section assumes that:
 The geoportal uses a Java Naming and Directory Interface (JNDI) key to connect to the database through a JDBC connection. This allows system components to find the database connection information using the JNDI key instead of having to store the JDBC connection information in many places.  <br /><br />
 '''1. Identify the jdbc .jar file that your geoportal’s JNDI key will use for the database JDBC connection.'''  <br />
 The database .jar file you use is determined by the database vendor and Java version you have running. Because Geoportal 1.0 and higher requires Java 1.6, make sure that your driver supports JDBC4. see below to identify recommended .jar files for your environment. 	
-:* Oracle (10g, 11g)	 - ojdbc6.jar
-:* SQL Server (2005, 2008)	- sqljdbc4.jar
-:* Postgres (8.4, 9.1)	- postgresql-9.1-901.jdbc4.jar
-:* MySQL 5.5 - mysql-connector-java-5.1.18-bin.jar		
+:* Oracle (10g, 11g):	  ojdbc6.jar
+:* SQL Server (2005, 2008):  sqljdbc4.jar
+:* Postgres (8.4, 9.1):  postgresql-9.1-901.jdbc4.jar
+:* MySQL 5.5: mysql-connector-java-5.1.18-bin.jar		
 
 Database .jar files are typically provided with your database software, if you cannot find the .jar files that came with your database or need to get an updated version of the jar file, you can obtain them from the manufacturer’s website.
 
@@ -20,7 +20,7 @@ Database .jar files are typically provided with your database software, if you c
 :* PostgreSQL: http://jdbc.postgresql.org/download.html
 :* MySQL: http://dev.mysql.com/downloads/connector/j/
 
-'''2. Copy the database jdbc driver .jar to the <Tomcat Installation Directory>\lib directory'''
+'''2. Copy the database jdbc driver .jar to the <Tomcat Installation Directory>\lib directory of Tomcat'''
 
 '''3. Copy the “geoportal.xml” file to C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder''' 
 * Copy the “geoportal.xml” file from the <Geoportal Dir>\Other\JNDI Configuration\ folder and paste it into your C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder.  
@@ -70,7 +70,7 @@ Database .jar files are typically provided with your database software, if you c
 |-
 |}
 
-Note: Please verify the JDBC settings with official driver documentation found online your database vendor’s website.
+'''Note:''' Please verify the JDBC settings with official driver documentation found on your database vendor’s website.
 
 '''IMPORTANT:''' If you are using the ojdbc6.jar file and the configuration described above is not connecting the geoportal to your database, then try the configuration below in your geoportal.xml file.  Users have reported that in some instances, this configuration is successful with the ojdbc6.jar file. You will need to change the “type” attribute, and add the “factory” attribute, as shown highlighted below:
 ```
@@ -94,8 +94,8 @@ This section deploys the geoportal web application.  First you will deploy the g
 ===Configure Geoportal Web Application===
 '''1. Navigate to: <Tomcat Installation Directory>\webapps\geoportal\WEB-INF\classes\gpt\config'''<br />
 '''2. Open the gpt.xml file in a text editor.'''<br />
-'''3. Now you will update the gpt.xml file with only the essential configurations to run the geoportal web application.'''<br />  If a setting is not mentioned in the table, it should be left with its default value.  There are many other configurations available in this file for additional geoportal functionality. These are discussed in [[All gpt.xml file settings]].<br />
-'''4. Find the section just after the “Mail server configuration” comment.'''<br />  This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application.  It will also determine the return address for any email sent from the geoportal, such as password reminders.  Set the following properties:
+'''3. Update the gpt.xml file with only the essential configurations to run the geoportal web application.'''<br />  If a setting is not mentioned in the table, it should be left with its default value.  There are many other configurations available in this file for additional geoportal functionality. These are discussed in [[All gpt.xml file settings]].<br />
+'''4. Find the section just after the “Mail server configuration” comment and make necessary updates'''<br />  This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application.  It will also determine the return address for any email sent from the geoportal, such as password reminders.  Set the following properties:
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| smtpHost
@@ -132,7 +132,7 @@ Note: the search map may not display tiled services correctly.  For best results
 |style="border-style: solid; border-width: 1px"| REST URL to a geometry service that is used to handle the projection of coordinates when using a projected map service.  Default Example: http://sampleserver3.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer
 |-
 |align="right"| locatorUrl
-|style="border-style: solid; border-width: 1px"| URL to an ArcGIS Server locator service, used for the find place functionality. Default Example: http://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Locators/ESRI_Geocode_USA/GeocodeServer 
+|style="border-style: solid; border-width: 1px"| URL to an ArcGIS Server locator service, used for the find place functionality. Example: http://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Locators/ESRI_Geocode_USA/GeocodeServer 
 |-
 |align="right"| locatorSingleFieldParameter
 |style="border-style: solid; border-width: 1px"| Parameter name associated with a single field locator. This is used for the place search function in the geoportal search page map. 
