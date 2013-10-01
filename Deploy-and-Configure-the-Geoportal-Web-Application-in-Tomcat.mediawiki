@@ -2,8 +2,8 @@
 This page contain instruction for deploying and configuring geoportal application in Tomcat, deployment and configuration instruction are different for WebLogic or GlassFish; if you are using those environments, see the requisite installation guides for them available at [[Installation-Version-1.2.4]].
 ===Assumptions===
 This section assumes that:
-* you have Apache Tomcat (6.x or later) up and running, if you need to download and install Tomcat, please go to http://tomcat.apache.org
-* you have a working geoportal database 
+* Apache Tomcat (6.x or later) is up and running, if you need to download and install Tomcat, please go to http://tomcat.apache.org
+* THere is a working geoportal database 
 ===JDBC Configuration===
 The geoportal uses a Java Naming and Directory Interface (JNDI) key to connect to the database through a JDBC connection. This allows system components to find the database connection information using the JNDI key instead of having to store the JDBC connection information in many places.  <br /><br />
 '''1. Identify the jdbc .jar file that your geoportal’s JNDI key will use for the database JDBC connection.'''  <br />
@@ -138,7 +138,7 @@ Note: the search map may not display tiled services correctly.  For best results
 |style="border-style: solid; border-width: 1px"| Parameter name associated with a single field locator. This is used for the place search function in the geoportal search page map. 
 |-
 |}
-'''6. The lucene settings contain information about the Lucene index.'''<br /> Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see [[Using-Lucene-Search-Text-Queries]] for more information). IMPORTANT: You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
+'''6. The lucene settings contain information about the Lucene index.'''<br /> Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see [[Using-Lucene-Search-Text-Queries]] for more information). '''IMPORTANT:''' You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| indexLocation
