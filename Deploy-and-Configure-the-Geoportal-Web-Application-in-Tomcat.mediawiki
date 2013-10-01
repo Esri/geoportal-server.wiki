@@ -1,7 +1,11 @@
 '''Note: Page in progress!'''
-
+This page contain instruction for deploying and configuring geoportal application in Tomcat, deployment and configuration instruction are different for WebLogic or GlassFish; if you are using those environments, see the requisite installation guides for them available at https://github.com/Esri/geoportal-server/wiki/Installation-Version-1.2.4.
+===Assumptions===
+This section assumes that:
+* you have Apache Tomcat software (6.x or later) up and running
+* you have a working geoportal database 
 ===JDBC Configuration===
-The geoportal uses a Java Naming and Directory Interface (JNDI) key to connect to the database through a JDBC connection. This allows system components to find the database connection information using the JNDI key instead of having to store the JDBC connection information in many places.  In this step, we will setup the JNDI configuration and JDBC connection for Tomcat. JDBC configuration is different for WebLogic or GlassFish; if you are using those environments, see the requisite installation guides for them available at https://github.com/Esri/geoportal-server/wiki/Installation-Version-1.2.4.<br /><br />
+The geoportal uses a Java Naming and Directory Interface (JNDI) key to connect to the database through a JDBC connection. This allows system components to find the database connection information using the JNDI key instead of having to store the JDBC connection information in many places.  <br /><br />
 '''1. Identify the jdbc .jar file that your geoportal’s JNDI key will use for the database JDBC connection.'''  <br />
 The database .jar file you use is determined by the database vendor and Java version you have running. Because Geoportal 1.0 and higher requires Java 1.6, make sure that your driver supports JDBC4. see below to identify recommended .jar files for your environment. 	
 :* Oracle (10g, 11g)	 - ojdbc6.jar
@@ -21,8 +25,6 @@ Database .jar files are typically provided with your database software, if you c
 '''3. Copy the “geoportal.xml” file to C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder''' 
 * Copy the “geoportal.xml” file from the <Geoportal Dir>\Other\JNDI Configuration\ folder and paste it into your C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder.  
 ** If you are using Tomcat 6 and you don’t have a Catalina\localhost directory in your conf directory, then you might need to create it.
-** Optionally you can rename geoportal.xml to context.xml and put it into /Geoportal/META-INF folder without have to copy it to C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder.
-
 '''4. Edit JDBC properties in the geoportal.xml file in a text editor'''
 * Open the geoportal.xml file in a text editor.  Modify the properties specified in the table below, then save the file and close it. The values that you modify should not include placeholder brackets (“<” or “>”).
 ```
@@ -79,7 +81,88 @@ Note: Please verify the JDBC settings with official driver documentation found o
 ```
 '''5. Save the geoportal.xml file.'''
 ===Deploy Geoportal.war===
+This section deploys the geoportal web application.  First you will deploy the geoportal.war file, and then you will configure its property file – gpt.xml - so the web application can successfully communicate with other components of your system.
+
+'''1. Copy the geoportal.war file from the <Geoportal Dir>\Web Applications\Geoportal folder to your <Tomcat>\webapps folder.'''
+
+'''2. Check and verify a geoportal folder is created by Tomcat after a few moments''' 
+* Tomcat should automatically recognize the new war file and deploy it by creating a geoportal folder.  If it does not, restart Tomcat.
+
+'''IMPORTANT:''' If your geoportal will need to support searching multibyte characters – such as Chinese - then you must configure the Tomcat server.xml file to support UTF-8 character encoding.  Open the server.xml file from the \\Tomcat\conf folder. Add the URIEncoding="UTF-8" attribute below to the connector settings referenced by the <connector> tags for any port the geoportal web application will be using. For example:
+    <Connector port="8080" protocol="HTTP/1.1" connectionTimeout="20000"      redirectPort="8443" URIEncoding="UTF-8"/>	
 
 ===Configure Geoportal Web Application===
+1. Navigate to: <Tomcat Installation Directory>\webapps\geoportal\WEB-INF\classes\gpt\config
+2. Open the gpt.xml file in a text editor.
+3. Now you will update the gpt.xml file with only the essential configurations to run the geoportal web application.  If a setting is not mentioned in the table, it should be left with its default value.  There are many other configurations available in this file for additional geoportal functionality. These are discussed in Appendix A: More Geoportal Configurations.
+4. Find the section just after the “Mail server configuration” comment.  This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application.  It will also determine the return address for any email sent from the geoportal, such as password reminders.  Set the following properties:
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+|align="right"| smtpHost
+|style="border-style: solid; border-width: 1px"| smtp of your mail server
+|-
+|align="right"| smtpPort
+|style="border-style: solid; border-width: 1px"| Port on which the mail server runs
+|-
+|align="right"| siteEmailAddress
+|style="border-style: solid; border-width: 1px"| The email address of the person who is to receive feedback forms, and is the email address from whom email is sent out from the geoportal.
+|-
+|align="right"| smtpAuth
+|style="border-style: solid; border-width: 1px"| Settings for username, password and whether the password is encrypted if the smtp server requires authentication
+|-
+|}
+5. Next, find the “interactiveMap” start tag. The interactiveMap settings determine information about the map used on the search page, the geoportal online editor map, the view details map, and the preview map – they all use the same map service. Set the properties as per the table below.  For properties not mentioned, leave the defaults already set in the file.
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+|align="right"| jsapiUrl
+|style="border-style: solid; border-width: 1px"| URL to the ArcGIS Server JavaScript API.  Default: http://serverapi.arcgisonline.com/jsapi/arcgis/?v=2.5
+|-
+|align="right"| mapServiceUrl
+|style="border-style: solid; border-width: 1px"| URL to a map service that is to be used for the geoportal map interfaces.  Default Example: http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_Imagery_World_2D/MapServer 
+
+See documentation at https://github.com/Esri/geoportal-server/wiki/Search-Map  for more details and examples on configuring the map service.
+|-
+|align="right"| mapVisibleLayers
+|style="border-style: solid; border-width: 1px"| An array of visible WMS layer names. This parameter should be defined only when WMS is used as a map service. Layer names are found in the <name> element of the WMS GetCapabilities xml. 
+|-
+|align="right"| mapServiceType
+|style="border-style: solid; border-width: 1px"| The type of map service.  
+
+Note: the search map may not display tiled services correctly.  For best results, set this to “dynamic”.
+|-
+|align="right"| geometryServiceUrl
+|style="border-style: solid; border-width: 1px"| REST URL to a geometry service that is used to handle the projection of coordinates when using a projected map service.  Default Example: http://sampleserver3.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer
+|-
+|align="right"| locatorUrl
+|style="border-style: solid; border-width: 1px"| URL to an ArcGIS Server locator service, used for the find place functionality. Default Example: http://sampleserver1.arcgisonline.com/ArcGIS/rest/services/Locators/ESRI_Geocode_USA/GeocodeServer 
+|-
+|align="right"| locatorSingleFieldParameter
+|style="border-style: solid; border-width: 1px"| Parameter name associated with a single field locator. This is used for the place search function in the geoportal search page map. 
+|-
+|}
+6. The lucene settings contain information about the Lucene index. Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see https://github.com/Esri/geoportal-server/wiki/Using-Lucene-Search-Text-Queries for more information). IMPORTANT: You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+|align="right"| smtpHost
+|style="border-style: solid; border-width: 1px"| smtp of your mail server
+|-
+|align="right"| smtpPort
+|style="border-style: solid; border-width: 1px"| Port on which the mail server runs
+|-
+|align="right"| siteEmailAddress
+|style="border-style: solid; border-width: 1px"| The email address of the person who is to receive feedback forms, and is the email address from whom email is sent out from the geoportal.
+|-
+|align="right"| smtpAuth
+|style="border-style: solid; border-width: 1px"| Settings for username, password and whether the password is encrypted if the smtp server requires authentication
+|-
+|}
+5. Next, find the “interactiveMap” start tag. The interactiveMap settings determine information about the map used on the search page, the geoportal online editor map, the view details map, and the preview map – they all use the same map service. Set the properties as per the table below.  For properties not mentioned, leave the defaults already set in the file.
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+|align="right"| indexLocation
+|style="border-style: solid; border-width: 1px"| Absolute path to the folder that will hold indexed documents. This can be any path on your machine. Example: C:\lucene
+|-
+|}
+7. You are now finished configuring the geoportal web application for basic functionality.  Save the gpt.xml file and close it.
 
 
