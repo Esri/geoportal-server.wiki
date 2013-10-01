@@ -138,7 +138,7 @@ Note: the search map may not display tiled services correctly.  For best results
 |style="border-style: solid; border-width: 1px"| Parameter name associated with a single field locator. This is used for the place search function in the geoportal search page map. 
 |-
 |}
-'''6. The lucene settings contain information about the Lucene index.'''<br /> Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see [[Using-Lucene-Search-Text-Queries]] for more information). '''IMPORTANT:''' You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
+'''6. Configure Lucene index location.'''<br />The lucene settings contain information about the Lucene index. Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see [[Using-Lucene-Search-Text-Queries]] for more information). '''IMPORTANT:''' You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| indexLocation
@@ -146,6 +146,10 @@ Note: the search map may not display tiled services correctly.  For best results
 |-
 |}
 
-'''7. You are now finished configuring the geoportal web application for basic functionality.  Save the gpt.xml file and close it.'''
+'''7. Configure user authentication.'''<br /> 
+* If you just need to get initial basic geoportal up and running, you can use the simpleAdapter first, which will let you login as a single user and access most of the geoportal functionality, you can always configure the ldap users later on if needed. to configure the simpleAdapter, just find simpleAdapter section and uncomment that section (and comment out the ldap section) for a basic geoportal. 
+* If you will be using ldap, you can modify parameters for the ldap section (see [[Connecting-to-a-User-Directory]] and ldap section within [[All-gpt.xml-file-settings]]) <br />
+
+'''8. You are now finished configuring the geoportal web application for basic functionality.  Save the gpt.xml file and close it.'''
 
 
