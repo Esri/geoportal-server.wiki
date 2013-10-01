@@ -1,8 +1,8 @@
 '''Note: Page in progress!'''
-This page contain instruction for deploying and configuring geoportal application in Tomcat, deployment and configuration instruction are different for WebLogic or GlassFish; if you are using those environments, see the requisite installation guides for them available at https://github.com/Esri/geoportal-server/wiki/Installation-Version-1.2.4.
+This page contain instruction for deploying and configuring geoportal application in Tomcat, deployment and configuration instruction are different for WebLogic or GlassFish; if you are using those environments, see the requisite installation guides for them available at [[Installation-Version-1.2.4]].
 ===Assumptions===
 This section assumes that:
-* you have Apache Tomcat software (6.x or later) up and running
+* you have Apache Tomcat (6.x or later) up and running, if you need to download and install Tomcat, please go to http://tomcat.apache.org
 * you have a working geoportal database 
 ===JDBC Configuration===
 The geoportal uses a Java Naming and Directory Interface (JNDI) key to connect to the database through a JDBC connection. This allows system components to find the database connection information using the JNDI key instead of having to store the JDBC connection information in many places.  <br /><br />
@@ -111,16 +111,14 @@ This section deploys the geoportal web application.  First you will deploy the g
 |style="border-style: solid; border-width: 1px"| Settings for username, password and whether the password is encrypted if the smtp server requires authentication
 |-
 |}
-'''5. Next, find the “interactiveMap” start tag.'''<br /> The interactiveMap settings determine information about the map used on the search page, the geoportal online editor map, the view details map, and the preview map – they all use the same map service. Set the properties as per the table below.  For properties not mentioned, leave the defaults already set in the file.
+'''5. Find the “interactiveMap” start tag and make necessary updates.'''<br /> The interactiveMap settings determine information about the map used on the search page, the geoportal online editor map, the view details map, and the preview map – they all use the same map service. Set the properties as per the table below.  For properties not mentioned, leave the defaults already set in the file.
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| jsapiUrl
 |style="border-style: solid; border-width: 1px"| URL to the ArcGIS Server JavaScript API.  Default: http://serverapi.arcgisonline.com/jsapi/arcgis/?v=2.5
 |-
 |align="right"| mapServiceUrl
-|style="border-style: solid; border-width: 1px"| URL to a map service that is to be used for the geoportal map interfaces.  Default Example: http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_Imagery_World_2D/MapServer 
-
-See documentation at https://github.com/Esri/geoportal-server/wiki/Search-Map  for more details and examples on configuring the map service.
+|style="border-style: solid; border-width: 1px"| URL to a map service that is to be used for the geoportal map interfaces.  Default Example: http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_Imagery_World_2D/MapServer. See documentation at [[Search-Map]]  for more details and examples on configuring the map service.
 |-
 |align="right"| mapVisibleLayers
 |style="border-style: solid; border-width: 1px"| An array of visible WMS layer names. This parameter should be defined only when WMS is used as a map service. Layer names are found in the <name> element of the WMS GetCapabilities xml. 
@@ -140,7 +138,7 @@ Note: the search map may not display tiled services correctly.  For best results
 |style="border-style: solid; border-width: 1px"| Parameter name associated with a single field locator. This is used for the place search function in the geoportal search page map. 
 |-
 |}
-'''6. The lucene settings contain information about the Lucene index.'''<br /> Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see https://github.com/Esri/geoportal-server/wiki/Using-Lucene-Search-Text-Queries for more information). IMPORTANT: You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
+'''6. The lucene settings contain information about the Lucene index.'''<br /> Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see [[Using-Lucene-Search-Text-Queries]] for more information). IMPORTANT: You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| indexLocation
