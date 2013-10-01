@@ -1,0 +1,55 @@
+'''Note: Page in progress!'''
+
+===JDBC Configuration===
+The geoportal uses a Java Naming and Directory Interface (JNDI) key to connect to the database through a JDBC connection. This allows system components to find the database connection information using the JNDI key instead of having to store the JDBC connection information in many places.  In this step, we will setup the JNDI configuration and JDBC connection for Tomcat. JDBC configuration is different for WebLogic or GlassFish; if you are using those environments, see the requisite installation guides for them available at https://github.com/Esri/geoportal-server/wiki/Installation-Version-1.2.4.
+* Identify the jdbc .jar file that your geoportal’s JNDI key will use for the database JDBC connection.  
+The database .jar file you use is determined by the database vendor and Java version you have running. Because Geoportal 1.0 and higher requires Java 1.6, make sure that your driver supports JDBC4. see below to identify recommended .jar files for your environment. 
+
+Database	
+** Oracle (10g, 11g)	 - ojdbc6.jar
+** SQL Server (2005, 2008)	- sqljdbc4.jar
+** Postgres (8.4, 9.1)	- postgresql-9.1-901.jdbc4.jar
+** MySQL 5.5 - mysql-connector-java-5.1.18-bin.jar		
+
+Database .jar files are typically provided with your database software, if you cannot find the .jar files that came with your database, you can obtain them from the manufacturer’s website.
+
+** Oracle: http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html
+** SQL Server: http://msdn.microsoft.com/en-us/sqlserver/aa937724.aspx
+** PostgreSQL: http://jdbc.postgresql.org/download.html
+** MySQL: http://dev.mysql.com/downloads/connector/j/
+
+* Copy the database jdbc driver .jar to the <Tomcat Installation Directory>\lib directory.
+
+* Copy the “geoportal.xml” file from the <Geoportal Dir>\Other\JNDI Configuration\ folder and paste it into your C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder.  If you are using Tomcat 6 and you don’t have a Catalina\localhost directory in your conf directory, then you need to create it.
+
+* Open the geoportal.xml file in a text editor.  Modify the properties specified in the table below, then save the file and close it. The values that you modify should not include placeholder brackets (“<” or “>”).
+
+{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Database Reference Settings''' <br />
+This section defines the database reference geoportal server uses.
+```
+<Context docBase="geoportal" path="/geoportal" debug="0" reloadable="true" crossContext="true">
+          <Resource name="jdbc/gpt" auth="Container" type="javax.sql.DataSource"
+                 driverClassName="org.postgresql.Driver"
+                 url="jdbc:postgresql://gpt10:5432/geoportaldb"
+                 username="geoportal12"
+                 password="geoportal12pwd"
+                 maxActive="20"
+                 maxIdle="10"
+                 maxWait="-1" />
+         </Context>
+```
+|-
+|align="right"| docBase
+|style="border-style: solid; border-width: 1px"| The name of your geoportal web application in Tomcat.  Default: geoportal. Example: docBase="geoportal"
+|-
+|align="right"| Path
+|style="border-style: solid; border-width: 1px"| The name of the geoportal application directory within Tomcat webapps. Example: path="/geoportal"
+|-
+|}
+===Deploy Geoportal.war===
+
+===Configure Geoportal Web Application===
+
+
