@@ -3,7 +3,7 @@ This page contain instruction for deploying and configuring geoportal applicatio
 ===Assumptions===
 This section assumes that:
 * Apache Tomcat (6.x or later) is up and running, if you need to download and install Tomcat, please go to http://tomcat.apache.org
-* THere is a working geoportal database 
+* There is a working geoportal database 
 ===JDBC Configuration===
 The geoportal uses a Java Naming and Directory Interface (JNDI) key to connect to the database through a JDBC connection. This allows system components to find the database connection information using the JNDI key instead of having to store the JDBC connection information in many places.  <br /><br />
 '''1. Identify the jdbc .jar file that your geoportal’s JNDI key will use for the database JDBC connection.'''  <br />
@@ -147,9 +147,8 @@ Note: the search map may not display tiled services correctly.  For best results
 |}
 
 '''7. Configure user authentication.'''<br /> 
-* If you just need to get basic geoportal up and running quickly, you can use the simpleAdapter first, which will let you login as a single user and access most of the geoportal functionality, you can always configure the ldap users later if needed. to configure the simpleAdapter, just find simpleAdapter section and uncomment that section (and comment out the ldap section) for a basic geoportal. 
-* If you will be using ldap, you can modify parameters for the ldap section (see [[Connecting-to-a-User-Directory]] and ldap section within [[All-gpt.xml-file-settings]]) <br />
-
+* If you just need to get basic geoportal up and running quickly, you can use the simpleAdapter first, which will let you login as a single user and access most of the geoportal functionality, you can always configure the ldap users later if needed. To configure the simpleAdapter, just find simpleAdapter section and uncomment that section (and comment out the ldap section) for a basic geoportal. 
+* If you will be using ldap, you can modify parameters for the ldap section (see [[Connecting-to-a-User-Directory]] and ldap section within [[All-gpt.xml-file-settings]]). <br />
 '''8. You are now finished configuring the geoportal web application for basic functionality.  Save the gpt.xml file and close it.'''
 
 
