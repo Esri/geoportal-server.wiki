@@ -94,7 +94,7 @@ This section deploys the geoportal web application.  First you will deploy the g
 ===Configure Geoportal Web Application===
 1. Navigate to: <Tomcat Installation Directory>\webapps\geoportal\WEB-INF\classes\gpt\config
 2. Open the gpt.xml file in a text editor.
-3. Now you will update the gpt.xml file with only the essential configurations to run the geoportal web application.  If a setting is not mentioned in the table, it should be left with its default value.  There are many other configurations available in this file for additional geoportal functionality. These are discussed in Appendix A: More Geoportal Configurations.
+3. Now you will update the gpt.xml file with only the essential configurations to run the geoportal web application.  If a setting is not mentioned in the table, it should be left with its default value.  There are many other configurations available in this file for additional geoportal functionality. These are discussed in [[All gpt.xml file settings]].
 4. Find the section just after the “Mail server configuration” comment.  This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application.  It will also determine the return address for any email sent from the geoportal, such as password reminders.  Set the following properties:
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
@@ -143,26 +143,11 @@ Note: the search map may not display tiled services correctly.  For best results
 6. The lucene settings contain information about the Lucene index. Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see https://github.com/Esri/geoportal-server/wiki/Using-Lucene-Search-Text-Queries for more information). IMPORTANT: You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
-|align="right"| smtpHost
-|style="border-style: solid; border-width: 1px"| smtp of your mail server
-|-
-|align="right"| smtpPort
-|style="border-style: solid; border-width: 1px"| Port on which the mail server runs
-|-
-|align="right"| siteEmailAddress
-|style="border-style: solid; border-width: 1px"| The email address of the person who is to receive feedback forms, and is the email address from whom email is sent out from the geoportal.
-|-
-|align="right"| smtpAuth
-|style="border-style: solid; border-width: 1px"| Settings for username, password and whether the password is encrypted if the smtp server requires authentication
-|-
-|}
-5. Next, find the “interactiveMap” start tag. The interactiveMap settings determine information about the map used on the search page, the geoportal online editor map, the view details map, and the preview map – they all use the same map service. Set the properties as per the table below.  For properties not mentioned, leave the defaults already set in the file.
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
 |align="right"| indexLocation
 |style="border-style: solid; border-width: 1px"| Absolute path to the folder that will hold indexed documents. This can be any path on your machine. Example: C:\lucene
 |-
 |}
+
 7. You are now finished configuring the geoportal web application for basic functionality.  Save the gpt.xml file and close it.
 
 
