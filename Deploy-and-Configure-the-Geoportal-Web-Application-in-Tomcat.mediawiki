@@ -2,7 +2,7 @@
 
 ===JDBC Configuration===
 The geoportal uses a Java Naming and Directory Interface (JNDI) key to connect to the database through a JDBC connection. This allows system components to find the database connection information using the JNDI key instead of having to store the JDBC connection information in many places.  In this step, we will setup the JNDI configuration and JDBC connection for Tomcat. JDBC configuration is different for WebLogic or GlassFish; if you are using those environments, see the requisite installation guides for them available at https://github.com/Esri/geoportal-server/wiki/Installation-Version-1.2.4.<br /><br />
-'''Identify the jdbc .jar file that your geoportal’s JNDI key will use for the database JDBC connection.'''  <br />
+'''1. Identify the jdbc .jar file that your geoportal’s JNDI key will use for the database JDBC connection.'''  <br />
 The database .jar file you use is determined by the database vendor and Java version you have running. Because Geoportal 1.0 and higher requires Java 1.6, make sure that your driver supports JDBC4. see below to identify recommended .jar files for your environment. 	
 :* Oracle (10g, 11g)	 - ojdbc6.jar
 :* SQL Server (2005, 2008)	- sqljdbc4.jar
@@ -16,14 +16,14 @@ Database .jar files are typically provided with your database software, if you c
 :* PostgreSQL: http://jdbc.postgresql.org/download.html
 :* MySQL: http://dev.mysql.com/downloads/connector/j/
 
-'''Copy the database jdbc driver .jar to the <Tomcat Installation Directory>\lib directory'''
+'''2. Copy the database jdbc driver .jar to the <Tomcat Installation Directory>\lib directory'''
 
-'''Copy the “geoportal.xml” file to C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder''' 
+'''3. Copy the “geoportal.xml” file to C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder''' 
 * Copy the “geoportal.xml” file from the <Geoportal Dir>\Other\JNDI Configuration\ folder and paste it into your C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder.  
 ** If you are using Tomcat 6 and you don’t have a Catalina\localhost directory in your conf directory, then you might need to create it.
 ** Optionally you can rename geoportal.xml to context.xml and put it into /Geoportal/META-INF folder without have to copy it to C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder.
 
-'''Edit JDBC properties in the geoportal.xml file in a text editor'''
+'''4. Edit JDBC properties in the geoportal.xml file in a text editor'''
 * Open the geoportal.xml file in a text editor.  Modify the properties specified in the table below, then save the file and close it. The values that you modify should not include placeholder brackets (“<” or “>”).
 ```
 <Context docBase="geoportal" path="/geoportal" debug="0" reloadable="true" crossContext="true">
@@ -77,7 +77,7 @@ Note: Please verify the JDBC settings with official driver documentation found o
                  factory="oracle.jdbc.pool.OracleDataSourceFactory"
                  driverClassName="oracle.jdbc.driver.OracleDriver" 
 ```
-'''Save the geoportal.xml file.'''
+'''5. Save the geoportal.xml file.'''
 ===Deploy Geoportal.war===
 
 ===Configure Geoportal Web Application===
