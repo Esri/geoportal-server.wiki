@@ -92,10 +92,10 @@ This section deploys the geoportal web application.  First you will deploy the g
     <Connector port="8080" protocol="HTTP/1.1" connectionTimeout="20000"      redirectPort="8443" URIEncoding="UTF-8"/>	
 
 ===Configure Geoportal Web Application===
-1. Navigate to: <Tomcat Installation Directory>\webapps\geoportal\WEB-INF\classes\gpt\config
-2. Open the gpt.xml file in a text editor.
-3. Now you will update the gpt.xml file with only the essential configurations to run the geoportal web application.  If a setting is not mentioned in the table, it should be left with its default value.  There are many other configurations available in this file for additional geoportal functionality. These are discussed in [[All gpt.xml file settings]].
-4. Find the section just after the “Mail server configuration” comment.  This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application.  It will also determine the return address for any email sent from the geoportal, such as password reminders.  Set the following properties:
+'''1. Navigate to: <Tomcat Installation Directory>\webapps\geoportal\WEB-INF\classes\gpt\config'''<br />
+'''2. Open the gpt.xml file in a text editor.'''<br />
+'''3. Now you will update the gpt.xml file with only the essential configurations to run the geoportal web application.'''<br />  If a setting is not mentioned in the table, it should be left with its default value.  There are many other configurations available in this file for additional geoportal functionality. These are discussed in [[All gpt.xml file settings]].
+'''4. Find the section just after the “Mail server configuration” comment.'''<br />  This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application.  It will also determine the return address for any email sent from the geoportal, such as password reminders.  Set the following properties:
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| smtpHost
@@ -111,7 +111,7 @@ This section deploys the geoportal web application.  First you will deploy the g
 |style="border-style: solid; border-width: 1px"| Settings for username, password and whether the password is encrypted if the smtp server requires authentication
 |-
 |}
-5. Next, find the “interactiveMap” start tag. The interactiveMap settings determine information about the map used on the search page, the geoportal online editor map, the view details map, and the preview map – they all use the same map service. Set the properties as per the table below.  For properties not mentioned, leave the defaults already set in the file.
+'''5. Next, find the “interactiveMap” start tag.'''<br /> The interactiveMap settings determine information about the map used on the search page, the geoportal online editor map, the view details map, and the preview map – they all use the same map service. Set the properties as per the table below.  For properties not mentioned, leave the defaults already set in the file.
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| jsapiUrl
@@ -140,7 +140,7 @@ Note: the search map may not display tiled services correctly.  For best results
 |style="border-style: solid; border-width: 1px"| Parameter name associated with a single field locator. This is used for the place search function in the geoportal search page map. 
 |-
 |}
-6. The lucene settings contain information about the Lucene index. Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see https://github.com/Esri/geoportal-server/wiki/Using-Lucene-Search-Text-Queries for more information). IMPORTANT: You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
+'''6. The lucene settings contain information about the Lucene index.<br /> Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see https://github.com/Esri/geoportal-server/wiki/Using-Lucene-Search-Text-Queries for more information). IMPORTANT: You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| indexLocation
@@ -148,6 +148,6 @@ Note: the search map may not display tiled services correctly.  For best results
 |-
 |}
 
-7. You are now finished configuring the geoportal web application for basic functionality.  Save the gpt.xml file and close it.
+'''7. You are now finished configuring the geoportal web application for basic functionality.  Save the gpt.xml file and close it.'''
 
 
