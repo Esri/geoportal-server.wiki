@@ -147,7 +147,7 @@ Note: the search map may not display tiled services correctly.  For best results
 |}
 
 '''7. Configure user authentication.'''<br /> 
-* If you just need to get initial basic geoportal up and running, you can use the simpleAdapter first, which will let you login as a single user and access most of the geoportal functionality, you can always configure the ldap users later on if needed. to configure the simpleAdapter, just find simpleAdapter section and uncomment that section (and comment out the ldap section) for a basic geoportal. 
+* If you just need to get basic geoportal up and running quickly, you can use the simpleAdapter first, which will let you login as a single user and access most of the geoportal functionality, you can always configure the ldap users later if needed. to configure the simpleAdapter, just find simpleAdapter section and uncomment that section (and comment out the ldap section) for a basic geoportal. 
 * If you will be using ldap, you can modify parameters for the ldap section (see [[Connecting-to-a-User-Directory]] and ldap section within [[All-gpt.xml-file-settings]]) <br />
 
 '''8. You are now finished configuring the geoportal web application for basic functionality.  Save the gpt.xml file and close it.'''
