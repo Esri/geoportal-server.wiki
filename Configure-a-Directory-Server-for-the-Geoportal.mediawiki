@@ -26,11 +26,11 @@ The information in this section assumes you have installed Apache Directory Serv
 ** '''Authentication Method''': Choose Simple Authentication.
 ** '''Bind DN or user''':  enter the distinguished name (DN) of the default admin user. For Apache Directory Server, the default DN will be uid=admin,ou=system.
 ** '''Bind password''': The password to the LDAP server for the admin user.  For Apache Directory Server, the default password will be secret.
-[[ldap1.png]]
+::::: [[ldap1.png]]
 * Click the '''Check Authentication''' button.  You should receive a message that the authentication was successful. Click Finish.
 * In the left-hand pane of the window, you should see a tree structure with DIT as the top node. You are now connected to the LDAP server.
 * An initial structure of entries was created when you installed Apache Directory Server. If you expand the DIT node, and then the ou=system node, you will see nodes with groups and users beneath it.  <br />
-[[ldap2.png]]
+::::: [[ldap2.png]]
 '''4.	Create an initial user'''<br />
 In this step you will create a user entry, to which you will later grant geoportal administrator privileges.
 * In the LDAP Browser window in Apache Directory Studio, right-click the users node and select New, and then New Entry from the shortcut menu. 
