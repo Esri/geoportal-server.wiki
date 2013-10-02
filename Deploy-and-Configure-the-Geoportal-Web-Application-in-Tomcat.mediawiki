@@ -150,9 +150,9 @@ Note: the search map may not display tiled services correctly.  For best results
 The Geoportal Server offers two different authentication mechanisms – Simple Authentication or LDAP Authentication.  Which one you select depends solely on your geoportal instance requirements.  The table below gives a quick summary of features available in each option, followed by a more detailed explanation.
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
-|align="right"| Feature
-|style="border-style: solid; border-width: 1px"| Simple Authentication
-|style="border-style: solid; border-width: 1px"| LDAP Authentication
+|align="right"| '''Feature'''
+|style="border-style: solid; border-width: 1px"| '''Simple Authentication'''
+|style="border-style: solid; border-width: 1px"| '''LDAP Authentication'''
 |-
 |align="right"| Single sign-on with other applications
 |style="border-style: solid; border-width: 1px"|  
