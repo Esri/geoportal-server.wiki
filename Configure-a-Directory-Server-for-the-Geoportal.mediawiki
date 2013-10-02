@@ -75,11 +75,14 @@ With LDAP authentication, the definition of the geoportal roles is achieved by c
 '''1.	Create groups for the geoportal roles'''
 
 The group structure in your Directory Server does not have to adhere to any particular schema.  However it is strongly recommended that you adhere to a group structure which maps directly to the pre-defined geoportal roles.  <br />
+
 If you are working with a newly installed Directory Server, this is fairly straightforward to create, and instructions are provided in this section. <br />
+
 If you are working with an existing Directory Server, you can either create a new set of groups specifically for the geoportal, or decide what the best possible mapping is of your existing groups to the new geoportal roles.  This needs to be done in such a way that it does not disrupt your existing applications' authentication mechanisms, yet can be adapted to the geoportal requirements.<br />
+
 The steps in this section assume the following:<br />
-a)	You are using Apache Directory Studio as your Directory Server client browser.
-b)	You will be creating groups that directly map to the geoportal roles. 
+a)	You are using Apache Directory Studio as your Directory Server client browser.<br />
+b)	You will be creating groups that directly map to the geoportal roles. <br />
 c)	You have an organizational unit in your directory structure called "groups".  If you have another organizational unit, substitute your organizational unit’s name for the word "groups" in the steps below.
 * Open Apache Directory Studio if it isn't already open and connect to your directory server.
 * Right-click the groups node and select New, and then New Entry from the shortcut menu. 
