@@ -98,7 +98,7 @@ Setting up a PostgreSQL database for the geoportal consists of two steps – setti
 * A “grants” scripts that sets the user permissions for creating the geoportal schema
 * A “create schema” script that creates the table structure, procedures, and triggers and populates tables in the geoportal schema.
 
-'''1.	Setup Geoportal user and priviledges'''
+'''1.	Setup priviledges for Geoportal user'''
 : 1.1. Open a command prompt window. Start>Run>cmd
 : 1.2.	Change directories to point to {Geoportal Dir}\Database Scripts\PostgreSQL.
 : 1.3.	Run the grants_pg.cmd file from the command prompt window as described below:
@@ -116,7 +116,7 @@ Setting up a PostgreSQL database for the geoportal consists of two steps – setti
 : 1.6. When the script finishes executing you will be returned back to the command prompt and a text file (grants_pg.txt) will open.  Check the grants_pg.txt file for error messages. 
 :: '''Important:''' You must fix errors appearing in the grants_pg.txt file; do not continue until the script runs without errors.
 
-'''2.	Create Geoportal Schema'''
+'''2.	Create Geoportal schema'''
 : 2.1. Run the create_schema_pg.cmd file from the command prompt window as described below:
 :: Usage: <source>create_schema_pg [host] [port] [geoportal database] [geoportal user]</source>
 :: Where:
@@ -143,7 +143,7 @@ Setting up a MySQL database for the geoportal consists of two steps – setting up
 * A “grants” scripts that sets the user permissions for creating the geoportal schema
 * A “create schema” script that creates the table structure, procedures, and triggers and populates tables in the geoportal schema.
 '''IMPORTANT:''' It is assumed that you already have MySQL database software installed and have mapped the MySQL binaries (e.g., <MySQL Install Dir>\bin) to the PATH environment variable before running the geoportal database scripts.<br /><br />
-'''1.	Setup geoportal user and priviledges'''
+'''1.	Setup priviledges for Geoportal user'''
 : 1.1. Open a command prompt window. Start>Run>cmd
 : 1.2. Change directories to point to <Geoportal Dir>\Database Scripts\MySQL.
 : 1.3. Run the grants_mysql.cmd file from the command prompt window, as described below.
