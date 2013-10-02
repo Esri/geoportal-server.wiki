@@ -93,10 +93,10 @@ c)	You have an organizational unit in your directory structure called "groups". 
 ** groupOfUniqueNames
 ** top
 * If more than the two classes listed above are present, remove the extra ones by selecting them in the right-hand panel Selected Classes and clicking the Remove button. Click Next.
-* On the next screen, go to the second text box, which is labeled RDN. Select "cn" in the left box and enter a group name of gpt_administrators.  This sets the new group's name as gpt_administrators. This is the group to which you'll later assign geoportal administration privileges.
+* On the next screen, go to the second text box, which is labeled RDN. Select "cn" in the left box and enter a group name of '''gpt_administrators'''.  This sets the new group's name as gpt_administrators. This is the group to which you'll later assign geoportal administration privileges.
 * Click Next.
 * The Attribute dialog box appears where the uniqueMember attribute must be specified.
-* Since uniqueMember DN's are not trivial, temporarily enter placeholder information for the value of uniqueMember. Even though you are putting in placeholder information, it still has to conform to LDAP standards. Enter cn=abc.
+* Since uniqueMember DN's are not trivial, temporarily enter placeholder information for the value of uniqueMember. Even though you are putting in placeholder information, it still has to conform to LDAP standards. Enter '''cn=abc'''.
 * Click Finish to create the group. The new group gpt_administrators should appear as an entry under groups in the directory structure.
 * Create two more new groups using the same steps as above. Use the following user group names, and remember to assign placeholder uniqueMember values to each.  Note that in production, you can map geoportal functionality to existing groups in your organizational structure.
 ** For geoportal publisher users, create a group called gpt_publishers
