@@ -1,5 +1,7 @@
-'''Note: Page in progress!'''
-There are several Desktop tools that can be used in conjunction with your geoportal.  Installation for each is described below.  Machines that have the Desktop Tools installed do not have to be connected to the geoportal server machine or database, except to have access to the geoportal server endpoint (e.g., able to connect to the geoportal through a web browser). 
+'''Note: Page in progress!'''<br />
+For a complete feature-rich geoportal, the authentication mechanism must rely on LDAP communication.  If you already have an existing Directory Server setup in your organization, you may use it for geoportal purposes with minimal configuration customizations.  For users without a pre-existing Directory Server, Section 3.1 will help you through the steps of setting up an open source Directory Server for the geoportal.
+If you have an existing Directory server accessible via LDAP, skip step 3.1 and proceed directly to step 3.2. 
+
 ===Assumptions===
 This section assumes that:
 * Proper version of ArcGIS desktop is installed
