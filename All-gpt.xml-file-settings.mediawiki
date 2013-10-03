@@ -1,5 +1,9 @@
 '''Note: Page in progress!'''
-The gpt.xml file is the most important configuration file in the Esri Geoportal Server. It is found in the \geoportal\WEB-INF\classes\gpt\config directory. Here we describe in detail the settings for this file, even the optional and hidden settings. If you need only a quick guide for the mandatory settings, see the [[Configure the gpt.xml File]] topic.
+The gpt.xml file is the most important configuration file in the Esri Geoportal Server. It is found in the \geoportal\WEB-INF\classes\gpt\config directory. Besides this basic configuration you might have done during geoportal installation, there is a lot more you can do with the Esri Geoportal Server through this file. This section describes settings in the gpt.xml file that can be adjusted to support additional functionality and configuration. It also includes settings not included in the gpt.xml file that can be added in to support specific environments/scenarios (If you need only a quick guide for the mandatory settings, see the [[Configure the gpt.xml File]] topic). 
+
+To get started, make a backup copy of the \\Tomcat\webapps\geoportal\WEB-INF\classes\gpt\config\gpt.xml file so you can revert to a working configuration if necessary, and then open the original gpt.xml in an editor.  Then, read in the sections below about configurations that you may want to enable, and apply the changes as appropriate. When finished, save the gpt.xml file and restart your geoportal web application. 
+
+The settings are described in the order in which they appear in the gpt.xml file.
 
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
@@ -133,13 +137,13 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| Path to the folder that will hold the index documents (e.g. c:/geoportal/lucene-index/catalog1)
 |-
 |align="right"| writeLockTimeout
-|style="border-style: solid; border-width: 1px"| The wait time in milli-seconds for acquiring a 'write.lock' The 'write.lock' is used to keep processes from concurrently attempting to modify an index. See Apache Lucene documentation for more details.
+|style="border-style: solid; border-width: 1px"| The wait time in milli-seconds for acquiring a 'write.lock' The 'write.lock' is used to keep processes from concurrently attempting to modify an index. See Apache Lucene documentation for more details. Lucene will at times generate an inactive write-lock file within the indexLocation folder, and this file may require manual deletion.
 |-
 |align="right"| useNativeFSLockFactory
 |style="border-style: solid; border-width: 1px"| If true a NativeFSLockFactory is used; otherwise a SimpleFSLockFactory is used. See Apache Lucene documentation for more details.
 |-
 |align="right"| analyzerClassName
-|style="border-style: solid; border-width: 1px"| The class name for the Lucene analyzer. If localizing your geoportal, you may consider using a different analyzer than the default (see [url:https://github.com/Esri/geoportal-server/wiki/Localization#wiki-Localize_the_geoportals_lucene_search_engine])
+|style="border-style: solid; border-width: 1px"| The class name for the Lucene analyzer. Default: org.apache.lucene.analysis.standard.StandardAnalyzer, if localizing your geoportal, you may consider using a different analyzer than the default (see [url:https://github.com/Esri/geoportal-server/wiki/Localization#wiki-Localize_the_geoportals_lucene_search_engine])
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor 
 |style="border-style: solid; border-width: 1px"| Parameters that define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
@@ -168,7 +172,7 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| Force all Lucene queries to have an isPartOf field equal to the supplied value
 |-
 |align="right"| lucene.useSingleSearcher
-|style="border-style: solid; border-width: 1px"| true if a single Lucene searcher is preferred across all threads
+|style="border-style: solid; border-width: 1px"| true if a single Lucene searcher is preferred across all threads. Using a single searcher can improve search performance for indexes that are essentially in read-only mode.
 |-
 |align="right"| lucene.useSingleWriter
 |style="border-style: solid; border-width: 1px"| true if a single Lucene writer is preferred across all threads
@@ -309,16 +313,16 @@ Optional configuration for integrating a map viewer with your geoportal. Uncomme
 |style="border-style: solid; border-width: 1px"| Number of results to show on a page.  If more results are returned than this value, page navigation will be visible
 |-
 |align="right"| searchResultsReviewsShown
-|style="border-style: solid; border-width: 1px"| How should the reviews be shown on the results page  Options are "none", "only-reviewed" or "all"
+|style="border-style: solid; border-width: 1px"| How should the reviews be shown on the results page  Options are "none" (no review icons shown in search results), "only-reviewed" (icon present only for resources that have been reviewed) or "all" (review icon displays for all resources, even if they have not yet been reviewed).
 |-
 |align="right"| maxSavedSearches
 |style="border-style: solid; border-width: 1px"| Maximum number of allowed searches in storage, per user
 |-
 |align="right"| allowExternalSiteSearch
-|style="border-style: solid; border-width: 1px"| Flag enabling federated search
+|style="border-style: solid; border-width: 1px"| Flag enabling federated search to remote catalogs. 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/repositories
-|style="border-style: solid; border-width: 1px"| 
+|style="border-style: solid; border-width: 1px"| You do not need to change settings in the <repositories> tag. A <repository> here refers to a single or type of catalog available in the federated search on the search page. If you leave these settings as default, the geoportal will provide federated search to the local geoportal catalog, ArcGIS.com, and CS-W repositories flagged to appear on the search page when registered through the ‘Register network resource’ page. For more about registering endpoints for federated search, see [[Add-an-OpenSearch-endpoint-for-Federated-Search]]; For configuring search to YouTube and similar endpoints, see [[Configure-Searching-of-YouTube]]. 
 |-
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| Regular expression, can be used to identify the rid for the repository. Configure additional repositories to show up in search list by following documentation at [[Add an OpenSearch endpoint for Federated Search]]
