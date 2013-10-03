@@ -9,6 +9,6 @@ This step deploys the servlet web application.  The servlet is responsible for c
 ** Navigate to: <Tomcat Installation Directory>\servlet\WEB-INF
 ** Open the web.xml file in a text editor.
 ** Modify the <param-value> setting (for the redirectURL parameter above) to point to your machine’s geoportal application deployment path starting from the web application name:
-i.e. /applicationName/com.Esri.Esrimap.Esrimap
+::::: i.e. /applicationName/com.Esri.Esrimap.Esrimap
 
 * Save the file and close it.
