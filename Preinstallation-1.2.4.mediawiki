@@ -52,11 +52,14 @@ For full functionality of user-based roles, an LDAP-enabled Directory Server is 
 
 '''Simple authentication option:''' When no LDAP Directory Server is available, the geoportal may be configured for a single administrative account. This is a quick option for an introductory setup, but is not recommended for production environments. Users wishing to use simple authentication need not install additional directory server software. Setting up simple authentication can be achieved solely via the geoportal configuration file and is described in detail in the installation guide.
 
-=== ArcGIS Server services ===
-Using the Geoportal Server does ''not'' require an ArcGIS Server license. The geoportal web application may consume ArcGIS Server services hosted by your or another organization. The geoportal web application may use the following ArcGIS Server services:
-*An ArcGIS Server Map Service, with a REST URL endpoint.
-*An ArcGIS Server Locator Service. If you do not have the means to create a locator service, you may use the publicly available one at: http://tasks.arcgisonline.com/ArcGIS/rest/services/Locators/ESRI_Places_World/GeocodeServer
-*An ArcGIS Server Geometry service. If you do not have the means to create a geometry service, you may use the publicly available one at: http://tasks.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer
+=== A Map Service ===
+The geoportal will reference a map service for its Search page search map. The geoportal web application may consume ArcGIS Server services (hosted by your or another organization), a WMS service, or the OpenStreetMap web map for the geoportal search page.
+
+=== ArcGIS Server Locator and/or Geometry services (optional) ===
+These will also be used in your search map - the locator service is necessary if you want to use the gazetteer drop-a-point-on-the-search-map functionality. The geometry service projects the bounding boxes of the metadata search results upon the search map.
+*ArcGIS Server Locator Service: If you do not have the means to create a locator service, you may use the publicly available one at: http://tasks.arcgisonline.com/ArcGIS/rest/services/Locators/ESRI_Places_World/GeocodeServer
+*ArcGIS Server Geometry service. If you do not have the means to create a geometry service, you may use the publicly available one at: http://tasks.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer
+
 For help on how to create Map services, Geocode services to be used for the Locator, and Geometry services, refer to the ArcGIS Server Help for each at:
 *[http://help.arcgis.com/en/arcgisserver/10.0/help/arcgis_server_dotnet_help/index.html#//00930000004q000000.htm What is a map service]
 *[http://help.arcgis.com/en/arcgisserver/10.0/help/arcgis_server_dotnet_help/index.html#//009300000025000000.htm Geocode services]
