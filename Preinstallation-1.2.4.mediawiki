@@ -55,13 +55,15 @@ For full functionality of user-based roles, an LDAP-enabled Directory Server is 
 === A Map Service ===
 The geoportal will reference a map service for its Search page search map. The geoportal web application may consume ArcGIS Server services (hosted by your or another organization), a WMS service, or the OpenStreetMap web map for the geoportal search page.
 
+For help on how to create Map services, refer to the ArcGIS Server Help for each at:
+*[http://help.arcgis.com/en/arcgisserver/10.0/help/arcgis_server_dotnet_help/index.html#//00930000004q000000.htm What is a map service]
+
 === ArcGIS Server Locator and/or Geometry services (optional) ===
 These will also be used in your search map - the locator service is necessary if you want to use the gazetteer drop-a-point-on-the-search-map functionality. The geometry service projects the bounding boxes of the metadata search results upon the search map.
 *ArcGIS Server Locator Service: If you do not have the means to create a locator service, you may use the publicly available one at: http://tasks.arcgisonline.com/ArcGIS/rest/services/Locators/ESRI_Places_World/GeocodeServer
 *ArcGIS Server Geometry service. If you do not have the means to create a geometry service, you may use the publicly available one at: http://tasks.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer
 
-For help on how to create Map services, Geocode services to be used for the Locator, and Geometry services, refer to the ArcGIS Server Help for each at:
-*[http://help.arcgis.com/en/arcgisserver/10.0/help/arcgis_server_dotnet_help/index.html#//00930000004q000000.htm What is a map service]
+For help on how to create Geocode services to be used for the Locator, and Geometry services, refer to the ArcGIS Server Help for each at:
 *[http://help.arcgis.com/en/arcgisserver/10.0/help/arcgis_server_dotnet_help/index.html#//009300000025000000.htm Geocode services]
 *[http://help.arcgis.com/en/arcgisserver/10.0/help/arcgis_server_dotnet_help/index.html#//009300000027000000.htm Geometry services]
 
