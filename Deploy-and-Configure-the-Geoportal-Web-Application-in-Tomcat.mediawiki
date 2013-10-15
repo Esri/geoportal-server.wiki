@@ -31,9 +31,9 @@ Database .jar files are typically provided with your database software, if you c
 <Context docBase="geoportal" path="/geoportal" debug="0" reloadable="true" crossContext="true">
           <Resource name="jdbc/gpt" auth="Container" type="javax.sql.DataSource"
                  driverClassName="org.postgresql.Driver"
-                 url="jdbc:postgresql://gpt10:5432/geoportaldb"
-                 username="geoportal12"
-                 password="geoportal12pwd"
+                 url="jdbc:postgresql://db_server:5432/geoportaldb"
+                 username="geoportal_user"
+                 password="geoportal_user_pwd"
                  maxActive="20"
                  maxIdle="10"
                  maxWait="-1" />
