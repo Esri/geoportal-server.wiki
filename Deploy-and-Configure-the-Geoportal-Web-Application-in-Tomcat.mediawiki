@@ -88,7 +88,7 @@ This section deploys the geoportal web application.  First you will deploy the g
 '''2. Check and verify a geoportal folder is created by Tomcat after a few moments''' 
 * Tomcat should automatically recognize the new war file and deploy it by creating a geoportal folder.  If it does not, restart Tomcat.
 
-'''IMPORTANT:''' If your geoportal will need to support searching multibyte characters � such as Chinese - then you must configure the Tomcat server.xml file to support UTF-8 character encoding.  Open the server.xml file from the \\Tomcat\conf folder. Add the URIEncoding="UTF-8" attribute below to the connector settings referenced by the <connector> tags for any port the geoportal web application will be using. For example:
+'''IMPORTANT:''' If your geoportal will need to support searching multibyte characters - such as Chinese - then you must configure the Tomcat server.xml file to support UTF-8 character encoding.  Open the server.xml file from the \\Tomcat\conf folder. Add the URIEncoding="UTF-8" attribute below to the connector settings referenced by the <connector> tags for any port the geoportal web application will be using. For example:
     <Connector port="8080" protocol="HTTP/1.1" connectionTimeout="20000"      redirectPort="8443" URIEncoding="UTF-8"/>	
 
 ===Configure Geoportal Web Application===
