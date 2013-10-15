@@ -3,17 +3,17 @@ This page contain instruction for deploying and configuring geoportal applicatio
 ===Assumptions===
 This section assumes that:
 * Apache Tomcat (6.x or later) is up and running, if you need to download and install Tomcat, please go to http://tomcat.apache.org
-* There is a working geoportal database 
+* There is a working geoportal database per documentation at [[Set up the Geoportal Database]]
 ===JDBC Configuration===
 The geoportal uses a Java Naming and Directory Interface (JNDI) key to connect to the database through a JDBC connection. This allows system components to find the database connection information using the JNDI key instead of having to store the JDBC connection information in many places.  <br /><br />
-'''1. Identify the jdbc .jar file that your geoportal’s JNDI key will use for the database JDBC connection.'''  <br />
+'''1. Identify the jdbc .jar file that your geoportal's JNDI key will use for the database JDBC connection.'''  <br />
 The database .jar file you use is determined by the database vendor and Java version you have running. Because Geoportal 1.0 and higher requires Java 1.6, make sure that your driver supports JDBC4. see below to identify recommended .jar files for your environment. 	
 :* Oracle (10g, 11g):	  ojdbc6.jar
 :* SQL Server (2005, 2008):  sqljdbc4.jar
 :* Postgres (8.4, 9.1):  postgresql-9.1-901.jdbc4.jar
 :* MySQL 5.5: mysql-connector-java-5.1.18-bin.jar		
 
-Database .jar files are typically provided with your database software, if you cannot find the .jar files that came with your database or need to get an updated version of the jar file, you can obtain them from the manufacturer’s website.
+Database .jar files are typically provided with your database software, if you cannot find the .jar files that came with your database or need to get an updated version of the jar file, you can obtain them from the manufacturerï¿½s website.
 
 :* Oracle: http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html
 :* SQL Server: http://msdn.microsoft.com/en-us/sqlserver/aa937724.aspx
@@ -22,11 +22,11 @@ Database .jar files are typically provided with your database software, if you c
 
 '''2. Copy the database jdbc driver .jar to the <Tomcat Installation Directory>\lib directory of Tomcat'''
 
-'''3. Copy the “geoportal.xml” file to C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder''' 
-* Copy the “geoportal.xml” file from the <Geoportal Dir>\Other\JNDI Configuration\ folder and paste it into your C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder.  
-** If you are using Tomcat 6 and you don’t have a Catalina\localhost directory in your conf directory, then you might need to create it.
+'''3. Copy the ï¿½geoportal.xmlï¿½ file to C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder''' 
+* Copy the ï¿½geoportal.xmlï¿½ file from the <Geoportal Dir>\Other\JNDI Configuration\ folder and paste it into your C:\<Tomcat Installation Directory>\conf\Catalina\localhost folder.  
+** If you are using Tomcat 6 and you donï¿½t have a Catalina\localhost directory in your conf directory, then you might need to create it.
 '''4. Edit JDBC properties in the geoportal.xml file in a text editor'''
-* Open the geoportal.xml file in a text editor.  Modify the properties specified in the table below, then save the file and close it. The values that you modify should not include placeholder brackets (“<” or “>”).
+* Open the geoportal.xml file in a text editor.  Modify the properties specified in the table below, then save the file and close it. The values that you modify should not include placeholder brackets (ï¿½<ï¿½ or ï¿½>ï¿½).
 ```
 <Context docBase="geoportal" path="/geoportal" debug="0" reloadable="true" crossContext="true">
           <Resource name="jdbc/gpt" auth="Container" type="javax.sql.DataSource"
@@ -70,9 +70,9 @@ Database .jar files are typically provided with your database software, if you c
 |-
 |}
 
-'''Note:''' Please verify the JDBC settings with official driver documentation found on your database vendor’s website.
+'''Note:''' Please verify the JDBC settings with official driver documentation found on your database vendorï¿½s website.
 
-'''IMPORTANT:''' If you are using the ojdbc6.jar file and the configuration described above is not connecting the geoportal to your database, then try the configuration below in your geoportal.xml file.  Users have reported that in some instances, this configuration is successful with the ojdbc6.jar file. You will need to change the “type” attribute, and add the “factory” attribute, as shown highlighted below:
+'''IMPORTANT:''' If you are using the ojdbc6.jar file and the configuration described above is not connecting the geoportal to your database, then try the configuration below in your geoportal.xml file.  Users have reported that in some instances, this configuration is successful with the ojdbc6.jar file. You will need to change the ï¿½typeï¿½ attribute, and add the ï¿½factoryï¿½ attribute, as shown highlighted below:
 ```
 <Resource name="jdbc/gpt" auth="Container"
     type="oracle.jdbc.pool.OracleDataSource"
@@ -81,21 +81,21 @@ Database .jar files are typically provided with your database software, if you c
 ```
 '''5. Save the geoportal.xml file.'''
 ===Deploy Geoportal.war===
-This section deploys the geoportal web application.  First you will deploy the geoportal.war file, and then you will configure its property file – gpt.xml - so the web application can successfully communicate with other components of your system.
+This section deploys the geoportal web application.  First you will deploy the geoportal.war file, and then you will configure its property file ï¿½ gpt.xml - so the web application can successfully communicate with other components of your system.
 
 '''1. Copy the geoportal.war file from the <Geoportal Dir>\Web Applications\Geoportal folder to your <Tomcat>\webapps folder.'''
 
 '''2. Check and verify a geoportal folder is created by Tomcat after a few moments''' 
 * Tomcat should automatically recognize the new war file and deploy it by creating a geoportal folder.  If it does not, restart Tomcat.
 
-'''IMPORTANT:''' If your geoportal will need to support searching multibyte characters – such as Chinese - then you must configure the Tomcat server.xml file to support UTF-8 character encoding.  Open the server.xml file from the \\Tomcat\conf folder. Add the URIEncoding="UTF-8" attribute below to the connector settings referenced by the <connector> tags for any port the geoportal web application will be using. For example:
+'''IMPORTANT:''' If your geoportal will need to support searching multibyte characters ï¿½ such as Chinese - then you must configure the Tomcat server.xml file to support UTF-8 character encoding.  Open the server.xml file from the \\Tomcat\conf folder. Add the URIEncoding="UTF-8" attribute below to the connector settings referenced by the <connector> tags for any port the geoportal web application will be using. For example:
     <Connector port="8080" protocol="HTTP/1.1" connectionTimeout="20000"      redirectPort="8443" URIEncoding="UTF-8"/>	
 
 ===Configure Geoportal Web Application===
 '''1. Navigate to: <Tomcat Installation Directory>\webapps\geoportal\WEB-INF\classes\gpt\config'''<br />
 '''2. Open the gpt.xml file in a text editor.'''<br />
 '''3. Update the gpt.xml file with only the essential configurations to run the geoportal web application.'''<br />  If a setting is not mentioned in the table, it should be left with its default value.  There are many other configurations available in this file for additional geoportal functionality. These are discussed in [[All gpt.xml file settings]].<br />
-'''4. Find the section just after the “Mail server configuration” comment and make necessary updates'''<br />  This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application.  It will also determine the return address for any email sent from the geoportal, such as password reminders.  Set the following properties:
+'''4. Find the section just after the ï¿½Mail server configurationï¿½ comment and make necessary updates'''<br />  This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application.  It will also determine the return address for any email sent from the geoportal, such as password reminders.  Set the following properties:
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| smtpHost
@@ -111,7 +111,7 @@ This section deploys the geoportal web application.  First you will deploy the g
 |style="border-style: solid; border-width: 1px"| Settings for username, password and whether the password is encrypted if the smtp server requires authentication
 |-
 |}
-'''5. Find the “interactiveMap” start tag and make necessary updates.'''<br /> The interactiveMap settings determine information about the map used on the search page, the geoportal online editor map, the view details map, and the preview map – they all use the same map service. Set the properties as per the table below.  For properties not mentioned, leave the defaults already set in the file.
+'''5. Find the ï¿½interactiveMapï¿½ start tag and make necessary updates.'''<br /> The interactiveMap settings determine information about the map used on the search page, the geoportal online editor map, the view details map, and the preview map ï¿½ they all use the same map service. Set the properties as per the table below.  For properties not mentioned, leave the defaults already set in the file.
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| jsapiUrl
@@ -126,7 +126,7 @@ This section deploys the geoportal web application.  First you will deploy the g
 |align="right"| mapServiceType
 |style="border-style: solid; border-width: 1px"| The type of map service.  
 
-Note: the search map may not display tiled services correctly.  For best results, set this to “dynamic”.
+Note: the search map may not display tiled services correctly.  For best results, set this to ï¿½dynamicï¿½.
 |-
 |align="right"| geometryServiceUrl
 |style="border-style: solid; border-width: 1px"| REST URL to a geometry service that is used to handle the projection of coordinates when using a projected map service.  Default Example: http://sampleserver3.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer
@@ -138,7 +138,7 @@ Note: the search map may not display tiled services correctly.  For best results
 |style="border-style: solid; border-width: 1px"| Parameter name associated with a single field locator. This is used for the place search function in the geoportal search page map. 
 |-
 |}
-'''6. Configure Lucene index location.'''<br />The lucene settings contain information about the Lucene index. Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see [[Using-Lucene-Search-Text-Queries]] for more information). '''IMPORTANT:''' You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., “lucene”) set the following property:
+'''6. Configure Lucene index location.'''<br />The lucene settings contain information about the Lucene index. Lucene is the local indexing engine used by the geoportal for indexing published documents for fast retrieval in a search (see [[Using-Lucene-Search-Text-Queries]] for more information). '''IMPORTANT:''' You will need to create a folder to hold the index files. After creating a new folder and giving it a sensible name (e.g., ï¿½luceneï¿½) set the following property:
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| indexLocation
@@ -147,7 +147,7 @@ Note: the search map may not display tiled services correctly.  For best results
 |}
 
 '''7. Configure user authentication.'''<br /> 
-The Geoportal Server offers two different authentication mechanisms – Simple Authentication or LDAP Authentication.  Which one you select depends solely on your geoportal instance requirements.  The table below gives a quick summary of features available in each option, followed by a more detailed explanation.
+The Geoportal Server offers two different authentication mechanisms ï¿½ Simple Authentication or LDAP Authentication.  Which one you select depends solely on your geoportal instance requirements.  The table below gives a quick summary of features available in each option, followed by a more detailed explanation.
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| '''Feature'''
@@ -180,7 +180,7 @@ The Geoportal Server offers two different authentication mechanisms – Simple Aut
 |-
 |}
 '''Simple Authentication'''
-With simple authentication, there is only one user in the geoportal  – the administrator.  This user is specified in the main geoportal configuration file, gpt.xml.  Choosing this authentication mechanism does not require any additional external software to be installed.  Single sign-on between the geoportal and other applications is not possible. 
+With simple authentication, there is only one user in the geoportal  ï¿½ the administrator.  This user is specified in the main geoportal configuration file, gpt.xml.  Choosing this authentication mechanism does not require any additional external software to be installed.  Single sign-on between the geoportal and other applications is not possible. 
 This mechanism is a quick option for initial application testing, but is not recommended for a production environment.
 
 '''LDAP Authentication'''
@@ -192,7 +192,7 @@ A good approach is to first get basic geoportal up and running quickly by using 
 ===Additional configuration to support localization (optional)===
 To allow the Geoportal website to work in multiple languages, a configuration modification is required to change the default URL encoding of the servlet container. Below is a sample of how to make this change within Tomcat: 
 * Navigate to <Tomcat Installation Directory>\Conf\ and open the server.xml file. 
-* Locate the Service name=”Catalina” section and add text URIEncoding="utf-8" as below in the Connector element. 
+* Locate the Service name=ï¿½Catalinaï¿½ section and add text URIEncoding="utf-8" as below in the Connector element. 
 ```
 <Service name="Catalina">
 <Connector connectionTimeout="20000" port="8080" protocol="HTTP/1.1" redirectPort="8443" URIEncoding="utf-8"/> 
