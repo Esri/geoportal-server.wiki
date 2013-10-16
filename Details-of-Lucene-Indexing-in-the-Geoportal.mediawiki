@@ -149,8 +149,8 @@ If you have created a custom metadata profile, or added new elements to an exist
 
 ===Configure the property meaning to be returned in the CSW response===
 If you would like your new property meaning information to be returned when folks [[Catalog Service|query your geoportal through CSW]], then there are some additional steps. You will add the property meanings you want to query into the brief, summary, and/or full CSW response. You will also map the property to an appropriate [[http://dublincore.org/documents/dcmi-terms/ Dublin core element]] (dct:references in this example) of your choosing so it can be returned. Follow the steps below:
-*In property-meanings.xml, find the <brief>, <summary>, and <full> section.  
-*Add the property meaning that you wanted returned in the CSW rseponse to the list(s) of meanings in the <meaning-names> tags for the brief, summary, and/or full section (depending on if you want to include them in the brief, summary, or full response). An example for a property meaning called new.property is shown below for the <summary> section note that it doesn't really matter which of the <meaning-names> tags you put the new property in.
+*In property-meanings.xml, find the ''brief'', ''summary'', and ''full'' section.  
+*Add the property meaning that you wanted returned in the CSW rseponse to the list(s) of meanings in the ''meaning-names'' tags for the brief, summary, and/or full section (depending on if you want to include them in the brief, summary, or full response). An example for a property meaning called ''new.property'' is shown below for the ''summary'' section; note that it doesn't really matter which of the ''meaning-names'' tags you put the new property in.
 
 ```
 <summary>
@@ -171,7 +171,7 @@ If you would like your new property meaning information to be returned when folk
 </property-meaning>
 ```
 
-*Map the new property to a Dublin Core element by adding a <dc> element that is appropriate to your property meaning. Note you'll need to update the ''scheme'' attribute as well - e.g., scheme="urn:x-esri:specification:new.property". Because the CSW GetRecords response typically provides Dublin Core elements by default, this maps your property meaning into an acceptable Dublin Core element. The dct:references can be used, or [[http://dublincore.org/documents/dcmi-terms another of your choosing]] - the element you choose will be holding your property's information in the response. See the example below:
+*Map the new property to a Dublin Core element by adding a <dc> element that is appropriate to your property meaning. Note you'll need to update the ''scheme'' attribute as well - e.g., scheme="urn:x-esri:specification:new.property". Because the CSW GetRecords response typically provides Dublin Core elements by default, this maps your property meaning into an acceptable Dublin Core element. The dct:references can be used, or [http://dublincore.org/documents/dcmi-terms another of your choosing] - the element you choose will be holding your property's information in the response. See the example below:
 
 ```
 <property-meaning name="new.property" valueType="String" comparisonType="value">
