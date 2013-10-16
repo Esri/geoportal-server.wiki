@@ -171,7 +171,7 @@ If you would like your new property meaning information to be returned when folk
 </property-meaning>
 ```
 
-*Map the new property to a Dublin Core element by adding a <dc> element that is appropriate to your property meaning. Note you'll need to update the ''scheme'' attribute as well - e.g., scheme="urn:x-esri:specification:new.property". Because the CSW GetRecords response typically provides Dublin Core elements by default, this maps your property meaning into an acceptable Dublin Core element. The dct:references can be used, or [http://dublincore.org/documents/dcmi-terms another of your choosing] - the element you choose will be holding your property's information in the response. See the example below:
+*Map the new property to a Dublin Core element by adding a ''dc'' element that is appropriate to your property meaning. Note you'll need to update the ''scheme'' attribute as well - e.g., scheme="urn:x-esri:specification:new.property". Because the CSW GetRecords response typically provides Dublin Core elements by default, this maps your property meaning into an acceptable Dublin Core element. The dct:references can be used, or [http://dublincore.org/documents/dcmi-terms another of your choosing] - the element you choose will be holding your property's information in the response. See the example below:
 
 ```
 <property-meaning name="new.property" valueType="String" comparisonType="value">
@@ -179,7 +179,7 @@ If you would like your new property meaning information to be returned when folk
 </property-meaning>
 ```
 
-*Save property-meanings.xml file and restart your geoportal web application. Now when you [[Catalog_Service#Sample_Requests|post a CSW query]], you should be able to see the property information in the response in the section corresponding to that dc element you chose.
+*Save property-meanings.xml file and restart your geoportal web application. Now when you [[Catalog-Service#wiki-Sample_Requests|post a CSW query]], you should be able to see the property information in the response in the section corresponding to that dc element you chose.
 
 ==Tips and Tools==
 
