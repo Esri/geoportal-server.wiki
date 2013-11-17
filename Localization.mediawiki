@@ -7,10 +7,10 @@ The geoportal web interface can be displayed in any language, including multi-by
 *Enable additional languages in the geoportal. In order for a language to be recognized by the geoportal, you must include a reference to the added language in the <tt>gpt-faces-config.xml</tt> file. Steps to include the reference are below:
 **Decide which languages to offer and look up the necessary codes as described in the steps above.
 **Navigate to the \\geoportal\WEB-INF directory, and open the <tt>gpt-faces-config.xml</tt> file.
-**Scroll down to the bottom of the file and locate the <application>\<locale-config> tags.
-**For each language that will be supported in the geoportal interface, an additional <supported-locale> tag should be added. The value of the tag will be the internet code of the language added. Example: <supported-locale>es</supported-locale> for Spanish support.
+**Scroll down to the bottom of the file and locate the <tt><application><locale-config></tt> tags.
+**For each language that will be supported in the geoportal interface, an additional <tt><supported-locale></tt> tag should be added. The value of the tag will be the internet code of the language added. Example: <tt><supported-locale>es</supported-locale></tt> for Spanish support.
 **Save the file.
-*Localize the interface text. By default, strings displayed in the interface are referenced from the <tt>gpt.properties</tt> file found in \\geoportal\WEB-INF\classes\gpt\resources. To permanently localize the file to another language, translate the strings in the <tt>gpt.properties</tt> file directly and save the file, overwriting the original. The default file will now render the interface in the new language. To offer the geoportal interface in multiple languages, do the following:
+*Localize the interface text. By default, strings displayed in the interface are referenced from the <tt>gpt.properties</tt> file found in <tt>\\geoportal\WEB-INF\classes\gpt\resources</tt>. To permanently localize the file to another language, translate the strings in the <tt>gpt.properties</tt> file directly and save the file, overwriting the original. The default file will now render the interface in the new language. To offer the geoportal interface in multiple languages, do the following:
 **Decide which languages to offer and look up the necessary codes as described in the steps above.
 **Copy the <tt>gpt.properties</tt> file to a new file, saving it with a filename that has an underscore and the language code appended after gpt. For example, for a French file the filename would be <tt>gpt_fr.properties</tt>. For a Chilean Spanish file, the filename would be <tt>gpt_es-cl.properties</tt>.
 **Open the newly created properties file in a text editor and translate into its respective language.
@@ -24,19 +24,19 @@ With the newly translated files available, if a user sets the primary language i
 
 The geoportal offers a context-sensitive help system that links to the webhelp deployed with the geoportal. If a user needs help while using the geoportal, he/she can click the '''Help''' link at the top of any page, and will be directed to that page's help information in the webhelp. Steps for localizing the webhelp are below:
 
-*Navigate to the geoportal webhelp directory at \\geoportal\webhelp .
-*Similar to how you renamed the <tt>gpt.properties</tt> file to reference a language code, you will need to create a directory within the \\geoportal\webhelp folder with your two or four letter language code. Do this by copying the 'en' folder from \\geoportal\webhelp and pasting it in the same \\geoportal\webhelp directory. Then rename your copied folder according to your two or four letter language code.
-*Within your newly named folder, navigate to the \\geoportal_10\00t0 directory.
+*Navigate to the geoportal webhelp directory at <tt>...\geoportal\webhelp</tt> .
+*Similar to how you renamed the <tt>gpt.properties</tt> file to reference a language code, you will need to create a directory within the <tt>...\geoportal\webhelp</tt> folder with your two or four letter language code. Do this by copying the 'en' folder from <tt>...\geoportal\webhelp</tt> and pasting it in the same <tt>...\geoportal\webhelp</tt> directory. Then rename your copied folder according to your two or four letter language code.
+*Within your newly named folder, navigate to the <tt>\geoportal_10\00t0</tt> directory.
 **Within that '''00t0''' directory, there are several .htm files and graphics files. Translate these files according to your locale.
-**Navigate one folder up to the \\geoportal_10 folder, and open the <tt>index.html</tt> file in a text editor. Translate the text in the '''<title>''' parameter.
+**Navigate one folder up to the <tt>geoportal_10</tt> folder, and open the <tt>index.html</tt> file in a text editor. Translate the text in the '''<title>''' parameter.
 *After the files have been translated, all files should be saved and the geoportal web application restarted. With the newly translated files available, if a user sets the primary language in their browser to a language to which you've enabled through these localization steps, the geoportal will display the localized help system.
 
 =Localize Mail Messages=
 
-Publisher users can request to be notified when the network resource they have registered is synchronized. The notification messages are controlled by the <tt>notifMessage.xslt</tt> file in the \\geoportal\WEB-INF\classes\gpt\harvest folder. Because emails are sent when synchronizing is instigated and not at the end user's request, there is not a way for the geoportal to determine in what language the end user prefers to receive email. Therefore, if your organization will be notifying publisher users that speak a variety of languages, it will be important to edit the message in the <tt>notifMessage.xslt</tt> file to read in multiple languages. Steps below describe how to localize the <tt>notifMessage.xslt</tt>:
+Publisher users can request to be notified when the network resource they have registered is synchronized. The notification messages are controlled by the <tt>notifMessage.xslt</tt> file in the folder <tt>\geoportal\WEB-INF\classes\gpt\harvest</tt>. Because emails are sent when synchronizing is instigated and not at the end user's request, there is not a way for the geoportal to determine in what language the end user prefers to receive email. Therefore, if your organization will be notifying publisher users that speak a variety of languages, it will be important to edit the message in the <tt>notifMessage.xslt</tt> file to read in multiple languages. Steps below describe how to localize the <tt>notifMessage.xslt</tt>:
 
-*Navigate to the \\geoportal\WEB-INF\classes\gpt\harvest and open the <tt>notifMessage.xslt</tt> file in a text editor.
-*Edit the text within the <body> tags to read in one or more languages of your choice. Remember not to alter the following placeholders:
+*Navigate to <tt>...\geoportal\WEB-INF\classes\gpt\harvest</tt> and open <tt>notifMessage.xslt</tt> in a text editor.
+*Edit the text within the <tt><body></tt> tags to read in one or more languages of your choice. Remember not to alter the following placeholders:
 **'''<xsl:value-of select="repositoryName"/>''' name of registered network resource
 **'''<xsl:value-of select="eventData"/>''' date of synchronization
 **'''<a href="{reportLink}"><xsl:value-of select="reportLink"/>''' link to the synchronization report
