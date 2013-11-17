@@ -33,10 +33,10 @@ The geoportal offers a context-sensitive help system that links to the webhelp d
 
 =Localize Mail Messages=
 
-Publisher users can request to be notified when the network resource they have registered is synchronized. The notification messages are controlled by the <tt>notifMessage.xslt</tt> file in the folder <tt>\geoportal\WEB-INF\classes\gpt\harvest</tt>. Because emails are sent when synchronizing is instigated and not at the end user's request, there is not a way for the geoportal to determine in what language the end user prefers to receive email. Therefore, if your organization will be notifying publisher users that speak a variety of languages, it will be important to edit the message in the <tt>notifMessage.xslt</tt> file to read in multiple languages. Steps below describe how to localize the <tt>notifMessage.xslt</tt>:
+Publisher users can request to be notified when the network resource they have registered is synchronized. The notification messages are controlled by <tt>notifMessage.xslt</tt> in <tt>...\geoportal\WEB-INF\classes\gpt\harvest</tt>. Because emails are sent when synchronizing is instigated and not at the end user's request, there is not a way for the geoportal to determine in what language the end user prefers to receive email. Therefore, if your organization will be notifying publisher users that speak a variety of languages, it will be important to edit the message in the <tt>notifMessage.xslt</tt> file to read in multiple languages. Steps below describe how to localize the <tt>notifMessage.xslt</tt>:
 
 *Navigate to <tt>...\geoportal\WEB-INF\classes\gpt\harvest</tt> and open <tt>notifMessage.xslt</tt> in a text editor.
-*Edit the text within the <tt><body></tt> tags to read in one or more languages of your choice. Remember not to alter the following placeholders:
+*Edit the text in the <tt>body</tt> element to read in one or more languages of your choice. Remember not to alter the following placeholders:
 **'''<xsl:value-of select="repositoryName"/>''' name of registered network resource
 **'''<xsl:value-of select="eventData"/>''' date of synchronization
 **'''<a href="{reportLink}"><xsl:value-of select="reportLink"/>''' link to the synchronization report
