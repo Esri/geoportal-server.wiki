@@ -46,12 +46,12 @@ Publisher users can request to be notified when the network resource they have r
 
 The Geoportal Server comes with the Apache Lucene search engine configured for English by default. To enhance performance of the lucene index if your geoportal is using another language, you can use an analyzer that was created for that language. Visit the [http://lucene.apache.org/core/old_versioned_docs/versions/3_0_3/api/contrib-analyzers/index.html lucene contrib-analyzers API] for Javadoc for optional analyzers. To change the default language of the lucene engine used in your geoportal deployment, do the following:
 
-*Download the lucene-3.0.3.zip file, which can be found at the Apache lucene archiving location (http://archive.apache.org/dist/lucene/java). This file is the lucene archive that corresponds to the lucene version implemented by the Geoportal Server.
-*Unzip the <tt>lucene-3.0.3.zip</tt> file and navigate to the \\lucene-3.0.3\contrib\analyzers\common directory.
-*In that directory, copy the lucene-analyzers-3.0.3.jar and paste it into the \\geoportal\WEB-INF\lib directory.
-*Navigate to the \\geoportal\WEB-INF\classes\gpt\config directory, and open the <tt>gpt.xml</tt> file in a text editor.
-*Find the '''<lucene>''' element.
-*Change the attribute for '''analyzerClassName''' to reference the analyzer class that corresponds to the analyzer you want to use. Javadoc for pre-configured analyzer classes can be found at [http://lucene.apache.org/core/3_6_2/api/core/index.html]. In the example below, a French analyzer is referenced:
+*Download [http://archive.apache.org/dist/lucene/java lucene-3.0.3.zip], which can be found at the Apache Lucene [http://archive.apache.org/dist/lucene/java/ archiving location]. This file is the Lucene archive that corresponds to the Lucene version implemented by the Geoportal Server.
+*Unzip the <tt>lucene-3.0.3.zip</tt> file and navigate to <tt>...\lucene-3.0.3\contrib\analyzers\common</tt>.
+*In that directory, copy lucene-analyzers-3.0.3.jar and paste it into <tt>...\geoportal\WEB-INF\lib</tt>.
+*Navigate to <tt>...\geoportal\WEB-INF\classes\gpt\config</tt>, and open <tt>gpt.xml</tt> in a text editor.
+*Find the lucene element at xpath <tt>/gptConfig/catalog/lucene</tt>.
+*Change the attribute for '''analyzerClassName''' to reference the analyzer class that corresponds to the analyzer you want to use. Javadoc for pre-configured analyzer classes can be found at the [http://lucene.apache.org/core/3_6_2/api/core/index.html Lucene documentation site]. In the example below, a French analyzer is referenced:
 
  analyzerClassName="org.apache.lucene.analysis.fr.FrenchAnalyzer
 
