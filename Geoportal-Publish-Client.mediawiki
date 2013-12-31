@@ -17,6 +17,7 @@ Install the Publish Client by running its setup file, or silently from the comma
 *Choose the '''Destination Folder''' into which the Publish Client should install or accept the default. Also choose the '''Destination Folder''' to which Publish Client logfiles should be written. Click '''Next'''.
 *Click '''Install''' to begin the installation.
 *Once the installation wizard completes, click '''Finish'''.
+'''Note:''' Make sure there is a user group "Users" if you are installing the Publish Client on a non-English Windows.
 ===Installation from the command line (silent installation)===
 *Download the Publish Client that corresponds to your ArcGIS version and unzip the file.
 *Copy the following string into a text editor, such as Notepad:
