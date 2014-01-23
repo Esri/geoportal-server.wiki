@@ -7,6 +7,7 @@ The geoportal allows setting the level of logging to get more or less detail in 
 * CONFIG
 * FINE
 * FINER
+* FINEST
 * ALL
 After changing the logging level, restart the geoportal web application within Tomcat Manager, or restart Tomcat altogether so your changes take effect.
 
