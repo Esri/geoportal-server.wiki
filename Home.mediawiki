@@ -8,7 +8,7 @@
 !style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/zipball/master" target="_blank">Download Master Codebase - ZIP File</a>
 !style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/tarball/master" target="_blank">Download Master Codebase - TAR Ball</a>
 |}
-[[Home]] | [[What is the Esri Geoportal Server|Introduction]] | [[Using a Geoportal]] | [[Installation]] | [[Development Topics|Configuration]] | [[Communities and Live Examples|Communities]] | [[Esri Geoportal Server LiveDVD Demo|LiveDVD Demo]] | [[Geoportal Server Downloads|Downloads]]
+
 __NOTOC__
 Geoportal Server is a standards-based, open source product that enables discovery and use of geospatial resources including data and services. Check out [[What's New]] in the latest version!
 
