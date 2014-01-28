@@ -125,13 +125,15 @@ The ''\\GcService\WEB-INF\web.xml'' file should be updated to point to your solr
 
 ===Step Six: Update the HTML sample page===
 Open the ''//[GcService webapp]/g.html'' file, and find this section:
-```
+
+<code>
 data-dojo-id="solrClient" data-dojo-type="g/solr/base/SolrClient"
    	  data-dojo-props='
 	      collectionUrl:"http://test.esri.com:8983/solr/collection1",
 	      filters:[{viewable:true, removable:false, urlParameterName:"fq",
 	                urlParameterValue:"id.table_s:table.docindex"}]'
-```
+</code>
+
 
 Update the '''collectionUrl''' to match the URL to your solr collection. Then save the ''g.html'' file.
 
