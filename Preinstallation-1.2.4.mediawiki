@@ -71,8 +71,11 @@ For help on how to create Geocode services to be used for the Locator, and Geome
 By default, the geoportal will reference the JavaScript API available online to render the geoportal Search Page search map, the Preview Page map, the Search Widget for HTML Sample, and the map used to render the footprint of the metadata on the Details page. If you are deploying the Geoportal Server on an intranet system where the JavaScript API online cannot be referenced, then you can reference a locally installed instance of the JavaScript API instead. Instructions for installing the JavaScript API locally are part of the ArcGIS JavaScript API product. The following Geoportal Server files will need to be updated with the local JavaScript API reference:
 *//geoportal/WEB-INF/classes/gpt/config/gpt.xml
 *//geoportal/catalog/skins/lookAndFeel.jsp
-*//webapps/geoportal/widgets/example.jsp
-*//webapps/geoportal/widgets/searchjs.jsp
+
+These files contain the reference, but only as a sample and thus don't need to be updated for regular functioning of the geoportal:
+*//geoportal/widgets/example.jsp
+*//geoportal/widgets/searchjs.jsp
+*//geoportal/catalog/publication/arcgised.jsp
 
 === A note about ArcIMS ===
 The Geoportal Server uses its own servlet web application for allowing ArcGIS Desktop 9.3.x instances to connect through the Geoportal Publish Client. You must uninstall ArcIMS on the machine hosting the geoportal's servlet.war file, as ArcIMS has its own servlet.war file and this will conflict with the geoportal's. If you do not uninstall ArcIMS and delete the ArcIMS servlet.war file, users will not be able to publish to your geoportal using the Publish Client in an ArcGIS Desktop 9.3.x environment.
