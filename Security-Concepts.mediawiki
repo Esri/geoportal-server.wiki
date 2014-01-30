@@ -10,6 +10,9 @@ Another way to secure your geoportal is to manage access through the system arch
 
 ==Considerations for HTTPS Communications==
 Hypertext Transfer Protocol - Secure (HTTPS) is a variant of HTTP enhanced by a security mechanism such as an encrypted Secure Sockets Layer (SSL) or Transport Layer Security (TLS) connection. It allows data sharing to take place on the internet in a protected way. The article [http://help.arcgis.com/en/arcgisserver/10.0/help/arcgis_server_dotnet_help/index.html#//0093000000pv000000.htm  Setting up SSL] provides a good introduction to SSL and considerations for setting it up on your system. Besides general SSL configurations for your organization (see [https://github.com/Esri/geoportal-server/wiki/Security-Concepts#security-resources-for-geoportal-system-environment-components Security Resources for Geoportal System Environment Components]), there are no geoportal-specific configurations required, with the exception of full URL references. For example, if you've configured a Map Viewer application to run from your geoportal under https, then it needs to be specified correctly within gpt.xml such that the URL includes the https prefix.
+
+If you plan to have user login/logout or user/role management functionalities (e.g. through LDAP), it is recommended to use https as communication protocol to secure the user information.
+ 
 ==Encryption Concepts==
 This section describes some important concepts for encryption within the Geoportal Server.
 ===Encrypting Passwords in the ''gpt.xml'' file===
