@@ -220,3 +220,15 @@ Within this '''div''' are other '''divs''' that define the facets.  To add a new
 <div data-dojo-type="g/solr/SimpleFacetPane" data-dojo-props="facet:{field:’placeholder.s', mincount:1, limit:10}"> </div>
 ```
 Now, update the '''placeholder.s''' with the name of the solr index upon which you want to facet. Then save the ''g.html'' file.
+
+<b>Note:</b> you can also keep all the strings for your g.html user interface decoupled by adding the facet name and text you'd like to display to the \\g\solr\nls\resources.js file. Add the mapping in the "Fields" section towards the end of the resources.js file. For example:
+```
+ Fields: {
+      "title": "Title",
+      "keywords": "Keywords (terms)",
+      "keywords_ss": "Keywords (values)",
+      "contact.organizations_ss": "Organizations (contact)",
+      "contact.people_ss": "People (contact)",
+      "placeholder.s": "Placeholder facet"
+    }
+```
