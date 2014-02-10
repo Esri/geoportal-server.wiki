@@ -28,5 +28,5 @@ For certain system environments, additional documentation is provided in the doc
 
 The Geoportal Server uses some third-party technology in certain components. The [[Open Source Acknowledgements]] topic includes acknowledgments for these third-parties.
 
-------
+-------
 Next to [[Post Deployment Actions]]
