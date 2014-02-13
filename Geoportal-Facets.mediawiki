@@ -9,7 +9,7 @@ Architecture for the GFC is shown below. You can see that solr is deployed separ
 To setup the GFC, you’ll first set up solr. Then you will deploy a custom web application that will connect your geoportal to the solr instance. Then you will configure the web application and the user interface for viewing the solr index.
 
 ===Step One: Verify Apache solr instance===
-To setup the GFC, you must first have an Apache solr instance deployed. This can – but does not have to – be deployed in the same web server instance as your geoportal. Download and install Apache solr from http://archive.apache.org/dist/lucene/solr/4.1.0/ or 4.6.1 at http://lucene.apache.org/solr.
+To setup the GFC, you must first have an Apache solr instance deployed. This can – but does not have to – be deployed in the same web server instance as your geoportal. Download and install Apache solr (http://lucene.apache.org/solr).
 
 In this example, the provided Jetty servlet container is used, following  the solr tutorial examples.  It is possible to run solr in another servlet container – e.g., Tomcat, GlassFish, etc. – but specific java properties in your solr instance will need to be defined.  See Apache solr documentation for configuring solr in other servlet containers.
 
