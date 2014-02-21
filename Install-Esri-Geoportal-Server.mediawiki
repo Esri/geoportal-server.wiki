@@ -2,13 +2,13 @@ Change to the <code>geoportal</code> directory.
 
 :<code>$ cd /usr/local/etc/geoportal</code>
 
-Download the Esri Geoportal Server from SourceForge.
+Download the Esri Geoportal Server from SourceForge, e.g.
 
-:<code>$ sudo wget -O geoportal-1.2.zip http://sourceforge.net/projects/geoportal/files/latest/download</code>
+:<code>$ sudo wget http://sourceforge.net/projects/geoportal/files/latest/download</code>
 
-Extract and verify the download.
+Extract and verify the download, e.g.
 
-:<code>$ sudo unzip geoportal-1.2.zip
+:<code>$ sudo unzip geoportal-1.2.2.zip
 :$ ls -l</code>
 
 ----
