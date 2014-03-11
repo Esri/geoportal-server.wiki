@@ -1,12 +1,23 @@
 Many communities are actively using the Geoportal Server to manage their spatial data infrastructures.  This page provides links to some of the communities and their work.
-
-===Examples===
+==Examples, General==
 [http://www.esri.com/software/arcgis/geoportal/live-user-sites.html Geoportal Server Live User Sites list]: Visit live geoportals that our clients have implemented using Esri Geoportal Server.
-
-===NOAA Implementations===
-[https://geo-ide.noaa.gov/wiki/index.php?title=ESRI_Geoportal NOAA Geoportal Page]: NOAA Geoportal implementations, customization notes, and RESTful service documentation.
-
-===User Group Meeting Notes===
+==Government Implementations==
+* [https://geo-ide.noaa.gov/wiki/index.php?title=ESRI_Geoportal NOAA Geoportal Page]: NOAA Geoportal implementations, customization notes, and RESTful service documentation.
+* EPA Environmental Dataset Gateway – https://edg.epa.gov/metadata
+* Metadata Access Tool for Climate and Health (MATCH)  – http://match.globalchange.gov/geoportal 
+* USGS's Core Science Analytics and Synthesis (CSAS) – http://www1.usgs.gov/csas/geoportal/   
+* USGS Energy Data Finder - http://certmapper.cr.usgs.gov/geoportal/ 
+==Various regional, state, and local governments== 
+* West Coast Governor’s Alliance - http://portal.westcoastoceans.org/
+* Washington - http://wa-node.gis.washington.edu/geoportal/ 
+* Oregon Spatial Data Library - http://spatialdata.oregonexplorer.info/ 
+* California - http://portal.gis.ca.gov/geoportal 
+* City of Raleigh - http://maps.raleighnc.gov/geoportal 
+* GeoDiscover Alberta - https://maps.srd.alberta.ca/geoportal 
+==Research==
+* U.S. Geoscience Information Network (http://lab.usgin.org/)  – http://catalog.usgin.org/geoportal/ 
+* CINERGI project (see http://workspace.earthcube.org/sites/default/files/files/document-repository/Zaslavsky_c4p_webinar.pdf)  - http://hydro10.sdsc.edu/geoportal 
+==User Group Meeting Notes==
 The Geoportal/SDI special interest group typically meets at Esri Federal and International User Conferences. Meeting notes from past gatherings are accessible below.
 * [[2013 Esri Federal GIS Conference]]
 * [[2012 - Esri Federal UC]]
