@@ -8,7 +8,7 @@ If you encounter errors during the smoketest, review your ''gpt'' logfiles (Tomc
 ** Verifies that the gpt.xml file is valid XML, and the Tomcat service is started.
 
 * Click the Login link from upper right corner.  Login with your Administrator user login credentials. After doing so, you should see a Welcome message and the Administration tabs should now appear.
-** Verifies that the server hosting the geoportal can connect to the directory server, that the <identity> section in the gpt.xml file is configured correctly, and that the geoportal can communicate with the database.
+** Verifies that the server hosting the geoportal can connect to the directory server if it is configured with a directory server, that the <identity> section in the gpt.xml file is configured correctly, and that the geoportal can communicate with the database.
 
 * Click the Administration tab. From the resulting Manage interface, click the Add link. You will be presented with three options for adding a resource to the geoportal.  From the list, choose the radio next to '''Use dedicated editor to create metadata manually'''.  A page presenting the supported metadata profiles will appear.
 
@@ -23,4 +23,4 @@ If you encounter errors during the smoketest, review your ''gpt'' logfiles (Tomc
 * Click on the record returned in the Search results to display its options. Select the '''Metadata''' link. The document's metadata XML should load in a new browser window.
 ** Verifies that the geoportal is able to retrieve the full XML from the database.
 
-* If the smoketest is completed successfully, you may proceed to the Desktop Tools section below if you desire to use ArcGIS Desktop to search or publish to your geoportal.  Also, review Appendix A to apply configurations in the gpt.xml file for additional functionality.
+* If the smoketest is completed successfully, you may proceed to [[Install Desktop Tools]] if you desire to use ArcGIS Desktop to search or publish to your geoportal.  Also, review [[All gpt.xml file settings]] to apply configurations in the gpt.xml file for additional functionality.
