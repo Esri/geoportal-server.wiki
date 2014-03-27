@@ -36,4 +36,12 @@ Geoportal Server (1.2.4) now support DCAT (Data Catalog Vocabulary) outputs. The
 ** Add/modify/delete the mapping entry for the fields as necessary
 ** Save dcat-mappings.xml and restart geoportal application
 
-
+=== Output the entire Geoportal catalog into a DCAT file===
+* Starting from Geoportal 1.2.5, it is possible to make the entire Geoportal catalog available as a DCAT file in json format using the following steps: 
+** Create a folder that will store the DCAT output
+** Update value of parameter dcat.cache.path in gpt.xml at geoportal/WEB-INF/classes/gpt/config
+```
+        <parameter key="dcat.cache.path" value="C:/geoportaldata/dcatcache"/>
+```        
+** Save gpt.xml and restart the geoportal application
+** Download the DCAT output file using url pattern: http://servername:port/geoportal/dcat.json 
