@@ -42,7 +42,7 @@ To conduct a search:
 *Click on the '''Find''' tab.
 *Type a term in the '''Find''' text box.
 '''Note:'''  If you do not input search criteria, the maximum results that can be retrieved is 100. If you attempt to retrieve more than 100, you will get a "no results found" message.
-*Choose one of the catalog services from the '''In Catalog''' dropdown menu. To configure additional catalogs, see [[#How to Configure Additional Catalogs]].
+*Choose one of the catalog services from the '''In Catalog''' dropdown menu. To configure additional catalogs, see '''How to Configure Additional Catalogs''' below.
 *Enter parameters to further refine your search (optional). Search parameters are described below.
 **'''Live Data and Maps Only''': The search can be limited to live service resources by checking the '''Live Data and Maps Only''' checkbox. Live services can be added to the ArcMap or ArcGIS Explorer document as a layer.
 '''Note:''' If you have not input a search term but you do check the '''Live Data and Maps Only''' box, it is possible to retrieve more than 100 records because the search query is then populated with a search parameter, ''content type = live service''.
@@ -187,7 +187,7 @@ The CSW Clients are preconfigured to search Geospatial OneStop - the GOS2 OGC Co
 http://serverName/geoportal/csw/discovery?Request=GetCapabilities&Service=CSW&Version=2.0.2
 ```
 
-*In the '''Profile''' drop-down list, specify the profile that the catalog service uses. It is sometimes possible to find this information by pasting the GetCapabilities URL in a web browser and reading the resulting response for clues. If you cannot determine the profile from looking at the GetCapabilities response, you may have to contact the catalog service's host organization and ask about the profile. If you are registering a Geoportal Server catalog service, the profile will be the '''ArcGIS Server Geoportal Extension''' profile. If the catalog service uses a profile that is not in the default dropdown list, you can add the profile. See [[#How to Author and Add a New Profile]] for instructions.
+*In the '''Profile''' drop-down list, specify the profile that the catalog service uses. It is sometimes possible to find this information by pasting the GetCapabilities URL in a web browser and reading the resulting response for clues. If you cannot determine the profile from looking at the GetCapabilities response, you may have to contact the catalog service's host organization and ask about the profile. If you are registering a Geoportal Server catalog service, the profile will be the '''ArcGIS Server Geoportal Extension''' profile. If the catalog service uses a profile that is not in the default dropdown list, you can add the profile. See How to Author and Add a New Profile section for instructions.
 *Provide a display name for the catalog service by typing a name in the '''Display Name''' field.
 *Click the '''Save''' button [[save_csw_profile.png]] to add the new catalog to the catalog list.
 *Now, activate the '''Find''' tab. Your newly registered catalog service should appear in the '''In Catalog''' drop-down list.
@@ -205,7 +205,7 @@ http://serverName/geoportal/csw/discovery?Request=GetCapabilities&Service=CSW&Ve
 *The system will display a confirmation dialog box. Click '''Yes''' to confirm the delete.
 
 ==How to Author and Add a New Profile==
-If you want to register a catalog service that does not use one of the profiles that the CSW Clients provide by default, then you will need to author the three xslt's used for retrieving the search results and extracting the URL used to add live data to the map. These three files were referenced in the [[#How the CSW Clients Work]] section. After authoring these three xslt files, you must reference them with a new profile entry in the <tt>CSWProfiles.xml</tt> file. The section below provides details about how to author each xslt, and then how to add the reference to the <tt>CSWProfiles.xml</tt> file.
+If you want to register a catalog service that does not use one of the profiles that the CSW Clients provide by default, then you will need to author the three xslt's used for retrieving the search results and extracting the URL used to add live data to the map. These three files were referenced in the How the CSW Clients Work section. After authoring these three xslt files, you must reference them with a new profile entry in the <tt>CSWProfiles.xml</tt> file. The section below provides details about how to author each xslt, and then how to add the reference to the <tt>CSWProfiles.xml</tt> file.
 
 ===Author the GetRecords_Request.xslt===
 Remember that the CSW Clients apply a transformation that translates the generic XML from the CSW Clients user interface into a CS-W GetRecordsRequest that the catalog service can interpret. The code snippet below shows a generic GetRecords_Request.xslt with annotation in the commented sections describing details for important parts of the file. Copy this text into a text editor such as Notepad, and make the adjustments described in the comments.
