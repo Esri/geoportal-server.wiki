@@ -88,9 +88,6 @@ This section deploys the geoportal web application.  First you will deploy the g
 '''2. Check and verify a geoportal folder is created by Tomcat after a few moments''' 
 * Tomcat should automatically recognize the new war file and deploy it by creating a geoportal folder.  If it does not, restart Tomcat.
 
-'''IMPORTANT:''' If your geoportal will need to support searching multibyte characters - such as Chinese - then you must configure the Tomcat server.xml file to support UTF-8 character encoding.  Open the server.xml file from the \\Tomcat\conf folder. Add the URIEncoding="UTF-8" attribute below to the connector settings referenced by the <connector> tags for any port the geoportal web application will be using. For example:
-    <Connector port="8080" protocol="HTTP/1.1" connectionTimeout="20000"      redirectPort="8443" URIEncoding="UTF-8"/>	
-
 ===Configure Geoportal Web Application===
 '''1. Navigate to: <Tomcat Installation Directory>\webapps\geoportal\WEB-INF\classes\gpt\config'''<br />
 '''2. Open the gpt.xml file in a text editor.'''<br />
@@ -187,10 +184,10 @@ This mechanism is a quick option for initial application testing, but is not rec
 For full functionality of user-based roles in the Geoportal Server, and to have the possibility of single sign-on with other applications, an LDAP-enabled Directory Server is required for the authentication mechanism.  You may use an existing Directory Server if you already have one in your organization.  If you currently do not have a Directory Server, and you wish to have user-based roles, and/or single sign-on, you will need to install a Directory Server.  If you choose LDAP authentication for your geoportal instance, please see [[Connecting-to-a-User-Directory]] and ldap section within [[All-gpt.xml-file-settings]]). <br /><br />
 A good approach is to first get basic geoportal up and running quickly by using the simpleAdapter, which will let you login as a single user and check most of the geoportal functionalities, then configure ldap if needed. To configure the simpleAdapter, just find simpleAdapter section and uncomment that section (and comment out the ldap section) for a basic geoportal. To configure ldap, comment out the simpleAdapter section and uncomment the LDAP section in gpt.xml and modify parameters for the ldap section (see [[Connecting-to-a-User-Directory]] and ldap section within [[All-gpt.xml-file-settings]]). <br />
 
-'''8. You are now finished configuring the geoportal web application for basic functionality.  Save the gpt.xml file and close it.'''
+'''8. You are now finished configuring the geoportal web application for basic functionality.  Save and close the gpt.xml file and restart geoportal.'''
 
 ===Additional configuration to support localization (optional)===
-To allow the Geoportal website to work in multiple languages, a configuration modification is required to change the default URL encoding of the servlet container. Below is a sample of how to make this change within Tomcat: 
+If your geoportal will need to support searching multibyte characters - such as Chinese - then you must configure the Tomcat server.xml file to support UTF-8 character encoding. Below is a sample of how to make this change within Tomcat: 
 * Navigate to <Tomcat Installation Directory>\Conf\ and open the server.xml file. 
 * Locate the section where ''Service name'' is set to ''Catalina'' and add text URIEncoding="utf-8" as below in the Connector element. 
 ```
