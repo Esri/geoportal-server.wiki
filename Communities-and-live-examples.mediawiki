@@ -13,7 +13,7 @@ Many communities are actively using the Geoportal Server to manage their spatial
 * Oregon Spatial Data Library - http://spatialdata.oregonexplorer.info/ 
 * California - http://portal.gis.ca.gov/geoportal 
 * City of Raleigh - http://maps.raleighnc.gov/geoportal 
-* GeoDiscover Alberta - https://maps.srd.alberta.ca/geoportal 
+* GeoDiscover Alberta - http://www.geodiscoveralberta.ca 
 ==Research==
 * U.S. Geoscience Information Network (http://lab.usgin.org/)  – http://catalog.usgin.org/geoportal/ 
 * CINERGI project (see http://workspace.earthcube.org/sites/default/files/files/document-repository/Zaslavsky_c4p_webinar.pdf)  - http://hydro10.sdsc.edu/geoportal 
