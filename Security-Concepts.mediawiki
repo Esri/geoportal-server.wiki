@@ -42,5 +42,5 @@ Because the geoportal is deployed in the context of other products upon which it
 ;Non-Esri resources
 :[http://tomcat.apache.org/tomcat-6.0-doc/ssl-howto.html  Tomcat 6.0 SSL configuration]: usually only necessary if Tomcat is being run as a standalone web server. If it is running behind another web server (such as Apache or IIS, as in the geoportal recommended system environment), then the SSL configuration should be on Apache or IIS and not on Tomcat.
 :[http://support.microsoft.com/kb/324069  How To Set Up an HTTPS Service in IIS]
-:[http://httpd.apache.org/docs/2.0/ssl  Apache SSL/TLS Encryption]
+:[http://httpd.apache.org/docs/current/ssl  Apache SSL/TLS Encryption]
 :[http://support.microsoft.com/kb/321051  How to enable LDAP over SSL with a third-party certification authority]
