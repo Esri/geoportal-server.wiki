@@ -17,7 +17,7 @@ The harvested records go directly to the destination Portal for ArcGIS instance;
 * Click on the ''Add'' link, then select the ''Register resource on the network'' radio and click ''Proceed''.
 * Select the ''AGP-TO-AGP'' option as the protocol type
 * Enter information for the source ArcGIS Portal
-** ''Host'' - host name for the source portal, if the site is a Portal for ArcGIS 10.2 site, use "hostname/arcgis"
+** ''Host'' - host name and prefix for the target portal, if the site is 10.2, please use "hostname", for 10.2.1 it is "hostname/portal", for 10.2.2, please use "hostname/arcgis"
 ** ''User Name'' - user name with the source portal
 ** ''Password'' - password for the user with the source Portal
 ** ''Query'' - query text for items to be harvested from the source portal
@@ -27,7 +27,7 @@ The harvested records go directly to the destination Portal for ArcGIS instance;
 ***''Test Query'' button - click to test if the geoportal can successfully communicate with the source portal instance.
 ** ''Max Items'' - maximum number of items to be harvested from the source portal. '''Note:''' if there are more items matching the search criteria than the maximum items defined, it is possible that the records harvested each time will be a different set. Thus, it is recommended that you either narrow down the query criteria or increase the max items count to ensure the harvest set is consistent. 
 *Enter information for the destination ArcGIS Portal
-** ''Host'' - host name for the target portal, if the site is a Portal for ArcGIS 10.2 site, please use "hostname/arcgis" instead
+** ''Host'' - host name and prefix for the target portal, if the site is 10.2, please use "hostname", for 10.2.1 it is "hostname/portal", for 10.2.2, please use "hostname/arcgis"
 ** ''User Name'' - user name with the target portal 
 ** ''Password'' - password for the user with the target portal
 *** ''Test Client'' - click to test if the geoportal can successfully communicate with the target portal instance.
