@@ -43,5 +43,9 @@ Geoportal Server (1.2.4) now support DCAT (Data Catalog Vocabulary) outputs. The
 ```
         <parameter key="dcat.cache.path" value="C:/geoportaldata/dcatcache"/>
 ```
+** make sure the following line is uncommented and update the value as needed.
+```
+<thread class="com.esri.gpt.control.georss.dcatcache.DcatCacheTask" period='1[DAY]' delay="15[SECOND]"/>
+```
 ** Save gpt.xml and restart the geoportal application
 ** Download the DCAT output file using url pattern: http://servername:port/geoportal/dcat.json 
