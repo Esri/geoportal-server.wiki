@@ -3,8 +3,8 @@ The JDBC file allows the geoportal application to connect to and communicate wit
 ===Download JDBC File===
 Change to the <code>/usr/local/tomcat6/lib</code> directory and download the JDBC file.
 
-:<code>$ cd /usr/local/tomcat6/lib
-:$ sudo wget http://jdbc.postgresql.org/download/postgresql-9.1-901.jdbc4.jar</code>
+:<code>$ cd /usr/local/tomcat6/lib</code>
+:<code>$ sudo wget http://jdbc.postgresql.org/download/postgresql-9.1-901.jdbc4.jar</code>
 
 ===Configure geoportal.xml File===
 The <code>geoportal.xml</code> files tells Tomcat how to use the JDBC to connect the geoportal application with the PostgreSQL database.
