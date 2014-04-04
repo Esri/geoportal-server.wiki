@@ -7,12 +7,12 @@ Switch back to the <code>geoportal</code> user, change to the <code>/usr/local/e
 Extract and move the application to a  new directory by entering the following:
 
 :<code>$ sudo tar zxvf apache-tomcat-6.0.35.tar.gz
-:$ sudo mv /usr/local/etc/apache-tomcat-6.0.35 /usr/local/tomcat6</code>
+:<code>$ sudo mv /usr/local/etc/apache-tomcat-6.0.35 /usr/local/tomcat6</code>
 
 Change to the new directory and verify installation.
 
 :<code>$ cd /usr/local/tomcat6
-:$ ls -l</code>
+:<code>$ ls -l</code>
 
 ===Configure Apache Tomcat 6 to Autostart on Boot===
 

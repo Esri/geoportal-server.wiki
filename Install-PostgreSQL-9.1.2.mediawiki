@@ -74,7 +74,7 @@ Now start up the PostgreSQL database server by entering the following:
 
 You may have to press Enter to return to the command line.
 
-===Set Up Autostart on Booth for PostgreSQL===
+===Set Up Autostart on Boot for PostgreSQL===
 This step will prevent you from having to start up the PostgreSQL database server manually every time you reboot the machine.
 
 First, switch back to the geoportal user.
