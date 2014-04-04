@@ -7,8 +7,8 @@ Change to the <code>Database Scripts</code> directory in the <code>geoportal</co
 
 Change ownership and executability of scripts within the <code>PostgreSQL</code> directory.
 
-:<code>$ sudo chown -R postgres:postgres /usr/local/etc/geoportal/Database\ Scripts/PostgreSQL
-:$ sudo chmod -R +x /usr/local/etc/geoportal/Database\ Scripts/PostgreSQL</code>
+:<code>$ sudo chown -R postgres:postgres /usr/local/etc/geoportal/Database\ Scripts/PostgreSQL</code>
+:<code>$ sudo chmod -R +x /usr/local/etc/geoportal/Database\ Scripts/PostgreSQL</code>
 
 Change to the <code>PostgreSQL</code> directory and verify changes.
 
