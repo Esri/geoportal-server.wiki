@@ -19,7 +19,7 @@ The harvested records go directly to the destination Portal for ArcGIS instance;
 ** ''SOAP URL'' - ArcGIS Server SOAP URL, e.g. http://servername:6080/arcgis/services?wsdl
 ***''Test'' button - click to test if the geoportal can successfully communicate with the source ArcGIS Server instance. 
 *Enter information for the destination ArcGIS Portal
-** ''Host'' - host name and prefix for the target portal, if the site is 10.2, please use "hostname", for 10.2.1 it is "hostname/portal", for 10.2.2, please use "hostname/arcgis".
+** ''Host'' - host name and prefix for the target portal, if the site is 10.2, the default is "hostname", for 10.2.1 the default is "hostname/portal", for 10.2.2, the default is "hostname/arcgis", the prefix can vary depending on individual implementation.
 ** ''User Name'' - user name with the target portal 
 ** ''Password'' - password for the user with the target portal
 *** ''Test Client'' - click to test if the geoportal can successfully communicate with the target portal instance.
