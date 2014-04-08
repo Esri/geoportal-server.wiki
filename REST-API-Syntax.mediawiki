@@ -2,8 +2,6 @@ The Geoportal Server REST interface allows for search of the Geoportal's catalog
 *To query the local geoportal catalog only, use the following url pattern: ''//machineName/geoportal/rest/find/document?requestParameter''
 *To query remote repositories, use the following url pattern: ''//machineName/geoportal/rest/distributed?rid=repositoryID&requestParameters''. Here, the '''rid''' parameter is the identification for the repository being searched.
 
-To list repositories included for federated search in geoportal, use ''http://server:port/geoportal/rest/repositories''. <br/>
-To list all repositories including those defined in gpt.xml for federated search in geoportal, use ''http://server:port/geoportal/rest/repositories?protocol=all''.<br/>
 By using multiple '''rid''' parameters, you can search multiple repositories at the same time. Use the following url pattern: ''//machineName/geoportal/rest/distributed?rid=repositoryID1&rid=repositoryID2&requestParameter''
 
 Here is an example: [http://gptogc.esri.com/geoportal/rest/distributed?rid=local&rid=ArcGIS.COM&start=1&max=10&orderBy=relevance&searchText=water&f=atom Return items from gptogc.esri.com and ArcGIS Online containing 'water']
