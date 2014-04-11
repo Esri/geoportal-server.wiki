@@ -87,14 +87,14 @@ The supported browser and Esri software requirements are recommended for users t
 
 === Browser Support ===
 The Geoportal Server has been tested for use on the following browsers.
-*Internet Explorer 7.0, 8.0 ('''Note:''' For correct display of the geoportal Search page map and Preview maps, verify that you are running Internet Explorer 8 in Compatibility Mode. See http://support.microsoft.com/kb/956197 for details), and 9.0
+*Internet Explorer 7.0, 8.0 ('''Note:''' For correct display of the geoportal Search page map and Preview maps, verify that you are running Internet Explorer 8 in Compatibility Mode. See http://support.microsoft.com/kb/956197 for details), 9.0, 10 and 11.
 *Mozilla Firefox 3.0, 3.5 and above
 *Google Chrome
 *Apple Safari
 '''Note:''' Chrome and Safari browsers parse out the XML tags when viewing raw XML. This will affect the ability to view the raw metadata in the geoportal, as users only see text and not the associated metadata parameter tags. This behavior is a Web Browser behavior not geoportal behavior. The workaround to view raw metadata XML is to view the metadata XML page's source, or install appropriate plugins available for the browsers for viewing XML.
 
 === ArcGIS Desktop ===
-ArcGIS Desktop 10, 10.1 or 10.2 is required for using the Geoportal Clients for ArcGIS Desktop. The Geoportal Clients are offered in versions specific to your ArcGIS environment; i.e., use the 10.2 Geoportal Clients with ArcGIS 10.2, and the 10.1 Geoportal Clients with ArcGIS 10.1. The Geoportal Clients allow users to connect to the geoportal from within ArcGIS Desktop to publish and search.
+The Geoportal Clients allow users to connect to the geoportal from within ArcGIS Desktop to publish and search. You can use the Geoportal Clients for ArcGIS 10.2 with ArcGIS 10.2, 10.2.1, or 10.2.2. 
 '''Caution:''' The ArcGIS Desktop .NET Framework option must be enabled during installation of ArcGIS Desktop on any machine that will be using the Geoportal Clients.
 
 '''[[Installation|Return to Installation]]'''
