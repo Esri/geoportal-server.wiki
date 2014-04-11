@@ -1,5 +1,6 @@
 For installation instructions, first select the topic that corresponds to your version of the Geoportal Server. Then follow instructions as specified in that topic. '''Note:''' Installation topics will include pre-installation/system requirement information:
 
+* [[Installation Version 1.2.5]]
 * [[Installation Version 1.2.4]]
 * [[Installation Version 1.2.2]]
 * [[Installation Version 1.2]]

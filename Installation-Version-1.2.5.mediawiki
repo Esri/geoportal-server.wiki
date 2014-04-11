@@ -9,7 +9,7 @@ For organizations who plan to deploy the geoportal web application in a Windows 
 * [[Deploy and Configure the Geoportal Web Application in Tomcat]]
 * [[Smoketest the Geoportal]]
 * [[Configure a Directory Server for the Geoportal]]
-* [[Advanced configurations for Geoportal |All gpt.xml file settings]]
+* [[All gpt.xml file settings|Advanced configurations for Geoportal]]
 * [[Install Desktop Tools]]
 
 ===Linux===
