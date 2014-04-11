@@ -4,9 +4,9 @@ The list below includes enhancements and bug fixes in version 1.2.5.
 ==Enhancements==
 ===Discovery===
 * Added the ability to output the entire Geoportal catalog to a DCAT file in json format, see [[Customize DCAT output]] (tfs3638, tfs3692)
-* Updated DCAT output to be compliant with version 1.0 of the specification at http://project-open-data.github.io/schema/ (tfs3407)
+* Updated DCAT output to be compliant with version 1.0 of the specification ( http://project-open-data.github.io/schema/) (tfs3407)
 * Fixed many DCAT output issues reported after Geoportal Server 1.2.4 release (tfs3606, tfs3678, tfs3748, tfs3749, tfs3750, tfs3751, tfs3766, tfs3770).
-* Enhanced metadata details page in the iso-details.xslt (tfs2240, 3765)
+* Enhanced metadata details page in the iso-details.xslt (tfs2240, tfs3765)
 * Added spatial filter when conducting federated CSW search from the search page (tfs3464) 
 * Added interface to support the dataset date/time search (tfs2401, tfs3213)  
 * Added repositories defined in gpt.xml to the REST repositories response for federated search (tfs3752)
@@ -19,11 +19,11 @@ The list below includes enhancements and bug fixes in version 1.2.5.
 * Fixed the issue with search by report uuid not working in the synchronization history page  (tfs3220)
 * Added support for GEMINI 2.2 and resolved multiple GEMINI validation issues (tfs3412, tfs3597, tfs3598).
 * Resolved GEMET theme keyword lookup issue due to source url change (tfs3411).
-* Added message to indicate that record has been changed when trying to edit the metadata
+* Added message to indicate that record has been updated when editing and saving an existing metadata
 ===Portal for ArcGIS Integration===
 * Added AGS-TO-AGP harvesting  - it enables an administrator to use the Geoportal as a broker to harvest ArcGIS Server Services in ArcGIS Server to a Portal for ArcGIS instance. The harvested records go directly to the destination Portal for ArcGIS instance; they are not stored in the Geoportal Server repository. see [[AGS TO AGP Harvesting with the Geoportal]]
-* Enhanced AGP-TO-AGP harvesting - Added support for Portal for ArcGIS 10.2, ArcGIS 10.2.1, and ArcGIS 10.2.2.
-* Updated metadata.war to reflect latest changes in geoportal 1.2.5 
+* Enhanced AGP-TO-AGP harvesting - Added support for Portal for ArcGIS 10.2, 10.2.1, and 10.2.2.
+* Updated metadata.war to reflect latest changes in geoportal 1.2.5 to better integrate metadata editing capability for Portal for ArcGIS
 * Added federated search sample to github (tfs2024).
 ===Desktop Tools===
 * Updated geoportal desktop tools to support ArcGIS 10.2.1 and ArcGIS 10.2.2 (tfs3441, tfs3494).
@@ -34,7 +34,7 @@ The list below includes enhancements and bug fixes in version 1.2.5.
 ===Miscellaneous===
 * Migrated geoportal server installation guide from PDF to github wiki (tfs3694)
 * Updated the feedback email body to automatically include the geoportal url (tfs3705)
-* Enhanced 508 compliance support on many geoportal pages (there are still some known limits on the GXE editor)
+* Enhanced 508 compliance support on many geoportal pages (Except those pages with dynamic maps are inherently visual / graphical and GXE editor)
 * Resolved various issues reported from github:
 ** github-11: Error browsing metadata after search on federated catalogs
 ** github-32: Support harvesting DCAT files into Geoportal Server
@@ -46,6 +46,7 @@ The list below includes enhancements and bug fixes in version 1.2.5.
 ** github-55: Search page returning a 404 Not Found
 ** github-57: Unable to harvest data from ngdc
 ** github-67: csw over https fails
+** github-71: Populate Geoportal Schema in PostgreSQL
 
 
 ==Known Issues==
