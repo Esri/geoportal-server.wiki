@@ -1,5 +1,3 @@
-'''Note: Page in progress!'''<br />
-
 ===Assumptions===
 This section assumes that:
 * Proper version of ArcGIS desktop is installed

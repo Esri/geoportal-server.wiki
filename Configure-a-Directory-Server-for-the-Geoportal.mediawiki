@@ -1,4 +1,3 @@
-'''Note: Page in progress!'''<br />
 For a complete feature-rich geoportal, the authentication mechanism must rely on LDAP communication.  If you already have an existing Directory Server setup in your organization, you may use it for geoportal purposes with minimal configuration customizations.  For users without a pre-existing Directory Server, Section below will help you through the steps of setting up an open source Directory Server for the geoportal.
 If you have an existing Directory server accessible via LDAP, skip section "Install a New Directory Server and Client" and proceed directly to "Adapt an Existing Directory Server". 
 ===Install a New Directory Server and Client===

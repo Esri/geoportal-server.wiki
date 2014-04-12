@@ -1,4 +1,3 @@
-'''Note: Page in progress!'''
 Geoportal Server requires a database to store information and content (e.g. metadata, resources), currently it supports Oracle, SQL Server, PostgreSQL and MySQL, this page contains instruction on how to setup Geoportal database tables in one of the supported databases.
 ===Assumptions===
 The following sections assume that:

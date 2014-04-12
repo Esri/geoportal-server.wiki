@@ -1,4 +1,3 @@
-'''Note: Page in progress!'''
 This page contain instruction for deploying and configuring geoportal application in Tomcat, deployment and configuration instruction are different for WebLogic or GlassFish; if you are using those environments, see the requisite installation guides for them available at [[Installation-Version-1.2.4]].
 ===Assumptions===
 This section assumes that:

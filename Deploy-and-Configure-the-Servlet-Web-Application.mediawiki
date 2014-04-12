@@ -1,4 +1,3 @@
-'''Note: Page in progress!'''<br />
 This step deploys the servlet web application.  The servlet is responsible for communication between the geoportal and ArcCatalog 9.3.x when users are publishing to the Geoportal using the Publish Client tool. Note that deploying the servlet.war file is only necessary if users with a 9.3.x version of ArcCatalog will be connecting to your geoportal using the Publish Client.  If users will be using ArcCatalog 10.x to connect to your geoportal, deploying the servlet.war is not necessary. For more information on the Geoportal Publish Client, see [[Geoportal-Publish-Client]]. Follow the steps below to deploy the servlet.war file.  
 
 * Navigate to the <Geoportal Dir>\Web Applications\Servlet folder to find the servlet.war file.

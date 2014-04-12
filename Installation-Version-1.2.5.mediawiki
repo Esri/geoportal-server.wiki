@@ -1,4 +1,3 @@
-'''Note: Page in progress!'''<br />
 For a successful Geoportal Server 1.2.5 installation, follow the steps below.
 ==Step 1: System Requirements==
 First check that your system meets the requirements specified in the [[Preinstallation 1.2.5|Preinstallation]] topic.
