@@ -1,7 +1,7 @@
 Fixed Defects and Enhancements are noted for each released Geoportal Server version. Versioning applies to both compiled and source code.
 ==Version 1.2.5==
 *See [[Version 1.2.5]] Release Notes
-*Released: April 08, 2014
+*Released: April 13, 2014
 
 ==Version 1.2.4==
 *See [[Version 1.2.4]] Release Notes
