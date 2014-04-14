@@ -1,10 +1,10 @@
-'''Geoportal 1.2.4 Released'''
-''July 8, 2013''
-* [[Geoportal Server v 1.2.4 What's New |Geoportal Server 1.2.4 What's New ]]
-* [[Version-1.2.4 | Geoportal Server 1.2.4 Release Notes]]
+'''Geoportal 1.2.5 Released'''
+''April 13, 2014''
+* [[Geoportal Server 1.2.5 What's New |Geoportal Server 1.2.5 What's New ]]
+* [[Version-1.2.5 | Geoportal Server 1.2.5 Release Notes]]
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |- 
-!style="border-style: solid; border-width: 1px"| <a href="http://esri.github.io/geoportal-server/distribution/1.2.4/geoportal-1.2.4.zip" target="_blank">Download Geoportal 1.2.4 Binary Distribution</a>
+!style="border-style: solid; border-width: 1px"| <a href="http://esri.github.io/geoportal-server/distribution/1.2.5/geoportal-1.2.5.zip" target="_blank">Download Geoportal 1.2.5 Binary Distribution</a>
 !style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/zipball/master" target="_blank">Download Master Codebase - ZIP File</a>
 !style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/tarball/master" target="_blank">Download Master Codebase - TAR Ball</a>
 |}
