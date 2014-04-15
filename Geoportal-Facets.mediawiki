@@ -53,6 +53,7 @@ Update the following section in ''gptdb2solr.xml'' as described in the table bel
 ```
   <property name="gptdb2solr.instance.id" value="gptinstance.mygeoportal">
     <property name="gpt.instance.url" value="http://mygeoportal:8080/geoportal"/>
+    <property name="gpt.include.collections" value="false"/>
     <property name="solr.collection.url" value="http://test.esri.com:8983/solr/collection1/"/>
     <property name="sql.database">
       <property name="driver" value="jdbcDriverClassnameHere"/>
@@ -76,12 +77,16 @@ Update the following section in ''gptdb2solr.xml'' as described in the table bel
 |style="border-style: solid; border-width: 1px"| The URL to the Esri Geoportal Server instance from which you want to push records into solr. 
 |style="border-style: solid; border-width: 1px"| http://mygeoportal:8080/geoportal
 |-
+|style="border-style: solid; border-width: 1px"| gpt.include.collections
+|style="border-style: solid; border-width: 1px"| If you've enabled the [[Collections]] feature on your geoportal and want to have a facet for those collections, set this to "true"; the default is "false".
+|style="border-style: solid; border-width: 1px"| false
+|-
 |style="border-style: solid; border-width: 1px"| solr.collection.url
 |style="border-style: solid; border-width: 1px"| The URL to your solr collection. Note, when you look at your solr collection through a browser, this URL may have a ‘#’ in the URL; leave this out in this configuration. Also, the final backslash is important to include.
 |style="border-style: solid; border-width: 1px"| http://test.esri.com:8983/solr/collection1/
 |-
 |style="border-style: solid; border-width: 1px"| driver
-|style="border-style: solid; border-width: 1px"| The driver you enter here is dependent on the driver used to connect your geoportal to its database.  You can copy this setting from the \\Tomcat\conf\Catalina\localhost\geoportal.xml jdbc connection file, or consult the Esri Geoportal Server installation guide (http://iweb.dl.sourceforge.net/project/geoportal/Documents/Geoportal/1.2.2/GeoportalServer_InstallationGuide.pdf  see the “JDBC Configuration” section).
+|style="border-style: solid; border-width: 1px"| The driver you enter here is dependent on the driver used to connect your geoportal to its database.  You can copy this setting from the \\Tomcat\conf\Catalina\localhost\geoportal.xml jdbc connection file.
 |style="border-style: solid; border-width: 1px"| Oracle: oracle.jdbc.driver.OracleDriver
 
 SQL Server:
