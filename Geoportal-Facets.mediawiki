@@ -1,4 +1,4 @@
-The Geoportal Facets Customization (GFC) is a prototype component that can be deployed standalone or in conjunction with the Esri Geoportal Server.  This topic describes the GFC as used with the Esri Geoportal Server, and provides an overview of the GFC, how to setup the GFC, how to use the sample user interface, and how to further configure it.
+The Geoportal Facets Customization (GFC) is a prototype component that can be deployed standalone or in conjunction with the Esri Geoportal Server. It is downloadable from this page: [https://github.com/Esri/geoportal-server/wiki/Geoportal-Server-Downloads]. This topic describes the GFC as used with the Esri Geoportal Server, and provides an overview of the GFC, how to setup the GFC, how to use the sample user interface, and how to further configure it.
 
 The GFC consists of a backend component and a user interface component, both of which leverage an [http://lucene.apache.org/solr/ Apache solr] index (solr versions 4.1.0 and 4.6.1 have been tested and are supported). The backend component parses XML into the solr index according to customizable rules, and also writes documents from a Geoportal Server database to the solr index.  The user interface interacts with the solr indices through a faceting and filtering display.
 Architecture for the GFC is shown below. You can see that solr is deployed separately from the Esri Geoportal Server, and maintains a separate lucene index. Records can be pushed into this index from the Esri Geoportal Server or from other systems.  The Custom solr UI exposes the solr index; this UI can be placed into the Esri Geoportal Server page structure, or can be maintained outside of the Esri Geoportal Server.
@@ -45,7 +45,7 @@ The  changes are in 2 sections:
 *Save the schema.xml file, and then restart the solr service
 
 ===Step Four: Deploy and configure the GcService.war file===
-Deploy the included GcService.war file to Tomcat or GlassFish. You can deploy it into the same Tomcat or GlassFish as your geoportal web application.
+Deploy the included GcService.war file to Tomcat or GlassFish. The GcService.war file is available for download at [https://github.com/Esri/geoportal-server/wiki/Geoportal-Server-Downloads].  You can deploy it into the same Tomcat or GlassFish as your geoportal web application.
 
 After the GcService web application is deployed, open the ''//[GcService webapp]/WEB-INF/classes/gc-config/gptdb2solr.xml'' file. You will now configure this file to auto-copy your Geoportal documents to solr from your geoportal database. This copy process runs just after making the change and restarting Tomcat, and then will run again once every 24 hours.
 
