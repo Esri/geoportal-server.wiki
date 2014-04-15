@@ -1,7 +1,7 @@
 ===Geoportal 1.2.5===
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/geoportal-1.2.5.zip" target="_blank">Geoportal 1.2.5 Binary Distribution</a>
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/Geoportal_1_2_5_ArcGIS_10_2_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.2</a>, including CSW Client, Publish Client, and WMC Client.
-*<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/GeoportalFacets_1.2.5.zip" target="_blank">Geoportal Facets for Geoportal Server, visit https://github.com/Esri/geoportal-server/wiki/Geoportal-Facets for details.
+*<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/GeoportalFacets-1.2.5.zip" target="_blank">Geoportal Facets for Geoportal Server</a>, please visit https://github.com/Esri/geoportal-server/wiki/Geoportal-Facets for details.
 ===Geoportal 1.2.4===
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.4/geoportal-1.2.4.zip" target="_blank">Geoportal 1.2.4 Binary Distribution</a>
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.4/Geoportal_1_2_4_ArcGIS_10_1_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.1</a>, including CSW Client, Publish Client, and WMC Client.
