@@ -6,7 +6,7 @@ The style for website pages (colors, fonts, etc.) is based upon a Cascading Styl
 
 The primary user interface components associated with the operation, look and feel, and localizable content for the geoportal web application is depicted in the figure below.
 
-[[ui_components.png]]
+[[Ui_components.png]]
 
 User interface strings are localizable. All strings (with the exception of low level error messages and user supplied content) are retrieved from a Java resource bundle. The bundle can be translated into another language and named as follows: ''\\geoportal\WEB-INF\classes\gpt_[language code]_[country code]_[variant].properties''. See the section [[Localization]] for more on localizing the geoportal web applications.
 
@@ -19,7 +19,8 @@ Tiles are assembled together into a layout. Most pages of the geoportal interfac
 The tiles that make up each layout are identified in the ''\\geoportal\WEB-INF\tiles-defs.xml'' file.
 
 The graphic below shows the structure of the centered layout, and the organization of the tiles within it. In the graphic, the head and body sections refer to standard HTML head and body tags, the div sections refer to standard HTML div tags, and all of the green boxes (rightmost in most cases) represent a tile.
-[[layout_tiles.png]]
+
+[[Layout_tiles.png]]
 
 The following is a description of the content and purpose of each tile that makes up the geoportal interface.
 *'''Head''': imports global JavaScript libraries and sets the html meta tags.
