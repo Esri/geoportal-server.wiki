@@ -12,7 +12,7 @@ Before you customize the geoportal schema files to create a custom profile, firs
 #When an administrator approves the resource, the geoportal indexes the content of the metadata XML for search using the Lucene index. The geoportal uses that profile's ''indexables.xml'' file to define which elements should be indexed, and the ''property-meanings.xml'' file to define how those elements should be indexed.
 #When users search the geoportal for approved metadata content, the geoportal uses the Lucene index to look up indexed search terms from the metadata XML. The matching documents are retrieved from the geoportal catalog.
 
-[[custom_profile_files.png]]
+[[Custom_profile_files.png]]
 
 In the process shown above, several files were identified that were important for creating a discoverable metadata document. There is an additional file that is also important called ''sample-schema.xml''. The locations and basic descriptions of these files are listed below.
 
