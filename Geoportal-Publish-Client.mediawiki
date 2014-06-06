@@ -34,14 +34,14 @@ msiexec /i "[install_path_for_Publish_Client_msi]\Geoportal Extension Publish Cl
 *Start ArcGIS Desktop. The Publish Client is used with the ArcCatalog component of ArcGIS Desktop.
 *Click '''Customize > Customize Mode'''. The Customize window appears.
 *In the Customize dialog, select the '''Commands''' tab.
-*Scroll down through the list of Commands and select '''Geoportal'''. Select the Publish Client icon [[publish_client_icon.png]] under the '''Commands''' list on the right, and drag the icon to a toolbar in ArcGIS Desktop.
+*Scroll down through the list of Commands and select '''Geoportal'''. Select the Publish Client icon [[Publish_client_icon.png]] under the '''Commands''' list on the right, and drag the icon to a toolbar in ArcGIS Desktop.
 
 ==Use the Publish Client==
 After you have installed the Publish Client and added it to your ArcGIS Desktop toolbar, it is ready to be used. The following steps explain how to use the Publish Client.
 '''Note:''' ArcGIS Desktop automatically removes '''<!DOCTYPE>''' tags from metadata when a geoprocessing task is run upon the document. If your metadata document contains <!DOCTYPE> tag information, the tag will be removed after running the Publish Client, even if you comment out the tag.
 
 *In the ArcCatalog Catalog Tree, highlight the folder, branch, or resource from which you wish to publish metadata.
-*Click the Publish Client button [[publish_client_icon.png]] on your toolbar.
+*Click the Publish Client button [[Publish_client_icon.png]] on your toolbar.
 *An interface with input fields will appear. Enter information in the input fields as follows:
 **'''Server Url:''' the URL to the geoportal endpoint to which you want to publish. The URL should consist of your geoportal server name, port number (if applicable), and the geoportal web application name. For example, ''http://myserver:8080/geoportal''.
 **'''Metadata Service:''' the geoportal publish service used if the geoportal is a 9.3.x version with the MetadataServer component deployed. Leave as the default, ''GPT_Publish_Metadata''.
