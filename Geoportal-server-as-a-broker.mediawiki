@@ -5,7 +5,7 @@ Certain features of the Esri Geoportal Server distinguish its use as a service b
 ==Supported Protocols and Interfaces==
 To know how to interact with a service broker, its important to understand what protocols and interfaces are implemented or compatible. The standards and protocols supported by the Geoportal Server are shown and explained below.
 
-[[gpt_protocols.png]]
+[[gpt_protocols.PNG]]
 
 ===Explanation of Geoportal-endpoints===
 You can see that the Geoportal Server catalog is exposed through the CS-W, OpenSearch, SPARQL, REST, GeoRSS, ATOM, KML, JSON, and HTML protocols. You can access records that are hosted by the geoportal through these protocols. The records themselves consist of metadata XML of a variety of flavors: ISO metadata XML standards, Dublin Core, FGDC, profiles of these, and service metadata. Other schemas can be accommodated through customization (see [[Add a Custom Profile]]).
