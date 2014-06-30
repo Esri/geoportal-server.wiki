@@ -144,7 +144,7 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |style="border-style: solid; border-width: 1px"| If true a NativeFSLockFactory is used; otherwise a SimpleFSLockFactory is used. See Apache Lucene documentation for more details.
 |-
 |align="right"| analyzerClassName
-|style="border-style: solid; border-width: 1px"| The class name for the Lucene analyzer. Default: org.apache.lucene.analysis.standard.StandardAnalyzer, if localizing your geoportal, you may consider using a different analyzer than the default (see [url:https://github.com/Esri/geoportal-server/wiki/Localization#wiki-Localize_the_geoportals_lucene_search_engine])
+|style="border-style: solid; border-width: 1px"| The class name for the Lucene analyzer. Default: org.apache.lucene.analysis.standard.StandardAnalyzer, if localizing your geoportal, you may consider using a different analyzer than the default (see the topic on localization [//github.com/Esri/geoportal-server/wiki/Localization#wiki-Localize_the_geoportals_lucene_search_engine])
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene/adaptor 
 |style="border-style: solid; border-width: 1px"| Parameters that define the optional OntologyService configuration, as per [[Enable Search Using an Ontology Service]]
@@ -323,7 +323,7 @@ Optional configuration for integrating a map viewer with your geoportal. Uncomme
 |style="border-style: solid; border-width: 1px"| Flag enabling federated search to remote catalogs. 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/repositories
-|style="border-style: solid; border-width: 1px"| You do not need to change settings in the <repositories> tag. A <repository> here refers to a single or type of catalog available in the federated search on the search page. If you leave these settings as default, the geoportal will provide federated search to the local geoportal catalog, ArcGIS.com, and CS-W repositories flagged to appear on the search page when registered through the ‘Register network resource’ page. For more about registering endpoints for federated search, see [[Add-an-OpenSearch-endpoint-for-Federated-Search]]; For configuring search to YouTube and similar endpoints, see [[Configure-Searching-of-YouTube]]. 
+|style="border-style: solid; border-width: 1px"| You do not need to change settings in the <repositories> tag. A <repository> here refers to a single or type of catalog available in the federated search on the search page. If you leave these settings as default, the geoportal will provide federated search to the local geoportal catalog, ArcGIS.com, and CS-W repositories flagged to appear on the search page when registered through the 'Register network resource' page. For more about registering endpoints for federated search, see [[Add-an-OpenSearch-endpoint-for-Federated-Search]]; For configuring search to YouTube and similar endpoints, see [[Configure-Searching-of-YouTube]]. 
 |-
 |align="right"| key
 |style="border-style: solid; border-width: 1px"| Regular expression, can be used to identify the rid for the repository. Configure additional repositories to show up in search list by following documentation at [[Add an OpenSearch endpoint for Federated Search]]
@@ -357,9 +357,9 @@ The metadataAccessPolicy settings specify information about what method to use f
 |style="border-style: solid; border-width: 1px"| The type of metadata access policy to employ in the geoportal, One of three:1.	Unrestricted, 2.	Public-protected, 3.	Restricted
 |-
 |align="right"| protectedGroupDN
-|style="border-style: solid; border-width: 1px"| Specifies the single LDAP group that can have “restricted” documents assigned to it.  This property is required if the type parameter as above is set to “public-protected”, It is a valid DN of an LDAP group.  Example: “cn=gpt_administrators,ou=groups,ou=system”
+|style="border-style: solid; border-width: 1px"| Specifies the single LDAP group that can have 'restricted' documents assigned to it.  This property is required if the type parameter as above is set to 'public-protected', It is a valid DN of an LDAP group.  Example: 'cn=gpt_administrators,ou=groups,ou=system'
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map Settings''' <br /> The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google™.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site’s indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file’s inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
+|colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map Settings''' <br /> The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site's indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file's inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
 ```
 <parameter key="sitemap.baseUrl" value=""/>
 <parameter key="sitemap.documentUrlPattern" value="/sitemap/document/{0}?f=html"/>
@@ -430,11 +430,11 @@ The metadataAccessPolicy settings specify information about what method to use f
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-		
 |align="right"|webharvester.active
-|style="border-style: solid; border-width: 1px"| Flag for if synchronization is active at startup. Default: true. A value of ‘false’ will disable synchronization in the geoportal
+|style="border-style: solid; border-width: 1px"| Flag for if synchronization is active at startup. Default: true. A value of <code>false</code> will disable synchronization in the geoportal
 |-
 |align="right"|webharvester.queueEnabled
 |style="border-style: solid; border-width: 1px"|* Flag to enable task queue. Default: current webharvester.active value. Note! it is not possible to set this flag to false if webharvester.active is true.
-* Allows users to queue a resource for synchronization even if the synchronization is not activated for the geoportal (webharvester.active =“false”). This allows for a segmented geoportal architecture where a separate geoportal instance manages all synchronization, and that geoportal synchronizes with the main geoportal instance.
+* Allows users to queue a resource for synchronization even if the synchronization is not activated for the geoportal (webharvester.active =<code>false</code>). This allows for a segmented geoportal architecture where a separate geoportal instance manages all synchronization, and that geoportal synchronizes with the main geoportal instance.
 |-
 |align="right"|webharvester.poolsize
 |style="border-style: solid; border-width: 1px"|* Pool size of the Threads. Default: 4
@@ -442,7 +442,7 @@ The metadataAccessPolicy settings specify information about what method to use f
 |-
 |align="right"|webharvester.autoSelectFrequency
 |style="border-style: solid; border-width: 1px"|* Resources auto-selection frequency. Default: 1[HOUR]
-* Autoselect is a background thread responsible for checking if there is anything eligible to synchronize, and tracks when the next time to synchronize should be.  The check is also activated if there is activity on the geoportal’s “Register resource on the network” interface. 
+* Autoselect is a background thread responsible for checking if there is anything eligible to synchronize, and tracks when the next time to synchronize should be.  The check is also activated if there is activity on the geoportal's 'Register resource on the network' interface. 
 |-
 |align="right"|webharvester.watchDogFrequency
 |style="border-style: solid; border-width: 1px"|* Watch-dog activation frequency. Default: 1[MINUTE]
@@ -532,18 +532,18 @@ The metadataAccessPolicy settings specify information about what method to use f
 |-
 |align="right"|httpClientRequest.connectionTimeout
 |style="border-style: solid; border-width: 1px"|* Response timeout for HTTP requests to the remote endpoints using Apache HTTP client. If no value is provided, the default value is infinitive.
-* Possible values:  If no unit is given, number of milliseconds, SECOND] – number of seconds, [MINUTE] – number of minutes, [HOUR] – number of hours
+* Possible values:  If no unit is given, number of milliseconds, [SECOND] , number of seconds, [MINUTE] ï¿½ number of minutes, [HOUR]  number of hours
 |-
 |align="right"|httpClientRequest.responseTimeout
 |style="border-style: solid; border-width: 1px"|* Response timeout for HTTP requests to the remote endpoints using Apache HTTP client. If no value is provided, the default value is infinitive.
-* Possible values (if no unit is given, number of milliseconds), [SECOND] – number of seconds, [MINUTE] – number of minutes, [HOUR] – number of hours
+* Possible values (if no unit is given, number of milliseconds), [SECOND] ï¿½ number of seconds, [MINUTE] ï¿½ number of minutes, [HOUR] ï¿½ number of hours
 * Default value=2[MINUTE]
 |-
 |align="right"|httpClient.alwaysClose
 |style="border-style: solid; border-width: 1px"|Forces to always close socket connection for requests to the remote endpoints using Apache HTTP client.	Default: false.       
 |-
 |align="right"|resourceLinkBuilder.preview.filter
-|style="border-style: solid; border-width: 1px"|* Regular expression disabling ‘preview’ link on search result for all records having resource URL matching template, see [[Configure-Previewable-Filetypes]]. 
+|style="border-style: solid; border-width: 1px"|* Regular expression disabling 'preview' link on search result for all records having resource URL matching template, see [[Configure-Previewable-Filetypes]]. 
 * Default: do not show preview for ftp, ftps, zip, e00, lpk, pkinfo, gz, tgz, tar, rar, shp dbf, xls, dwg, dxf, dgn, mxd, lyr, nmf, f=lyr, f=nmf, globeserver, gpserver, geocodeserver, geometryserver, networkserver, geodataserver, service=wfs, wfsserver, service=wcs, wcsserver, service=csw, cswserver URLs
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''User Role Settings'''
@@ -556,7 +556,7 @@ The metadataAccessPolicy settings specify information about what method to use f
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
 |align="right"|ldap.identity.manage.userRoleEnabled
-|style="border-style: solid; border-width: 1px"|Used to enable managing LDAP user roles using the geoportal ‘User’ option in the Administrative interface, see [[User Management Interface]]. Default: true, indicating that yes you want to enable the management of users roles through the geoportal interface. 
+|style="border-style: solid; border-width: 1px"|Used to enable managing LDAP user roles using the geoportal 'User' option in the Administrative interface, see [[User Management Interface]]. Default: true, indicating that yes you want to enable the management of users roles through the geoportal interface. 
 |-
 |align="right"|ldap.identity.restrictToConfiguredRoles
 |style="border-style: solid; border-width: 1px"|Restricts managing user roles to roles configured in geoportal. Default: true, indicating that only roles configured in the <ldapAdapter> <groups> settings in gpt.xml will be available for administering through the geoportal interface.
@@ -719,7 +719,7 @@ The downloadData settings specify information about the default map service and 
 |style="border-style: solid; border-width: 1px"| Assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Identity Management Settings''' <br />
-The identity section defines the settings for the geoportal authentication. The opening tag “identity” has an encKey attribute which is used to specify an encryption key.  This key is used in conjunction with a two-way encryption algorithm to encode/decode user names and passwords that are stored in the database, for example, in the information for a metadata repository.  The default value of the key is PtkEsri, which is case-sensitive. The identity element also has a realm attribute, which is referenced when a publisher user updates a metadata record by using an external XML editor, such as Altova XMLSpy®. The realm is sometimes - but not always, depending on the XML editor software or system setup - displayed by the client prompting for credentials. The realm value helps users better understand that they are about to log into an editing session for a record from the geoportal.  IMPORTANT:  If the value of encKey is changed at any point, any data already stored in the database that was encrypted with the “old” encKey will become invalid and will have to be re-generated and re-stored in the database to correspond to the new encKey value.
+The identity section defines the settings for the geoportal authentication. The opening tag 'identity' has an encKey attribute which is used to specify an encryption key.  This key is used in conjunction with a two-way encryption algorithm to encode/decode user names and passwords that are stored in the database, for example, in the information for a metadata repository.  The default value of the key is PtkEsri, which is case-sensitive. The identity element also has a realm attribute, which is referenced when a publisher user updates a metadata record by using an external XML editor, such as Altova XMLSpy(r). The realm is sometimes - but not always, depending on the XML editor software or system setup - displayed by the client prompting for credentials. The realm value helps users better understand that they are about to log into an editing session for a record from the geoportal.  IMPORTANT:  If the value of encKey is changed at any point, any data already stored in the database that was encrypted with the 'old' encKey will become invalid and will have to be re-generated and re-stored in the database to correspond to the new encKey value.
 There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpater configures geoportal with one administrative user. ldapAdapter configures geoportal to connect to LDAP user directory store. only one of them should be active at any moment.
 ```
     <identity encKey="PtkESRI" realm="Geoportal">  
@@ -800,10 +800,10 @@ The ldapConnectionProperties settings determine the connection to the Directory 
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties/ldapServiceAccount
 |-
 |align="right"| securityPrincipal
-|style="border-style: solid; border-width: 1px"| Username with which to connect to the Directory Server. Its a LDAP distinguished name.  Same value that was used to connect to the Directory Server, example:  “uid=admin,ou=system”
+|style="border-style: solid; border-width: 1px"| Username with which to connect to the Directory Server. Its a LDAP distinguished name.  Same value that was used to connect to the Directory Server, example:  <code>uid=admin,ou=system</code>
 |-
 |align="right"| securityCredentials
-|style="border-style: solid; border-width: 1px"| Password with which to connect to the Directory Server, it is a string representing a password.  Same value that was used to connect to the Directory Server. Apache Directory Server default: “secret”
+|style="border-style: solid; border-width: 1px"| Password with which to connect to the Directory Server, it is a string representing a password.  Same value that was used to connect to the Directory Server. Apache Directory Server default: 'secret'
 |-
 |align="right"| encrypted
 |style="border-style: solid; border-width: 1px"| Specifies whether the password value set in the securityCredentials parameter is encrypted or not.  For instructions on encrypting your password, refer to [[Security-Concepts]]
@@ -822,7 +822,7 @@ The singleSignOn settings determine how the geoportal is to function when config
 |style="border-style: solid; border-width: 1px"| Whether single sign-on is enabled or not.
 |-
 |align="right"| credentialLocation
-|style="border-style: solid; border-width: 1px"| The mechanism for providing credentials, either “userPrincipal” which is a default Java mechanism.  Or a vendor specific value that comes in the http header (header.variablename)
+|style="border-style: solid; border-width: 1px"| The mechanism for providing credentials, either 'userPrincipal' which is a default Java mechanism.  Or a vendor specific value that comes in the http header (header.variablename)
 |-
 |align="right"| anonymousValue
 |style="border-style: solid; border-width: 1px"| The value that represents an anonymous user
@@ -849,16 +849,16 @@ The selfCareSupport settings contain information about the behaviors and functio
 |style="border-style: solid; border-width: 1px"| Allows a user to logout of the geoportal. If supportsLogin is true, it is recommended leaving supportsLogout set to true as well.
 |-
 |align="right"| supportsUserRegistration
-|style="border-style: solid; border-width: 1px"| Whether users can register for accounts in the geoportal interface. If you don’t want users to be able to create new entries in your directory structure through the geoportal interface, then set this to False. This will disable the “Register” link in the geoportal interface.
+|style="border-style: solid; border-width: 1px"| Whether users can register for accounts in the geoportal interface. If you don't want users to be able to create new entries in your directory structure through the geoportal interface, then set this to False. This will disable the 'Register' link in the geoportal interface.
 |-
 |align="right"| supportsUserProfileManagement
-|style="border-style: solid; border-width: 1px"| Whether users can modify their profile information in the geoportal interface. If you don’t want users to be able to change their user information as managed by the directory server (such as email, name, phone number, etc.) through the geoportal interface, set this to False.
+|style="border-style: solid; border-width: 1px"| Whether users can modify their profile information in the geoportal interface. If you don't want users to be able to change their user information as managed by the directory server (such as email, name, phone number, etc.) through the geoportal interface, set this to False.
 |-
 |align="right"| supportsPasswordChange
 |style="border-style: solid; border-width: 1px"| Whether users can modify their password in the geoportal interface.
 |-
 |align="right"| supportsPasswordRecovery
-|style="border-style: solid; border-width: 1px"| Whether the “Forgot Password” functionality is active.
+|style="border-style: solid; border-width: 1px"| Whether the 'Forgot Password' functionality is active.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/roles <br />
 The roles settings establish the mapping between Directory Server groups, and the default Geoportal user roles.  
@@ -910,9 +910,9 @@ The roles settings establish the mapping between Directory Server groups, and th
 |-
 |align="right"| groupDN
 |style="border-style: solid; border-width: 1px"|* Name of the Directory Server group that will be mapped to the named role, for example: 
-* For registered user’s role, the LDAP Distinguished Name can be “cn=gpt_registeredUsers,ou=groups,ou=system”
-* For publiser role, the LDAP Distinguished Name can be “cn=gpt_publishers,ou=groups,ou=system”
-* For administrator role, the LDAP Distinguished Name can be “cn=gpt_administrators,ou=groups,ou=system”
+* For registered user's role, the LDAP Distinguished Name can be <code>cn=gpt_registeredUsers,ou=groups,ou=system</code>
+* For publiser role, the LDAP Distinguished Name can be <code>cn=gpt_publishers,ou=groups,ou=system</code>
+* For administrator role, the LDAP Distinguished Name can be <code>cn=gpt_administrators,ou=groups,ou=system</code>
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users <br />
 The users settings determine properties of user accounts.
@@ -949,11 +949,11 @@ The users settings determine properties of user accounts.
 ```
 |-
 |align="right"| displayNameAttribute
-|style="border-style: solid; border-width: 1px"| The user entry attribute that is used for displaying the user’s name in the geoportal interface, it is a string representing a user entry attribute name.  Default: uid
+|style="border-style: solid; border-width: 1px"| The user entry attribute that is used for displaying the user's name in the geoportal interface, it is a string representing a user entry attribute name.  Default: uid
 |-
 |align="right"| passwordEncryptionAlgorithm
-|style="border-style: solid; border-width: 1px"| The algorithm used for encrypting passwords sent from the geoportal to the Directory Server, accepted values are “MD5” or “SHA” 
-Default: “SHA”
+|style="border-style: solid; border-width: 1px"| The algorithm used for encrypting passwords sent from the geoportal to the Directory Server, accepted values are 'MD5' or 'SHA' 
+Default: 'SHA'
 |-
 |align="right"| newUserDNPattern
 |style="border-style: solid; border-width: 1px"| The pattern of the distinguished name for new users. String value representing a DN pattern, pointing to the users node. Example:  cn={0},ou=users,ou=system
@@ -962,7 +962,7 @@ Default: “SHA”
 |style="border-style: solid; border-width: 1px"| The search pattern for the Directory Server to use when looking for users. String value representing a user entry pattern. Leave as default.
 |-
 |align="right"| searchDIT
-|style="border-style: solid; border-width: 1px"| The path in the Directory Information Tree to search for users. LDAP DN representing the “Users” organizational unit entry. Example: ou=users,ou=system
+|style="border-style: solid; border-width: 1px"| The path in the Directory Information Tree to search for users. LDAP DN representing the 'Users' organizational unit entry. Example: ou=users,ou=system
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users/requiredObjectClasses/objectClass@name
 |-
@@ -990,7 +990,7 @@ stateOrProv <br />
 postalCode <br />
 country <br />
 phone
-|valign="top"| Each key value of an <attribute> child tag represents a property of a user’s profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
+|valign="top"| Each key value of an <attribute> child tag represents a property of a user's profile that is used in the geoportal.  Each key value has to be mapped to its Directory Server attribute name equivalent, as represented by the ldapName value.  You may add to, modify or delete from this list as needed.
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/groups <br />
 The groups settings determine the properties of the Directory Server groups, set up to map to Geoportal user roles. 
@@ -1013,13 +1013,13 @@ The groups settings determine the properties of the Directory Server groups, set
 ```
 |-
 |align="right"| displayNameAttribute
-|style="border-style: solid; border-width: 1px"|The group entry attribute to use for displaying the group’s name.  Currently not used in the geoportal interface. It is a string representing a group entry attribute name. Default: cn 
+|style="border-style: solid; border-width: 1px"|The group entry attribute to use for displaying the group's name.  Currently not used in the geoportal interface. It is a string representing a group entry attribute name. Default: cn 
 |-
 |align="right"| dynamicMemberOfGroupsAttribute
-|style="border-style: solid; border-width: 1px"| A vendor specific attribute that can be used to determine all the groups to which a user belongs, it is a string representing a group entry attribute name. Default: “”
+|style="border-style: solid; border-width: 1px"| A vendor specific attribute that can be used to determine all the groups to which a user belongs, it is a string representing a group entry attribute name. Default: ''
 |-
 |align="right"| dynamicMembersAttribute
-|style="border-style: solid; border-width: 1px"| A vendor specific attribute that can be used to determine all the members of a group. It is a string representing a group entry attribute name.  Default: “”
+|style="border-style: solid; border-width: 1px"| A vendor specific attribute that can be used to determine all the members of a group. It is a string representing a group entry attribute name.  Default: ''
 |-
 |align="right"| memberAttribute
 |style="border-style: solid; border-width: 1px"| The group entry attribute that is used to determine which users belong to the group, it is a string representing a group entry attribute name.  Default: uniquemember
@@ -1028,11 +1028,11 @@ The groups settings determine the properties of the Directory Server groups, set
 |style="border-style: solid; border-width: 1px"| The search pattern for the Directory Server to use when looking for groups. it is a string value representing a group entry pattern.
 |-
 |align="right"| searchDIT
-|style="border-style: solid; border-width: 1px"|The Directory Information Tree path to search for groups. It is LDAP DN representing the “Groups” organizational unit. Example: “ou=groups,ou=system”
+|style="border-style: solid; border-width: 1px"|The Directory Information Tree path to search for groups. It is LDAP DN representing the 'Groups' organizational unit. Example: <code>ou=groups,ou=system</code>
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ <br />
 groups/metadataManagementGroup
-|style="border-style: solid; border-width: 1px"| Metadata management groups are special group entries within the Directory Server in which all member users share metadata document editor access.  All users belonging to a metadata management group have access to each other’s metadata.   Each <metadataManagementGroup> tag specifies the details about an existing metadata management group.  You may add to, modify or delete from this list as needed.  For each group definition, you can set the following properties:
+|style="border-style: solid; border-width: 1px"| Metadata management groups are special group entries within the Directory Server in which all member users share metadata document editor access.  All users belonging to a metadata management group have access to each other's metadata.   Each <metadataManagementGroup> tag specifies the details about an existing metadata management group.  You may add to, modify or delete from this list as needed.  For each group definition, you can set the following properties:
 |-
 |align="right"| name
 |style="border-style: solid; border-width: 1px"| The name of the metadata management group, as it exists in the Directory Server
@@ -1059,7 +1059,7 @@ The scheduler settings define the properties for Catalog synchronization and the
 |style="border-style: solid; border-width: 1px"| 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/scheduler/thread
-|style="border-style: solid; border-width: 1px"|Catalog synchronization is a process that ensures that the Lucene indexing is synchronized with the resources’ metadata stored in the geoportal database.  The synchronizer will trigger the indexing of all approved or reviewed documents where indexes don’t exist. The <thread> element for the catalog synchronizer has a class value of "com.Esri.gpt.catalog.context.CatalogSynchronizer", which should not be changed. However, the ‘at’ value can be updated, as specified below. 
+|style="border-style: solid; border-width: 1px"|Catalog synchronization is a process that ensures that the Lucene indexing is synchronized with the resources' metadata stored in the geoportal database.  The synchronizer will trigger the indexing of all approved or reviewed documents where indexes don't exist. The <thread> element for the catalog synchronizer has a class value of "com.Esri.gpt.catalog.context.CatalogSynchronizer", which should not be changed. However, the 'at' value can be updated, as specified below. 
 |-
 |align="right"| class
 |style="border-style: solid; border-width: 1px"| Catalog synchronization (sync Lucene index with the database) class: com.esri.gpt.catalog.context.CatalogSynchronizer
@@ -1068,7 +1068,7 @@ The scheduler settings define the properties for Catalog synchronization and the
 |style="border-style: solid; border-width: 1px"| Specifies the start time for the lucene synchronizer to reindex approved documents from the geoportal database.
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/scheduler/thread
-|style="border-style: solid; border-width: 1px"|The Index optimization is a process that rewrites the lucene index so searches can be performed faster.  If the lucene index is never optimized, then performance will deteriorate over time. The amount of time required to synchronize the lucene index and the catalog is related to the size of your metadata database. For example, if the catalog contains 3,000 records, it will synchronize much faster than if it contains 300,000 records. The <thread> element of the index optimizer has a class value of "com.Esri.gpt.catalog.lucene.LuceneIndexOptimizer", which should not be changed. However, the ‘at’ value can be updated, as specified below. 
+|style="border-style: solid; border-width: 1px"|The Index optimization is a process that rewrites the lucene index so searches can be performed faster.  If the lucene index is never optimized, then performance will deteriorate over time. The amount of time required to synchronize the lucene index and the catalog is related to the size of your metadata database. For example, if the catalog contains 3,000 records, it will synchronize much faster than if it contains 300,000 records. The <thread> element of the index optimizer has a class value of "com.Esri.gpt.catalog.lucene.LuceneIndexOptimizer", which should not be changed. However, the 'at' value can be updated, as specified below. 
 |-
 |align="right"| class
 |style="border-style: solid; border-width: 1px"| Index optimization class: com.esri.gpt.catalog.lucene.LuceneIndexOptimizer
