@@ -6,7 +6,7 @@ To get started, make a backup copy of the \\Tomcat\webapps\geoportal\WEB-INF\cla
 
 The settings are described in the order in which they appear in the gpt.xml file.
 
-{|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+{|style="width:100%;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Database Reference Settings''' <br />
 This section defines the database reference geoportal server uses.
