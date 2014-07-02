@@ -41,7 +41,7 @@ From one map document will come both the map service and the geoprocessing servi
 
 '''Caution:''' : In the step below where you add data to your mxd, do not use groups within a group layer. The geoportal Download page can only display layers within one level of a Group layer in the Map Service. For example, in the screenshots below, the sample on the right  would not display the layers in the second Group layer, because they are a Group within a Group.
 
-[[group_within_group.png]]
+[[Group_within_group.png]]
 
 To prepare the DataDownload.mxd document do the following:
 
