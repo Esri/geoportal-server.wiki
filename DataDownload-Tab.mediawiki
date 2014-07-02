@@ -4,7 +4,7 @@ When downloading data, a user will draw the area they wish to download, select l
 
 The figure below shows the primary components of the Data Download functionality and the communication interfaces among them.
 
-[[download_components.png]]
+[[Download_components.png]]
 
 For Data Download to be functional in the geoportal, the following must be present and configured:
 * A map service to provide the view of the downloadable data
