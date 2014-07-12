@@ -12,7 +12,7 @@ The Geoportal Server is a fully functioning web site with a set of application c
 
 The diagram below is a design overview of the major functional components and end points associated with an implementation of the Geoportal Server.
 
-[[components_overview.png]]
+[[Components_overview.png]]
 
 The primary focus of the application is to allow for the publication of metadata documents, the discovery of these documents through a variety of search protocols, and enabling the use of the underlying services and datasets by binding to external client applications through known protocols.
 
