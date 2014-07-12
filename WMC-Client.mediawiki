@@ -18,7 +18,7 @@ The following are steps to Download the WMC Client and Add it to the toolbar in 
 
 ==Use WMC Client==
 WMC files are created either by saving the file through map viewing clients that support the WMC format, or by creating the WMC file through an XML editor. Instructions below assume that you have a WMC file that you want to use in ArcMap.
-*Open ArcMap and click the '''Open WMC Document''' [[wmc_client.png]] button
+*Open ArcMap and click the '''Open WMC Document''' [[Wmc_client.png]] button
 *Enter the filepath to your saved WMC file, or click '''Browse''' and navigate to the file
 *Highlight the file and click '''Open'''
 *Once the file name is transferred to the '''Open Web Map Context Document''' dialog, click '''Open''' again
