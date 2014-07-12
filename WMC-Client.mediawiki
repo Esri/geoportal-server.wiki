@@ -13,7 +13,7 @@ The following are steps to Download the WMC Client and Add it to the toolbar in 
 *Start ArcMap.
 *Click '''Customize > Customize Mode'''. The Customize window appears.
 *In the '''Customize''' dialog, select the '''Commands''' tab.
-*Scroll down through the list of Commands and select '''Geoportal'''. Select the '''WMC Client''' icon [[wmc_client.png]] under the Commands list on the right, and drag the icon to a toolbar in ArcGIS Desktop.
+*Scroll down through the list of Commands and select '''Geoportal'''. Select the '''WMC Client''' icon [[Wmc_client.png]] under the Commands list on the right, and drag the icon to a toolbar in ArcGIS Desktop.
 *After dragging the icon, click '''Close''' to close the Customize window.
 
 ==Use WMC Client==
