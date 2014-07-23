@@ -226,7 +226,7 @@ Within this '''div''' are other '''divs''' that define the facets.  To add a new
 ```
 Now, update the '''placeholder.s''' with the name of the solr index upon which you want to facet. Then save the ''g.html'' file.
 
-<b>Note:</b> you can also keep all the strings for your g.html user interface decoupled by adding the facet name and text you'd like to display to the \\g\solr\nls\resources.js file. Add the mapping in the "Fields" section towards the end of the resources.js file. For example:
+<b>Note:</b> you can also keep all the strings for your g.html user interface decoupled by adding the facet name and text you'd like to display to the \\GcService\g\solr\nls\resources.js file. Add the mapping in the "Fields" section towards the end of the resources.js file. For example:
 ```
  Fields: {
       "title": "Title",
