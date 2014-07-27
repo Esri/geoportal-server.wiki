@@ -32,7 +32,7 @@ Geoportal Server documentation is broken down into three buckets: a wiki, Javado
 
 *This wiki hosts topics for how to install, configure, customize, and use the Geoportal Server and its related components.
 *The [http://esri.github.com/geoportal-server/javadoc/current Javadoc] describes the Java packages used in the Geoportal Server web application.
-*The [http://esri.github.com/geoportal-server/gxe/xmldoc XML Editor] JavaScript documentation explains its JavaScript classes and XML elements and configuration files.
+*The Geoportal Server XML Editor (GXE) documentation explains its [http://esri.github.io/geoportal-server/gxe/jsdoc/index.html JavaScript classes] and [http://esri.github.com/geoportal-server/gxe/xmldoc XML elements] and configuration files.
 
 =Support or Contact=
 Contact us at portal@esri.com for questions and we'll help you sort it out.
