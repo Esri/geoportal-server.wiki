@@ -78,7 +78,7 @@ This single sign-on configuration is tested against Tomcat 5.5.17, and assumes t
 </login-config>
 ```
 
-*Uncomment <nowiki><</nowiki>security-role> block like below in web.xml:
+*Also insert the following <nowiki><</nowiki>security-role> block like below in web.xml:
 
 ```
 <security-role> 
@@ -138,7 +138,7 @@ Weblogic has its own security provider that protects weblogic resources, that pr
 
 ===Modify web.xml===
 *Navigate to the ''\\geoportal\WEB-INF'' folder and open the ''web.xml'' file in a text editor.
-*Uncomment the '''<nowiki><</nowiki>security-constraint>''' and '''<nowiki><</nowiki>securityrole>''' block in ''web.xml'':
+*Insert the following '''<nowiki><</nowiki>security-constraint>''' and '''<nowiki><</nowiki>securityrole>''' block in ''web.xml'':
 
 ```
 <security-constraint> 
