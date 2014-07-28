@@ -50,7 +50,7 @@ This single sign-on configuration is tested against Tomcat 5.5.17, and assumes t
 
 ===Modify the web.xml File===
 *Navigate to ''<nowiki><</nowiki>TOMCAT>\webapps\geoportal\WEB-INF'' and open ''web.xml'' in a text editor.
-*Uncomment the '''<nowiki><</nowiki>security-constraint>''' element in ''web.xml'':
+*Insert the following '''<nowiki><</nowiki>security-constraint>''' snippet in ''web.xml'', right before the closing '''web-app''' tag:
 
 ```
 <security-constraint>
