@@ -91,5 +91,18 @@ div#gptMainWrap {
 
 *Save the altered files, restart the geoportal web application, and open a new browser window for your geoportal to see the change in effect.
 
+==Customize the Locator Service==
+If you have enabled the geoportal to interact with a locator service, then there are two ways by default the locator service will work. The first is that it will accept a single field locator parameter as specified in the  locatorSingleFieldParameter attribute in the gpt.xml file. The second is that if the entries in the locator field in the geoportal interface are integers with no letters in any of the string, the geoportal will not use the locator service but instead zoom to the geographic coordinates per the integers entered.
+
+To override the behavior for zooming into those coordinates, you can make a change to the gpt.js file. Here's how:
+
+*Make a back-up copy of your \\geoportal\catalog\js\v1.2\gpt.js file, and keep that backup in a different location than the \\geoportal\catalog\js\v1.2 directory.
+
+*Open the gpt.js file, and find the "locate: function".
+*In this function, find the line that reads: "if (pt != null) {"
+*Comment out that line, and just below the commented portion, add this: "if (false == true && pt != null) {"
+*Save the gpt.js file and restart your geoportal web application
+*When you test, make sure you've cleared your browser cache as likely it will want to hold on to the cached version of the gpt.js file
+
 -----
 Back to [[Customizations]]
