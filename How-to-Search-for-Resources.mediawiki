@@ -30,7 +30,7 @@ This topic discusses '''basic''' and '''advanced''' search in the geoportal Sear
 |- 
 |style="border-style: solid; border-width: 1px"| interactive map spatial extent search
 |style="border-style: solid; border-width: 1px"| Define the spatial extent of the records to be returned from the search, using the Locate Tool and the Map Navigation Tools.
-* '''Locate Tool''': Type in a place name, and the portal will use a locator service to provide a list of places that have that name. Select a place from the list, and the map will center on that place.
+* '''Locate Tool''': If this tool is enabled in your geoportal, then you can type in a place name, and the geoportal will use a locator service to provide a list of places that have that name. Select a place from the list, and the map will center on that place. If you type in integer values, the geoportal will not use the locator but will instead zoom to the geographic coordinates on the map (to disable this capability, see [[http://github.com/Esri/geoportal-server/wiki/Search-Map#Customize_the_Locator_Service]]).
 * '''Map Navigation Tools''': Zoom in or zoom out using the arrows on the search map or your mouse wheel. Pan the map by clicking the map and dragging.
 |style="border-style: solid; border-width: 1px"|
 * '''Anywhere''': Search results will return resources from any extent
