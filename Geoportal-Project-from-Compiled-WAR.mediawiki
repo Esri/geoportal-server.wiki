@@ -9,7 +9,7 @@
 * framework for testing configuration changes
 
 ;Prerequisites:  
-* You have downloaded and unzipped the Geoportal distribution files (available at http://sourceforge.net/projects/geoportal)
+* You have downloaded and unzipped the Geoportal distribution files (available at https://github.com/Esri/geoportal-server/wiki/Geoportal-Server-Downloads)
 * This example assumes you are using the [http://www.eclipse.org/downloads/moreinfo/jee.php Elipse Java EE IDE for Web Developers]
 
 = Create Geoportal Server project in Eclipse =
