@@ -4,16 +4,15 @@ This section describes settings in the gpt.xml file that can be adjusted to supp
 
 To get started, make a backup copy of the \\Tomcat\webapps\geoportal\WEB-INF\classes\gpt\config\gpt.xml file so you can revert to a working configuration if necessary, and then open the original gpt.xml in an editor.  Then, read in the sections below about configurations that you may want to enable, and apply the changes as appropriate. When finished, save the gpt.xml file and restart your geoportal web application. 
 
-The settings are described in the order in which they appear in the gpt.xml file.
+The settings are described in the order in which they appear in gpt.xml.
 
-
-{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
-|-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Database Reference Settings''' <br />
+== Database Reference Settings ==
 This section defines the database reference geoportal server uses.
+
 ```
 <databaseReference name="gpt" jndiName="jdbc/gpt"/>
 ```
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| name
 |style="border-style: solid; border-width: 1px"| Used for the JDBC connection; leave as default
@@ -21,7 +20,12 @@ This section defines the database reference geoportal server uses.
 |align="right"| jndiName
 |style="width=250px;border-style: solid; border-width: 1px"| Used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Mail Server Settings''' 
+|}
+
+== Mail Server Settings ==
+
+This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
+
 ```
     <mail
         smtpHost="mail_server_smtp_host"  
@@ -35,9 +39,11 @@ This section defines the database reference geoportal server uses.
             encrypted="false"/>
     </mail>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/mail 
-|style="border-style: solid; border-width: 1px"| This section defines the mail settings to determine who will receive feedback forms submitted from the geoportal application. It will also determine the return address for any email sent from the geoportal, such as password reminders.
+|style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"| smtpHost
 |style="border-style: solid; border-width: 1px"| Mail server SMTP host name
@@ -64,7 +70,10 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| encrypted
 |style="border-style: solid; border-width: 1px"| "true" or "false" (indicates if this password is encrypted)
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Interactive Map Settings''' <br />
+|}
+
+== Interactive Map Settings ==
+
 Base map configuration - used in search page, preview, details page, metadata editor - see [[Search-Map#wiki-Changing_the_Search_Map_Service]] for more info.
 ```
 <interactiveMap
@@ -75,6 +84,8 @@ Base map configuration - used in search page, preview, details page, metadata ed
     locatorUrl=""
     locatorSingleFieldParameter = "city"/>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| jsapiUrl
 |style="border-style: solid; border-width: 1px"| URL to the JavaScript API - leave as default if your geoportal has access to the world wide web; if you are using an internal JavaScript API deployment, update this to reference the URL to your internal JavaScript API location
@@ -97,15 +108,22 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |align="right"| locatorSingleFieldParameter
 |style="border-style: solid; border-width: 1px"| Field for the GeocodeServer service upon which locations can be searched
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Catalog Settings'''
+|}
+
+== Catalog Settings ==
 ```
 <catalog gptTablePrefix="GPT_">
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog@gptTablePrefix
 |style="border-style: solid; border-width: 1px"| Prefix denoting the geoportal database tables; leave as default.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Lucene Settings'''
+|}
+
+== Lucene Settings ==
+
 ```
 <lucene
     indexLocation=""
@@ -131,6 +149,8 @@ Base map configuration - used in search page, preview, details page, metadata ed
 <parameter key="assertion.comment.enabled" value="true"/>
 <parameter key="assertion.comment.maxLength" value="2048"/>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/lucene
 |style="border-style: solid; border-width: 1px"| 
@@ -209,8 +229,12 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |align="right"| assertion.index.allowNonLocalResourceIds
 |style="border-style: solid; border-width: 1px"| If true, comments and ratings can be made about resources that do not exist in the local catalog	
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Map Viewer configuration''' <br />
-Optional configuration for integrating a map viewer with your geoportal. Uncomment the mapViewer section and configure as described in [[Map Viewer]]
+|}
+
+== Map Viewer configuration ==
+
+Optional configuration for integrating a map viewer with your geoportal. Uncomment the mapViewer section and configure as described in [[Map Viewer]].
+
 ```
 <mapViewer>
     <instance 
@@ -222,7 +246,7 @@ Optional configuration for integrating a map viewer with your geoportal. Uncomme
      </instance>
 </mapViewer>
       
-<!-- The map viewer configuration for Portal for ArcGIS  
+<!-- The map viewer configuration for Portal for ArcGIS --> 
 <mapViewer>
     <instance 
         url="[agsportal]/home/webmap/viewer.html" 
@@ -232,6 +256,8 @@ Optional configuration for integrating a map viewer with your geoportal. Uncomme
     </instance>
 </mapViewer>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/mapViewer/instance/	
 |style="border-style: solid; border-width: 1px"| 
@@ -256,7 +282,10 @@ Optional configuration for integrating a map viewer with your geoportal. Uncomme
 |align="right"| wmsBaseMapUrl
 |style="border-style: solid; border-width: 1px"| If using Portal for ArcGIS map viewer, it is the basemap url of WMS service, e.g. http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_StreetMap_World_2D/MapServer
 |-	
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Search Settings'''
+|}
+
+== Search Settings ==
+
 ```
 <search
     searchTimeoutMillisecs="10000"
@@ -298,6 +327,8 @@ Optional configuration for integrating a map viewer with your geoportal. Uncomme
     </searchResultFormat>
 </search>    
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search	
 |style="border-style: solid; border-width: 1px"| 
@@ -346,13 +377,18 @@ Optional configuration for integrating a map viewer with your geoportal. Uncomme
 |align="right"| class
 |style="border-style: solid; border-width: 1px"| Location of the custom class to generate the output format
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Metadata Access Policy Settings''' <br />
+|}
+
+== Metadata Access Policy Settings ==
+
 The metadataAccessPolicy settings specify information about what method to use for restricting access to metadata documents. For a description on the available policies, see [[How-to-Restrict-Access-to-Resources]]. Once you have decided which policy configuration you want for your geoportal instance, set the metadataAccessPolicy setting as below:
 ```
 <metadataAccessPolicy type="unrestricted"/>
 <metadataAccessPolicy type="public-protected" protectedGroupDN="(E.g. cn=gpt_administrators,ou=groups,ou=system)"/>
 <metadataAccessPolicy type="restricted"/>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-	
 |align="right"| type
 |style="border-style: solid; border-width: 1px"| The type of metadata access policy to employ in the geoportal, One of three:1.	Unrestricted, 2.	Public-protected, 3.	Restricted
@@ -360,7 +396,11 @@ The metadataAccessPolicy settings specify information about what method to use f
 |align="right"| protectedGroupDN
 |style="border-style: solid; border-width: 1px"| Specifies the single LDAP group that can have 'restricted' documents assigned to it.  This property is required if the type parameter as above is set to 'public-protected', It is a valid DN of an LDAP group.  Example: 'cn=gpt_administrators,ou=groups,ou=system'
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Site Map Settings''' <br /> The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site's indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file's inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
+|}
+
+== Site Map Settings ==
+
+The Sitemap Parameters settings specify how your site should be indexed for discovery by search engines such as Google.  The settings for each parameter can be left with its current default value.  To modify the behavior of your site's indexing, modify the appropriate parameters as per the descriptions in the gpt.xml file's inline comments for the sitemap section. For more information see [[Post-Deployment-Actions#wiki-Register_the_Geoportal_Sitemap_with_Search_Engines]].
 ```
 <parameter key="sitemap.baseUrl" value=""/>
 <parameter key="sitemap.documentUrlPattern" value="/sitemap/document/{0}?f=html"/>
@@ -374,6 +414,8 @@ The metadataAccessPolicy settings specify information about what method to use f
 <parameter key="sitemap.changefreq" value="weekly"/>
 <parameter key="sitemap.priority" value=""/>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key	
 |-
@@ -410,7 +452,11 @@ The metadataAccessPolicy settings specify information about what method to use f
 |align="right"|sitemap.priority
 |style="border-style: solid; border-width: 1px"| The priority to be listed per document reference, 0.0 -> 1.0, default = none   
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Web Harvester Settings''' <br />The Web Harvester parameters settings are optional settings that define how synchronization is handled in the geoportal. Synchronization is the processes by which registered network resources are revisited by the geoportal to update the geoportal catalog with new resources, propagate updates to existing resources, and delete resources no longer found at the registered network source.  For more information, see the section on synchronization [[How to Publish Resources]]. Synchronization is configured to run automatically by default without further configuration required.  The synchronization parameters in the gpt.xml are optional configurations. If you do not change these settings, synchronization will automatically run when you deploy your geoportal, and no additional configuration is required.  The Web Harvester parameter settings are described in the table below.
+|}
+
+== Web Harvester Settings ==
+
+The Web Harvester parameters settings are optional settings that define how synchronization is handled in the geoportal. Synchronization is the processes by which registered network resources are revisited by the geoportal to update the geoportal catalog with new resources, propagate updates to existing resources, and delete resources no longer found at the registered network source.  For more information, see the section on synchronization [[How to Publish Resources]]. Synchronization is configured to run automatically by default without further configuration required.  The synchronization parameters in the gpt.xml are optional configurations. If you do not change these settings, synchronization will automatically run when you deploy your geoportal, and no additional configuration is required.  The Web Harvester parameter settings are described in the table below.
 ```
 <parameter key="webharvester.active" value="true"/>
 <parameter key="webharvester.queueEnabled" value=""/>
@@ -427,6 +473,8 @@ The metadataAccessPolicy settings specify information about what method to use f
 <parameter key="webharvester.policy.simple.frequency" value="1"/>
 <parameter key="webharvester.agp2agp.maxItems" value="2000"/>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-		
@@ -477,7 +525,9 @@ The metadataAccessPolicy settings specify information about what method to use f
 |align="right"|webharvester.agp2agp.maxItems
 |style="border-style: solid; border-width: 1px"|Maximum number of items to harvest through Agp2Agp protocol.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Additional Settings'''
+|}
+
+== Additional Settings ==
 ```
 <parameter key="catalog.enableEditForAllPubMethods" value="false"/>
 <parameter key="catalog.admin.allowApplyToAll" value="true"/>
@@ -498,6 +548,8 @@ The metadataAccessPolicy settings specify information about what method to use f
 .*/gpserver.*|.*/geocodeserver.*|.*/geometryserver.*|.*/networkserver.*|.*/geodataserver.*|
 .*service=wfs.*|.*wfsserver.*|.*service=wcs.*|.*wcsserver.*|.*service=csw.*|.*cswserver.*|.*mobileserver.*|.*naserver.*"/>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
@@ -547,12 +599,16 @@ The metadataAccessPolicy settings specify information about what method to use f
 |style="border-style: solid; border-width: 1px"|* Regular expression disabling 'preview' link on search result for all records having resource URL matching template, see [[Configure-Previewable-Filetypes]]. 
 * Default: do not show preview for ftp, ftps, zip, e00, lpk, pkinfo, gz, tgz, tar, rar, shp dbf, xls, dwg, dxf, dgn, mxd, lyr, nmf, f=lyr, f=nmf, globeserver, gpserver, geocodeserver, geometryserver, networkserver, geodataserver, service=wfs, wfsserver, service=wcs, wcsserver, service=csw, cswserver URLs
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''User Role Settings'''
+|}
+
+== User Role Settings ==
 ```
 <parameter key="ldap.identity.manage.userRoleEnabled" value="true"/>    
 <parameter key="ldap.identity.restrictToConfiguredRoles" value="true"/>     
 <parameter key="ldap.identity.search.maxResults" value="1000"/> 
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
@@ -565,7 +621,10 @@ The metadataAccessPolicy settings specify information about what method to use f
 |align="right"|ldap.identity.search.maxResults
 |style="border-style: solid; border-width: 1px"|Restricts the number of matches for a group when the geoportal queries an LDAP structure for users. Integer value. Default: 1000
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Service Checker Settings''' <br />
+|}
+
+== Service Checker Settings ==
+
 These settings connect FGDC Service Checker services to monitor registered live services in the geoportal site.  To enable this feature, it is required to get an API key from the FGDC Service Checker site. To obtain an API key, visit http://registry.gsdi.org/statuschecker and sign up for your Geoportal Server site. For more details about this functionality, see [[FGDC-Service-Checker-Integration]].
 ```
 <parameter key="servicechecker.enabled" value="false"/>
@@ -573,6 +632,8 @@ These settings connect FGDC Service Checker services to monitor registered live 
 <parameter key="servicechecker.checkUrl" value="http://registry.fgdc.gov/statuschecker/api/v2/results"/>
 <parameter key="servicechecker.infoUrl" value="http://registry.fgdc.gov/statuschecker/ServiceDetail.php"/>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
@@ -588,13 +649,18 @@ These settings connect FGDC Service Checker services to monitor registered live 
 |align="right"|servicechecker.infoUrl
 |style="border-style: solid; border-width: 1px"| Service info URL
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Cart Settings''' <br />
+|}
+
+== Cart Settings ==
+
 These settings enable and configure the Geoportal Cart functionality. Note, this is a sample processor; a specific processor can be created based upon the use case. For more details see [[Cart-Processor]].
 ```
     <parameter key="catalog.cart.enabled" value="false"/>
     <parameter key="catalog.cart.maxItems" value="100"/>
     <parameter key="catalog.cart.processor" value="com.esri.gpt.control.cart.ZipXmls"/>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-
@@ -607,15 +673,24 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 |align="right"|catalog.cart.processor
 |style="border-style: solid; border-width: 1px"|The Java class used to process items.  Default: none, but can use com.esri.gpt.control.cart.ZipXmls per sample.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''DCAT Settings'''
+|}
+
+== DCAT Settings ==
 ```
 <parameter key="dcat.mappings" value="gpt/metadata/dcat-mappings.xml"/>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+|-
+|colspan="2" style="border-style: solid; border-width: 1px"| 
 |-
 |align="right"|dcat.mappings
 |style="border-style: solid; border-width: 1px"|Mapping file to map dcat fields to lucene index fields
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Data Download Settings''' <br />
+|}
+
+== Data Download Settings ==
+
 The downloadData settings specify information about the default map service and its corresponding geoprocessing service that is used by the Data Download functionality.  Configuring Data Download is a customization and is not required for the functioning of the geoportal. For information on how to configure the Data Download function, see [[DataDownload-Tab]].  By default, the taskURL and mapServiceURL are left blank and the download tab will not appear in the geoportal interface.
 ```
 <downloadData
@@ -658,6 +733,8 @@ The downloadData settings specify information about the default map service and 
   </formats>      
 </downloadData>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/downloadData	
 |style="border-style: solid; border-width: 1px"| 
@@ -719,12 +796,16 @@ The downloadData settings specify information about the default map service and 
 |align="right"| resKey
 |style="border-style: solid; border-width: 1px"| Assigns the key for referencing the display name as defined in gpt.properties for this format. Should be unique.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Identity Management Settings''' <br />
+|}
+
+== Identity Management Settings == 
+
 The identity section defines the settings for the geoportal authentication. The opening tag 'identity' has an encKey attribute which is used to specify an encryption key.  This key is used in conjunction with a two-way encryption algorithm to encode/decode user names and passwords that are stored in the database, for example, in the information for a metadata repository.  The default value of the key is PtkEsri, which is case-sensitive. The identity element also has a realm attribute, which is referenced when a publisher user updates a metadata record by using an external XML editor, such as Altova XMLSpy(r). The realm is sometimes - but not always, depending on the XML editor software or system setup - displayed by the client prompting for credentials. The realm value helps users better understand that they are about to log into an editing session for a record from the geoportal.  IMPORTANT:  If the value of encKey is changed at any point, any data already stored in the database that was encrypted with the 'old' encKey will become invalid and will have to be re-generated and re-stored in the database to correspond to the new encKey value.
 There are two possible configurations: simpleAdapter OR ldapAdapter. simpleAdpater configures geoportal with one administrative user. ldapAdapter configures geoportal to connect to LDAP user directory store. only one of them should be active at any moment.
 ```
     <identity encKey="PtkESRI" realm="Geoportal">  
 ```
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity
 |-
@@ -1041,7 +1122,10 @@ groups/metadataManagementGroup
 |align="right"| groupDN
 |style="border-style: solid; border-width: 1px"| Distinguished name of the metadata management group.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Scheduler Settings''' <br />
+|}
+
+== Scheduler Settings ==
+
 The scheduler settings define the properties for Catalog synchronization and the Index optimization.  It is important to consider your CatalogSynchronizer and LuceneIndexOptimizer thread time attributes. Make sure that these are not configured to start at the same time. 
 ```
 <scheduler active="true" corePoolSize="0">
@@ -1049,6 +1133,8 @@ The scheduler settings define the properties for Catalog synchronization and the
     <thread class="com.esri.gpt.catalog.lucene.LuceneIndexOptimizer" at="03:30"/>
 </scheduler>
 ```
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/scheduler
 |style="border-style: solid; border-width: 1px"| 
@@ -1077,8 +1163,13 @@ The scheduler settings define the properties for Catalog synchronization and the
 |align="right"| at
 |style="border-style: solid; border-width: 1px"| Specifies the start time for the optimizer to run.
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Harvesting Protocols Settings''' <br />
+|}
+
+== Harvesting Protocols Settings ==
+
 This section configure the type of protocol options that will appears in the geoportal register resources page.
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/protocols
 ```
@@ -1117,8 +1208,13 @@ This section configure the type of protocol options that will appears in the geo
 |align="right"| resourceKey
 |style="border-style: solid; border-width: 1px"| Resource key for various protocols in gpt.properties
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| '''Additional Settings Not In gpt.xml''' <br />
+|}
+
+== Additional Settings Not In gpt.xml ==
+
 The configurations discussed in this section are not included in the out-of-the-box gpt.xml file, and must be added to the correct place in the file if desired. They encompass forward proxy authentication, reverse proxy settings, schema caching, spatial relevance settings, class settings for lucene, identifying resource links, building REST URLs, rendering live data through the Previewer, settings for how ArcGIS Server service endpoints are processed on the Upload page, additional settings for the catalog synchronization thread, and an alternative setting for integrating a map viewer. These parameters will need to be updated with values that are applicable for your organization.
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| gptConfig/forwardProxyAuth
 ```
