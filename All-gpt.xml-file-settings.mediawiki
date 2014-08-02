@@ -6,7 +6,8 @@ To get started, make a backup copy of the \\Tomcat\webapps\geoportal\WEB-INF\cla
 
 The settings are described in the order in which they appear in the gpt.xml file.
 
-{|style="width:100%;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+
+{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Database Reference Settings''' <br />
 This section defines the database reference geoportal server uses.
@@ -18,7 +19,7 @@ This section defines the database reference geoportal server uses.
 |style="border-style: solid; border-width: 1px"| Used for the JDBC connection; leave as default
 |-
 |align="right"| jndiName
-|style="border-style: solid; border-width: 1px"| Used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
+|style="width=250px;border-style: solid; border-width: 1px"| Used for the JDBC connection; leave as default unless you are configuring multiple geoportals in the same web server to connect to different databases, per [[Two geoportals on the same server]]
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| '''Mail Server Settings''' 
 ```
@@ -430,11 +431,11 @@ The metadataAccessPolicy settings specify information about what method to use f
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/catalog/parameter/@key
 |-		
 |align="right"|webharvester.active
-|style="border-style: solid; border-width: 1px"| Flag for if synchronization is active at startup. Default: true. A value of <code>false</code> will disable synchronization in the geoportal
+|style="border-style: solid; border-width: 1px"| Flag for if synchronization is active at startup. Default: true. A value of false will disable synchronization in the geoportal
 |-
 |align="right"|webharvester.queueEnabled
 |style="border-style: solid; border-width: 1px"|* Flag to enable task queue. Default: current webharvester.active value. Note! it is not possible to set this flag to false if webharvester.active is true.
-* Allows users to queue a resource for synchronization even if the synchronization is not activated for the geoportal (webharvester.active =<code>false</code>). This allows for a segmented geoportal architecture where a separate geoportal instance manages all synchronization, and that geoportal synchronizes with the main geoportal instance.
+* Allows users to queue a resource for synchronization even if the synchronization is not activated for the geoportal (webharvester.active =false). This allows for a segmented geoportal architecture where a separate geoportal instance manages all synchronization, and that geoportal synchronizes with the main geoportal instance.
 |-
 |align="right"|webharvester.poolsize
 |style="border-style: solid; border-width: 1px"|* Pool size of the Threads. Default: 4
@@ -532,11 +533,11 @@ The metadataAccessPolicy settings specify information about what method to use f
 |-
 |align="right"|httpClientRequest.connectionTimeout
 |style="border-style: solid; border-width: 1px"|* Response timeout for HTTP requests to the remote endpoints using Apache HTTP client. If no value is provided, the default value is infinitive.
-* Possible values:  If no unit is given, number of milliseconds, [SECOND] , number of seconds, [MINUTE] � number of minutes, [HOUR]  number of hours
+* Possible values:  If no unit is given, number of milliseconds, [SECOND] , number of seconds, [MINUTE] number of minutes, [HOUR]  number of hours
 |-
 |align="right"|httpClientRequest.responseTimeout
 |style="border-style: solid; border-width: 1px"|* Response timeout for HTTP requests to the remote endpoints using Apache HTTP client. If no value is provided, the default value is infinitive.
-* Possible values (if no unit is given, number of milliseconds), [SECOND] � number of seconds, [MINUTE] � number of minutes, [HOUR] � number of hours
+* Possible values (if no unit is given, number of milliseconds), [SECOND] number of seconds, [MINUTE] number of minutes, [HOUR] number of hours
 * Default value=2[MINUTE]
 |-
 |align="right"|httpClient.alwaysClose
@@ -800,7 +801,7 @@ The ldapConnectionProperties settings determine the connection to the Directory 
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ldapConnectionProperties/ldapServiceAccount
 |-
 |align="right"| securityPrincipal
-|style="border-style: solid; border-width: 1px"| Username with which to connect to the Directory Server. Its a LDAP distinguished name.  Same value that was used to connect to the Directory Server, example:  <code>uid=admin,ou=system</code>
+|style="border-style: solid; border-width: 1px"| Username with which to connect to the Directory Server. Its a LDAP distinguished name.  Same value that was used to connect to the Directory Server, example:  uid=admin,ou=system
 |-
 |align="right"| securityCredentials
 |style="border-style: solid; border-width: 1px"| Password with which to connect to the Directory Server, it is a string representing a password.  Same value that was used to connect to the Directory Server. Apache Directory Server default: 'secret'
@@ -910,9 +911,9 @@ The roles settings establish the mapping between Directory Server groups, and th
 |-
 |align="right"| groupDN
 |style="border-style: solid; border-width: 1px"|* Name of the Directory Server group that will be mapped to the named role, for example: 
-* For registered user's role, the LDAP Distinguished Name can be <code>cn=gpt_registeredUsers,ou=groups,ou=system</code>
-* For publiser role, the LDAP Distinguished Name can be <code>cn=gpt_publishers,ou=groups,ou=system</code>
-* For administrator role, the LDAP Distinguished Name can be <code>cn=gpt_administrators,ou=groups,ou=system</code>
+* For registered user's role, the LDAP Distinguished Name can be cn=gpt_registeredUsers,ou=groups,ou=system
+* For publiser role, the LDAP Distinguished Name can be cn=gpt_publishers,ou=groups,ou=system
+* For administrator role, the LDAP Distinguished Name can be cn=gpt_administrators,ou=groups,ou=system
 |-
 |colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/users <br />
 The users settings determine properties of user accounts.
@@ -1028,7 +1029,7 @@ The groups settings determine the properties of the Directory Server groups, set
 |style="border-style: solid; border-width: 1px"| The search pattern for the Directory Server to use when looking for groups. it is a string value representing a group entry pattern.
 |-
 |align="right"| searchDIT
-|style="border-style: solid; border-width: 1px"|The Directory Information Tree path to search for groups. It is LDAP DN representing the 'Groups' organizational unit. Example: <code>ou=groups,ou=system</code>
+|style="border-style: solid; border-width: 1px"|The Directory Information Tree path to search for groups. It is LDAP DN representing the 'Groups' organizational unit. Example: ou=groups,ou=system
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter/ <br />
 groups/metadataManagementGroup
