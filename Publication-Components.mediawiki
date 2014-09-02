@@ -8,7 +8,7 @@ Metadata documents that are classified as either "Approved" or "Reviewed" by an 
 
 The website contains a synchronization process that allows for resource document publication from the external catalogs. The diagram below shows the synchronizer components in more detail.
 
-[[synchronization_component.png]]
+[[Synchronization_component.png]]
 
 Within the synchronization process the scheduler assigns registered resources to the queue for synchronization. The watchdog is used only in a load balanced environment to ensure the synchronization processes are coordinated. Once the queue receives resource information it acquires the resource connection information through the resource definition element and proceeds through the dedicated synchronization thread. The resource documents are either selected from the target catalog or created based on the resource information available. The output of the selection, iteration, and reading process is an xml document that will be sent through the publication request component described below. The dedicated synchronization thread also creates a report that is visible through the geoportal user interface on the '''Synchronization Report''' page of the resource. As an option on the '''Create''' or '''Edit Resource''' page you can choose to have an e-mail of the synchronization results sent.
 
