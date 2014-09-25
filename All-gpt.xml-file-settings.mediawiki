@@ -1145,7 +1145,7 @@ The scheduler settings define the properties for Catalog synchronization and the
 |align="right"| corePoolSize
 |style="border-style: solid; border-width: 1px"| 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/scheduler/thread
+|style="border-style: solid; border-width: 1px"| thread
 |style="border-style: solid; border-width: 1px"|Catalog synchronization is a process that ensures that the Lucene indexing is synchronized with the resources' metadata stored in the geoportal database.  The synchronizer will trigger the indexing of all approved or reviewed documents where indexes don't exist. The <thread> element for the catalog synchronizer has a class value of "com.Esri.gpt.catalog.context.CatalogSynchronizer", which should not be changed. However, the 'at' value can be updated, as specified below. 
 |-
 |align="right"| class
@@ -1154,7 +1154,7 @@ The scheduler settings define the properties for Catalog synchronization and the
 |align="right"| at
 |style="border-style: solid; border-width: 1px"| Specifies the start time for the lucene synchronizer to reindex approved documents from the geoportal database.
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/scheduler/thread
+|style="border-style: solid; border-width: 1px"| thread
 |style="border-style: solid; border-width: 1px"|The Index optimization is a process that rewrites the lucene index so searches can be performed faster.  If the lucene index is never optimized, then performance will deteriorate over time. The amount of time required to synchronize the lucene index and the catalog is related to the size of your metadata database. For example, if the catalog contains 3,000 records, it will synchronize much faster than if it contains 300,000 records. The <thread> element of the index optimizer has a class value of "com.Esri.gpt.catalog.lucene.LuceneIndexOptimizer", which should not be changed. However, the 'at' value can be updated, as specified below. 
 |-
 |align="right"| class
