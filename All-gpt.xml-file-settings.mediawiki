@@ -80,6 +80,7 @@ Base map configuration - used in search page, preview, details page, metadata ed
     jsapiUrl="http://serverapi.arcgisonline.com/jsapi/arcgis/?v=2.5"
     mapServiceUrl="http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_Imagery_World_2D/MapServer"
     mapServiceType="dynamic" 
+    mapInitialExtent="xmin:0,ymin:0,xmax:90,ymax:45,spatialReference:{wkid:4326}"
     geometryServiceUrl="http://sampleserver3.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer"
     locatorUrl=""
     locatorSingleFieldParameter = "city"/>
@@ -95,6 +96,9 @@ Base map configuration - used in search page, preview, details page, metadata ed
 |-
 |align="right"| mapServiceType
 |style="border-style: solid; border-width: 1px"| A type of map service. Choose the appropriate value:  'dynamic', 'tiled', 'wms', 'wmts', or 'openstreet'. Note, ArcGIS for Server services should always use ''dynamic'' even if they are tiled. 
+|-
+|align="right"| mapInitialExtent
+|style="border-style: solid; border-width: 1px"| Sets the initial extent of the search map. This is useful when you use someone else's map services for the search map. If you publish your own search map, you may also set the service initial extent appropriately. 
 |-
 |align="right"| mapVisibleLayers
 |style="border-style: solid; border-width: 1px"| An array of visible WMS layer names. This parameter should be defined when WMS is used as a map service, from the ''name'' element of the WMS GetCapabilities XML, for example: "['name1','name2','name3','name4']"
