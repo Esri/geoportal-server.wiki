@@ -9,7 +9,7 @@ If you have scheduled harvesting of several repositories - a likely scenario for
 
 '''Note:''' In the diagram, the Database1 and LDAP1 servers are being backed up on the Database2 and LDAP2 servers. That is part of best practice for maintaining user stores and databases, but is not addressed in this topic.
 
-[[ha_large_geoportal.png]]
+[[Ha_large_geoportal.png]]
 
 ==gpt.xml configuration==
 The gpt.xml configuration for the two geoportal servers and the geoportal harvester instance is shown below. Here we show only the ''Web Harvester parameters'' section; the rest of the gpt.xml configuration will be determined by your organization's preferences.
