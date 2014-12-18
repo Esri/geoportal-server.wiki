@@ -10,7 +10,7 @@ The database .jar file you use is determined by the database vendor and Java ver
 :* Oracle (10g, 11g):	  ojdbc6.jar
 :* SQL Server (2005, 2008):  sqljdbc4.jar
 :* Postgres (8.4, 9.1):  postgresql-9.1-901.jdbc4.jar
-:* MySQL 5.5: mysql-connector-java-5.1.18-bin.jar		
+:* MySQL 5.5: mysql-connector-java-5.1.23-bin.jar or above		
 
 Database .jar files are typically provided with your database software, if you cannot find the .jar files that came with your database or need to get an updated version of the jar file, you can obtain them from the manufacturer's website.
 
