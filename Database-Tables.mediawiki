@@ -223,7 +223,7 @@ GPT_USER
 |}
 
 
-GPT_COLLECTION '''- (version 1.2 only)'''
+GPT_COLLECTION - (version 1.2 and up)
 
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
@@ -238,7 +238,7 @@ GPT_COLLECTION '''- (version 1.2 only)'''
 |}
 
 
-GPT_COLLECTION_MEMBER&lowast; '''- (version 1.2 only)'''
+GPT_COLLECTION_MEMBER - (version 1.2 and up)
 
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
