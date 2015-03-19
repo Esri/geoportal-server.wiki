@@ -1,6 +1,7 @@
 ===Geoportal 1.2.5===
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/geoportal-1.2.5.zip" target="_blank">Geoportal 1.2.5 Binary Distribution</a>
-*<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/Geoportal_1_2_5_ArcGIS_10_3_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.3</a>, including CSW Search Client and WMC Client, the CSW Publish Client is currently not available for 10.3 due to some ArcGIS for Desktop limitations that will be resolved at 10.3.1.*<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/Geoportal_1_2_5_ArcGIS_10_2_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.2</a>, including CSW Client, Publish Client, and WMC Client.
+*<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/Geoportal_1_2_5_ArcGIS_10_2_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.2</a>, including CSW Client, Publish Client, and WMC Client.
+*<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/Geoportal_1_2_5_ArcGIS_10_3_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.3</a>, including CSW Search Client and WMC Client, the CSW Publish Client is currently not available for 10.3 due to some ArcGIS for Desktop limitations that will be resolved at 10.3.1.
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/GeoportalFacets-1.2.5.zip" target="_blank">Geoportal Facets for Geoportal Server</a>, please visit https://github.com/Esri/geoportal-server/wiki/Geoportal-Facets for details.
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/Metadata-1.2.5.zip" target="_blank">Geoportal Server metadata.war for Portal for ArcGIS integration</a>
 
