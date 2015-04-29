@@ -7,7 +7,7 @@ A LiveDVD with a running Esri Geoportal Server.
 * A full copy of Geoportal Server software with sample metadata from ArcGIS Online.
 * Customized openSUSE Linux operation system with desktop links to Geoportal Server resources.
 * Preinstalled Apache Tomcat web server and MariaDB database configured to work with Geoportal Server.
-* Install to hard drive capability to use as a starting point for your own personal Geoportal Server.
+* Install to hard drive capability to use as a starting point for your own Geoportal Server.
 
 
 [http://www.esri.com/geoportaldemo '''Request the Esri Geoportal Server LiveDVD''']
