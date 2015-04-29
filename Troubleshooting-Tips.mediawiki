@@ -15,13 +15,5 @@
 ##<code>sudo /etc/init.d/networking start</code>
 #Back in the Web browser, reload the webpage.
 
-==How do I access the Debian main menu?==
-The UI for the liveDVD is generally locked down to keep the format simple and focused on the Geoportal demo. However, it is possible to access the Debian main menu by following the steps below.
-#Open terminal
-#Enter <code>gconf-editor</code>
-#In the window that opens go to ''apps'' > ''panel'' > ''global''
-#Uncheck ''locked_down''
-#Right-click panel at bottom of the screen and select ''Add to Panel''
-#Scroll down and select ''Main Menu'' and click ''Add''.
 ----
 Back to [[Esri Geoportal Server LiveDVD Demo]]
