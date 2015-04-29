@@ -9,7 +9,7 @@
 !style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/tarball/master" target="_blank">Download Master Codebase - TAR Ball</a>
 |}
 
-[[Home |Home]] | [[What is the Esri Geoportal Server |Introduction]] | [[Using a Geoportal]] | [[Installation]] | [[Development topics |Configuration]] | [[Communities and Live Examples |Communities]]  | [[Esri Geoportal Server LiveDVD Demo |LiveDVD Demo]] | [[Geoportal Server Downloads |Downloads]]
+[[Home |Home]] | [[What is the Esri Geoportal Server |Introduction]] | [[Using a Geoportal]] | [[Installation]] | [[Development topics |Configuration]] | [[Communities and Live Examples |Communities]]  | [[Esri Geoportal Server LiveDVD |LiveDVD]] | [[Geoportal Server Downloads |Downloads]]
 
 
 __NOTOC__
