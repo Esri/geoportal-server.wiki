@@ -1,4 +1,4 @@
-The Esri Geoportal Server LiveDVD Demo is a preinstalled and preconfigured version of the Esri Geoportal Server in its own self-contained Linux operating system. Just boot and go.
+The Esri Geoportal Server LiveDVD Demo lets you test out the Geoportal Server without installing or configuring. It runs directly from the DVD on your computer or in a virtual machine (VM) without touching your hard drive. Just boot and go.
 
 [[350px-Geoportal_LiveDVD_Screen_Shot.png|float|align=right|350px|Esri Geoportal Server LiveDVD Demo]]
 
