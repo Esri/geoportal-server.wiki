@@ -1,4 +1,12 @@
-==How do I setup the LiveDVD for an internet proxy?==
+==How do I enable Network Manager for Managing Internet Connections==
+# In the KDE Start menu go to Applications --> System --> Control Center.
+# If needed, enter root password: <code>geoportal</code>.
+# Under Network Devices, open Network Settings.
+# In the Network Settings window, under the Global Options tab, enable "User controlled with NetworkManager".
+# Click "OK" to save the changes and close the window.
+# In the system tray, the Network Manager icon should appear.
+
+==How do I setup the LiveDVD for an internet proxy? (Debian Version)==
 # If using the LiveDVD in a virtual machine (VM) first.
 ## Within the virtual machine software, right-click the VM and choose settings.
 ## Go to the Network (or Network Adapter) settings and change the network connection from ''NAT'' to ''Bridged''.
