@@ -1,10 +1,13 @@
 ==How do I enable Network Manager for Managing Wireless Internet Connections==
-# In the system tray, click the Network Management icon (you may need to click the up arrow to display the icon) and check ''Enable networking''.
+# Open ''Network Management'' from the System Tray in the lower right corner (you may need to click the up arrow to display the Network Management icon) and check ''Enable networking''.
 # In the KDE Start menu go to ''Applications'' > ''System'' > ''Control Center''.
 # If needed, enter root password: <code>geoportal</code>.
 # Under Network Devices, open Network Settings.
 # In the Network Settings window, under the Global Options tab, enable ''User controlled with NetworkManager''.
 # Click ''OK'' to save the changes and close the window.
+# Reopen ''Network Management'' to manage your network connections.
+
+If the LiveDVD wasn't able to automatically configure your wireless network adapter, you will need to use a wired connection to run the LiveDVD on a virtual machine.
 
 ==How do I setup the LiveDVD for an internet proxy? (Debian Version)==
 # If using the LiveDVD in a virtual machine (VM) first.
