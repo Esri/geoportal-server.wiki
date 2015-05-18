@@ -1,0 +1,30 @@
+For a successful Geoportal Server 1.2.6 installation, follow the steps below.
+==Step 1: System Requirements==
+First check that your system meets the requirements specified in the [[Preinstallation 1.2.6|Preinstallation]] topic.
+==Step 2: Installation & Configuration==
+===Windows===
+For organizations who plan to deploy the geoportal web application in a Windows environment, use the following resources:
+* [[Set up the Geoportal Database]]
+* [[Deploy and Configure the Geoportal Web Application in Tomcat]]
+* [[Smoketest the Geoportal]]
+* [[Configure a Directory Server for the Geoportal]]
+* [[All gpt.xml file settings|Advanced configurations for Geoportal]]
+* [[Install Desktop Tools]]
+
+===Linux===
+For organizations who plan to deploy the geoportal web application in a Linux environment, use the following resources:
+*[[How to Set Up an Esri Geoportal Server on Linux]]
+*[https://github.com/Esri/geoportal-server/wiki/GeoportalServer_InstallationGuide_Linux.pdf Geoportal on Linux Installation Guide]
+===Deploy with WebLogic===
+For organizations who plan to serve the geoportal web application using WebLogic, see the [https://github.com/Esri/geoportal-server/wiki/GeoportalServer_InstallationGuide_WebLogic.pdf Geoportal Installation Guide with WebLogic]
+===Deploy with GlassFish===
+For organizations who plan to serve the geoportal web application using GlassFish, see the [https://github.com/Esri/geoportal-server/wiki/GeoportalServer_InstallationGuide_Glassfish.pdf Geoportal Installation Guide with GlassFish]
+==Step 3: Post-Deployment Actions==
+After the Geoportal Server is installed, carry out the [[Post Deployment Actions]].
+==Step 4: Customizations==
+Customize the Geoportal Server to suit the needs and design of your organization. Many customizations are discussed in the [[Customizations]] topic.
+
+The Geoportal Server uses some third-party technology in certain components. The [[Open Source Acknowledgements]] topic includes acknowledgments for these third-parties.
+
+----
+Next to [[Post Deployment Actions]]
