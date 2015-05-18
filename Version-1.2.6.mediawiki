@@ -18,20 +18,20 @@ The list below includes enhancements and bug fixes in version 1.2.6.
 
 ===Security and User Management===
 * Improved security for cart processing, added a whitelist configuration parameter so that only process on the whitelist can be used for cart processing.
-* deprecated capability to run command line scripts in Geoportal to improve security
-* deprecated data migration capability (from 9.3) to improve security
+* Deprecated capability to run command line scripts in Geoportal to improve security
+* Deprecated data migration capability (from 9.3) to improve security
 * Sanitized Carriage Return, Line Feed (CRLF) issues
 * Geoportal now supports registering new users through Register page or changing a password through the My Profile page if configured with Microsoft Active Directory.
 
 ===Miscellaneous===
-* Added support for DCAT 1.1. DCAT output has been enhanced to be compliant with v1.1 of the specification (https://project-open-data.cio.gov/v1.1/schema/), as well as many enhancements to DCAT processing, see [[Customize DCAT output]]
+* Added support for DCAT 1.1. DCAT output has been enhanced to be compliant with v1.1 of the specification (https://project-open-data.cio.gov/v1.1/schema/), also made many enhancements to DCAT processing such as , see [[Customize DCAT output]]
 * Fixed inspire validation errors
 * Upgraded the Geoportal Server to use JS API 3.13
 * Upgraded the Geoportal Server to support Java 8
 * Added support for Portal for ArcGIS 10.3.1
 * Extend rest index stats to include details
 * Fix bugs related to WebLogic
-* Enhancements to the GXE editor, such as provide unique id for each multiplicity node
+* Enhanced the GXE editor, including provide unique id for each multiplicity node
 * Fix ATOM harvesting bug
 * Fix ArcGIS Server harvesting bug
 * Cart functionality enhancements: select all results in one page for adding to cart and adjust/reposition map when window was resized.
