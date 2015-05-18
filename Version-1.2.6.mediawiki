@@ -14,32 +14,31 @@ The list below includes enhancements and bug fixes in version 1.2.6.
 * Added support to Geoportal Server for using ArcGIS Online or Portal for ArcGIS as an identity store (OAuth2)
 
 ===Desktop Tools===
-* Updated Geoportal Server desktop tools to support ArcGIS 10.3.1.
+* Updated Geoportal Server desktop tools to work with ArcGIS 10.3.1
 
-===Security===
+===Security and User Management===
 * Improved security for cart processing, added a whitelist configuration parameter so that only process on the whitelist can be used for cart processing.
 * deprecated capability to run command line scripts in Geoportal to improve security
 * deprecated data migration capability (from 9.3) to improve security
 * Sanitized Carriage Return, Line Feed (CRLF) issues
+* Geoportal now supports registering new users through Register page or changing a password through the My Profile page if configured with Microsoft Active Directory.
 
 ===Miscellaneous===
-* Added support for DCAT 1.1. DCAT output has been enhanced to be compliant with v1.1 of the specification (https://project-open-data.cio.gov/v1.1/schema/), as well as many enhancements to DCAT processing.
+* Added support for DCAT 1.1. DCAT output has been enhanced to be compliant with v1.1 of the specification (https://project-open-data.cio.gov/v1.1/schema/), as well as many enhancements to DCAT processing, see [[Customize DCAT output]]
 * Fixed inspire validation errors
-* Upgraded the Geoportal Server to use JS API 3.13.
+* Upgraded the Geoportal Server to use JS API 3.13
+* Upgraded the Geoportal Server to support Java 8
+* Added support for Portal for ArcGIS 10.3.1
 * Extend rest index stats to include details
 * Fix bugs related to WebLogic
 * Enhancements to the GXE editor, such as provide unique id for each multiplicity node
-* Upgraded the Geoportal Server to support Java 8
 * Fix ATOM harvesting bug
 * Fix ArcGIS Server harvesting bug
 * Cart functionality enhancements: select all results in one page for adding to cart and adjust/reposition map when window was resized.
-* Added support for Portal for ArcGIS 10.3.1.
 
 ==Known Issues==
 ===System Environment===
 * Apache Tomcat 6.0.13 and earlier not supported. If used, when users access certain pages (Register Network Resource, the Search page), they'll be redirected to the Home Page. Logfile will show an error that the ''EL expression cannot be parsed''. This is a known issue with Apache Tomcat. Workaround is to use later version of Tomcat; recommended is version 6.0.32 and higher.
-===User Management===
-* Geoportal does not support registering new users through Register page or changing a password through the My Profile page if configured with Microsoft Active Directory.
 
 ===Discovery===
 * There are known issues with previewing various WMTS implementations. Please submit ones that work poorly to the [issues list](https://github.com/Esri/geoportal-server/issues?state=open).
