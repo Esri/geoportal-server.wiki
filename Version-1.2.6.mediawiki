@@ -24,7 +24,7 @@ The list below includes enhancements and bug fixes in version 1.2.6.
 * Geoportal now supports registering new users through Register page or changing a password through the My Profile page if configured with Microsoft Active Directory.
 
 ===Miscellaneous===
-* Added support for DCAT 1.1. DCAT output has been enhanced to be compliant with v1.1 of the specification (https://project-open-data.cio.gov/v1.1/schema/), also made many enhancements to DCAT processing such as , see [[Customize DCAT output]]
+* Added support for DCAT 1.1. DCAT output has been enhanced to be compliant with v1.1 of the specification (https://project-open-data.cio.gov/v1.1/schema/), also made many enhancements to DCAT processing, please see [[Customize DCAT output]]
 * Upgraded the Geoportal Server to use JavaScript API 3.13
 * Upgraded the Geoportal Server to support Java 8
 * Added support for Portal for ArcGIS 10.3.1
