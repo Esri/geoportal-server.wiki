@@ -4,6 +4,7 @@ It is possible to integrate many of the Geoportal Server functionalities with Po
 * Harvest items from one Portal for ArcGIS instance to another Portal for ArcGIS instances, click [[AGP-TO-AGP Harvesting with the Geoportal]] for details
 * Conduct federated search within ArcGIS Portal instances such as search Geoportal metadata repository within a Portal for ArcGIS interface and display the results within Portal for ArcGIS. Please refer to  https://github.com/Esri/geoportal-server/tree/develop/components/server/FederatedSearch for an example.
 * Connect Portal for ArcGIS viewer to "Add to Map" in geoportal as a Map Viewer.
+* Configure Geoportal Server as CSW interface to ArcGIS Online or Portal for ArcGIS.
 * Configure Geoportal Server to use ArcGIS Online or Portal for ArcGIS as an identity store.
 
 If you are interested in these capabilities, please contact portal@esri.com. 
