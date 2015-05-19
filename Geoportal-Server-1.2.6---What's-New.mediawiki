@@ -1,6 +1,6 @@
 Geoportal Server 1.2.6 adds the following major features and improvements (see [[Version 1.2.6|Release Notes]] for full details):
 
-* '''Added support for DCAT 1.1:''' DCAT output has been enhanced to be compliant with v1.1 of the specification (https://project-open-data.cio.gov/v1.1/schema/).
+* '''Enhanced support for DCAT JSON:''' DCAT output has been enhanced to be compliant with v1.1 of the [Project Open Data metadata specification](https://project-open-data.cio.gov/v1.1/schema/). In addition, [several configuration enhancements](https://github.com/Esri/geoportal-server/wiki/Customize-DCAT-output#available-since-126) have been implemented to give you increased flexibility in supporting open data initiatives (such as [Data.gov](http://www.data.gov)).
 * '''Security enhancements:''' Enhanced geoportal server security in many aspects, include adding a whitelist configuration so that only process in the whitelist are allowed in the cart processing, removing obsolete code that might cause security concerns and updating code to addressing some of the issues reported from code scan. 
 * '''Updated JS API to 3.13:''' Upgraded the Geoportal Server to use JS API 3.13.
 * '''Added support for Java 8:''' Upgraded the Geoportal Server to support Java 8.
