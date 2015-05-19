@@ -73,4 +73,12 @@ Starting from Geoportal 1.2.5, it is possible to make the entire Geoportal Serve
 
 # Available since 1.2.6
 
-New Stuff!
+* [144](https://github.com/Esri/geoportal-server/issues/144) - Allow mapping between value domains.
+* [145](https://github.com/Esri/geoportal-server/issues/145) - Distribution endpoints missing mandatory tag.
+* [146](https://github.com/Esri/geoportal-server/issues/146) - The ```distributionURLs``` need a mediatype.
+* [148](https://github.com/Esri/geoportal-server/issues/148) - Ensure ```accessLevelComment``` or rights element no longer appears in the data.json output.
+* [149](https://github.com/Esri/geoportal-server/issues/149) - Allow mapping between periodicity values to ISO 8601 equivalents.
+* [150](https://github.com/Esri/geoportal-server/issues/150) - Allow defining cascading elements to look up values.
+
+
+ 
