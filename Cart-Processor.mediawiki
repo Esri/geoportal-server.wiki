@@ -26,7 +26,7 @@ The NOAA NODC office has implemented a custom processor that allows users to des
 Perhaps your organization wants to have some kind of volume setting on the cart, beyond simply the number of items a user can put in the cart. For example, if the backend Cart Processor is customized to extract and deliver data, then there may be a limit to how much data a user should be allowed to extract.  The sum of the data size for items described by metadata in the cart might be limited in this case.  To set such a limit, the gpt.xml file has a setting for the 'tryhandler' class. The ''example below'' shows a configuration in gpt.xml, where 'catalog.cart.volumetryhandler.commaSeparatedFields' is the index (or indices, if more than one should be considered) to be used when summing the items in the cart and determining its volume and the 'catalog.cart.volumetryhandler.max' is the maximum the cart should be allowed to accommodate. When the volume of the cart reaches capacity, a user can no longer select items to place in the cart.  Note, this example points to the existing dcat.size index for the volume, but this could be set to any existing numeric index in your property-meanings.xml file. 
 
 {| class="wikitable"
-|+gpt.xml tryhandler settings
+|''gpt.xml tryhandler settings''
 |-
 |<parameter key="catalog.cart.tryhandler.class" value="com.esri.gpt.control.cart.VolumeTryHandler"/>
 |-
