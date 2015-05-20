@@ -5,6 +5,23 @@ It is possible to integrate many of the Geoportal Server functionalities with Po
 * Conduct federated search within ArcGIS Portal instances such as search Geoportal metadata repository within a Portal for ArcGIS interface and display the results within Portal for ArcGIS. Please refer to  https://github.com/Esri/geoportal-server/tree/develop/components/server/FederatedSearch for an example.
 * Connect Portal for ArcGIS viewer to "Add to Map" in geoportal as a Map Viewer.
 * Configure Geoportal Server as CSW interface to ArcGIS Online or Portal for ArcGIS.
-* Configure Geoportal Server to use ArcGIS Online or Portal for ArcGIS as an identity store.
+* Configure Geoportal Server to use ArcGIS Online or Portal for ArcGIS as an identity store.For this, configure arcgisPortalAdapter identity adapter in ```gpt.xml``` and provide the following information:
+    * appId: application id (Geoportal app registered at ArcGIS Online or Portal)
+    * authorizeUrl: OAuth2 authorize url (e.g. https://myorg.maps.arcgis.com/sharing/oauth2/authorize)
+    * expirationMinutes: token expiration minutes 
+    * gptAdministratorsGroupId: group id for Geoportal administrators (optional)
+    * gptPublishersGroupId: group id for Geoportal publishers (optional)
+    * allUsersCanPublish: true or false, if true all authenticated users can publish items to Geoportal
+
+```
+<arcgisPortalAdapter
+  appId=""
+  authorizeUrl=""
+  expirationMinutes="120"
+  gptAdministratorsGroupId=""
+  gptPublishersGroupId=""
+  allUsersCanPublish="true"
+/>
+```
 
 If you are interested in these capabilities, please contact portal@esri.com. 
