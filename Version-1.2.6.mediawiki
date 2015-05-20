@@ -34,7 +34,7 @@ The list below includes enhancements and bug fixes in version 1.2.6.
 * Fix ATOM harvesting bug
 * Fix ArcGIS Server harvesting bug
 * Fixed inspire validation errors
-* Cart functionality enhancements: select all results in one page for adding to cart and adjust/reposition map when window was resized.
+* Cart functionality enhancements: select all results in one page for adding to cart, the ability to configure an index to be used as the cart capacity rather than just number of items for the cart ("tryhandler" in gpt.xml), and adjusting/repositioning the map when window is resized. See [[Cart Processor]] for more.
 
 ==Known Issues==
 ===System Environment===
