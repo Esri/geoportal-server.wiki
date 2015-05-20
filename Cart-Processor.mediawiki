@@ -28,11 +28,11 @@ Perhaps your organization wants to have some kind of volume setting on the cart,
 {| class="wikitable"
 |''gpt.xml tryhandler settings''
 |-
-|<parameter key="catalog.cart.tryhandler.class" value="com.esri.gpt.control.cart.VolumeTryHandler"/>
+|parameter key="catalog.cart.tryhandler.class" value="com.esri.gpt.control.cart.VolumeTryHandler"
 |-
-|<parameter key="catalog.cart.volumetryhandler.commaSeparatedFields" value="dcat.size"/>
+|parameter key="catalog.cart.volumetryhandler.commaSeparatedFields" value="dcat.size"
 |-
-|<parameter key="catalog.cart.volumetryhandler.max" value="100000"/>
+|parameter key="catalog.cart.volumetryhandler.max" value="100000"
 |}
 
 ----
