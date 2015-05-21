@@ -1,7 +1,7 @@
 ===Geoportal 1.2.6===
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.6/geoportal-1.2.6.zip" target="_blank">Geoportal 1.2.6 Binary Distribution</a>
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.6/Geoportal_1_2_6_ArcGIS_10_3_1_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.3.1</a>, including CSW Client, Publish Client, and WMC Client. 
-*<a href="http://esri.github.io/geoportal-server/distribution/1.2.6/geoportal126patch1.zip" target="_blank">Geoportal Server 1.2.6 Patch1</a>. This patch turn off the ability for a user with the publisher role to publish and auto-approve metadata records through the Geoportal Server REST API. If you already downloaded geoportal-1.2.6.zip before 5/20/2015 6:00 pm PST, you can either redownload or apply this patch. The current geoportal-1.2.6.zip on github already includes the updates in this patch.. 
+*<a href="http://esri.github.io/geoportal-server/distribution/1.2.6/geoportal126patch1.zip" target="_blank">Geoportal Server 1.2.6 Patch1</a>. You only need this patch if you downloaded geoportal-1.2.6.zip before 5/20/2015 6:00 pm PST, you can either redownload or apply this patch, the current geoportal-1.2.6.zip on github already includes the updates in this patch. This patch turn off the ability for user with the publisher role to publish and auto-approve metadata records through the Geoportal Server REST API. 
 
 ===Geoportal 1.2.5===
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/geoportal-1.2.5.zip" target="_blank">Geoportal 1.2.5 Binary Distribution</a>
