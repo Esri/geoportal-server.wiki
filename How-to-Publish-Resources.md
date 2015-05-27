@@ -173,4 +173,8 @@ If you use ArcGIS Desktop to author and update information associated with your 
 It is possible to interact with the geoportal resource catalog directly using Catalog Service for the Web (CS-W) protocol. One of the supported transactions in the geoportal's CS-W service is 'insert'. Using a CS-W insert request, it is possible to insert a record into the geoportal catalog. For more information, see the topic on the geoportal's [[Catalog Service]].
 
 #Publish through the REST API
-It is possible to publish resource metadata using the HTTP PUT operation. In this scenario, you would need to have access to an XML Editor that can open and save XML documents using HTTP GET and HTTP PUT protocols. This publishing would work similar to the process of [[How-to-Manage-and-Edit-Resources|editing a metadata document using an XML editor]].
+It is possible to publish resource metadata using the HTTP PUT operation. In this scenario, you would need to have access to an XML Editor that can open and save XML documents using HTTP GET and HTTP PUT protocols. This publishing would work similar to the process of editing a metadata document using an XML editor (see [[How to Manage and Edit Resources]]).
+
+As of version 1.2.6, it is possible for administrator users to POST a record and have it automatically approved using the 'approve=true' parameter. E.g., the POST URL would look like this: http://localhost:8080/geoportal/rest/manage/document?approve=true 
+
+This posts the record to the geoportal and if it passes validation, automatically approves it.  This functionality is reserved for users in the administrator group alone.
