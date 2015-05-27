@@ -6,7 +6,7 @@ The list below includes enhancements and bug fixes in version 1.2.6.
 * CSW search wildcard enhancements
 
 ===Synchronization and Publishing===
-* Added the ability to auto approve new records when publishing through rest
+* Added the ability to auto approve new records when publishing through rest (see [[How to Publish Resources]], "Publishing through REST API" section)
 * Added the ability to Harvest layers from Web Mapping Services (WMS)
 * Added the ability to Harvest layers from ArcGIS Map Services
 
