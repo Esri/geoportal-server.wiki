@@ -11,7 +11,7 @@ This topic describes what the Metadata Editor form looks like if you use the old
 ==Create Metadata Page Layout - Definition file method==
 The following image shows a Metadata Editor page as defined by the definition.xml file alone. There are five types of graphic elements on this page, and each are described in the image below.
 
-[[/create_metadata_form.png]]
+[[images/create_metadata_form.png]]
 
 ==About Sections, Parameters, and Fields==
 It is important to understand the relationship between what is input in the Metadata Editor, and the resulting metadata document. Information submitted in the Metadata Editor's fields will populate the output metadata document. For example, when a string is typed into the '''File Identifier''' field, the '''<fileIdentifier>''' element will be populated with that string in the output metadata document. Fields left blank in the form result in elements left blank in the output metadata document.
