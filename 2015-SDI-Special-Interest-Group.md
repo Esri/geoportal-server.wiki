@@ -15,8 +15,9 @@ The SDI SIG is an informal session where we aim to bring some discussion to life
 ## Discussion Topics
 
 Some of the topics we're hoping to discuss include:
-- How are SDI affected by Open Data requirements? How have you solved those?
-- 
+* How are SDI affected by Open Data requirements? How have you solved those?
+* How is the funding of your SDI work organized? Is it a project with an end date? Is it integrated into your overall organization program?
+* Working map services are key to a successful SDI. How do you ensure this is indeed realized when you may not control the server environments? What solutions have you applied or what would help?
 
 ## Fork the agenda!
 
