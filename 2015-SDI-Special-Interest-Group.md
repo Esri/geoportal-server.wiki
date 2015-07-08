@@ -1,7 +1,18 @@
-## Meeting Info
-
 ## Introduction
 
-## Invited Speakers
+Spatial Data Infrastructures (SDI) have been around for many years. The context in which SDI operate has changed with upcoming open data programs, geospatial platforms, brokers, and related technical specifications. The SDI Special Interest Group is the ideal place to discuss these developments with each other, exchange experiences, and make new friends.
+
+## Meeting Info
+
+Esri International User Conference
+When: July 22, 2015. 12:00PM - 1:00PM
+Where: Room 23A, San Diego Convention Center
+
+## Session Format
+
+The SDI SIG is an informal session where we aim to bring some discussion to life based on some presentations and questions we prepare. We'll have some people from the federal government talking about their experiences, challenges, and solutions, as well as some international SDI implementers.
 
 ## Discussion Topics
+
+Some of the topics we're hoping to discuss include:
+- How are SDI affected by Open Data requirements? How have you solved those?
