@@ -16,3 +16,10 @@ The SDI SIG is an informal session where we aim to bring some discussion to life
 
 Some of the topics we're hoping to discuss include:
 - How are SDI affected by Open Data requirements? How have you solved those?
+- 
+
+## Fork the agenda!
+
+If you have additional topics, questions, thoughts or really funny jokes you'd like to share with the SIG, please submit them here and help us shape the SIG!
+
+mailto:portal@esri.com
