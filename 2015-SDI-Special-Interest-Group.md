@@ -5,8 +5,8 @@ Spatial Data Infrastructures (SDI) have been around for many years. The context 
 ## Meeting Info
 
 Esri International User Conference
-When: July 22, 2015. 12:00PM - 1:00PM
-Where: Room 23A, San Diego Convention Center
+* When: July 22, 2015. 12:00PM - 1:00PM
+* Where: Room 23A, San Diego Convention Center
 
 ## Session Format
 
