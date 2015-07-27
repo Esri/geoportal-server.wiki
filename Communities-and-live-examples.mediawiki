@@ -11,7 +11,7 @@ Many communities are actively using the Geoportal Server to manage their spatial
 * West Coast Governor’s Alliance - http://portal.westcoastoceans.org/
 * Washington - http://wa-node.gis.washington.edu/geoportal/ 
 * Oregon Spatial Data Library - http://spatialdata.oregonexplorer.info/ 
-* California - http://portal.gis.ca.gov/geoportal 
+* California - http://portal.gis.ca.gov/geoportal/catalog/main/home.page 
 * City of Raleigh - http://maps.raleighnc.gov/geoportal 
 * GeoDiscover Alberta - http://www.geodiscoveralberta.ca 
 ==Research==
