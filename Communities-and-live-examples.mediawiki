@@ -9,6 +9,7 @@ Many communities are actively using the Geoportal Server to manage their spatial
 * USGS Energy Data Finder - http://certmapper.cr.usgs.gov/geoportal/ 
 ==Various regional, state, and local governments== 
 * West Coast Governor’s Alliance - http://portal.westcoastoceans.org/
+* NY DOS Geographic Information Gateway - http://opdgig.dos.ny.gov
 * Washington - http://wa-node.gis.washington.edu/geoportal/ 
 * Oregon Spatial Data Library - http://spatialdata.oregonexplorer.info/ 
 * California - http://portal.gis.ca.gov/geoportal/catalog/main/home.page 
