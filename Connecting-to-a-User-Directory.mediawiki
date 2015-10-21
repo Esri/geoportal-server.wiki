@@ -61,7 +61,7 @@ The ''gpt.xml'' file has a section called '''ldapConnectionProperties'''. Within
 
 Verify that your ''securityPrincipal'' is set to point to the DN of the user who has privileges to connect to the LDAP, and that your ''catalogAdminDN'' is configured to the DN of a Geoportal Administrator user. The graphic below shows that these are two different users, and where they would be in our example DIT:
 
-[[security_catalog_dn.png]]
+[[Security_catalog_dn.png]]
 
 ==Configure the geoportal for Windows Active Directory, Oracle Internet Directory, or IBM Tivoli Directory Server==
 By default, the geoportal ''gpt.xml'' user directory integration is configured for Apache Directory Server. This section provides instructions for configuring the geoportal to integrate with Windows Active Directory, Oracle Internet Directory, or IBM Tivoli Directory Server. Use these steps and examples as a starting point; it's likely that your organization's configuration may vary from the examples provided. Steps are provided below.
@@ -90,7 +90,7 @@ If the directory server software is Oracle Internet Directory, do the following.
 #In the '''groups''' element, find the '''DynamicMemberOfGroupsAttribute''' attribute, and enter ''controlid=2.16.840.1.113894.1.8.3''.
 #Example of the configured file: 
 
-[[oracle_id.gif]]
+[[Oracle_id.gif]]
 
 ===ldapAdapter section configuration for IBM Trivoli===
 #If the directory server software is IBM Trivoli, do the following:
@@ -100,4 +100,4 @@ If the directory server software is Oracle Internet Directory, do the following.
 #In the '''memberSearchPattern''', change ''&(objectclass=groupOfNames)(uniquemember={0})'') to ''(&(objectclass=groupOfNames)(member={0}))''.
 #Example of the configured file: 
 
-[[ibm_trivoli.gif]]
+[[Ibm_trivoli.gif]]
