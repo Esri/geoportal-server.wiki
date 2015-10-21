@@ -80,7 +80,7 @@ If the directory server software is Windows Active Directory, do the following.
 #In '''memberSearchPattern''' change ''(&(objectclass=groupOfUniqueNames)(uniquemember={0}))'' to (''&(objectclass=group)(member:1.2.840.113556.1.4.1941:={0}))''.
 #Example of the configured file:
 
-[[windows_ad_example.gif]]
+[[Windows_ad_example.gif]]
 
 ===ldapAdapter section configuration for Oracle Internet Directory===
 If the directory server software is Oracle Internet Directory, do the following.
