@@ -82,6 +82,8 @@ If the directory server software is Windows Active Directory, do the following.
 
 [[Windows_ad_example.gif]]
 
+'''Note:''' if you would like to allow for user registration/password change in Geoportal for Active Directory, the Application Server (e.g. Tomcat) need to have the AD server certificate in its JVM, the steps would involve exporting the Active Directory SSL certificate and import it into the JVM trusted certificate store where the Application Server is running.
+
 ===ldapAdapter section configuration for Oracle Internet Directory===
 If the directory server software is Oracle Internet Directory, do the following.
 #In '''displayNameAttribute''' in the '''users''' tag, replace ''cn'' with ''uid''.
