@@ -1,11 +1,10 @@
 ===Geoportal 1.2.6===
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.6/geoportal-1.2.6.zip" target="_blank">Geoportal 1.2.6 Binary Distribution</a>
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.6/Geoportal_1_2_6_ArcGIS_10_3_1_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.3.1</a>, including CSW Client, Publish Client, and WMC Client. 
-*<a href="http://esri.github.io/geoportal-server/distribution/1.2.6/geoportal126patch1.zip" target="_blank">Geoportal Server 1.2.6 Patch1</a>. You only need this patch if you downloaded geoportal-1.2.6.zip before 5/20/2015 6:00 pm PST, you can either redownload or apply this patch, the current geoportal-1.2.6.zip on github already includes the updates in this patch. This patch turn off the ability for user with the publisher role to publish and auto-approve metadata records through the Geoportal Server REST API. 
+*<a href="http://esri.github.io/geoportal-server/distribution/1.2.6/Geoportal_1_2_6_ArcGIS_10_4_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.4</a>, including CSW Client, Publish Client, and WMC Client.
 
 ===Geoportal 1.2.5===
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/geoportal-1.2.5.zip" target="_blank">Geoportal 1.2.5 Binary Distribution</a>
-*<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/Geoportal_1_2_5_ArcGIS_10_2_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.2</a>, including CSW Client, Publish Client, and WMC Client.
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/Geoportal_1_2_5_ArcGIS_10_3_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.3</a>, including CSW Search Client and WMC Client, the CSW Publish Client is currently not available for 10.3 due to some ArcGIS for Desktop limitations that will be resolved at 10.3.1.
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/GeoportalFacets-1.2.5.zip" target="_blank">Geoportal Facets for Geoportal Server</a>, please visit https://github.com/Esri/geoportal-server/wiki/Geoportal-Facets for details.
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.5/Metadata-1.2.5.zip" target="_blank">Geoportal Server metadata.war for Portal for ArcGIS integration</a>
