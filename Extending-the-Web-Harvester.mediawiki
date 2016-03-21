@@ -13,7 +13,7 @@ To understand the design of the Web Harvester, you must understand its underlyin
 ==Modules==
 The Web Harvester consists of the following modules (Figure 1). These are described in detail below:
 
-[[web_harvester_graphic1.png]]
+[[Web_harvester_graphic1.png]]
 ===Engine===
 The engine encapsulates core functionality of the Web Harvester. It controls the lifecycle of all dependent modules, and provides error handling, statistic collection, and report generation. It also produces and sends notification emails.
 ===Task Queue===
@@ -60,7 +60,7 @@ This represents an item which can be published to the Geoportal Server catalog. 
 ====Native interface====
 Native is just like the Publishable interface except it carries information about the remote repository itself. The Native interface has no new methods or fields and serves only to identify the semantics of the native resource description. 
 
-[[web_harvester_graphic2.PNG]]
+[[Web_harvester_graphic2.PNG]]
 
 ===The query package:com.esri.gpt.framework.resource.query===
 Classes from this package define workflow.
@@ -71,7 +71,7 @@ The only function of the Query interface is to be executed. Once executed it sho
 ===Result interface===
 The Result interface provides a way to iterate over all the records from the repository matching query criteria.
 
-[[web_harvester_graphic3.PNG]]
+[[Web_harvester_graphic3.PNG]]
 
 ===Persistency===
 The system can preserve protocol persistency. Each time user creates site to harvest, it declares a protocol which will be saved together with all site data into the database.
@@ -95,6 +95,7 @@ The next step is to modify 'catalog/harvest/harvestBody.jsp' from the web folder
 # Create the persistency mechanism by implementing the Protocol interface from the 'com.esri.gpt.control.webharvest.protocol' package. Refer to examples in 'com.esri.gpt.catalog.harvest.protocols'.
 # Create the protocol factory by manual hardcoding such a factory in 'com.esri.gpt.control.webharvest.protocol.ProtocolFactories' class or by modifying the gpt.xml configuration file.
 # Create the user interface by modifying the ManageMetadataController class and HarvestController class and by creating new section in harvestBody.jsp.
+
 =Examples=
 ==CSW protocol example==
 An example of the CSW protocol client (package: 'com.esri.gpt.control.webharvest.client.csw') shows how to create the protocol client in a case when the actual third party component already exists. In other words, the example of the CSW protocol client is a wrapper over a preexisting library. 
