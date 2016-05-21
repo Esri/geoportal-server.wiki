@@ -44,6 +44,9 @@ ATOM Feeds compliant with ATOM 1.0 can be provided here. Each 'entry' will be ha
 ###AGP-TO-AGP
 Harvest items from one Portal for ArcGIS instance to another Portal for ArcGIS instance, click [[AGP-TO-AGP Harvesting with the Geoportal]] for details.
 
+###DCAT
+* URL to a DCAT-formatted JSON file.
+
 **Note:** ArcIMS Image services, ArcIMS Feature services, and Z39.50 connections are not supported through the Register a network service feature.
 
 ##Step 2: Fill out info that corresponds to the chosen protocol
@@ -85,6 +88,11 @@ After you have chosen the protocol, fields that correspond to that protocol will
 | Field         | Description   |
 | ------------- | ------------- |
 | Profile       | CSW profile used to communicate with the resource. If you are registering an Esri Geoportal Server, the CSW profile is usually ''ArcGIS Server Geoportal Extension (GPT)''. For a list of supported CSW profiles and details on how to add support for additional profiles to your geoportal implementation, see [[Supported CSW Profiles for Synchronization]].|
+
+###Additional fields for ```DCAT``` protocol
+| Field         | Description   |
+| ------------- | ------------- |
+| Format       | Currently 'JSON' |
 
 
 ##Step 3: Choose additional options for Synchronization
