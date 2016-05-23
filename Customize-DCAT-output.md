@@ -4,6 +4,7 @@ Capabilities available since:
 * [1.2.4](#available-since-124)
 * [1.2.5](#available-since-125)
 * [1.2.6](#available-since-126)
+* [1.2.7](#available-since-127)
 
 # Available Since 1.2.4
 
@@ -80,5 +81,9 @@ Starting from Geoportal 1.2.5, it is possible to make the entire Geoportal Serve
 * [149](https://github.com/Esri/geoportal-server/issues/149) - Allow mapping between periodicity values to ISO 8601 equivalents.
 * [150](https://github.com/Esri/geoportal-server/issues/150) - Allow defining cascading elements to look up values.
 
+# Available since 1.2.7
 
- 
+* Added DCAT profile into Geoportal Server
+* Added support for harvesting DCAT outputs (geoportal and non-geoportal sites)
+* Added support for DCAT in metadata editor
+* Enhanced DCAT outputs, including enhancements to dataQuality, modified, issued, rights, landingPage, describedBy, describedByType, and date related fields.
