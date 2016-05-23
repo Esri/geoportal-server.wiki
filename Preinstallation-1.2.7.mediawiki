@@ -26,6 +26,7 @@ The Geoportal Server supports the following databases. The Geoportal Server data
 *PostgreSQL 8.4 (32 and 64 bit)
 *PostgreSQL 9.1 (32 and 64 bit)
 *PostgreSQL 9.3 (32 and 64 bit)
+*PostgreSQL 9.4.5 (32 and 64 bit)
 *Microsoft SQL Server 2008
 *Microsoft SQL Server 2012
 *Microsoft SQL Server 2014
