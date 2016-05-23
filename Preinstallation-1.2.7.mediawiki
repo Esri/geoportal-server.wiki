@@ -19,15 +19,12 @@ The following operating systems are supported for the Geoportal Server:
 '''Note:''' When installing any of the Geoportal Server components on a 64-bit system, they must be installed into the '''Program Files (x86)''' directory.
 
 === Database ===
-The Geoportal Server supports the following databases. The Geoportal Server database can be deployed on the same server or a different server than the geoportal web application:
-*Oracle 10g
+The Geoportal Server supports the databases below, if you have a slightly different version, most time it should work as well even though not supported. The Geoportal Server database can be deployed on the same server or a different server than the geoportal web application:
 *Oracle 11g
 *Oracle 12c
-*PostgreSQL 8.4 (32 and 64 bit)
-*PostgreSQL 9.1 (32 and 64 bit)
-*PostgreSQL 9.3 (32 and 64 bit)
+*PostgreSQL 9.2.14 (32 and 64 bit)
+*PostgreSQL 9.3.10 (32 and 64 bit)
 *PostgreSQL 9.4.5 (32 and 64 bit)
-*Microsoft SQL Server 2008
 *Microsoft SQL Server 2012
 *Microsoft SQL Server 2014
 *MySQL 5.5
