@@ -1225,6 +1225,7 @@ The scheduler settings define the properties for Catalog synchronization and the
 <scheduler active="true" corePoolSize="0">
     <thread class="com.esri.gpt.catalog.context.CatalogSynchronizer" at="01:00"/>
     <thread class="com.esri.gpt.catalog.lucene.LuceneIndexOptimizer" at="03:30"/>
+    <thread class="com.esri.gpt.control.georss.dcatcache.DcatCacheTask" period='1[DAY]' delay="15[SECOND]"/>
 </scheduler>
 ```
 
@@ -1253,6 +1254,15 @@ The scheduler settings define the properties for Catalog synchronization and the
 |-
 |align="right"| class
 |style="border-style: solid; border-width: 1px"| Index optimization class: com.esri.gpt.catalog.lucene.LuceneIndexOptimizer
+|-
+|align="right"| at
+|style="border-style: solid; border-width: 1px"| Specifies the start time for the optimizer to run.
+|-
+|style="border-style: solid; border-width: 1px"| thread
+|style="border-style: solid; border-width: 1px"| DCAT cache generation. 
+|-
+|align="right"| class
+|style="border-style: solid; border-width: 1px"| DCAT cache generation: com.esri.gpt.control.georss.dcatcache.DcatCacheTask
 |-
 |align="right"| at
 |style="border-style: solid; border-width: 1px"| Specifies the start time for the optimizer to run.
@@ -1287,6 +1297,8 @@ This section configure the type of protocol options that will appears in the geo
                resourceKey="catalog.harvest.manage.edit.protocol.agp2agp"/>      
       <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.Agp2AgpRelaxedProtocolFactory"
                resourceKey="catalog.harvest.manage.edit.protocol.agp2agp"/>  
+      <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.Gpt2AgpProtocolFactory"
+               resourceKey="catalog.harvest.manage.edit.protocol.gpt2agp"/>                
 	  <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.Ags2AgpProtocolFactory"
                resourceKey="catalog.harvest.manage.edit.protocol.ags2agp"/>  
       <protocol factoryClass="com.esri.gpt.control.webharvest.protocol.factories.DCATProtocolFactory"
