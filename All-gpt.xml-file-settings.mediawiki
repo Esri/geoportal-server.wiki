@@ -42,9 +42,6 @@ This section defines the mail settings to determine who will receive feedback fo
 
 {|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
-|rowspan="1" style="border-style: solid; border-width: 1px"| /gptConfig/mail 
-|style="border-style: solid; border-width: 1px"| 
-|-
 |align="right"| smtpHost
 |style="border-style: solid; border-width: 1px"| Mail server SMTP host name
 |-
