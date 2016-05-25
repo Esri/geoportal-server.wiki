@@ -77,19 +77,19 @@ receive feedback user submitted, and is the email address from whom email is sen
 Base map configuration - used in search page, preview, details page, metadata editor - see [[Search-Map#wiki-Changing_the_Search_Map_Service]] for more info.
 ```
 <interactiveMap
-    jsapiUrl="http://serverapi.arcgisonline.com/jsapi/arcgis/?v=2.5"
-    mapServiceUrl="http://server.arcgisonline.com/ArcGIS/rest/services/ESRI_Imagery_World_2D/MapServer"
+    jsapiUrl="//js.arcgis.com/3.13/"
+    mapServiceUrl="//services.arcgisonline.com/arcgis/rest/services/ESRI_StreetMap_World_2D/MapServer"
     mapServiceType="dynamic" 
     mapInitialExtent="xmin:0,ymin:0,xmax:90,ymax:45,spatialReference:{wkid:4326}"
-    geometryServiceUrl="http://sampleserver3.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer"
-    locatorUrl=""
-    locatorSingleFieldParameter = "city"/>
+    geometryServiceUrl="//tasks.arcgisonline.com/ArcGIS/rest/services/Geometry/GeometryServer"
+    locatorUrl="//geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer"
+    locatorSingleFieldParameter = "Address"/>
 ```
 
 {|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |align="right"| jsapiUrl
-|style="border-style: solid; border-width: 1px"| URL to the JavaScript API - leave as default if your geoportal has access to the world wide web; if you are using an internal JavaScript API deployment, update this to reference the URL to your internal JavaScript API location
+|style="border-style: solid; border-width: 1px"| URL to the JavaScript API - leave as default if your geoportal has access to the world wide web; if you are using an internal JavaScript API deployment, update this to reference the URL to your internal JavaScript API location, the urls start with "//" without the protocol (http: or https:).
 |-
 |align="right"| mapServiceUrl
 |style="border-style: solid; border-width: 1px"| URL for a map service. Types supported are ArcGIS REST, WMS, and WMTS services. Leave this attribute empty for if using OpenStreetMap for basemap
@@ -298,7 +298,8 @@ Optional configuration for integrating a map viewer with your geoportal. Uncomme
     searchResultsPerPage="10"
     searchResultsReviewsShown="only-reviewed"
     maxSavedSearches="10"
-    allowExternalSiteSearch="true">
+    allowExternalSiteSearch="true"
+    allowTemporalSearch="true">
     <repositories> 
         <repository 
             key="local" 
@@ -357,6 +358,9 @@ Optional configuration for integrating a map viewer with your geoportal. Uncomme
 |-
 |align="right"| allowExternalSiteSearch
 |style="border-style: solid; border-width: 1px"| Flag enabling federated search to remote catalogs. 
+|-
+|align="right"| allowTemporalSearch
+|style="border-style: solid; border-width: 1px"| Flag enabling temporal search on metadata fields. 
 |-
 |style="border-style: solid; border-width: 1px"| /gptConfig/catalog/search/repositories
 |style="border-style: solid; border-width: 1px"| You do not need to change settings in the <repositories> tag. A <repository> here refers to a single or type of catalog available in the federated search on the search page. If you leave these settings as default, the geoportal will provide federated search to the local geoportal catalog, ArcGIS.com, and CS-W repositories flagged to appear on the search page when registered through the 'Register network resource' page. For more about registering endpoints for federated search, see [[Add-an-OpenSearch-endpoint-for-Federated-Search]]; For configuring search to YouTube and similar endpoints, see [[Configure-Searching-of-YouTube]]. 
@@ -476,6 +480,10 @@ The Web Harvester parameters settings are optional settings that define how sync
 <parameter key="webharvester.policy.class" value="com.esri.gpt.control.webharvest.engine.SimpleHarvestPolicy"/>
 <parameter key="webharvester.policy.simple.frequency" value="1"/>
 <parameter key="webharvester.agp2agp.maxItems" value="2000"/>
+
+<parameter key="bot.robotstxt.enabled" value=""/>
+<parameter key="bot.robotstxt.override" value=""/>
+<parameter key="bot.agent" value=""/>
 ```
 
 {|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
@@ -529,11 +537,22 @@ The Web Harvester parameters settings are optional settings that define how sync
 |align="right"|webharvester.agp2agp.maxItems
 |style="border-style: solid; border-width: 1px"|Maximum number of items to harvest through Agp2Agp protocol.
 |-
+|align="right"|bot.robotstxt.enabled
+|style="border-style: solid; border-width: 1px"|use of robots.txt during harvesting is enabled. Default: true.
+|-
+|align="right"|bot.robotstxt.override
+|style="border-style: solid; border-width: 1px"|allows user to override bot.robotstxt.enabled. Default: true.
+|-
+|align="right"|bot.agent
+|style="border-style: solid; border-width: 1px"|name of the user agent for interpreting content of robots.txt. Default: "GeoportalServer".
+|-
 |}
 
 == Additional Settings ==
 ```
 <parameter key="catalog.enableEditForAllPubMethods" value="false"/>
+<parameter key="catalog.enableEditForAdministrator" value="false"/>
+<parameter key="catalog.enableDuplicate" value="true"/>
 <parameter key="catalog.admin.allowApplyToAll" value="true"/>
 <parameter key="catalog.useCollections" value="false"/>
 <parameter key="database.isCaseSensitive" value="true"/>
@@ -546,6 +565,8 @@ The Web Harvester parameters settings are optional settings that define how sync
 <parameter key="httpClientRequest.connectionTimeout" value="2[MINUTE]"/>
 <parameter key="httpClientRequest.responseTimeout" value="2[MINUTE]"/>
 <parameter key="httpClient.alwaysClose" value="false"/>
+<parameter key="AllowDuplicateResourceURL" value="false"/>
+<parameter key="AllowOnlyAuthenticatedUser" value="false"/>
 <parameter key="resourceLinkBuilder.preview.filter" value="^ftp://.*|^ftps://.*|.*\.zip$|
 .*\.e00$|.*\.lpk$|.*\.pkinfo$|.*\.gz$|.*\.tgz$|.*\.tar$|.*\.rar$|.*\.shp$|.*\.dbf$|.*\.xls$|
 .*\.dwg$|.*\.dxf$|.*\.dgn$|.*\.mxd$|.*\.lyr$|.*\.nmf$|.*f=lyr.*|.*f=nmf.*|.*/globeserver.*|
@@ -559,6 +580,12 @@ The Web Harvester parameters settings are optional settings that define how sync
 |-
 |align="right"|catalog.enableEditForAllPubMethods
 |style="border-style: solid; border-width: 1px"|True if document editing should be enabled for all publication methods, false if only documents created by the editor should be editable. See [[Online form editing for all publication methods]] for details.
+|-
+|align="right"|catalog.enableEditForAdministrator
+|style="border-style: solid; border-width: 1px"|true if document editing should be enabled for administrator even if he is not an owner of the metadata.
+|-
+|align="right"|catalog.enableDuplicate
+|style="border-style: solid; border-width: 1px"|true to enable "Duplicate" operation on metadata. This is useful when you want to duplicate the metadata and make some slight updates without have to recreate from scratch.
 |-
 |align="right"|catalog.admin.allowApplyToAll
 |style="border-style: solid; border-width: 1px"|Indicates if an administrator should be able to apply an action to all matching records.
@@ -598,6 +625,12 @@ The Web Harvester parameters settings are optional settings that define how sync
 |-
 |align="right"|httpClient.alwaysClose
 |style="border-style: solid; border-width: 1px"|Forces to always close socket connection for requests to the remote endpoints using Apache HTTP client.	Default: false.       
+|-
+|align="right"|AllowDuplicateResourceURL
+|style="border-style: solid; border-width: 1px"|true to allow registration of web resources with the URL which already has been registered       
+|-
+|align="right"|httpClient.AllowOnlyAuthenticatedUser
+|style="border-style: solid; border-width: 1px"|true to disable access to the search and browse pages for users which ahs not been authenticated      
 |-
 |align="right"|resourceLinkBuilder.preview.filter
 |style="border-style: solid; border-width: 1px"|* Regular expression disabling 'preview' link on search result for all records having resource URL matching template, see [[Configure-Previewable-Filetypes]]. 
@@ -662,6 +695,10 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
     <parameter key="catalog.cart.enabled" value="false"/>
     <parameter key="catalog.cart.maxItems" value="100"/>
     <parameter key="catalog.cart.processor" value="com.esri.gpt.control.cart.ZipXmls"/>
+    <parameter key="catalog.cart.processor.whitelist" value="com.esri.gpt.control.cart.ZipXmls"/>
+    <parameter key="catalog.cart.xslt.whitelist" value=""/>
+    <parameter key="catalog.cart.tryhandler.class" value=""/>
+    
 ```
 
 {|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
@@ -676,6 +713,15 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 |-
 |align="right"|catalog.cart.processor
 |style="border-style: solid; border-width: 1px"|The Java class used to process items.  Default: none, but can use com.esri.gpt.control.cart.ZipXmls per sample.
+|-
+|align="right"|catalog.cart.processor.whitelist
+|style="border-style: solid; border-width: 1px"|comma-separated list of processors allowed to pass as an argument.
+|-
+|align="right"|catalog.cart.xslt.whitelist
+|style="border-style: solid; border-width: 1px"|comma-separated list of xslt allowed to pass as an argument.
+|-
+|align="right"|catalog.cart.tryhandler.class
+|style="border-style: solid; border-width: 1px"|class name of the "/try" handler.
 |-
 |}
 
