@@ -88,7 +88,7 @@ Base map configuration - used in search page, preview, details page, metadata ed
 
 {|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
-|align="right"| jsapiUrl
+|rowspan="1" align="right"| jsapiUrl
 |style="border-style: solid; border-width: 1px"| URL to the JavaScript API - leave as default if your geoportal has access to the world wide web; if you are using an internal JavaScript API deployment, update this to reference the URL to your internal JavaScript API location, the urls start with "//" without the protocol (http: or https:).
 |-
 |align="right"| mapServiceUrl
