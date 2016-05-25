@@ -58,7 +58,7 @@ receive feedback user submitted, and is the email address from whom email is sen
 |align="right"| emailAddressRegexp
 |style="border-style: solid; border-width: 1px"| A regular expression for validating input E-Mail addresses; leave as default unless you are familiar with regular expressions and want to change this 
 |-
-|style="border-style: solid; border-width: 1px"| /gptConfig/mail/smtpAuth 
+|align="right"| /gptConfig/mail/smtpAuth 
 |style="border-style: solid; border-width: 1px"| Configuration for a mail server requiring authentication credentials - optional if no credentials are required. the username credential
 |-
 |align="right"| username
@@ -86,10 +86,11 @@ Base map configuration - used in search page, preview, details page, metadata ed
     locatorSingleFieldParameter = "Address"/>
 ```
 
-{|style="word-wrap: break-word;border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
+{|style="word-wrap: break-word; border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |-
 |rowspan="1" style="border-style: solid; border-width: 1px"|  
-|style="border-style: solid; border-width: 1px"| |-
+|style="border-style: solid; border-width: 1px"| 
+|-
 |align="right"| jsapiUrl
 |style="border-style: solid; border-width: 1px"| URL to the JavaScript API - leave as default if your geoportal has access to the world wide web; if you are using an internal JavaScript API deployment, update this to reference the URL to your internal JavaScript API location, the urls start with "//" without the protocol (http: or https:).
 |-
