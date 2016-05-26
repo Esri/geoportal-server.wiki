@@ -751,6 +751,14 @@ These settings enable and configure the Geoportal Cart functionality. Note, this
 |-
 |}
 
+== Web harvester Customization ==
+This configuration let administrator to harvest a copy of the metadata into a local folder in additiion to the geoportal repository
+```
+<webharvester>
+	<dataProcessorFactory enabled="true" className="com.esri.gpt.control.webharvest.extensions.localfolder.LocalFolderDataProcessorFactory" name="localfolder" rootFolder="c:\data"/>
+</webharvester>
+```
+
 == Data Download Settings ==
 
 The downloadData settings specify information about the default map service and its corresponding geoprocessing service that is used by the Data Download functionality.  Configuring Data Download is a customization and is not required for the functioning of the geoportal. For information on how to configure the Data Download function, see [[DataDownload-Tab]].  By default, the taskURL and mapServiceURL are left blank and the download tab will not appear in the geoportal interface.
