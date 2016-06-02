@@ -1,3 +1,4 @@
+work in progress!
 The list below includes enhancements and bug fixes for version 1.2.7 (many of them are contributions from community members).
 
 ==Enhancements==
@@ -27,10 +28,10 @@ The list below includes enhancements and bug fixes for version 1.2.7 (many of th
 * "Apply action to the entire result set" does not work with collections #176
 * Administrator can always edit #110 
 * Duplicate metadata record #107. this is useful for creating metadata whose value  are mostly same as the original without have to re-enter information.
-* Allow duplicate resource url #113 
-* cswCapabilities-INSPIRE.xml not validating #109 
-* metadata editor (GXE) issue on JBoss #159 #169
-* Make record editable #112 
+* Allow duplicate resource url #113
+* cswCapabilities-INSPIRE.xml not validating #109
+* metadata editor (GXE) issue on JBoss #159 [https://github.com/Esri/geoportal-server/pull/169 #169]
+* Make record editable #112
 
 ===Security and User Management===
 * Fixed CrossScripting issue on search page
