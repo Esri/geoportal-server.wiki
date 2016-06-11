@@ -5,9 +5,9 @@ The list below includes enhancements and bug fixes for version 1.2.7 (many of th
 ===Discovery===
 * Added support for CSW 3.0, the url pattern is http://server:port/geoportal/csw3?..., the end point has been tested with OGC Catalogue 3.0 Conformance Test Suite at https://github.com/opengeospatial/ets-cat30/
 * Return more than 5000 records on CSW GetRecords POST request [https://github.com/Esri/geoportal-server/issues/193 #193]
-* Allow only authenticated users [https://github.com/Esri/geoportal-server/issues/111 #111] 
-* Predefined extents [https://github.com/Esri/geoportal-server/issues/108 #108]
-* Clickable thumbnail [https://github.com/Esri/geoportal-server/issues/106 #106] [https://github.com/Esri/geoportal-server/issues/103 #103]
+* Allow only authenticated users [https://github.com/Esri/geoportal-server/pull/111 #111] 
+* Predefined extents [https://github.com/Esri/geoportal-server/pull/108 #108]
+* Clickable thumbnail [https://github.com/Esri/geoportal-server/pull/106 #106] [https://github.com/Esri/geoportal-server/pull/103 #103]
 * Preview individual layers for ArcGIS map services [https://github.com/Esri/geoportal-server/issues/206 #206]
 * Enhanced geoportal openSeach functionality and openSearchDescription
 * Include atom in opensearch description [https://github.com/Esri/geoportal-server/issues/173 #173] 
@@ -26,12 +26,12 @@ The list below includes enhancements and bug fixes for version 1.2.7 (many of th
 * Publish metadata with a status of “Draft” if metadata is invalid [https://github.com/Esri/geoportal-server/issues/181 #181]
 * Mismatched UUIDs for ISO records [https://github.com/Esri/geoportal-server/issues/202 #202]
 * "Apply action to the entire result set" does not work with collections [https://github.com/Esri/geoportal-server/issues/176 #176]
-* Administrator can always edit [https://github.com/Esri/geoportal-server/issues/110 #110] 
-* Duplicate metadata record [https://github.com/Esri/geoportal-server/issues/107 #107]. this is useful for creating metadata whose value  are mostly same as the original without have to re-enter information.
-* Allow duplicate resource url [https://github.com/Esri/geoportal-server/issues/113 #113]
+* Administrator can always edit [https://github.com/Esri/geoportal-server/pull/110 #110] 
+* Duplicate metadata record [https://github.com/Esri/geoportal-server/pull/107 #107]. this is useful for creating metadata whose value  are mostly same as the original without have to re-enter information.
+* Allow duplicate resource url [https://github.com/Esri/geoportal-server/pull/113 #113]
 * cswCapabilities-INSPIRE.xml not validating [https://github.com/Esri/geoportal-server/issues/109 #109]
 * metadata editor (GXE) issue on JBoss [https://github.com/Esri/geoportal-server/issues/159 #159] [https://github.com/Esri/geoportal-server/pull/169 #169]
-* Make record editable [https://github.com/Esri/geoportal-server/issues/112 #112]
+* Make record editable [https://github.com/Esri/geoportal-server/pull/112 #112]
 
 ===Map Viewer===
 * Created "Geoportal Search" widget for Web App Builder.
