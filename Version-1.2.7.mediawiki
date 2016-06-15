@@ -23,21 +23,21 @@ The list below includes enhancements and bug fixes for version 1.2.7 (many of th
 * Added parameter for defining length of period a repository can be suspended from harvesting after unsuccessful harvest. the default is 1 Day.
 * Set agent http header to specific value [https://github.com/Esri/geoportal-server/issues/186 #186] 
 * Added ability to Approve records through the rest only by administrator
-* Publish metadata with a status of “Draft” if metadata is invalid [https://github.com/Esri/geoportal-server/issues/181 #181]
-* Mismatched UUIDs for ISO records [https://github.com/Esri/geoportal-server/issues/202 #202]
 * "Apply action to the entire result set" does not work with collections [https://github.com/Esri/geoportal-server/issues/176 #176]
-* Administrator can always edit [https://github.com/Esri/geoportal-server/pull/110 #110] 
-* Duplicate metadata record [https://github.com/Esri/geoportal-server/pull/107 #107]. this is useful for creating metadata whose value  are mostly same as the original without have to re-enter information.
 * Allow duplicate resource url [https://github.com/Esri/geoportal-server/pull/113 #113]
 * cswCapabilities-INSPIRE.xml not validating [https://github.com/Esri/geoportal-server/issues/109 #109]
+
+===Metadata Editing===
+* Publish metadata with a status of “Draft” if metadata is invalid [https://github.com/Esri/geoportal-server/issues/181 #181]
+* Duplicate metadata record [https://github.com/Esri/geoportal-server/pull/107 #107]. this is useful for creating metadata whose value  are mostly same as the original without have to re-enter information.
+* Mismatched UUIDs for ISO records [https://github.com/Esri/geoportal-server/issues/202 #202]
+* Administrator can always edit [https://github.com/Esri/geoportal-server/pull/110 #110] 
 * metadata editor (GXE) issue on JBoss [https://github.com/Esri/geoportal-server/issues/159 #159] [https://github.com/Esri/geoportal-server/pull/169 #169]
 * Make record editable [https://github.com/Esri/geoportal-server/pull/112 #112]
 
 ===Map Viewer===
-* Created "Geoportal Search" widget for Web App Builder.
-* Created "Add To Map" widget for Web App Builder.
-
-With the above two widgets, it is possible to 1) search geoportal metadata repositories within WAB viewer, 2) configure geoportal to use the WAB viewer as the map viewer, and when clicking on "Add to Map" within geoportal search results, the map will be drawn within the WAB viewer.
+* Created "Geoportal Search" widget for Web App Builder. This widget provides the capability to search Geoportal metadata repositories within WAB viewer.
+* Created "Add To Map" widget for Web App Builder. This widget let user to view map services within the WAB viewer when clicking on "Add to Map" button within geoportal search results.
 
 ===Security and User Management===
 * Fixed CrossScripting issue on search page
