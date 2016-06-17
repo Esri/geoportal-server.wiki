@@ -1,12 +1,12 @@
 Starting with version 1.2.7, Geoportal Server include the following ArcGIS WebAppBuilder widgets:
 
-==GeoportalSearch Widget==
+===GeoportalSearch Widget===
 This widget enable user to search Geoportal Server metadata repositories within the WebAppBuilder Application/viewer, display the search results, view metadata, preview and add the service to the map viewer for ArcGIS and WMS map services.
 
-==AddToMap Widget==
+===AddToMap Widget===
 This widget provides the option for Geoportal Server to use WebAppBuilder Application as the map viewer instead of the default Flex viewer, when user click on "AddToMap" or "Launch Map Viewer" within Geoportal Server, the WebAppBuilder application will open and add the service to the WebAppBuilder Application map viewer.
 
-==Create WebAppBuilder application containing the above widgets and configure geoportal to use it==
+===Create WebAppBuilder application containing the above widgets and configure geoportal to use it===
 There are multiple configuration options:
 
 One option is to create a WebAppBuilder application that contains the GeoportalSearch widget and use it as a standalone WebAppBuilder application, the application will have the capability to search the geoportal catalog(s) and view the results.
