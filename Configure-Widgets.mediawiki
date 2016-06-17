@@ -34,7 +34,6 @@ Steps for adding the geoportal server widgets to WebAppBuilder is similar to add
 * Update the following section of geoportal gpt.xml, replace "{contextPath}/viewer/index.jsp" with something like "http://Servername:Port/WebAppBuilderAppName/index.html" to reference the WebAppBuilder application (only needed if you will use WebAppBuilder Application as the geoportal map viewer)
 
 ```
-{
     <mapViewer>
         <instance 
             url="{contextPath}/viewer/index.jsp" 
