@@ -14,6 +14,7 @@ One option is to create a WebAppBuilder application that contains the GeoportalS
 The other option is to create a WebAppBuilder application that contain both the GeoportalSearch widget and AddToMap widget, in addition to be used as standalone application, the application can be used as the map viewer for Geoportal Server.
 
 Steps for adding the geoportal server widgets to WebAppBuilder is similar to adding other WebAppBuilder widgets,  with the following specifics:
+* Copy the GeoportalSearch and AddToMap widget to \WebAppBuilderForArcGIS\client\stemapp\widgets folder
 * When Adding Geoportal Search widget, the Configure GeoportalSearch screen contains links for adding/removing catalogs, all search catalogs are configured through this page.
 * There is no graphical interface for AddToMap widget, after you have added the widget and created the application, upon downloading and deploying the application, change the AddToMap section of config.json file to something like the following:
 
