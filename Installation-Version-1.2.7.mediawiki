@@ -10,6 +10,7 @@ For organizations who plan to deploy the geoportal web application in a Windows 
 * [[Configure a Directory Server for the Geoportal]]
 * [[All gpt.xml file settings|Advanced configurations for Geoportal]]
 * [[Install Desktop Tools]]
+* [[Configure-Widgets]]
 
 ===Linux===
 For organizations who plan to deploy the geoportal web application in a Linux environment, use the following resources:
