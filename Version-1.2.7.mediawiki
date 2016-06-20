@@ -3,50 +3,51 @@ The list below includes enhancements and bug fixes for version 1.2.7 (many of th
 
 ==Enhancements==
 ===Discovery===
-* Added support for CSW 3.0, the url pattern is http://server:port/geoportal/csw3?..., the end point has been tested with OGC Catalogue 3.0 Conformance Test Suite at https://github.com/opengeospatial/ets-cat30/
+* Support for CSW 3.0, with Geoportal Server 1.2.7, metadata within geoportal server repository can now be searched through CSW 3.0 end point, the url pattern is http://server:port/geoportal/csw3?..., the end point has been tested with OGC Catalogue 3.0 Conformance Test Suite at https://github.com/opengeospatial/ets-cat30/
 * Return more than 5000 records on CSW GetRecords POST request [https://github.com/Esri/geoportal-server/issues/193 #193]
-* Allow only authenticated users [https://github.com/Esri/geoportal-server/pull/111 #111] 
-* Predefined extents [https://github.com/Esri/geoportal-server/pull/108 #108]
-* Clickable thumbnail [https://github.com/Esri/geoportal-server/pull/106 #106] [https://github.com/Esri/geoportal-server/pull/103 #103]
+* Allow only authenticated users [https://github.com/Esri/geoportal-server/pull/111 #111]
+* Add option for Predefined extents [https://github.com/Esri/geoportal-server/pull/108 #108]
+* Add clickable thumbnail [https://github.com/Esri/geoportal-server/pull/106 #106] [https://github.com/Esri/geoportal-server/pull/103 #103]
 * Preview individual layers for ArcGIS map services [https://github.com/Esri/geoportal-server/issues/206 #206]
-* Enhanced geoportal openSeach functionality and openSearchDescription
+* Enhance geoportal openSeach functionality and openSearchDescription
 * Include atom in opensearch description [https://github.com/Esri/geoportal-server/issues/173 #173] 
-* Added a new openSearchDescription for CSW 3.0 (http://[host]:[port]/geoportal/openSearchDescriptionCsw30)
-* Enhancements to DCAT outputs, including enhancements to dataQuality, modified, issued, rights, landingPage, describedBy, describedByType, and date related fields.
-
+* A new openSearchDescription for CSW 3.0 (http://[host]:[port]/geoportal/openSearchDescriptionCsw30)
+* Enhancements to DCAT outputs, including improvement to output of dataQuality, modified, issued, rights, landingPage, describedBy, describedByType, and date related fields.
 
 ===Synchronization and Publishing===
-* Added support for robots.txt when harvesting, see [[Being-a-Good-Robot]]
-* Added ability to harvest metadata to a local folder in addition to geoportal repository
-* Support harvesting from geoportal metadata (ISO and FGDC for WMS) to ArcGIS Portal
-* Added support for harvesting DCAT outputs
+* Support for robots.txt when harvesting, see [[Being-a-Good-Robot]]
+* Ability to harvest metadata to a local folder in addition to geoportal repository
+* Support for harvesting from geoportal metadata (ISO and FGDC for WMS) to ArcGIS Portal
+* Support for harvesting DCAT outputs
 * Added parameter for defining length of period a repository can be suspended from harvesting after unsuccessful harvest. the default is 1 Day.
 * Set agent http header to specific value [https://github.com/Esri/geoportal-server/issues/186 #186] 
-* Added ability to Approve records through the rest only by administrator
-* "Apply action to the entire result set" does not work with collections [https://github.com/Esri/geoportal-server/issues/176 #176]
+* Ability to Approve records through the rest only (by administrator)
+* Fix "Apply action to the entire result set" does not work with collections [https://github.com/Esri/geoportal-server/issues/176 #176]
 * Allow duplicate resource url [https://github.com/Esri/geoportal-server/pull/113 #113]
-* cswCapabilities-INSPIRE.xml not validating [https://github.com/Esri/geoportal-server/issues/109 #109]
+* Fix cswCapabilities-INSPIRE.xml not validating issue [https://github.com/Esri/geoportal-server/issues/109 #109]
 
 ===Metadata Editing===
 * Publish metadata with a status of “Draft” if metadata is invalid [https://github.com/Esri/geoportal-server/issues/181 #181]
-* Duplicate metadata record [https://github.com/Esri/geoportal-server/pull/107 #107]. this is useful for creating metadata whose value  are mostly same as the original without have to re-enter information.
-* Mismatched UUIDs for ISO records [https://github.com/Esri/geoportal-server/issues/202 #202]
-* Administrator can always edit [https://github.com/Esri/geoportal-server/pull/110 #110] 
-* metadata editor (GXE) issue on JBoss [https://github.com/Esri/geoportal-server/issues/159 #159] [https://github.com/Esri/geoportal-server/pull/169 #169]
+* Duplicate metadata record (e.g. use it as the starting template for another similar record) [https://github.com/Esri/geoportal-server/pull/107 #107].
+* Fix Mismatched UUIDs for ISO records [https://github.com/Esri/geoportal-server/issues/202 #202]
+* Give administrator ability to edit records published by others [https://github.com/Esri/geoportal-server/pull/110 #110] 
+* Fix Metadata editor (GXE) issue on JBoss [https://github.com/Esri/geoportal-server/issues/159 #159] [https://github.com/Esri/geoportal-server/pull/169 #169]
 * Make record editable [https://github.com/Esri/geoportal-server/pull/112 #112]
 
 ===Map Viewer===
-* Created "Geoportal Search" widget for Web App Builder. This widget provides the capability to search Geoportal metadata repositories within WAB viewer.
-* Created "Add To Map" widget for Web App Builder. This widget let user to view map services within the WAB viewer when clicking on "Add to Map" button within geoportal search results.
+* Develop "GeoportalSearch" widget for Web App Builder. This widget provides the capability to search Geoportal metadata repositories within WAB viewer.
+* Develop "AddToMap" widget for Web App Builder. This widget let user to view map services within the WAB viewer when clicking on "AddToMap" button within geoportal search results.
+* Zoom to item from WAB Geoportal Search widget popup only zooms in on the map [ttps://github.com/Esri/geoportal-server/issues/178 #178]
+* GeoportalSearch widget for WAB to handle ArcGIS map service layers individually [https://github.com/Esri/geoportal-server/issues/179 #179]
 
 ===Security and User Management===
-* Fixed CrossScripting issue on search page
-* Removed ActiveDirectory domain name for single sign-on
-* Improved support for HTTPS
+* Fix CrossScripting issue on search page
+* Remove ActiveDirectory domain name for single sign-on
+* Improve support for HTTPS
 
 ===Miscellaneous===
 * Use Maven to build the project [https://github.com/Esri/geoportal-server/issues/87 #87] 
-* Recurring messages about database connection in gpt log file [https://github.com/Esri/geoportal-server/issues/201 #201]
+* Remove recurring messages about database connection in gpt log file [https://github.com/Esri/geoportal-server/issues/201 #201]
 
 ==Known Issues==
 ===System Environment===
@@ -55,7 +56,6 @@ The list below includes enhancements and bug fixes for version 1.2.7 (many of th
 ===Discovery===
 * There are known issues with previewing various WMTS implementations. Please submit ones that work poorly to the [issues list](https://github.com/Esri/geoportal-server/issues?state=open).
 * The ability for a WMS service to be previewed will depend on the projections supported by the service specified for the Geoportal Search map. See the [[Search Map#Changing_the_Search_Map_Service|Important Notes in the Changing the Map Service Topic]] for details.
-* When the thumbnail in metadata is not found, an empty image displays in the search result/details page.
 * Thumbnails with partially encoded URL reference (e.g., <nowiki>http://www.testserver.com/images/Note%20the%20encoding%20here/but no encoding here.JPG</nowiki>), the  h:graphicImage java server faces component renders the link with plus signs in the spaces.  Workaround is to use fully encoded URLs in thumbnail links.
 * Searching ArcGIS.com through federated search allows users to choose Live Data and extent for a search criteria, but these have no effect on the search request submitted to ArcGIS.com.
 * KML and KMZ file having html code in CDATA section as a description does not get rendered properly and show the html string as opposed to the rendered html.
