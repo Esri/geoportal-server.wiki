@@ -27,14 +27,14 @@ The Geoportal Server supports the databases below, if you have a slightly differ
 *PostgreSQL 9.4.5 (32 and 64 bit)
 *Microsoft SQL Server 2012
 *Microsoft SQL Server 2014
-*MySQL 5.5
+*MySQL 5.6.x
 
 === Java ===
 The Geoportal source code is based on Java 6, it works with Java 7 and Java 8 as well. Java JRE/JDK 6 (32 or 64 bit), Java JRE/JDK 7 (7 if you're using Tomcat 7.x), or JRE/JDK 8 (8 if you're using Tomcat 8.x) is required on the server hosting the geoportal web application.
 
 === Servlet Container===
 The geoportal web application is based on Java Servlet technology and therefore requires the use of a Servlet container. The following software provide Java Servlet support to run the geoportal web application.
-*Apache Tomcat 6.0.32 and higher 6.x versions, Tomcat 7.0.x, Tomcat 8.0.x.
+*Apache Tomcat 7.0.x, Tomcat 8.0.x.
 *GlassFish 3.1 and Glassfish 3.1.2
 *Oracle WebLogic 11g 
 
@@ -80,6 +80,9 @@ These files contain the reference, but only as a sample and thus don't need to b
 === A note about ArcIMS ===
 The Geoportal Server uses its own servlet web application for allowing ArcGIS Desktop 9.3.x instances to connect through the Geoportal Publish Client. You must uninstall ArcIMS on the machine hosting the geoportal's servlet.war file, as ArcIMS has its own servlet.war file and this will conflict with the geoportal's. If you do not uninstall ArcIMS and delete the ArcIMS servlet.war file, users will not be able to publish to your geoportal using the Publish Client in an ArcGIS Desktop 9.3.x environment.
 
+=== ArcGIS WebAppBuilder ===
+The GeoportalSearch and AddToMap widgets requires ArcGIS WebAppBuilder 2.0.
+
 == Geoportal end user system requirements ==
 The supported browser and Esri software requirements are recommended for users to connect to and use the deployed geoportal. These browsers and Esri software are not required for the system hosting the geoportal, but instead for the user environments connecting to it.
 
@@ -94,5 +97,6 @@ The Geoportal Server are supported on the following browsers:
 === ArcGIS Desktop ===
 The Geoportal Clients allow users to connect to the geoportal from within ArcGIS Desktop to publish and search. You can use the Geoportal Clients for ArcGIS 10.4 with ArcGIS 10.4. 
 '''Caution:''' The ArcGIS Desktop .NET Framework option must be enabled during installation of ArcGIS Desktop on any machine that will be using the Geoportal Clients.
+
 
 '''[[Installation|Return to Installation]]'''

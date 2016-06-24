@@ -1,12 +1,12 @@
-'''Geoportal 1.2.6 Released'''
-''May 18, 2015''
-* [[Geoportal Server 1.2.6   What's New |Geoportal Server 1.2.6   What's New ]]
-* [[Version-1.2.6 | Geoportal Server 1.2.6 Release Notes]]
+'''Geoportal 1.2.7 Released'''
+''June 24, 2016''
+* [[Geoportal Server 1.2.7   What's New |Geoportal Server 1.2.7   What's New ]]
+* [[Version-1.2.7 | Geoportal Server 1.2.7 Release Notes]]
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
 |- 
-!style="border-style: solid; border-width: 1px"| <a href="http://esri.github.io/geoportal-server/distribution/1.2.6/geoportal-1.2.6.zip" target="_blank">Download Geoportal 1.2.6 Binary Distribution</a>
-!style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/zipball/master" target="_blank">Download Master Codebase - ZIP File</a>
-!style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/tarball/master" target="_blank">Download Master Codebase - TAR Ball</a>
+!style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/archive/geoportal-1.2.7.zip" target="_blank">Download Geoportal 1.2.7 Binary Distribution</a>
+!style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/archive/1.2.7.zip" target="_blank">Download Master Codebase - ZIP File</a>
+!style="border-style: solid; border-width: 1px"| <a href="https://github.com/Esri/geoportal-server/archive/1.2.7.tar.gz" target="_blank">Download Master Codebase - TAR Ball</a>
 |}
 
 [[Home |Home]] | [[What is the Esri Geoportal Server |Introduction]] | [[Using a Geoportal]] | [[Installation]] | [[Development topics |Configuration]] | [[Communities and Live Examples |Communities]]  | [[Esri Geoportal Server LiveDVD |LiveDVD]] | [[Geoportal Server Downloads |Downloads]]
