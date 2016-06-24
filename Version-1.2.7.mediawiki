@@ -20,8 +20,8 @@ The list below includes enhancements and bug fixes for version 1.2.7 (many of th
 * Support for harvesting DCAT outputs
 * Added parameter for defining length of period a repository can be suspended from harvesting after unsuccessful harvest. the default is 1 Day.
 * Set agent http header to specific value [https://github.com/Esri/geoportal-server/issues/186 #186] 
-* Ability to Approve records through the rest only (by administrator)
-* Fix "Apply action to the entire result set" does not work with collections [https://github.com/Esri/geoportal-server/issues/176 #176]
+* Ability to Approve records through REST (by administrator)
+* Resolve "Apply action to the entire result set" with collections [https://github.com/Esri/geoportal-server/issues/176 #176]
 * Allow duplicate resource url [https://github.com/Esri/geoportal-server/pull/113 #113]
 * Fix cswCapabilities-INSPIRE.xml not validating issue [https://github.com/Esri/geoportal-server/issues/109 #109]
 
@@ -36,7 +36,7 @@ The list below includes enhancements and bug fixes for version 1.2.7 (many of th
 ===Map Viewer===
 * Develop "GeoportalSearch" widget for Web App Builder. This widget provides the capability to search Geoportal metadata repositories within WAB viewer.
 * Develop "AddToMap" widget for Web App Builder. This widget let user to view map services within the WAB viewer when clicking on "AddToMap" button within geoportal search results.
-* Zoom to item from WAB Geoportal Search widget popup only zooms in on the map [ttps://github.com/Esri/geoportal-server/issues/178 #178]
+* Zoom to item from WAB Geoportal Search widget popup only zooms in on the map [https://github.com/Esri/geoportal-server/issues/178 #178]
 * GeoportalSearch widget for WAB to handle ArcGIS map service layers individually [https://github.com/Esri/geoportal-server/issues/179 #179]
 
 ===Security and User Management===
