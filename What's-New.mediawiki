@@ -1,4 +1,6 @@
 Click on the version below to see what is new with each release.
+
+
 [[Geoportal Server 1.2.7   What's New]]
 
 [[Geoportal Server 1.2.6   What's New]]
