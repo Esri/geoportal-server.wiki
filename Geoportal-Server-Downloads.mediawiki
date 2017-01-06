@@ -2,7 +2,7 @@
 *<a href="https://github.com/Esri/geoportal-server/releases/download/v1.2.7/geoportal-1.2.7.zip" target="_blank">Geoportal 1.2.7 Binary Distribution</a>
 *<a href="https://github.com/Esri/geoportal-server/releases/download/v1.2.7/Geoportal_1_2_7_ArcGIS_10_4_1_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.4.1</a>, including CSW Client, Publish Client, and WMC Client. 
 *<a href="https://github.com/Esri/geoportal-server/releases/download/v1.2.7/Geoportal_1_2_7_ArcGIS_10_5_Clients.zip" target="_blank">Desktop Clients for ArcGIS 10.5</a>, including CSW Client, Publish Client, and WMC Client. 
-*<a href="https://github.com/Esri/geoportal-server/releases/download/v1.2.7/Geoportal_1_2_7_Patch1.zip" target="_blank">Geoportal Server 1.2.7 Patch 1</a>, addresses a security vulnerability (Cross-site Scripting (XSS)) related to the search review page of Geoportal Server. It is recommended to apply this patch for all Geoportal Server 1.2.7 installation. 
+*<a href="https://github.com/Esri/geoportal-server/releases/download/v1.2.7/Geoportal_1_2_7_Patch1.zip" target="_blank">Geoportal Server 1.2.7 Patch 1</a>, addresses a Cross-site Scripting vulnerability in Geoportal Server. It is highly recommended to apply this patch to all Geoportal Server 1.2.7 installations. Installations of versions before 1.2.7 are urged to upgrade to 1.2.7 and apply this patch. 
 
 ===Geoportal 1.2.6===
 *<a href="http://esri.github.io/geoportal-server/distribution/1.2.6/geoportal-1.2.6.zip" target="_blank">Geoportal 1.2.6 Binary Distribution</a>
