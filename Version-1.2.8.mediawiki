@@ -1,4 +1,4 @@
-Geoportal Server Version 1.2.8 is mostly a quality improvement release. The list below includes enhancements and bug fixes within version 1.2.8. 
+Geoportal Server 1.2.8 is a quality improvement release, it includes enhancements and bug fixes listed below. 
 
 ==Enhancements and bug fixes==
 * csw over https fails [https://github.com/Esri/geoportal-server/issues/67 67]
@@ -11,7 +11,7 @@ Geoportal Server Version 1.2.8 is mostly a quality improvement release. The list
 * view metadata link not working [https://github.com/Esri/geoportal-server/issues/270 270]
 * Add ability to search geoportal 2.5.x from within widget
 * Restricted metadata access policy based upon ArcGIS Portal groups
-* Address XSS security errors
+* Address security issues
 
 ==Known Issues==
 ===System Environment===
