@@ -1,6 +1,6 @@
-For a successful Geoportal Server 1.2.7 installation, follow the steps below.
+For a successful Geoportal Server 1.2.8 installation, follow the steps below.
 ==Step 1: System Requirements==
-First check that your system meets the requirements specified in the [[Preinstallation 1.2.7|Preinstallation]] topic.
+First check that your system meets the requirements specified in the [[Preinstallation 1.2.8|Preinstallation]] topic.
 ==Step 2: Installation & Configuration==
 ===Windows===
 For organizations who plan to deploy the geoportal web application in a Windows environment, use the following resources:
