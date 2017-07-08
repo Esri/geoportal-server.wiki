@@ -12,6 +12,7 @@ Geoportal Server 1.2.8 is a quality improvement release, it includes enhancement
 * Add ability to search geoportal 2.5.x from within widget
 * Restricted metadata access policy based upon ArcGIS Portal groups
 * Address security issues
+* Update desktop components to work with ArcGIS 10.5.1
 
 ==Known Issues==
 ===System Environment===
