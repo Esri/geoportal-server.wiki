@@ -8,7 +8,7 @@ Geoportal Server Version 1.2.8 is mostly a quality improvement release. The list
 * GeoPortal Details page renders Abstract as plain text, ignores HTML [https://github.com/Esri/geoportal-server/issues/255 #255] 
 * Assigning collection to large result dataset malfunctioning [https://github.com/Esri/geoportal-server/issues/260 #260] 
 * SQL error trying to change status from draft [https://github.com/Esri/geoportal-server/issues/262 262]
-view metadata link not working [https://github.com/Esri/geoportal-server/issues/270 270]
+* view metadata link not working [https://github.com/Esri/geoportal-server/issues/270 270]
 * Add ability to search geoportal 2.5.x from within widget
 * Restricted metadata access policy based upon ArcGIS Portal groups
 * Address XSS security errors
