@@ -9,7 +9,7 @@ The FGDC Service Checker is only available when your organization has acquired a
 ===Registration steps to get API key===
 * You will need to access your geoportal's ATOM feed service to register for your API Key. Check that the ATOM feed service in your geoportal site is working - it is accessible at ''<nowiki>http://{base_URL}/{context URL}/Eros</nowiki>''.
 ** For example, <code><nowiki>http://server/geoportal/Eros</nowiki></code>. 
-** '''Note''', this URL is protected and only users in the geoportal administrator group can access to the URL.
+** '''Note''', this URL is protected and only users in the geoportal administrator group can access to the URL. Start with geoportal 1.2.8, a public EROS end-point /geoportal/ErosPublic has also been added. 
 * Visit the [http://registry.gsdi.org/statuschecker FGDC Status Checker website] and create an account.
 * Register the ATOM feed service URL of your geoportal in the Status Checker website. '''Important:''' It is required to register the geoportal administrator account with the URL because the URL is protected and the FGDC Service Checker service needs to use the credentials when it accessing the URL. 
 * Request an API key from the Status Checker website and get the API key.

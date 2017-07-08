@@ -7,7 +7,8 @@ The following topics are likely of interest to developers or folks that want to 
 
 ==Javadoc==
 The Geoportal Server Javadoc contains details on the packages used in the Geoportal Server web application. The Javadoc is accessible for web use and downloadable for local use, and is available for released Geoportal Server versions as listed below.
-* version 1.2.7 [http://esri.github.com/geoportal-server/javadoc/current web accessible], [https://github.com/Esri/geoportal-server/releases/download/v1.2.7/geoportal-javadoc-1.2.7.zip download].
+* version 1.2.8 [http://esri.github.com/geoportal-server/javadoc/current web accessible], [https://github.com/Esri/geoportal-server/releases/download/v1.2.8/geoportal-javadoc-1.2.8.zip download].
+* version 1.2.7 [http://esri.github.com/geoportal-server/javadoc/1.2.7 web accessible], [http://esri.github.com/geoportal-server/javadoc/1.2.7.zip download].
 * version 1.2.6 [http://esri.github.com/geoportal-server/javadoc/1.2.6 web accessible], [http://esri.github.com/geoportal-server/javadoc/1.2.6.zip download].
 * version 1.2.5 [http://esri.github.com/geoportal-server/javadoc/1.2.5 web accessible], [http://esri.github.com/geoportal-server/javadoc/1.2.5.zip download].
 * version 1.2.4 [http://esri.github.com/geoportal-server/javadoc/1.2.4 web accessible], [http://esri.github.com/geoportal-server/javadoc/1.2.4.zip download].

@@ -1,5 +1,6 @@
 Select which version of the Geoportal Server you have or are installing and you will be directed to the page of Preinstallation requirements for that version. Note that versioning applies to both compiled and source code.
 
+*[[Preinstallation 1.2.8]]
 *[[Preinstallation 1.2.7]]
 *[[Preinstallation 1.2.6]]
 *[[Preinstallation 1.2.5]]
