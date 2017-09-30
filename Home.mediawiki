@@ -1,4 +1,4 @@
-'''Geoportal 1.2.8 Released'''
+'''Geoportal 1.2.9 Released'''
 ''Semptember 29, 2017''
 * [[Version-1.2.9 | Geoportal Server 1.2.9 Release Notes]]
 {|style="border-collapse: collapse; border-width: 1px; border-style: solid; border-color: #000"
