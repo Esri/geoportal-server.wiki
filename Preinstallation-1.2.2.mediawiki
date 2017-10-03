@@ -35,6 +35,9 @@ Java JDK 6 (32 or 64 bit) or Java JDK 7 (7 if you're using Tomcat 7.x) is requir
 === Servlet Container===
 The geoportal web application is based on Java Servlet technology and therefore requires the use of a Servlet container. The following software provide Java Servlet support and have been tested and verified to run the geoportal web application.
 *Apache Tomcat 6.0.32 and higher 6.x versions, and Tomcat 7.0.x.
+**Make sure to check Tomcat vulnerabilities before deciding on a particular version
+***http://tomcat.apache.org/security-6.html#Apache_Tomcat_6.x_vulnerabilities
+***http://tomcat.apache.org/security-7.html#Apache_Tomcat_7.x_vulnerabilities
 *GlassFish 3.1 and Glassfish 3.1.2
 *Oracle WebLogic 11g 
 

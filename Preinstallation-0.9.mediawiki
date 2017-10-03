@@ -39,6 +39,9 @@ The geoportal web application is based on Java Servlet technology and therefore 
 '''For Geoportal Server version 0.9:'''
 *Apache Tomcat 5.5.x (requires Java JDK 5) 
 *Apache Tomcat 6.0.x (requires Java JDK 6) 
+**Make sure to check Tomcat vulnerabilities before deciding on a particular version
+***http://tomcat.apache.org/security-5.html#Apache_Tomcat_5.x_vulnerabilities
+***http://tomcat.apache.org/security-6.html#Apache_Tomcat_6.x_vulnerabilities
 *Oracle WebLogic 10 MP1 and 10.3 
 *Sun GlassFish 2.1 
 *Servlet Exec AS 6.0 
