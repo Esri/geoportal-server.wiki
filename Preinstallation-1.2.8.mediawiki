@@ -35,7 +35,8 @@ The Geoportal source code is based on Java 6, it works with Java 7 and Java 8 as
 
 === Servlet Container===
 The geoportal web application is based on Java Servlet technology and therefore requires the use of a Servlet container. Most of the Geoportal Server development and testing was on Apache Tomcat environment. The following software provide Java Servlet support to run the geoportal web application.
-*Apache Tomcat 7.0.x, Tomcat 8.0.x.
+*Apache Tomcat 7.0.x, Tomcat 8.0.x
+**You can also use Apache Tomcat 8.5.x if you will be using WAB viewer or Portal for ArcGIS viewers in Geoportal (flex viewer has some issue with Tomcat 8.5.x)
 **Make sure to check Tomcat vulnerabilities before deciding on a particular version
 ***http://tomcat.apache.org/security-7.html#Apache_Tomcat_7.x_vulnerabilities
 ***http://tomcat.apache.org/security-8.html#Apache_Tomcat_8.x_vulnerabilities
