@@ -948,7 +948,7 @@ The arcgisPortalAdapter settings let Geoportal Server to leverage ArcGIS Online 
 |align="right"| allUsersCanPublish
 |style="border-style: solid; border-width: 1px"|true or false, if true all authenticated users can publish items to Geoportal
 |-
-|colspan="2" style="border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter <br />
+|colspan="2" style="line-break: auto;border-style: solid; border-width: 1px"| /gptConfig/identity/ldapAdapter <br />
 The ldapConnectionProperties settings determine the connection to the Directory Server.  If you chose to use LDAP authentication with your geoportal instance, set the properties according to the table below.  For properties not mentioned, leave the defaults already set in the file. IMPORTANT: Default values below are for an implementation using Apache Directory Server, OpenDS, or 389.  If you are using a different Directory Server provider, this section may need to be adjusted with values corresponding to your Directory Server software. For guidance with Microsoft Windows Active Directory, Oracle Internet Directory, or IBM Tivoli Directory Server, see [[Connecting-to-a-User-Directory]]. If you enabled the ldapAdapter, you will need to disable the simpleAdapter by commenting out the simpleAdapter section.
 ```
 		...
