@@ -33,6 +33,10 @@ The Geoportal Server supports the databases below, if you have a slightly differ
 === Java ===
 The Geoportal source code is based on Java 6, it works with Java 7 and Java 8 as well. Java JRE/JDK 6 (32 or 64 bit), Java JRE/JDK 7 (7 if you're using Tomcat 7.x), or JRE/JDK 8 (8 if you're using Tomcat 8.x) is required on the server hosting the geoportal web application.
 
+'''Notice'''
+
+Geoportal Server can run with different Java Virtual Machines, such as Oracle Java, OpenJDK, AdoptOpenJDK, JRockit (use with WebLogic for example). Just follow the steps of the Tomcat install in the [http://tomcat.apache.org/tomcat-8.0-doc/RUNNING.txt RUNNING.txt] file. Tomcat and Geoportal Server just need the Java SE Runtime Environment (JRE). Use of the full Java Development Kit (JDK) is optional.
+
 === Servlet Container===
 The geoportal web application is based on Java Servlet technology and therefore requires the use of a Servlet container. Most of the Geoportal Server development and testing was on Apache Tomcat environment. The following software provide Java Servlet support to run the geoportal web application.
 *Apache Tomcat 7.0.x, Tomcat 8.0.x 
