@@ -48,7 +48,7 @@ You can further customize the ontology service by overriding its default setting
 |}
 
 ==Integrate the OntologyService with the Geoportal==
-*Navigate to the <tt>\\geoportal\WEB-INF\classes\gpt\config</tt> folder and open the gpt.xml file in a text editor
+*Navigate to the '''\\geoportal\WEB-INF\classes\gpt\config''' folder and open the gpt.xml file in a text editor
 *Find the section where the <lucene> configuration is defined
 *Find the commented out adapter section, and uncomment the code:
 
@@ -66,7 +66,7 @@ You can further customize the ontology service by overriding its default setting
 **'''name''' - name of the adaptor; will be used within user interface to call Ontology Service; can be short for convenience or leave as default "like". '''Tip''': setting this to something intuitive for users, such as "like", may help with usability.
 **'''className''' - standard parser adaptor class supplied with the geoportal. Do not change.
 **'''attribute key''' - "baseUrl"; required by standard parser adaptor. Do not change.
-**'''attribute value''' - ontology service base URL; for this sample implementation of the Ontology Service, input the following value replacing host with your OntologyService web application's host server name, and port with the servlet engine port number: <tt>http://<nowiki><</nowiki>host>:<nowiki><</nowiki>port>/OntologyService/query?threshold=0.25&term=</tt>.
+**'''attribute value''' - ontology service base URL; for this sample implementation of the Ontology Service, input the following value replacing host with your OntologyService web application's host server name, and port with the servlet engine port number: '''http://<host>:<port>/OntologyService/query?threshold=0.25&term='''.
 
 '''Caution:''' do not forget to leave the query?threshold=0.25&term= part in the URL.
 *Save the <tt>gpt.xml</tt> file.
