@@ -1,8 +1,9 @@
-'''IMPORTANT NOTE ON TLS 1.2'''
+=IMPORTANT NOTE ON TLS 1.2=
 
 Please see https://github.com/Esri/geoportal-server/wiki/TLS-1.2-Information for important information regarding TLS 1.2.
 
 
+=Release Info=
 
 
 '''Geoportal 1.2.9 Released'''
