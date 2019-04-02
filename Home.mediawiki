@@ -1,3 +1,10 @@
+'''IMPORTANT NOTE ON TLS 1.2'''
+
+Please see https://github.com/Esri/geoportal-server/wiki/TLS-1.2-Information for important information regarding TLS 1.2.
+
+
+
+
 '''Geoportal 1.2.9 Released'''
 ''Semptember 29, 2017''
 * [[Version-1.2.9 | Geoportal Server 1.2.9 Release Notes]]
