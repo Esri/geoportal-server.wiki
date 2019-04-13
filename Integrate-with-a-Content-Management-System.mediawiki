@@ -32,11 +32,11 @@ In this example, you will install JSP Wiki from the [http://www.jspwiki.org/ JSP
 *Save the wiki page, exit the edit mode, and you will see a page displaying results corresponding to the search criteria you specified with the RssViewer URL. 
 
 ==Using JSPWiki with the geoportal REST API==
-It is also possible to display your REST results using the geoportal REST API. In this example, you will need to install an <tt>xslt-plugin.jar</tt>, and publish an xsl called <tt>IdentityTransform.xsl</tt> so that JSPWiki may have access to the xsl file. Steps are below:
+It is also possible to display your REST results using the geoportal REST API. In this example, you will need to install an xslt-plugin.jar, and publish an xsl called IdentityTransform.xsl so that JSPWiki may have access to the xsl file. Steps are below:
 *Install JSP Wiki.
-*Install the <tt>xslt_plugin.jar</tt>, available at [http://www.jspwiki.org/wiki/XSLTPlugin http://www.jspwiki.org/wiki/XSLTPlugin]:
-*Go to the '''Attach''' tab on the website, and copy the <tt>xslt_plugin.jar file</tt> into your <tt>\\JSPwiki\WEB-INF\lib</tt> folder.
-*Add the following entry to your <tt>jspwiki.properties</tt> file in the '''Plugin search paths''' section:
+*Install the xslt_plugin.jar, available at [http://www.jspwiki.org/wiki/XSLTPlugin http://www.jspwiki.org/wiki/XSLTPlugin]:
+*Go to the '''Attach''' tab on the website, and copy the xslt_plugin.jar file into your \\JSPwiki\WEB-INF\lib folder.
+*Add the following entry to your jspwiki.properties file in the '''Plugin search paths''' section:
 
 ```
  #############################################################################
@@ -58,7 +58,7 @@ It is also possible to display your REST results using the geoportal REST API. I
  jspwiki.plugin.searchPath =net.panonet.XSLTPlugin
 ```
 
-*Create the <tt>IdentityTransform.xsl</tt> file, and save it to your JSPWiki folder. You can name the file whatever you want, as long as you reference it in your JSPWiki. The text for the file is:
+*Create the IdentityTransform.xsl file, and save it to your JSPWiki folder. You can name the file whatever you want, as long as you reference it in your JSPWiki. The text for the file is:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
