@@ -23,33 +23,33 @@ By registering a resource on the network, you provide connection information to 
 * URL to an ArcGIS Server which contains services
 * URL to one specific service, e.g., MapServer, GlobeServer, ImageServer, GeoDataServer, MobileServer, GPServer, GeocodeServer, GeometryServer,NAServer, FeatureServer, SearchServer, WMSServer, WFSServer, and WCSServer
 
-###ESRI MS
+### ESRI MS
 * ESRI Metadata Server service / ArcIMS metadata service
 
-###OAI
+### OAI
 * Open Archive Initiative service
 
-###WAF
+### WAF
 * URL to a web-accessible folder (HTTP/FTP)
 
-###CSW
+### CSW
 * the GetCapabilities URL to a Catalog Service for the Web endpoint. For more about leveraging the Geoportal's default deployed CSW endpoint, see the [[Catalog Service]] topic. For a Geoportal extension 10 and Geoportal Server 1.0 and up, the CSW endpoint will look something like this: <code>http://yourServerName/geoportal/csw?Request=GetCapabilities&Version=2.0.2&Service=CSW</code>. If you want the CSW endpoint to available from the Geoportal Search page, see the [[https://github.com/Esri/geoportal-server/wiki/How-to-Publish-Resources#wiki-Register_an_endpoint_for_federated_search]] section below.
 
-###THREDDS
+### THREDDS
 * [http://www.unidata.ucar.edu/publications/factsheets/2010sheets/thredds_factsheet.pdf THREDDS] data server catalog .xml endpoint. Geoportal can iterate through subfolders for harvest. 
 
-###ATOM
+### ATOM
 ATOM Feeds compliant with ATOM 1.0 can be provided here. Each 'entry' will be harvested as one record. For example, to harvest public ArcGIS Online items into Geoportal Server (for example if you want to provide simple CSW discovery access to your ArcGIS Online subscription), register the RSS feed resulting from a search: [http://www.arcgis.com/sharing/rest/search?q=park&f=rss](http://www.arcgis.com/sharing/rest/search?q=park&f=rss). The search can be any ArcGIS Online search, including for a specific group or content owned by a specific user.
 
-###AGP-TO-AGP
+### AGP-TO-AGP
 Harvest items from one Portal for ArcGIS instance to another Portal for ArcGIS instance, click [[AGP-TO-AGP Harvesting with the Geoportal]] for details.
 
-###DCAT
+### DCAT
 * URL to a DCAT-formatted JSON file.
 
 **Note:** ArcIMS Image services, ArcIMS Feature services, and Z39.50 connections are not supported through the Register a network service feature.
 
-##Step 2: Fill out info that corresponds to the chosen protocol
+## Step 2: Fill out info that corresponds to the chosen protocol
 After you have chosen the protocol, fields that correspond to that protocol will display. Enter information in the fields. The table below describes what each field means - note, only applies to protocols with additional fields.
 
 | Field         | Description   |
@@ -57,13 +57,13 @@ After you have chosen the protocol, fields that correspond to that protocol will
 | URL           | URL by which the geoportal should access the resource. The geoportal will use the information available from the URL to generate the metadata document describing the resource. You can test that the service is running by clicking the Test button next to the URL input box.|
 |Title          | The title of the resource. Some resources, such as CS-W catalogs, have titles by default. Entering a title for a resource that already has a title will result in the new title being displayed on search results.|
 
-###Additional fields for ```ArcGIS``` protocol
+### Additional fields for ```ArcGIS``` protocol
 | Field         | Description   |
 | ------------- | ------------- |
 | REST Url      | The REST URL to the ArcGIS Server service.|
 | SOAP Url      | Because the REST URL for an ArcGIS Server service is not explicitly associated with its SOAP URL, this allows the SOAP URL to be associated with the resource in the geoportal catalog. If the SOAP URL usually contains "?wsdl", leave this off of the URL, e.g., http://servername/arcgis/services instead of http://servername/arcgis/services?wsdl.|
 
-###Additional fields for ```ESRI MS``` protocol
+### Additional fields for ```ESRI MS``` protocol
 | Field         | Description   |
 | ------------- | ------------- |
 |Port Number    | Port upon which the metadata service is running.|
@@ -72,30 +72,30 @@ After you have chosen the protocol, fields that correspond to that protocol will
 |User Password  | User password if service is secure.|
 |Root Folder    | If you want to harvest only from a certain publisher's folder, indicate which folder here.|
 
-###Additional fields for ```OAI``` protocol
+### Additional fields for ```OAI``` protocol
 | Field         | Description   |
 | ------------- | ------------- |
 |Prefix         | Prefix of the metadata records stored in the OAI database.|
 |Set            | Name of the set or database from which you want to retrieve resources.|
 
-###Additional fields for ```WAF``` protocol
+### Additional fields for ```WAF``` protocol
 | Field         | Description   |
 | ------------- | ------------- |
 | User Name     | If the folder is secure, then this is the username to access to the folder.|
 | User Password | If the folder is secure, then this is the password to access to the folder. **Note**: Subfolders will be automatically included.|
 
-###Additional fields for ```CSW``` protocol
+### Additional fields for ```CSW``` protocol
 | Field         | Description   |
 | ------------- | ------------- |
 | Profile       | CSW profile used to communicate with the resource. If you are registering an Esri Geoportal Server, the CSW profile is usually ''ArcGIS Server Geoportal Extension (GPT)''. For a list of supported CSW profiles and details on how to add support for additional profiles to your geoportal implementation, see [[Supported CSW Profiles for Synchronization]].|
 
-###Additional fields for ```DCAT``` protocol
+### Additional fields for ```DCAT``` protocol
 | Field         | Description   |
 | ------------- | ------------- |
 | Format       | Currently 'JSON' |
 
 
-##Step 3: Choose additional options for Synchronization
+## Step 3: Choose additional options for Synchronization
 
 * After you have filled out the additional fields related to the ```Protocol Type```, specify who will own the resources retrieved from the registered resources by choosing a user from the ```Resource ownership``` dropdown.
 * After defining the resource ownership, check the appropriate options in the '''Purpose of the registration''' section. Each option is described below:
@@ -111,10 +111,10 @@ After you have chosen the protocol, fields that correspond to that protocol will
     * ```At the specified time```: This option let you schedule synchronization to start at a specific time of a day, you can schedule it to start at a specific time of the day (e.g. 1:00 am everyday), a specific time of the week (e.g. 3:00 am of every Friday), or a specific time of the month (e.g. 4:00 am of every 3rd day of the month). Click the "Add time" button to add a specific time to the schedule.
 * Click the ```Create``` or ```Create and Close``` button at the bottom of the form. This publishes a metadata document that describes the resource. The resource will be added to the list of resources in the geoportal on the ```Administration > Manage``` page.
 
-##Step 4: Get Approval for your registered endpoint to be harvested
+## Step 4: Get Approval for your registered endpoint to be harvested
 Even for registered endpoints, a geoportal Administrator must approve your endpoint before it can be scheduled for synchronization. See [[How to Manage and Edit Resources]] for more information on managing registered resources.
 
-##Step 5: View harvesting statistics
+## Step 5: View harvesting statistics
 An administrator can check status of harvesting jobs in geoportal through the harvesting statistics page, this feature is very useful for an administrator to know if a harvesting job has run successfully, for example, if the harvesting statistics indicate too many pending jobs in last 24 hours and not much completed could be an issue an administrator need to investigate.
 
 To show harvesting summary: 
@@ -128,7 +128,7 @@ Federated search allows users to search a remote endpoint - such as a CSW endpoi
 
 There are two ways to register an endpoint for federated search, as described below.
 
-##CSW endpoints
+## CSW endpoints
 For CSW endpoints, it is possible to register the endpoint as follows:
 * Login to the geoportal as a publisher, and click the Administration tab. Then, click the "register a resource on the network" link.
 * In the Register a Network Resource form, enter the URL of the endpoint you wish to support in the federated search, and also the protocol that matches that endpoint. See [[Supported CSW Profiles for Synchronization]] if you need to know what CSW profiles are supported out of the box, or to configure the geoportal to support additional profiles.
@@ -174,13 +174,13 @@ The geoportal supports creating standards-based metadata to describe your resour
 #When you are ready to publish the metadata to the geoportal, click ```Save``` and your metadata will be published. Remember that the published metadata will not be retrieved in search results until it has been approved by the geoportal administrator.
 * You can see your created metadata by clicking the ```Administration``` tab. It will be listed in the table of resources.
 
-#Publish through the Geoportal Publish Client
+# Publish through the Geoportal Publish Client
 If you use ArcGIS Desktop to author and update information associated with your resource, the easiest way to publish the resource to the geoportal is through the Geoportal Publish Client. The Publish Client allows you to publish many resources at one time. See the [[Geoportal Publish Client]] topic for more information on how to install and use the Publish Client.
 
-#Publish using the CSW INSERT transaction
+# Publish using the CSW INSERT transaction
 It is possible to interact with the geoportal resource catalog directly using Catalog Service for the Web (CS-W) protocol. One of the supported transactions in the geoportal's CS-W service is 'insert'. Using a CS-W insert request, it is possible to insert a record into the geoportal catalog. For more information, see the topic on the geoportal's [[Catalog Service]].
 
-#Publish through the REST API
+# Publish through the REST API
 It is possible to publish resource metadata using the HTTP PUT operation. In this scenario, you would need to have access to an XML Editor that can open and save XML documents using HTTP GET and HTTP PUT protocols. This publishing would work similar to the process of editing a metadata document using an XML editor (see [[How to Manage and Edit Resources]]).
 
 As of version 1.2.6, it is possible for administrator users to POST a record and have it automatically approved using the 'approve=true' parameter. E.g., the POST URL would look like this: http://localhost:8080/geoportal/rest/manage/document?approve=true 
