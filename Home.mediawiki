@@ -1,12 +1,13 @@
-=IMPORTANT NOTE ON TLS 1.2=
-
-Please see https://github.com/Esri/geoportal-server/wiki/TLS-1.2-Information for important information regarding TLS 1.2.
-
-==UPDATE: Esri Geoportal Server v2 is now available==
+=UPDATE: Esri Geoportal Server v2 is now available=
 
 The next generation Esri Geoportal Server v2 is now available. Geoportal Server 2 provides the metadata catalog and harvesting capabilities as separate modules. The repositories are located at <a href="https://github.com/Esri/geoportal-server-catalog" target="_blank">Geoportal Server Catalog</a> and <a href="https://github.com/ArcGIS/geoportal-server-harvester" target="_blank">Geoportal Server Harvester</a>.
 
 This repository is maintained as an archive for those who are still actively using Esri Geoportal Server v1.
+
+=IMPORTANT NOTE ON TLS 1.2=
+
+Please see https://github.com/Esri/geoportal-server/wiki/TLS-1.2-Information for important information regarding TLS 1.2.
+
 =Release Info=
 '''Geoportal 1.2.9 Released'''
 ''Semptember 29, 2017''
