@@ -1,3 +1,10 @@
+==='''IMPORTANT: Esri Geoportal Server v2 is now available'''===
+The next generation Esri Geoportal Server v2 is now available. Geoportal Server 2 provides the metadata catalog and harvesting capabilities as separate modules. The repositories are located at <a href="https://github.com/Esri/geoportal-server-catalog" target="_blank">Geoportal Server Catalog</a> and <a href="https://github.com/ArcGIS/geoportal-server-harvester" target="_blank">Geoportal Server Harvester</a>.
+
+This repository is maintained as an archive for those who are still actively using Esri Geoportal Server v1.
+
+
+==='''Esri Geoportal Server v1 Installation'''===
 For installation instructions, first select the topic that corresponds to your version of the Geoportal Server. Then follow instructions as specified in that topic. '''Note:''' Installation topics will include pre-installation/system requirement information:
 
 * [[Installation Version 1.2.9]]
@@ -11,16 +18,16 @@ For installation instructions, first select the topic that corresponds to your v
 * [[Installation Version 1.1|Installation Version 1.1.x]]
 * [[Installation Version 1.0]]
 
-==='''Upgrade Information'''===
+==='''v1 Upgrade Information'''===
 * [[Upgrading - Read This Overview]]
 * [[Upgrading - file system approach]]
 * [[Upgrading - SVN approach]]
 * [[Two geoportals on the same server|How to install two geoportals on the same server]]
 * [[Upgrade 1.x to 1.2 database|Upgrade a 1.x database to 1.2 when you move the web app to 1.2]]
 
-==='''Installation Tutorials for Test Instances'''===
+==='''v1 Installation Tutorials for Test Instances'''===
 * [http://www.esri.com/library/whitepapers/pdfs/how-to-set-up-geoportal-server-122.pdf How to Set Up Esri Geoportal Server 1.2.2 on Windows] 
 * [[How to Set Up an Esri Geoportal Server on Linux]]
 
-==='''Working from the Code'''===
+==='''v1 Working from the Code'''===
 Please see [[IDE Topics]]
